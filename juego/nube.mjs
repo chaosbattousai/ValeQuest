@@ -6,6 +6,18 @@ const estadoClave = "valequest.estado.nube";
 // La contraseña solo se usa en la petición de inicio; nunca se almacena.
 export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas }) {
   let sesion = null, conexion = null, pendiente = false, ocupado = false, pausa = false;
+  let temporizador = null, demora = 2000, importarActual, obtenerDatosActual;
+  const iguales = (a, b) => {
+    const ordenar = valor => Array.isArray(valor) ? valor.map(ordenar) : valor && typeof valor === "object"
+      ? Object.fromEntries(Object.keys(valor).sort().map(k => [k, ordenar(valor[k])])) : valor;
+    return JSON.stringify(ordenar(a)) === JSON.stringify(ordenar(b));
+  };
+  function programar() {
+    if (temporizador || !sesion || !conexion) return;
+    temporizador = setTimeout(() => { temporizador = null; void reanudar(importarActual, obtenerDatosActual); }, demora);
+    demora = Math.min(demora * 2, 60000);
+  }
+  function cancelar() { if (temporizador) clearTimeout(temporizador); temporizador = null; }
   const leer = clave => { try { return JSON.parse(almacenamiento.getItem(clave)); } catch { return null; } };
   const escribir = (clave, valor) => almacenamiento.setItem(clave, JSON.stringify(valor));
   sesion = leer(sesionClave);
@@ -66,26 +78,43 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
     try {
       while (pendiente) {
         pendiente = false;
-        const datos = JSON.parse(JSON.stringify(obtenerDatos()));
+        const datosActuales = JSON.parse(JSON.stringify(obtenerDatos()));
+        const datos = conexion.envio?.datos ?? datosActuales;
+        if (!iguales(datos, datosActuales)) pendiente = true;
         const xp = (datos.xpIds ?? []).map(id => {
           const materia = preguntas.get(id);
           if (!materia) throw new Error("Hay una pregunta incompatible con este catálogo.");
           return { pregunta_id: id, materia_id: materia };
         });
-        const revision = await api("/rest/v1/rpc/valequest_guardar_partida", {
-          method: "POST", body: JSON.stringify({ p_perfil: conexion.perfil, p_revision: conexion.revision, p_datos: datos, p_xp: xp })
-        });
+        // Conservar la carga enviada permite reconocer una respuesta perdida tras el commit.
+        if (!conexion.envio) { conexion.envio = { revision: conexion.revision, datos }; escribir(estadoClave, conexion); }
+        let revision;
+        try {
+          revision = await api("/rest/v1/rpc/valequest_guardar_partida", {
+            method: "POST", body: JSON.stringify({ p_perfil: conexion.perfil, p_revision: conexion.revision, p_datos: datos, p_xp: xp })
+          });
+        } catch (error) {
+          if (error.codigo !== "40001" || !conexion.envio) throw error;
+          const remota = await obtener();
+          if (remota.perfil_id !== conexion.perfil || remota.revision !== conexion.envio.revision + 1 || !iguales(remota.datos, conexion.envio.datos)) throw error;
+          revision = remota.revision;
+          pendiente = true;
+        }
+        delete conexion.envio;
         conexion.revision = revision;
         conexion.pendiente = pendiente;
         escribir(estadoClave, conexion);
       }
+      cancelar(); demora = 2000;
       avisar("Progreso guardado en Supabase.");
     } catch (error) {
       pendiente = true;
       avisar(error.codigo === "40001" ? "El progreso cambió en otro dispositivo. Descarga una copia y pide ayuda al adulto antes de continuar." : "Sin sincronizar. El avance sigue en este navegador; se intentará de nuevo al recuperar la conexión.");
+      if (error.codigo !== "40001" && (!error.status || error.status >= 500 || error.status === 429)) programar();
     } finally { ocupado = false; }
   }
   async function conectar(correo, contrasena, importar, obtenerDatos) {
+    importarActual = importar; obtenerDatosActual = obtenerDatos;
     await autenticar(correo, contrasena);
     const partida = await obtener();
     pausa = true;
@@ -95,21 +124,35 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
     avisar("Progreso cargado de Supabase.");
   }
   async function reanudar(importar, obtenerDatos) {
-    if (!sesion || !conexion) return;
-    if (conexion.pendiente) { pendiente = true; await enviar(obtenerDatos); return; }
-    const partida = await obtener();
-    if (partida.perfil_id !== conexion.perfil) throw new Error("La cuenta no corresponde a la partida guardada.");
-    pausa = true;
-    try { importar(partida.datos); } finally { pausa = false; }
-    conexion.revision = partida.revision;
-    escribir(estadoClave, conexion);
-    avisar("Progreso cargado de Supabase.");
+    importarActual = importar ?? importarActual; obtenerDatosActual = obtenerDatos ?? obtenerDatosActual;
+    if (!sesion || !conexion || !importarActual || !obtenerDatosActual || ocupado) return;
+    if (conexion.pendiente) { pendiente = true; await enviar(obtenerDatosActual); return; }
+    ocupado = true;
+    try {
+      const partida = await obtener();
+      if (partida.perfil_id !== conexion.perfil) throw new Error("La cuenta no corresponde a la partida guardada.");
+      // El usuario pudo guardar mientras se esperaba la respuesta.
+      if (conexion.pendiente) { pendiente = true; return; }
+      pausa = true;
+      try { importarActual(partida.datos); } finally { pausa = false; }
+      conexion.revision = partida.revision;
+      escribir(estadoClave, conexion);
+      cancelar(); demora = 2000;
+      avisar("Progreso cargado de Supabase.");
+    } catch (error) {
+      avisar("Sin conexión con Supabase. El progreso queda en este navegador.");
+      if (!error.status || error.status >= 500 || error.status === 429) programar();
+    } finally {
+      ocupado = false;
+      if (pendiente) void enviar(obtenerDatosActual);
+    }
   }
   function salir() {
     if (ocupado) {
       avisar("Se está enviando el progreso. Espera un momento y vuelve a intentar.");
       return false;
     }
+    cancelar();
     const habiaPendientes = pendiente || conexion?.pendiente;
     sesion = null; conexion = null; pendiente = false;
     almacenamiento.removeItem(sesionClave); almacenamiento.removeItem(estadoClave);
@@ -118,6 +161,5 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
       : "Sesión cerrada. El progreso queda en este navegador.");
     return true;
   }
-  return { conectar, reanudar, marcar, reintentar: datos => { if (conexion?.pendiente) { pendiente = true; void enviar(datos); } }, salir, conectado: () => Boolean(sesion && conexion) };
+  return { conectar, reanudar, marcar, reintentar: datos => { cancelar(); void reanudar(importarActual, datos); }, salir, conectado: () => Boolean(sesion && conexion) };
 }
-

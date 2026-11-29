@@ -1634,6 +1634,8 @@ function cargarPartidaNube(datos) {
   iniciarXP();
   restaurarPreferenciaLoki();
   cargarTema(temas.get(guardado.datos.temaActivo) ?? temas.values().next().value, true);
+  mostrarInicio();
+  if (guardado.datos.simulacroActivo) mostrarSimulacro();
 }
 window.addEventListener("online", () => nube.reintentar(() => guardado.datos));
 juego.inert = true;
@@ -1646,4 +1648,3 @@ try {
 } catch {
   $("#estado-nube").textContent = "Sin conexión con Supabase. El progreso queda en este navegador.";
 } finally { juego.inert = false; }
-

@@ -29,6 +29,7 @@ jobs:
           node scripts/probar-lenguaje.mjs
           node scripts/probar-nube.mjs
           node scripts/probar-recuperacion-nube.mjs
+          node scripts/probar-science.mjs
           node scripts/validar-contenido.mjs
       - name: Preparar sitio
         run: node scripts/compilar-juego.mjs --pages

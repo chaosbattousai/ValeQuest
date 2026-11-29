@@ -42,3 +42,10 @@ export function svgDeRuta(puntos) {
   if (!puntos.length) return "";
   return puntos.map(({ x, y }, indice) => `${indice ? "L" : "M"}${(x * 1000).toFixed(1)},${(y * 667).toFixed(1)}`).join(" ");
 }
+
+// Conserva el orden y los nombres del material, sin ocultar temas pendientes.
+export function agruparParadas(grupos, paradas) {
+  const porId = new Map(paradas.map(parada => [parada.id, parada]));
+  return grupos.map(grupo => ({ titulo: grupo.titulo,
+    paradas: grupo.temaIds.map(id => porId.get(id)).filter(Boolean) }));
+}

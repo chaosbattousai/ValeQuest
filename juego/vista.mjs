@@ -8,6 +8,7 @@ export const boton = (accion, texto, clase = "secondary", figura = "") =>
 export const titulosEtapa = { leccion: "Lección", practica: "Práctica", reto: "Reto", refuerzo: "Refuerzo" };
 const titulosTipo = {
   "opcion-multiple": "Opción múltiple",
+  "seleccion-multiple": "Selección múltiple",
   "verdadero-falso": "Verdadero o falso",
   escrita: "Respuesta escrita",
   unir: "Unir",
@@ -59,13 +60,13 @@ const seleccionar = (a, b) => a === b ? " selected" : "";
 export function controles(pregunta, ficha, prefijo = "") {
   const { tipo, elementos, opciones } = pregunta;
   const { borrador, orden } = ficha;
-  if (tipo === "opcion-multiple" || tipo === "verdadero-falso") {
+  if (tipo === "opcion-multiple" || tipo === "seleccion-multiple" || tipo === "verdadero-falso") {
     const lista = tipo === "verdadero-falso"
       ? [{ id: true, texto: "Verdadero" }, { id: false, texto: "Falso" }]
       : orden.opciones.map(id => opciones.find(candidata => candidata.id === id));
-    return `<fieldset class="options"><legend class="sr-only">Elige una respuesta</legend>
+    return `<fieldset class="options"><legend class="sr-only">${tipo === "seleccion-multiple" ? "Elige todas las respuestas correctas" : "Elige una respuesta"}</legend>
       ${lista.map(({ id, texto }) => `<label class="option">
-        <input type="radio" name="opcion" value="${e(id)}"${comprobar(id, borrador)}>
+        <input type="${tipo === "seleccion-multiple" ? "checkbox" : "radio"}" name="opcion" value="${e(id)}"${tipo === "seleccion-multiple" ? (borrador?.includes(id) ? " checked" : "") : comprobar(id, borrador)}>
         <span>${e(texto)}</span></label>`).join("")}
     </fieldset>`;
   }

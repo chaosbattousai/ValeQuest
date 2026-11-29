@@ -8,7 +8,7 @@ import { anotarAyuda, crearMision, pendientesDe, prepararRefuerzo, registrarRevi
 import { abrirPerfil } from "./perfil.mjs";
 import { registrarAdulto } from "./cuenta-adulto.mjs";
 import { crearNube } from "./nube.mjs";
-import { puntosDeRuta, svgDeRuta } from "./mapa.mjs";
+import { puntosDeRuta, svgDeRuta, agruparParadas } from "./mapa.mjs";
 import { fichaAventurera, arteColeccion, mochilaLoki, puedeEquipar, tituloDesafio } from "./pantallas-rpg.mjs";
 import {
   boton, controles, icono, leccion, pantallaPregunta, resumen, retroalimentacion, tableroOrden, textoSolucion, titulosEtapa
@@ -184,7 +184,7 @@ function cargarTema(entrada, enfocar = false) {
   banco = new Map(tema.preguntas.map(pregunta => [pregunta.id, pregunta]));
   if (!diccionarios.has(capitulo.id)) diccionarios.set(capitulo.id, glosario.para(capitulo.glosario));
   diccionario = diccionarios.get(capitulo.id);
-  mision = guardado.datos.misiones[tema.id] ?? crearMision(tema);
+  mision = guardado.datos.misiones[tema.id] ?? crearMision(tema, [], Math.random, (capitulo.prioridades ?? []).map(p => p.conceptoId));
   guardado.datos.misiones[tema.id] = mision;
   guardado.datos.temaActivo = tema.id;
   const sesiones = guardado.datos.preferencias.sesionesMateria ??= {};
@@ -497,13 +497,16 @@ function renderizarMapa(idSeleccionado = tema.id) {
     const falladas = m ? pendientesDe(m).filter(id => m.preguntas[id]?.revisiones.some(r => r.estado === "incorrecta")).length : 0;
     const evidencia = muestras.filter(d => d.temaId === t.id);
     const info = evaluarTema(evidencia, falladas);
-    return [t.id, { ...info, prioridad: prioridadEntrenamiento(info, evidencia, falladas), evaluado: evidencia.length > 0 }];
+    const inicial = (capitulos[c.id].prioridades ?? []).some(p => t.preguntas.some(q => q.conceptoId === p.conceptoId) && !evidencia.some(m => m.conceptoId === p.conceptoId));
+    const prioridad = prioridadEntrenamiento(info, evidencia, falladas);
+    if (inicial && !info.dificultad) { prioridad.categoria = "Recomendación inicial"; prioridad.grupo = 2; }
+    return [t.id, { ...info, prioridad, inicial, evaluado: evidencia.length > 0 }];
   })));
   const entrenamientos = materiaMapa.capitulos.flatMap(c => capitulos[c.id].temas.map(t => {
     const info = informacion.get(t.id);
     return { tema: t, parcial: capitulos[c.id], info, prioridad: info.prioridad };
-  })).filter(x => x.info.evaluado || x.info.dificultad).sort(compararEntrenamientos);
-  const recomendados = entrenamientos.filter(x => x.info.dificultad || x.info.repaso);
+  })).filter(x => x.info.evaluado || x.info.dificultad || x.info.inicial).sort(compararEntrenamientos);
+  const recomendados = entrenamientos.filter(x => x.info.dificultad || x.info.repaso || x.info.inicial);
   const filaEntrenamiento = ({ tema: t, parcial, info, prioridad }) => `<li class="mision-tablon" data-parcial-entrenamiento="${e(parcial.id)}">
     <span class="mision-tablon-icono" aria-hidden="true">${icono("spark")}</span>
     <span class="mision-tablon-nombre"><b>${e(t.nombre)}</b><small>${e(parcial.nombre)} · ${e(prioridad.categoria)}</small></span>
@@ -565,6 +568,16 @@ function renderizarMapa(idSeleccionado = tema.id) {
   const accion = abierta ? `<button type="button" class="primary mapa-accion" data-action="ir-parada" data-id="${e(elegida)}">${enCurso ? "Continuar misión" : completada ? "Repasar misión" : "Iniciar misión"}${icono("arrow")}</button>`
     : '<button type="button" class="secondary mapa-accion" disabled>Completa la parada anterior</button>';
   const selector = materiaMapa.capitulos.length > 1 ? `<label class="mapa-selector">Parcial<select id="selector-capitulo-mapa">${materiaMapa.capitulos.map(c => `<option value="${e(c.id)}" ${c.id === capituloMapa.id ? "selected" : ""}>${e(c.nombre)}</option>`).join("")}</select></label>` : `<span class="mapa-parcial">${e(capituloMapa.nombre)}</span>`;
+  const unidadesScience = materiaMapa.id === "science" ? `<section class="science-unidades" aria-labelledby="science-unidades-titulo">
+    <div class="science-banner"><span class="science-banner-icono" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 6h10M21 6v14L11 37a3 3 0 0 0 3 5h20a3 3 0 0 0 3-5L27 20V6M16 31h16"/><circle cx="23" cy="34" r="1"/><circle cx="28" cy="37" r="1"/><path d="M35 9v8M31 13h8"/></svg></span>
+      <div><p class="science-banner-kicker">SCIENCE · PRIMER PARCIAL</p><h2 id="science-unidades-titulo">Laboratorio de Science</h2><p>Explora las dos unidades y elige un tema para ver su avance.</p></div></div>
+    <div class="science-grupos">${agruparParadas(capituloMapa.gruposOriginales ?? [], paradas).map((grupo, numero) => `<section class="science-unidad"><h3><span>Unidad ${numero + 1}</span>${e(grupo.titulo)}</h3><ol>${grupo.paradas.map(parada => {
+      const info = informacion.get(parada.id);
+      const intentoTema = guardado.datos.misiones[parada.id];
+      const pendiente = info.dificultad || Boolean(intentoTema?.etapa === "resumen" && pendientesDe(intentoTema).length);
+      const avance = superado(parada.id) ? "Superada" : intentoTema && intentoTema.etapa !== "resumen" ? "En curso" : disponibleEn(parada.id, capituloMapa) ? "Disponible" : "Pendiente";
+      return `<li><button type="button" class="science-tema${parada.id === elegida ? " seleccionado" : ""}" data-action="seleccionar-parada" data-id="${e(parada.id)}" aria-pressed="${parada.id === elegida}"><span class="science-tema-nombre">${e(parada.nombre)}</span><span class="science-tema-estados"><span>${avance}</span>${pendiente ? '<span class="science-estado-refuerzo">Refuerzo pendiente</span>' : info.dominado ? '<span class="science-estado-dominio">Dominado</span>' : info.inicial ? '<span>Recomendación inicial</span>' : '<span>Sin dominio evaluado</span>'}</span></button></li>`;
+    }).join("")}</ol></section>`).join("")}</div></section>` : "";
   vistaMapa.innerHTML = `<div class="shell campana"><header class="campana-cabecera">
     <div class="campana-titulo"><p class="chapter">${e(materiaMapa.nombre)} <span aria-hidden="true">/</span> ${e(capituloMapa.nombre)}</p><h1 id="mapa-titulo">Camino de aventura</h1>
       <p>Una parada a la vez, Vale. El sendero se abre con cada misión superada.</p></div>
@@ -572,6 +585,7 @@ function renderizarMapa(idSeleccionado = tema.id) {
       <progress max="${paradas.length || 1}" value="${terminadas}" aria-label="Misiones superadas de ${e(capituloMapa.nombre)}"></progress>
       ${selector}<button type="button" class="primary" data-action="continuar-materia" data-id="${e(materiaMapa.id)}">Continuar aventura</button></div></header>
     <div class="mapa-aviso-entrenamientos"><span aria-hidden="true">${icono("spark")}</span><span>${recomendados.length ? `<b>${recomendados.length}</b> ${recomendados.length === 1 ? "entrenamiento recomendado" : "entrenamientos recomendados"}` : "Sin entrenamientos recomendados por ahora"}</span><button type="button" class="plain" data-action="ir-tablon">Ver tablón ${icono("arrow")}</button></div>
+    ${unidadesScience}
     <div class="campana-layout"><section class="mapa-marco" aria-label="Mapa del capítulo"><div class="mapa-lienzo" role="group" aria-label="Ruta con ${paradas.length} misiones y el guardián del parcial">
       <svg class="mapa-ruta-svg" viewBox="0 0 1000 667" preserveAspectRatio="none" aria-hidden="true"><path class="mapa-ruta-sombra" d="${ruta}"/><path class="mapa-ruta-trazo" d="${ruta}"/></svg>
       ${nodos}<button type="button" class="mapa-jefe" data-action="jefes" aria-label="Abrir jefes y simulacros del parcial"><span class="mapa-jefe-arte">${dibujoHito(0, true)}</span><span><b>Jefe del parcial</b><small>${(guardado.datos.simulacros ?? []).some(i => i.combate && i.seleccion.includes(capituloMapa.id) && resultadoJefe(i).victoria) ? "Superado · volver a desafiar" : "Desafío disponible"}</small></span></button>
@@ -852,6 +866,7 @@ pantallaRpg.addEventListener("input", evento => {
   const pregunta = preguntaSimulacro(ficha);
   const control = evento.target;
   if (control.type === "radio") ficha.borrador = pregunta.tipo === "verdadero-falso" ? control.value === "true" : control.value;
+  else if (control.type === "checkbox" && pregunta.tipo === "seleccion-multiple") ficha.borrador = [...control.form.querySelectorAll('input[name="opcion"]:checked')].map(input => input.value);
   else if (control.type === "text") ficha.borrador = control.value;
   else if (control.tagName === "SELECT") ficha.borrador = { ...ficha.borrador, [control.name]: control.value };
   guardado.guardar();
@@ -1552,6 +1567,8 @@ juego.addEventListener("input", evento => {
   const { pregunta, ficha } = actual;
   if (control.type === "radio") {
     ficha.borrador = pregunta.tipo === "verdadero-falso" ? control.value === "true" : control.value;
+  } else if (control.type === "checkbox" && pregunta.tipo === "seleccion-multiple") {
+    ficha.borrador = [...control.form.querySelectorAll('input[name="opcion"]:checked')].map(input => input.value);
   } else if (control.type === "text") {
     ficha.borrador = control.value;
   } else if (control.tagName === "SELECT") {

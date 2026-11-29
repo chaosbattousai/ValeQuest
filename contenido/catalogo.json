@@ -33,6 +33,17 @@
           "archivo": "ingles/parcial1.json"
         }
       ]
+    },
+    {
+      "id": "science",
+      "nombre": "Science",
+      "capitulos": [
+        {
+          "id": "science-parcial1",
+          "nombre": "Primer parcial",
+          "archivo": "science/parcial1.json"
+        }
+      ]
     }
   ]
 }

@@ -27,6 +27,11 @@ export function evaluar(pregunta, borrador) {
     if (!opciones.some(opcion => opcion.id === borrador)) return { estado: "vacia" };
     return resultado(borrador === respuesta.opcionId);
   }
+  if (tipo === "seleccion-multiple") {
+    if (!Array.isArray(borrador) || borrador.length === 0) return { estado: "vacia" };
+    const elegidas = new Set(borrador);
+    return resultado(elegidas.size === respuesta.opcionesIds.length && respuesta.opcionesIds.every(id => elegidas.has(id)));
+  }
   if (tipo === "verdadero-falso") {
     if (typeof borrador !== "boolean") return { estado: "vacia" };
     return resultado(borrador === respuesta.valor);
@@ -68,6 +73,8 @@ export function solucion(pregunta) {
   switch (tipo) {
     case "opcion-multiple":
       return [opcion(respuesta.opcionId)];
+    case "seleccion-multiple":
+      return respuesta.opcionesIds.map(opcion);
     case "verdadero-falso":
       return [respuesta.valor ? "Verdadero" : "Falso"];
     case "escrita":

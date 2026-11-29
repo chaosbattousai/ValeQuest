@@ -1,6 +1,6 @@
 import { barajar, evaluar, secuenciaDeOpciones } from "./ejercicios.mjs";
 
-const formatos = ["opcion-multiple", "verdadero-falso", "unir", "clasificar", "escrita", "ordenar"];
+const formatos = ["opcion-multiple", "seleccion-multiple", "verdadero-falso", "unir", "clasificar", "escrita", "ordenar"];
 const etapas = ["leccion", "practica", "reto", "resumen", "refuerzo"];
 const esperaParaRepetir = 24 * 60 * 60 * 1000;
 export const registro = valor => valor !== null && typeof valor === "object" && !Array.isArray(valor);
@@ -137,6 +137,7 @@ function validarBorrador(pregunta, valor) {
   if (tipo === "escrita") return typeof valor === "string";
   if (tipo === "verdadero-falso") return typeof valor === "boolean";
   if (tipo === "opcion-multiple") return opciones.some(opcion => opcion.id === valor);
+  if (tipo === "seleccion-multiple") return Array.isArray(valor) && new Set(valor).size === valor.length && valor.every(id => opciones.some(opcion => opcion.id === id));
   if (tipo === "ordenar") {
     return Array.isArray(valor) && new Set(valor).size === valor.length
       && valor.every(id => elementos.some(elemento => elemento.id === id));

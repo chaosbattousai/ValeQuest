@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const tipos = new Set(["opcion-multiple", "verdadero-falso", "escrita", "unir", "clasificar", "ordenar"]);
+const tipos = new Set(["opcion-multiple", "seleccion-multiple", "verdadero-falso", "escrita", "unir", "clasificar", "ordenar"]);
 const formatoId = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
 const rutaModular = /^(?:[a-z0-9-]+\/)*[a-z0-9-]+\.json$/u;
 const marcaEducativa = /<\/?(?:p|b|i|ul|ol|li|table|thead|tbody|tr|th|td|strong|em|div)>|<br\s*\/?>|<div class="key">/gu;
@@ -50,6 +50,13 @@ function validarRespuesta(pregunta) {
       assert.deepEqual(Object.keys(respuesta), ["opcionId"], `${id}: se espera una sola clave`);
       assert.ok(validarOpciones(opciones, id).has(respuesta.opcionId), `${id}: clave fuera de las opciones`);
       break;
+    case "seleccion-multiple": {
+      const ids = validarOpciones(opciones, id);
+      assert.deepEqual(Object.keys(respuesta), ["opcionesIds"], id);
+      assert.ok(lista(respuesta.opcionesIds), id);
+      referencias(respuesta.opcionesIds, ids, id);
+      break;
+    }
     case "verdadero-falso":
       assert.equal(typeof respuesta.valor, "boolean", `${id}: se espera un valor verdadero o falso`);
       break;

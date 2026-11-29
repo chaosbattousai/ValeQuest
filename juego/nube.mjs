@@ -161,5 +161,26 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
       : "Sesión cerrada. El progreso queda en este navegador.");
     return true;
   }
-  return { conectar, reanudar, marcar, reintentar: datos => { cancelar(); void reanudar(importarActual, datos); }, salir, conectado: () => Boolean(sesion && conexion) };
+  async function subirLocal(obtenerDatos) {
+    if (ocupado || !sesion || !conexion) {
+      avisar("Espera a que termine la sincronización y vuelve a intentar.");
+      return;
+    }
+    cancelar();
+    ocupado = true;
+    try {
+      const partida = await obtener();
+      if (partida.perfil_id !== conexion.perfil) throw new Error("La cuenta no corresponde a la partida guardada.");
+      conexion.revision = partida.revision;
+      delete conexion.envio;
+      conexion.pendiente = true;
+      pendiente = true;
+      escribir(estadoClave, conexion);
+    } catch (error) {
+      avisar("No se pudo preparar la subida. El progreso sigue en este navegador; revisa la conexión y vuelve a intentar.");
+      return;
+    } finally { ocupado = false; }
+    await enviar(obtenerDatos);
+  }
+  return { conectar, reanudar, marcar, subirLocal, reintentar: datos => { cancelar(); void reanudar(importarActual, datos); }, salir, conectado: () => Boolean(sesion && conexion) };
 }

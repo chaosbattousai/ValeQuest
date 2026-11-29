@@ -1261,6 +1261,8 @@ function abrirRegistroAdulto(origen) {
 function abrirCuentaNube(origen) {
   ventana.mostrar("Progreso en la nube", nube.conectado()
     ? `<p>La sesión está guardada en este dispositivo. Revisa el estado de sincronización para saber si el progreso está en la nube.</p>
+      <p>Puedes subir el progreso de este dispositivo para reemplazar el guardado en la nube.</p>
+      ${boton("subir-local-nube", "Subir progreso de este dispositivo")}
       <p id="aviso-cerrar-nube" role="status"></p>${boton("cerrar-sesion-nube", "Cerrar sesión")}`
     : `<p>Inicia sesión con la cuenta adulta vinculada. Se cargará la partida de Supabase y reemplazará la que ves en este dispositivo. Si necesitas conservar la partida local, descarga una copia primero.</p>
       ${boton("exportar", "Descargar progreso local")}
@@ -1505,6 +1507,12 @@ const acciones = {
   adulto: abrirAdulto,
   "crear-cuenta-adulto": abrirRegistroAdulto,
   "cuenta-nube": abrirCuentaNube,
+  "subir-local-nube": async () => {
+    if (!confirm("¿Reemplazar el progreso de la nube con el de este dispositivo? Los cambios que solo estén en la nube se perderán.")) return;
+    await nube.subirLocal(() => guardado.datos);
+    const aviso = $("#aviso-cerrar-nube");
+    if (aviso) aviso.textContent = $("#estado-nube").textContent;
+  },
   "cerrar-sesion-nube": () => {
     if (nube.salir()) ventana.cerrar();
     else $("#aviso-cerrar-nube").textContent = "Se está enviando el progreso. Espera un momento y vuelve a intentar.";

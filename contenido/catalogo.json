@@ -22,6 +22,17 @@
           "archivo": "lenguaje/parcial1.json"
         }
       ]
+    },
+    {
+      "id": "ingles",
+      "nombre": "Inglés",
+      "capitulos": [
+        {
+          "id": "ingles-parcial1",
+          "nombre": "Primer parcial",
+          "archivo": "ingles/parcial1.json"
+        }
+      ]
     }
   ]
 }

@@ -23,6 +23,7 @@ jobs:
       - name: Verificar el juego
         run: |
           node scripts/probar-entrenamiento.mjs
+          node scripts/probar-ingles.mjs
           node scripts/probar-nube.mjs
           node scripts/probar-recuperacion-nube.mjs
           node scripts/validar-contenido.mjs

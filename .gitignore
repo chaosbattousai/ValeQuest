@@ -4,3 +4,19 @@ valequest-rescate*.json
 valequest-migracion*.json
 ValeQuest-respaldo*.zip
 .valequest-pages/
+
+# Material privado y archivos locales que no forman parte del repositorio publico
+.publicacion-preparada/
+/dist/
+/index.html
+/documentacion/
+/material/
+/pruebas/
+/references/
+/respaldo-valequest.bat
+/scripts/preparar-importacion.mjs
+/scripts/probar-permisos-supabase.sql
+/scripts/probar-rescate-bat.mjs
+/scripts/verificar-migracion-sociales.mjs
+/scripts/verificar-respaldo.mjs
+/supabase/.temp/

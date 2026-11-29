@@ -1139,7 +1139,8 @@
           "fuenteId": "guia-sociales-parcial1",
           "posicionOriginal": 20
         }
-      ]
+      ],
+      "cantidadPreguntasMision": 20
     },
     {
       "id": "sociales-parcial1-marc2",
@@ -1731,7 +1732,8 @@
           "fuenteId": "guia-sociales-parcial1",
           "posicionOriginal": 16
         }
-      ]
+      ],
+      "cantidadPreguntasMision": 16
     },
     {
       "id": "sociales-parcial1-gm1",
@@ -2359,7 +2361,8 @@
           "fuenteId": "guia-sociales-parcial1",
           "posicionOriginal": 18
         }
-      ]
+      ],
+      "cantidadPreguntasMision": 18
     },
     {
       "id": "sociales-parcial1-gm2",
@@ -2909,7 +2912,8 @@
           "fuenteId": "guia-sociales-parcial1",
           "posicionOriginal": 15
         }
-      ]
+      ],
+      "cantidadPreguntasMision": 15
     },
     {
       "id": "sociales-parcial1-cac",
@@ -3544,7 +3548,8 @@
           "posicionOriginal": 17,
           "contexto": "Responde según la lista que cita la guía de la tarea escolar."
         }
-      ]
+      ],
+      "cantidadPreguntasMision": 17
     },
     {
       "id": "sociales-parcial1-int",
@@ -4175,7 +4180,8 @@
           "fuenteId": "guia-sociales-parcial1",
           "posicionOriginal": 18
         }
-      ]
+      ],
+      "cantidadPreguntasMision": 18
     },
     {
       "id": "sociales-parcial1-lai",
@@ -4673,7 +4679,8 @@
           "fuenteId": "guia-sociales-parcial1",
           "posicionOriginal": 14
         }
-      ]
+      ],
+      "cantidadPreguntasMision": 14
     },
     {
       "id": "sociales-parcial1-soc",
@@ -5210,7 +5217,8 @@
           "fuenteId": "guia-sociales-parcial1",
           "posicionOriginal": 14
         }
-      ]
+      ],
+      "cantidadPreguntasMision": 14
     },
     {
       "id": "sociales-parcial1-plu1",
@@ -5881,7 +5889,8 @@
           "fuenteId": "guia-sociales-parcial1",
           "posicionOriginal": 17
         }
-      ]
+      ],
+      "cantidadPreguntasMision": 17
     },
     {
       "id": "sociales-parcial1-plu2",
@@ -6525,7 +6534,8 @@
           "aptaParaSimulacro": false,
           "notaEditorial": "La guía sitúa el inicio de la crisis en 1914 y describe la caída de precios y las plagas durante los años veinte. El banco coloca esa ficha después de la huelga de 1922 como parte de su relato. Los períodos pueden solaparse y la ficha carece de una fecha más precisa. Se conserva la secuencia esperada para práctica guiada."
         }
-      ]
+      ],
+      "cantidadPreguntasMision": 19
     },
     {
       "id": "sociales-parcial1-arte",
@@ -6968,7 +6978,8 @@
           "fuenteId": "guia-sociales-parcial1",
           "posicionOriginal": 12
         }
-      ]
+      ],
+      "cantidadPreguntasMision": 12
     },
     {
       "id": "sociales-parcial1-urb",
@@ -7484,7 +7495,8 @@
           "fuenteId": "guia-sociales-parcial1",
           "posicionOriginal": 14
         }
-      ]
+      ],
+      "cantidadPreguntasMision": 14
     }
   ]
 }

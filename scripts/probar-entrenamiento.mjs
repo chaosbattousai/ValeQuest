@@ -86,13 +86,13 @@ test("práctica y reto incluyen todos los formatos disponibles en la primera mis
     for (let semilla = 1; semilla <= 12; semilla++) {
       const mision = crearMision(tema, [], generador(semilla));
       const primera = ids(mision);
-      assert.equal(primera.length, 8);
-      assert.equal(new Set(primera).size, 8);
+      assert.equal(primera.length, tema.cantidadPreguntasMision ?? 8);
+      assert.equal(new Set(primera).size, primera.length);
       assert.deepEqual(new Set(mision.fases.practica.map(id => banco.get(id).tipo)), new Set(tema.preguntas.map(p => p.tipo)));
       assert.deepEqual(restaurarMision(tema, JSON.parse(JSON.stringify(mision))), mision);
       const segunda = ids(crearMision(tema, primera, generador(semilla + 1)));
-      assert.equal(new Set(segunda).size, 8);
-      const inevitables = Math.max(0, 16 - banco.size);
+      assert.equal(new Set(segunda).size, primera.length);
+      const inevitables = Math.max(0, 2 * primera.length - banco.size);
       assert.equal(segunda.filter(id => primera.includes(id)).length, inevitables, tema.id);
     }
   }

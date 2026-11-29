@@ -29,7 +29,7 @@ export function crearMision(tema, anteriores = [], azar = Math.random, prioridad
   const usadas = new Set(anteriores);
   const preferidas = candidatas.filter(pregunta => !usadas.has(pregunta.id));
   const porFormato = formatos.map(tipo => preferidas.find(pregunta => pregunta.tipo === tipo)).filter(Boolean);
-  const cantidadPractica = Math.min(6, Math.max(1, tema.preguntas.length - 2));
+  const cantidadPractica = Math.max(1, Math.min(tema.cantidadPreguntasMision ?? 8, tema.preguntas.length) - 2);
   const prioritarias = prioridades.map(concepto => preferidas.find(pregunta => pregunta.conceptoId === concepto)).filter(Boolean);
   const practica = [...new Map([...prioritarias, ...porFormato].map(pregunta => [pregunta.id, pregunta])).values()].slice(0, cantidadPractica);
   const idsPractica = new Set(practica.map(pregunta => pregunta.id));

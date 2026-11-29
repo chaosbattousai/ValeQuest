@@ -11,6 +11,17 @@
           "archivo": "sociales/parcial1.json"
         }
       ]
+    },
+    {
+      "id": "lenguaje",
+      "nombre": "Lengua y Literatura",
+      "capitulos": [
+        {
+          "id": "lenguaje-parcial1",
+          "nombre": "Primer parcial",
+          "archivo": "lenguaje/parcial1.json"
+        }
+      ]
     }
   ]
 }

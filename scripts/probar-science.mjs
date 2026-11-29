@@ -60,7 +60,8 @@ import {prepararRefuerzo, registrarRevision, pendientesDe, resultadoMision} from
 import {abrirPerfil} from '../juego/perfil.mjs';
 test('Science guarda el refuerzo y recupera un acierto sin alterar los anteriores',()=>{
  const tema=cap.temas[0], banco=new Map(tema.preguntas.map(p=>[p.id,p]));
- const m=crearMision(tema,[],()=>0.5); const ids=[...m.fases.practica,...m.fases.reto];
+ // Una misión anterior de ocho preguntas sigue siendo recuperable tras ampliar el banco por misión.
+ const m=crearMision({...tema,cantidadPreguntasMision:8},[],()=>0.5); const ids=[...m.fases.practica,...m.fases.reto];
  for(const [i,id] of ids.entries()) {
   const p=banco.get(id),f=m.preguntas[id];
   const correcta=p.tipo==='seleccion-multiple'?p.respuesta.opcionesIds:p.respuesta.opcionId;
@@ -78,4 +79,39 @@ test('Science guarda el refuerzo y recupera un acierto sin alterar los anteriore
  const recuperada=restaurado.refuerzo.ejercicios[0];recuperada.ficha.borrador=pregunta.respuesta.opcionId;
  registrarRevision(restaurado,pregunta,recuperada.ficha,evaluar(pregunta,recuperada.ficha.borrador),recuperada.baseId,3000);
  assert.equal(resultadoMision(restaurado).aciertos,antes+1);assert.deepEqual(pendientesDe(restaurado),[]);
+});
+
+test('Cada misión nueva de Science cubre todas las preguntas del tema sin repetir',()=>{
+ for(const tema of cap.temas){
+  for(const anteriores of [[],tema.preguntas.slice(0,8).map(p=>p.id)]){
+   const m=crearMision(tema,anteriores,()=>0.5);
+   const ids=[...m.fases.practica,...m.fases.reto];
+   assert.equal(ids.length,tema.preguntas.length,tema.id);
+   assert.equal(new Set(ids).size,ids.length,tema.id);
+   assert.deepEqual(new Set(ids),new Set(tema.preguntas.map(p=>p.id)),tema.id);
+   assert.equal(resultadoMision(m).meta,Math.ceil(ids.length*0.8),tema.id);
+  }
+ }
+});
+
+test('El refuerzo de una misión completa usa una variante distinta resuelta sin ayuda',()=>{
+ const tema=cap.temas[0], banco=new Map(tema.preguntas.map(p=>[p.id,p]));
+ const m=crearMision(tema,[],()=>0.5), ids=[...m.fases.practica,...m.fases.reto];
+ const fallada=ids.find(id=>banco.get(id).tipo==='opcion-multiple' && tema.preguntas.filter(p=>p.conceptoId===banco.get(id).conceptoId).length>1);
+ for(const id of ids){
+  const p=banco.get(id),f=m.preguntas[id];
+  f.borrador=p.tipo==='seleccion-multiple'?p.respuesta.opcionesIds:p.respuesta.opcionId;
+  if(id===fallada)f.borrador=p.opciones.find(o=>o.id!==p.respuesta.opcionId).id;
+  registrarRevision(m,p,f,evaluar(p,f.borrador),null,1000);
+ }
+ const antes=resultadoMision(m).aciertos;
+ const ronda=prepararRefuerzo(m,banco,2000,()=>0.5);
+ assert.ok(ronda); assert.equal(ronda.ejercicios.length,1);
+ const {baseId,preguntaId,ficha}=ronda.ejercicios[0], variante=banco.get(preguntaId);
+ assert.equal(baseId,fallada);assert.notEqual(preguntaId,baseId);
+ assert.equal(variante.conceptoId,banco.get(baseId).conceptoId);
+ assert.equal(ficha.revisiones.length,0);
+ ficha.borrador=variante.tipo==='seleccion-multiple'?variante.respuesta.opcionesIds:variante.respuesta.opcionId;
+ registrarRevision(m,variante,ficha,evaluar(variante,ficha.borrador),baseId,3000);
+ assert.equal(resultadoMision(m).aciertos,antes+1);
 });

@@ -17,6 +17,20 @@ const catalogo = json("contenido/catalogo.json");
 const capitulos = Object.fromEntries(catalogo.materias.flatMap(materia =>
   materia.capitulos.map(entrada => [entrada.id, json(`contenido/${entrada.archivo}`)])
 ));
+for (const capitulo of Object.values(capitulos)) {
+  for (const visual of Object.values(capitulo.recursosVisuales ?? {})) {
+    assert.match(visual.archivo, /^assets\/educativos\/[a-z0-9/-]+\.(svg|png|webp|jpg)$/u, "Ruta de imagen no permitida");
+    const extension = visual.archivo.split('.').at(-1);
+    const tipo = { svg: 'image/svg+xml', png: 'image/png', webp: 'image/webp', jpg: 'image/jpeg' }[extension];
+    try {
+      visual.src = recurso(visual.archivo, tipo);
+    } catch (error) {
+      if (error.code !== "ENOENT") throw error;
+      // El texto educativo sigue disponible cuando falta un recurso opcional.
+    }
+    delete visual.archivo;
+  }
+}
 const paraPages = process.argv.includes("--pages");
 if (paraPages) {
   for (const capitulo of Object.values(capitulos)) {

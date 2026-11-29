@@ -1,5 +1,7 @@
 import { escapar as e } from "./ayudas.mjs";
 import { solucion } from "./ejercicios.mjs";
+import { traduccion, textoOpcion } from "./idiomas.mjs";
+import { mostrarVisuales } from "./visuales.mjs";
 
 export const icono = nombre => `<svg class="icon" aria-hidden="true"><use href="#i-${nombre}"/></svg>`;
 export const boton = (accion, texto, clase = "secondary", figura = "") =>
@@ -16,11 +18,17 @@ const titulosTipo = {
   ordenar: "Ordenar"
 };
 
-export function leccion(tema) {
+const enEspanol = texto => texto ? `<p class="traduccion" lang="es">${e(texto)}</p>` : "";
+
+export function leccion(tema, traducir = false, recursos = null) {
+  const traduccionTema = traducir ? traduccion(tema) : null;
   return `<div id="texto-leccion">
     <h2 id="titulo-escena" tabindex="-1">Antes de partir</h2>
     <p class="lead">${e(tema.resumen)}</p>
+    ${enEspanol(traduccionTema?.resumen)}
     <div class="callout">${tema.ejemploHtml}</div>
+    ${traduccionTema?.ejemploHtml ? `<div class="traduccion" lang="es">${traduccionTema.ejemploHtml}</div>` : ""}
+    ${mostrarVisuales(tema.visuales, recursos, traducir)}
   </div>
   <div class="footer-actions">
     ${boton("concepto", "Lección completa", "secondary", "book")}
@@ -28,7 +36,7 @@ export function leccion(tema) {
   </div>`;
 }
 
-export function pantallaPregunta({ pregunta, ficha, etapa, indice, ids, mision, siguiente }) {
+export function pantallaPregunta({ pregunta, ficha, etapa, indice, ids, mision, siguiente, traducir = false, recursos = null }) {
   return `
     <div class="question-meta">
       <span>${titulosEtapa[etapa]} · ${indice + 1} de ${ids.length} · ${titulosTipo[pregunta.tipo]}</span>
@@ -40,9 +48,11 @@ export function pantallaPregunta({ pregunta, ficha, etapa, indice, ids, mision, 
     <div id="texto-pregunta">
       ${pregunta.contexto ? `<p class="question-context" id="contexto-pregunta">${e(pregunta.contexto)}</p>` : ""}
       <h2 id="titulo-escena" tabindex="-1" ${pregunta.contexto ? 'aria-describedby="contexto-pregunta"' : ""}>${e(pregunta.enunciado)}</h2>
+      ${enEspanol(traducir ? traduccion(pregunta)?.enunciado : null)}
+      ${mostrarVisuales(pregunta.visuales, recursos, traducir)}
     </div>
     <form id="ejercicio" class="exercise" aria-labelledby="titulo-escena">
-      ${controles(pregunta, ficha)}
+      ${controles(pregunta, ficha, "", traducir, recursos)}
     </form>
     <div id="retroalimentacion" aria-live="polite" aria-atomic="true"></div>
     <div class="footer-actions">
@@ -57,7 +67,7 @@ export function pantallaPregunta({ pregunta, ficha, etapa, indice, ids, mision, 
 const comprobar = (a, b) => a === b ? " checked" : "";
 const seleccionar = (a, b) => a === b ? " selected" : "";
 
-export function controles(pregunta, ficha, prefijo = "") {
+export function controles(pregunta, ficha, prefijo = "", traducir = false, recursos = null) {
   const { tipo, elementos, opciones } = pregunta;
   const { borrador, orden } = ficha;
   if (tipo === "opcion-multiple" || tipo === "seleccion-multiple" || tipo === "verdadero-falso") {
@@ -67,7 +77,7 @@ export function controles(pregunta, ficha, prefijo = "") {
     return `<fieldset class="options"><legend class="sr-only">${tipo === "seleccion-multiple" ? "Elige todas las respuestas correctas" : "Elige una respuesta"}</legend>
       ${lista.map(({ id, texto }) => `<label class="option">
         <input type="${tipo === "seleccion-multiple" ? "checkbox" : "radio"}" name="opcion" value="${e(id)}"${tipo === "seleccion-multiple" ? (borrador?.includes(id) ? " checked" : "") : comprobar(id, borrador)}>
-        <span>${e(texto)}</span></label>`).join("")}
+        <span>${e(texto)}${traducir && textoOpcion(pregunta, id) ? `<span class="traduccion traduccion-opcion" lang="es">${e(textoOpcion(pregunta, id))}</span>` : ""}</span></label>${mostrarVisuales(opciones?.find(o => o.id === id)?.visuales, recursos, traducir)}`).join("")}
     </fieldset>`;
   }
   if (tipo === "escrita") {
@@ -113,14 +123,26 @@ export function tableroOrden({ elementos }, { orden, borrador }, prefijo = "") {
   </section>`;
 }
 
-export function textoSolucion(pregunta) {
+export function textoSolucion(pregunta, traducir = false, recursos = null) {
   const claves = solucion(pregunta);
   const respuestas = claves.length === 1 ? `<p><b>${e(claves[0])}</b></p>` :
     `<ul>${claves.map(clave => `<li>${e(clave)}</li>`).join("")}</ul>`;
-  return `${respuestas}<p>${e(pregunta.explicacion)}</p>`;
+  const ids = pregunta.tipo === "opcion-multiple" ? [pregunta.respuesta.opcionId]
+    : pregunta.tipo === "seleccion-multiple" ? pregunta.respuesta.opcionesIds : [];
+  const clavesTraducidas = ids.map(id => textoOpcion(pregunta, id)).filter(Boolean);
+  const respuestaTraducida = clavesTraducidas.length ? `<div class="traduccion" lang="es"><b>${clavesTraducidas.map(e).join(" · ")}</b></div>` : "";
+  return `${respuestas}${traducir ? respuestaTraducida : ""}<p>${e(pregunta.explicacion)}</p>${traducir ? enEspanol(traduccion(pregunta)?.explicacion) : ""}${mostrarVisuales(pregunta.visualesExplicacion, recursos, traducir)}`;
 }
 
-export function retroalimentacion(pregunta, estado) {
+export function textoSolucionTraducido(pregunta) {
+  const ids = pregunta.tipo === "opcion-multiple" ? [pregunta.respuesta.opcionId]
+    : pregunta.tipo === "seleccion-multiple" ? pregunta.respuesta.opcionesIds : [];
+  const claves = ids.map(id => textoOpcion(pregunta, id)).filter(Boolean);
+  return claves.length || traduccion(pregunta)?.explicacion
+    ? `<div class="traduccion" lang="es">${claves.length ? `<b>${claves.map(e).join(" · ")}</b>` : ""}${traduccion(pregunta)?.explicacion ? `<p>${e(traduccion(pregunta).explicacion)}</p>` : ""}</div>` : "";
+}
+
+export function retroalimentacion(pregunta, estado, traducir = false) {
   const mensajes = {
     vacia: ["Falta responder", "Elige o escribe una respuesta y vuelve a revisar."],
     incompleta: ["Faltan elementos", "Completa las fichas o las filas que quedan."],
@@ -131,7 +153,9 @@ export function retroalimentacion(pregunta, estado) {
   const mostrar = estado === "incorrecta" && pregunta.mostrarSolucionAlFallar;
   return `<div class="feedback" data-estado="${estado}">
     <strong>${titulo}</strong>
-    ${mostrar ? textoSolucion(pregunta) : `<p>${e(detalle)}</p>`}
+    ${mostrar ? textoSolucion(pregunta, traducir) : `<p>${e(detalle)}</p>`}
+    ${traducir && estado === "correcta" ? enEspanol(traduccion(pregunta)?.explicacion) : ""}
+    ${traducir && estado === "incorrecta" && !mostrar ? enEspanol(traduccion(pregunta)?.pistas?.[0]) : ""}
   </div>`;
 }
 

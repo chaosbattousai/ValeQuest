@@ -35,6 +35,24 @@ function validarHtml(html, donde) {
     `${donde}: se esperaba HTML educativo con etiquetas y atributos aprobados`);
 }
 
+function validarTraducciones(registro, donde, camposTexto = [], camposHtml = []) {
+  if (registro.traducciones === undefined) return;
+  assert.ok(objeto(registro.traducciones), `${donde}: traducciones inválidas`);
+  for (const [idioma, traduccion] of Object.entries(registro.traducciones)) {
+    assert.match(idioma, /^[a-z]{2}(?:-[A-Z]{2})?$/u, `${donde}: idioma inválido`);
+    assert.ok(objeto(traduccion), `${donde}: traducción inválida`);
+    for (const campo of camposTexto) if (traduccion[campo] !== undefined) assert.ok(texto(traduccion[campo]), `${donde}: ${campo} vacío`);
+    for (const campo of camposHtml) if (traduccion[campo] !== undefined) validarHtml(traduccion[campo], `${donde} (${idioma})`);
+    if (traduccion.objetivos !== undefined) assert.ok(listaDeTextos(traduccion.objetivos), `${donde}: objetivos inválidos`);
+    if (traduccion.pistas !== undefined) assert.ok(listaDeTextos(traduccion.pistas) && traduccion.pistas.length === registro.pistas?.length, `${donde}: pistas inválidas`);
+    if (traduccion.opciones !== undefined) {
+      assert.ok(objeto(traduccion.opciones), `${donde}: opciones traducidas inválidas`);
+      const ids = new Set((registro.opciones ?? []).map(o => o.id));
+      assert.ok(Object.keys(traduccion.opciones).every(id => ids.has(id)) && Object.values(traduccion.opciones).every(texto), `${donde}: opción traducida inválida`);
+    }
+  }
+}
+
 function validarOpciones(registros, donde) {
   const ids = idsDe(registros, donde);
   assert.ok(ids.size >= 2 && registros.every(registro => texto(registro.texto))
@@ -94,15 +112,35 @@ export function validarCapitulo(modulo, entrada, materiaId) {
   assert.equal(modulo.id, entrada.id, "El capítulo difiere del catálogo");
   assert.equal(modulo.nombre, entrada.nombre, "El nombre del capítulo difiere del catálogo");
   assert.ok(texto(modulo.descripcion), `${modulo.id}: falta la descripción`);
+  const recursosVisuales = modulo.recursosVisuales ?? {};
+  assert.ok(objeto(recursosVisuales), `${modulo.id}: recursos visuales inválidos`);
+  const idsVisuales = new Set(Object.keys(recursosVisuales));
+  for (const [id, visual] of Object.entries(recursosVisuales)) {
+    assert.ok(idValido(id) && visual.tipo === "imagen" && texto(visual.titulo) && texto(visual.descripcion) && texto(visual.alt), `${id}: recurso visual inválido`);
+    assert.match(visual.archivo ?? "", /^assets\/educativos\/[a-z0-9/-]+\.(svg|png|webp|jpg)$/u, `${id}: ruta visual inválida`);
+    validarTraducciones(visual, id, ["titulo", "descripcion"]);
+  }
+  const validarVisuales = (registro, donde) => {
+    if (registro.visuales !== undefined) referencias(registro.visuales, idsVisuales, donde);
+    if (registro.visualesExplicacion !== undefined) referencias(registro.visualesExplicacion, idsVisuales, donde);
+    if (registro.visualesPistas !== undefined) {
+      assert.ok(Array.isArray(registro.visualesPistas) && registro.visualesPistas.length === registro.pistas?.length, `${donde}: imágenes de pistas inválidas`);
+      registro.visualesPistas.forEach(ids => referencias(ids, idsVisuales, donde));
+    }
+    for (const opcion of registro.opciones ?? []) if (opcion.visuales !== undefined) referencias(opcion.visuales, idsVisuales, donde);
+  };
   const fuentes = idsDe(modulo.fuentes, "Fuentes");
   assert.ok(modulo.fuentes.every(fuente => texto(fuente.titulo)), "Faltan títulos de fuentes");
   const conceptos = idsDe(modulo.conceptos, "Conceptos");
+  for (const concepto of modulo.conceptos) { validarTraducciones(concepto, concepto.id, ["nombre", "definicion"]); validarVisuales(concepto, concepto.id); }
   assert.ok(modulo.conceptos.every(concepto => texto(concepto.nombre)), "Faltan nombres de conceptos");
   assert.ok(objeto(modulo.glosario) && Object.entries(modulo.glosario).every(entrada => entrada.every(texto)),
     "Glosario inválido");
   assert.ok(objeto(modulo.ayudas), "Faltan las ayudas");
   const ayudas = new Set(Object.keys(modulo.ayudas));
   for (const [id, ayuda] of Object.entries(modulo.ayudas)) {
+    validarTraducciones(ayuda, id, ["titulo", "etiqueta"], ["html"]);
+    validarVisuales(ayuda, id);
     assert.ok(idValido(id) && texto(ayuda?.titulo) && texto(ayuda.etiqueta), `${id}: ayuda inválida`);
     if (ayuda.tipo === "html") validarHtml(ayuda.html, id);
     else assert.ok(ayuda.tipo === "glosario" && Object.keys(modulo.glosario).length > 0, `${id}: tipo de ayuda inválido`);
@@ -113,6 +151,8 @@ export function validarCapitulo(modulo, entrada, materiaId) {
   const conceptosUsados = new Set();
   const conceptosEvaluables = new Set();
   for (const tema of modulo.temas) {
+    validarTraducciones(tema, tema.id, ["nombre", "resumen"], ["explicacionHtml", "ejemploHtml"]);
+    validarVisuales(tema, tema.id);
     assert.ok(texto(tema.nombre) && texto(tema.resumen) && listaDeTextos(tema.objetivos), `${tema.id}: faltan datos de la lección`);
     validarHtml(tema.explicacionHtml, tema.id);
     validarHtml(tema.ejemploHtml, tema.id);
@@ -123,7 +163,13 @@ export function validarCapitulo(modulo, entrada, materiaId) {
       assert.ok(enteroEnRango(tema.preguntasPorSeccionOriginal, 1, tema.preguntas.length),
         `${tema.id}: cantidad original fuera de rango`);
     }
+    if (tema.cantidadPreguntasMision !== undefined) {
+      assert.ok(enteroEnRango(tema.cantidadPreguntasMision, 1, tema.preguntas.length),
+        `${tema.id}: cantidad de preguntas por misión fuera de rango`);
+    }
     for (const pregunta of tema.preguntas) {
+      validarTraducciones(pregunta, pregunta.id, ["enunciado", "explicacion"]);
+      validarVisuales(pregunta, pregunta.id);
       const { id, conceptoId, tipo, dificultad, enunciado, pistas, explicacion, fuenteId } = pregunta;
       assert.ok(conceptos.has(conceptoId) && fuentes.has(fuenteId), `${id}: concepto o fuente desconocida`);
       assert.ok(tipos.has(tipo) && enteroEnRango(dificultad, 1, 4), `${id}: tipo o dificultad inválidos`);
@@ -145,6 +191,7 @@ export function validarCapitulo(modulo, entrada, materiaId) {
   if (modulo.gruposOriginales !== undefined) {
     assert.ok(lista(modulo.gruposOriginales), "Grupos originales inválidos");
     const temasEnGrupos = modulo.gruposOriginales.flatMap(grupo => {
+      validarTraducciones(grupo, grupo.titulo, ["titulo"]);
       assert.ok(texto(grupo.titulo) && /^#[0-9a-f]{6}$/iu.test(grupo.color) && lista(grupo.temaIds), "Grupo original inválido");
       return grupo.temaIds;
     });

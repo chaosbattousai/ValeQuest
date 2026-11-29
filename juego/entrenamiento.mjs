@@ -8,10 +8,12 @@ import { anotarAyuda, crearMision, pendientesDe, prepararRefuerzo, registrarRevi
 import { abrirPerfil } from "./perfil.mjs";
 import { registrarAdulto } from "./cuenta-adulto.mjs";
 import { crearNube } from "./nube.mjs";
-import { puntosDeRuta, svgDeRuta, agruparParadas } from "./mapa.mjs";
+import { puntosDeRuta, svgDeRuta } from "./mapa.mjs";
+import { traduccion, permiteTraduccion } from "./idiomas.mjs";
+import { mostrarVisuales } from "./visuales.mjs";
 import { fichaAventurera, arteColeccion, mochilaLoki, puedeEquipar, tituloDesafio } from "./pantallas-rpg.mjs";
 import {
-  boton, controles, icono, leccion, pantallaPregunta, resumen, retroalimentacion, tableroOrden, textoSolucion, titulosEtapa
+  boton, controles, icono, leccion, pantallaPregunta, resumen, retroalimentacion, tableroOrden, textoSolucion, textoSolucionTraducido, titulosEtapa
 } from "./vista.mjs";
 
 const $ = selector => document.querySelector(selector);
@@ -71,6 +73,10 @@ let objetoSeleccionado = "";
 let materiaDesafio, capituloDesafio;
 let bibliotecaActiva;
 let historialDesdeAdulto = false;
+
+const traduccionActiva = (modulo, actividad = "leccion") =>
+  permiteTraduccion(modulo, actividad) && Boolean(guardado.datos.preferencias.idiomas?.[modulo.id]);
+const bloqueTraducido = contenido => contenido ? `<div class="traduccion" lang="es">${contenido}</div>` : "";
 
 function mostrarPantallaRpg(tipo, html, origen) {
   if (pantallaRpg.hidden) {
@@ -351,9 +357,11 @@ function renderizar(enfocar = true) {
     `<button type="button" data-action="etapa-${etapa}" ${etapa === etapaVisible ? 'aria-current="step"' : ""}>
       ${icono(iconos[etapa])}${titulosEtapa[etapa]}</button>`).join("");
 
+  const traducir = permiteTraduccion(capitulo, actual ? "practica" : "leccion") && Boolean(guardado.datos.preferencias.idiomas?.[capitulo.id]);
+  $("#tema").innerHTML = `${e(tema.nombre)}${traducir && traduccion(tema)?.nombre ? `<span class="traduccion traduccion-titulo" lang="es">${e(traduccion(tema).nombre)}</span>` : ""}`;
   if (actual) {
     const { pregunta } = actual;
-    escena.innerHTML = pantallaPregunta({ ...actual, siguiente: etiquetaSiguiente(actual) });
+    escena.innerHTML = pantallaPregunta({ ...actual, siguiente: etiquetaSiguiente(actual), traducir, recursos: capitulo.recursosVisuales });
     escena.dataset.pregunta = pregunta.id;
     escena.dataset.formato = pregunta.tipo;
     diccionario.marcar($("#texto-pregunta"));
@@ -369,12 +377,15 @@ function renderizar(enfocar = true) {
     }) : [];
     escena.innerHTML = mision.etapa === "resumen"
       ? resumen(mision, nombres, Boolean(guardado.datos.historial[tema.id]?.length),
-        resultadoMision(mision), siguienteTema() && disponible(siguienteTema().id)) : leccion(tema);
+        resultadoMision(mision), siguienteTema() && disponible(siguienteTema().id)) : leccion(tema, traducir, capitulo.recursosVisuales);
     delete escena.dataset.pregunta;
     delete escena.dataset.formato;
     if (mision.etapa === "leccion") diccionario.marcar($("#texto-leccion"));
     loki.cambiarContexto(`${tema.id}/${mision.etapa}`, mision.etapa === "leccion"
       ? "¿Leemos el ejemplo antes de salir?" : "Podemos volver a practicar cuando quieras.");
+  }
+  if (mision.etapa !== "resumen" && permiteTraduccion(capitulo, actual ? "practica" : "leccion")) {
+    escena.insertAdjacentHTML("afterbegin", `<button type="button" class="secondary traduccion-control" data-action="alternar-traduccion" aria-pressed="${traducir}">${traducir ? "Ocultar traducción" : "Traducir al español"}</button>`);
   }
   actualizarAyudas(actual);
   if (enfocar) {
@@ -399,7 +410,8 @@ function pintarRevision({ pregunta, ficha }, aviso) {
   const coincideBorrador = ficha.revision && JSON.stringify(ficha.borrador) === JSON.stringify(ficha.revision.respuesta);
   const estado = aviso ?? (coincideBorrador ? ficha.revision.estado : null);
   const retro = $("#retroalimentacion");
-  retro.innerHTML = estado ? retroalimentacion(pregunta, estado) : "";
+  const traducir = permiteTraduccion(capitulo, "practica") && Boolean(guardado.datos.preferencias.idiomas?.[capitulo.id]);
+  retro.innerHTML = estado ? retroalimentacion(pregunta, estado, traducir) + ((estado === "correcta" || estado === "incorrecta") ? mostrarVisuales(pregunta.visualesExplicacion, capitulo.recursosVisuales, traducir) : "") : "";
   if (estado === "correcta" && !ficha.acertada) {
     const nota = document.createElement("p");
     nota.textContent = "Podrás confirmar lo aprendido con otra pregunta en el refuerzo.";
@@ -568,16 +580,6 @@ function renderizarMapa(idSeleccionado = tema.id) {
   const accion = abierta ? `<button type="button" class="primary mapa-accion" data-action="ir-parada" data-id="${e(elegida)}">${enCurso ? "Continuar misión" : completada ? "Repasar misión" : "Iniciar misión"}${icono("arrow")}</button>`
     : '<button type="button" class="secondary mapa-accion" disabled>Completa la parada anterior</button>';
   const selector = materiaMapa.capitulos.length > 1 ? `<label class="mapa-selector">Parcial<select id="selector-capitulo-mapa">${materiaMapa.capitulos.map(c => `<option value="${e(c.id)}" ${c.id === capituloMapa.id ? "selected" : ""}>${e(c.nombre)}</option>`).join("")}</select></label>` : `<span class="mapa-parcial">${e(capituloMapa.nombre)}</span>`;
-  const unidadesScience = materiaMapa.id === "science" ? `<section class="science-unidades" aria-labelledby="science-unidades-titulo">
-    <div class="science-banner"><span class="science-banner-icono" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 6h10M21 6v14L11 37a3 3 0 0 0 3 5h20a3 3 0 0 0 3-5L27 20V6M16 31h16"/><circle cx="23" cy="34" r="1"/><circle cx="28" cy="37" r="1"/><path d="M35 9v8M31 13h8"/></svg></span>
-      <div><p class="science-banner-kicker">SCIENCE · PRIMER PARCIAL</p><h2 id="science-unidades-titulo">Laboratorio de Science</h2><p>Explora las dos unidades y elige un tema para ver su avance.</p></div></div>
-    <div class="science-grupos">${agruparParadas(capituloMapa.gruposOriginales ?? [], paradas).map((grupo, numero) => `<section class="science-unidad"><h3><span>Unidad ${numero + 1}</span>${e(grupo.titulo)}</h3><ol>${grupo.paradas.map(parada => {
-      const info = informacion.get(parada.id);
-      const intentoTema = guardado.datos.misiones[parada.id];
-      const pendiente = info.dificultad || Boolean(intentoTema?.etapa === "resumen" && pendientesDe(intentoTema).length);
-      const avance = superado(parada.id) ? "Superada" : intentoTema && intentoTema.etapa !== "resumen" ? "En curso" : disponibleEn(parada.id, capituloMapa) ? "Disponible" : "Pendiente";
-      return `<li><button type="button" class="science-tema${parada.id === elegida ? " seleccionado" : ""}" data-action="seleccionar-parada" data-id="${e(parada.id)}" aria-pressed="${parada.id === elegida}"><span class="science-tema-nombre">${e(parada.nombre)}</span><span class="science-tema-estados"><span>${avance}</span>${pendiente ? '<span class="science-estado-refuerzo">Refuerzo pendiente</span>' : info.dominado ? '<span class="science-estado-dominio">Dominado</span>' : info.inicial ? '<span>Recomendación inicial</span>' : '<span>Sin dominio evaluado</span>'}</span></button></li>`;
-    }).join("")}</ol></section>`).join("")}</div></section>` : "";
   vistaMapa.innerHTML = `<div class="shell campana"><header class="campana-cabecera">
     <div class="campana-titulo"><p class="chapter">${e(materiaMapa.nombre)} <span aria-hidden="true">/</span> ${e(capituloMapa.nombre)}</p><h1 id="mapa-titulo">Camino de aventura</h1>
       <p>Una parada a la vez, Vale. El sendero se abre con cada misión superada.</p></div>
@@ -585,7 +587,6 @@ function renderizarMapa(idSeleccionado = tema.id) {
       <progress max="${paradas.length || 1}" value="${terminadas}" aria-label="Misiones superadas de ${e(capituloMapa.nombre)}"></progress>
       ${selector}<button type="button" class="primary" data-action="continuar-materia" data-id="${e(materiaMapa.id)}">Continuar aventura</button></div></header>
     <div class="mapa-aviso-entrenamientos"><span aria-hidden="true">${icono("spark")}</span><span>${recomendados.length ? `<b>${recomendados.length}</b> ${recomendados.length === 1 ? "entrenamiento recomendado" : "entrenamientos recomendados"}` : "Sin entrenamientos recomendados por ahora"}</span><button type="button" class="plain" data-action="ir-tablon">Ver tablón ${icono("arrow")}</button></div>
-    ${unidadesScience}
     <div class="campana-layout"><section class="mapa-marco" aria-label="Mapa del capítulo"><div class="mapa-lienzo" role="group" aria-label="Ruta con ${paradas.length} misiones y el guardián del parcial">
       <svg class="mapa-ruta-svg" viewBox="0 0 1000 667" preserveAspectRatio="none" aria-hidden="true"><path class="mapa-ruta-sombra" d="${ruta}"/><path class="mapa-ruta-trazo" d="${ruta}"/></svg>
       ${nodos}<button type="button" class="mapa-jefe" data-action="jefes" aria-label="Abrir jefes y simulacros del parcial"><span class="mapa-jefe-arte">${dibujoHito(0, true)}</span><span><b>Jefe del parcial</b><small>${(guardado.datos.simulacros ?? []).some(i => i.combate && i.seleccion.includes(capituloMapa.id) && resultadoJefe(i).victoria) ? "Superado · volver a desafiar" : "Desafío disponible"}</small></span></button>
@@ -917,8 +918,9 @@ function mostrarResultadoSimulacro(intento, recienTerminado = false) {
   const mejor = mejores[0] ?? resultado;
   const soluciones = intento.preguntas.map(ficha => {
     const pregunta = preguntaSimulacro(ficha);
+    const puedeTraducir = permiteTraduccion(capitulos[ficha.capituloId], "revision") && traduccion(pregunta);
     return `<li><details><summary><span class="marca-respuesta" data-acierto="${ficha.correcta}">${ficha.correcta ? "Correcta" : "Para repasar"}</span>
-      ${e(pregunta.enunciado)}</summary><div>${textoSolucion(pregunta)}</div></details></li>`;
+      ${e(pregunta.enunciado)}</summary><div>${textoSolucion(pregunta, false, capitulos[ficha.capituloId].recursosVisuales)}${puedeTraducir ? `<div class="traduccion-resultado" hidden>${bloqueTraducido(e(traduccion(pregunta).enunciado))}${textoSolucionTraducido(pregunta)}</div>` : ""}</div></details></li>`;
   }).join("");
   const pose = superar ? "celebrate" : "encourage";
   mostrarPantallaRpg("resultado", `<header class="rpg-hero desafios-portada"><div class="shell encabezado-rpg">
@@ -942,7 +944,7 @@ function mostrarResultadoSimulacro(intento, recienTerminado = false) {
         <p>${conceptos.length ? conceptos.map(e).join(" · ") : "Ninguno en este intento."}</p>
         <div class="backup-actions">${temasRepaso.map((id, i) => `<button type="button" class="${i ? "secondary" : "primary"}" data-action="cambiar-tema" data-id="${e(id)}">Repasar ${e(temas.get(id).tema.nombre)}</button>`).join("")}
           ${boton("jefes", "Sala de desafíos")}${boton("historial-simulacros", "Ver historial", "plain", "book")}</div></section>
-      <section class="resultado-soluciones"><h2>Revisión razonada</h2><ol>${soluciones}</ol></section>
+      <section class="resultado-soluciones"><h2>Revisión razonada</h2>${intento.seleccion.some(id => permiteTraduccion(capitulos[id], "revision")) ? '<button type="button" class="secondary" data-action="alternar-traduccion-resultado" aria-pressed="false">Traducir al español</button>' : ""}<ol>${soluciones}</ol></section>
     </div>`, null);
 }
 
@@ -1183,7 +1185,8 @@ function abrirPista(origen, avanzar = false) {
   if (!ficha.pistasVistas || avanzar) ficha.pistasVistas = Math.min(pregunta.pistas.length, ficha.pistasVistas + 1);
   const numero = ficha.pistasVistas;
   const otra = numero < pregunta.pistas.length ? boton("otra-pista", "Dame otra pista", "secondary", "bulb") : "";
-  abrirAyuda(`Pista ${numero} de ${pregunta.pistas.length}`, `<p>${e(pregunta.pistas[numero - 1])}</p>${otra}`, origen,
+  const pistaTraducida = permiteTraduccion(capitulo, "practica") && guardado.datos.preferencias.idiomas?.[capitulo.id] ? traduccion(pregunta)?.pistas?.[numero - 1] : null;
+  abrirAyuda(`Pista ${numero} de ${pregunta.pistas.length}`, `<p>${e(pregunta.pistas[numero - 1])}</p>${pistaTraducida ? `<p class="traduccion" lang="es">${e(pistaTraducida)}</p>` : ""}${mostrarVisuales(pregunta.visualesPistas?.[numero - 1], capitulo.recursosVisuales, Boolean(pistaTraducida))}${otra}`, origen,
     { pista: true, tipo: `pista-${numero}` });
 }
 
@@ -1191,13 +1194,16 @@ function abrirConcepto(origen) {
   const actual = activa();
   const concepto = capitulo.conceptos.find(registro => registro.id === actual?.pregunta.conceptoId);
   const objetivos = `<ul>${tema.objetivos.map(objetivo => `<li>${e(objetivo)}</li>`).join("")}</ul>`;
-  abrirAyuda(concepto?.nombre ?? tema.nombre, `${objetivos}${tema.explicacionHtml}`, origen, { tipo: "concepto" });
+  const t = traduccionActiva(capitulo) ? traduccion(tema) : null;
+  const objetivosEs = t?.objetivos ? `<ul>${t.objetivos.map(objetivo => `<li>${e(objetivo)}</li>`).join("")}</ul>` : "";
+  abrirAyuda(concepto?.nombre ?? tema.nombre, `${objetivos}${tema.explicacionHtml}${t ? bloqueTraducido(`${objetivosEs}${t.explicacionHtml}`) : ""}${mostrarVisuales(concepto?.visuales ?? tema.visuales, capitulo.recursosVisuales, Boolean(t))}`, origen, { tipo: "concepto" });
 }
 
 function abrirEjemplo(origen) {
   const actual = activa();
   if (!actual) {
-    abrirAyuda("Ejemplo resuelto", tema.ejemploHtml, origen, { tipo: "ejemplo" });
+    const t = traduccionActiva(capitulo) ? traduccion(tema) : null;
+    abrirAyuda("Ejemplo resuelto", tema.ejemploHtml + (t ? bloqueTraducido(t.ejemploHtml) : ""), origen, { tipo: "ejemplo" });
     return;
   }
   const { pregunta } = actual;
@@ -1206,7 +1212,9 @@ function abrirEjemplo(origen) {
     !Object.hasOwn(mision.preguntas, p.id) && solucion(p).join("\n") !== mismaRespuesta);
   const parecida = candidatas.find(p => p.conceptoId === pregunta.conceptoId) ?? candidatas[0];
   const contexto = parecida?.contexto ? `<p>${e(parecida.contexto)}</p>` : "";
-  const html = parecida ? `${contexto}<p><b>${e(parecida.enunciado)}</b></p>${textoSolucion(parecida)}` : tema.ejemploHtml;
+  const traducir = traduccionActiva(capitulo, "practica");
+  const traducida = parecida && traducir ? traduccion(parecida)?.enunciado : null;
+  const html = parecida ? `${contexto}<p><b>${e(parecida.enunciado)}</b></p>${traducida ? bloqueTraducido(e(traducida)) : ""}${textoSolucion(parecida, traducir, capitulo.recursosVisuales)}` : tema.ejemploHtml + (traducir ? bloqueTraducido(traduccion(tema)?.ejemploHtml) : "");
   abrirAyuda("Ejemplo resuelto", html, origen, { tipo: "ejemplo" });
 }
 
@@ -1242,12 +1250,15 @@ function abrirBiblioteca(origen) {
         tipo: ayuda.tipo === "glosario" ? "Glosario" : "Material de consulta",
         icono: ayuda.tipo === "glosario" ? "book" : "table",
         contenido: ayuda.tipo === "glosario" ? fichasGlosario(modulo) : ayuda.html,
+        contenidoTraducido: ayuda.tipo === "glosario" ? null : traduccion(ayuda)?.html,
         ayuda: ayuda.tipo === "glosario" ? "glosario" : `tabla-${id}`
       })).join("");
       const lecciones = modulo.temas.map(t => opcion(modulo, {
         id: t.id, titulo: t.nombre, tipo: "Lección", icono: "book",
         contenido: `<ul>${t.objetivos.map(objetivo => `<li>${e(objetivo)}</li>`).join("")}</ul>${t.explicacionHtml}
-          <h3>Ejemplo resuelto</h3>${t.ejemploHtml}`, ayuda: "concepto"
+          <h3>Ejemplo resuelto</h3>${t.ejemploHtml}${mostrarVisuales(t.visuales, modulo.recursosVisuales, traduccionActiva(modulo))}`,
+        contenidoTraducido: traduccion(t) ? `<ul>${traduccion(t).objetivos.map(objetivo => `<li>${e(objetivo)}</li>`).join("")}</ul>${traduccion(t).explicacionHtml}<h3>Ejemplo resuelto</h3>${traduccion(t).ejemploHtml}` : null,
+        ayuda: "concepto"
       })).join("");
       return `<details ${id === actual.id ? "open" : ""}><summary>${e(modulo.nombre)}</summary>
         <div class="biblioteca-enlaces">${ayudas}<details class="biblioteca-temas" ${desdeEstudio && id === actual.id && !movil.matches ? "open" : ""}>
@@ -1267,8 +1278,11 @@ function abrirBiblioteca(origen) {
 
 function fichasGlosario(modulo) {
   const entradas = Object.entries(modulo.glosario).sort(([a], [b]) => a.localeCompare(b, "es"));
-  return `<dl class="biblioteca-glosario">${entradas.map(([termino, significado]) =>
-    `<div><dt>${e(termino)}</dt><dd>${e(significado)}</dd></div>`).join("")}</dl>`;
+  return `<dl class="biblioteca-glosario">${entradas.map(([termino, significado]) => {
+    const t = modulo.glosarioTraducciones?.es?.[termino];
+    const concepto = modulo.conceptos.find(c => c.nombre === termino);
+    return `<div><dt>${e(termino)}</dt><dd>${e(significado)}</dd>${t ? `<dd class="traduccion" lang="es"><b>${e(t.termino)}</b> · ${e(t.definicion)}</dd>` : ""}${concepto?.visuales ? `<dd>${mostrarVisuales(concepto.visuales, modulo.recursosVisuales, true)}</dd>` : ""}</div>`;
+  }).join("")}</dl>`;
 }
 
 function leerBiblioteca(id, enfocar = true) {
@@ -1276,9 +1290,12 @@ function leerBiblioteca(id, enfocar = true) {
   if (!recurso) return;
   if (bibliotecaActiva.desdeEstudio && recurso.modulo.id === capitulo.id) guardarAyuda(recurso.ayuda);
   glosario.ocultar();
+  bibliotecaActiva.recursoActual = id;
   const lectura = $("#lectura-biblioteca");
   lectura.innerHTML = `<p class="rpg-antetitulo">${e(recurso.modulo.nombre)} · ${recurso.tipo}</p>
-    <h2 id="titulo-lectura" tabindex="-1">${e(recurso.titulo)}</h2><div class="biblioteca-texto">${recurso.contenido}</div>`;
+    <h2 id="titulo-lectura" tabindex="-1">${e(recurso.titulo)}</h2>
+    ${recurso.contenidoTraducido && permiteTraduccion(recurso.modulo, "leccion") ? `<button type="button" class="secondary traduccion-control" data-action="alternar-traduccion-biblioteca" aria-pressed="${traduccionActiva(recurso.modulo)}">${traduccionActiva(recurso.modulo) ? "Ocultar traducción" : "Traducir al español"}</button>` : ""}
+    <div class="biblioteca-texto">${recurso.contenido}${traduccionActiva(recurso.modulo) ? bloqueTraducido(recurso.contenidoTraducido) : ""}</div>`;
   prepararTablas(lectura);
   if (recurso.tipo !== "Glosario") glosario.para(recurso.modulo.glosario).marcar(lectura);
   for (const enlace of pantallaRpg.querySelectorAll(".biblioteca-enlace")) {
@@ -1298,12 +1315,10 @@ function abrirConsulta(id, origen) {
   const ayuda = capitulo.ayudas[id];
   if (!ayuda) return;
   if (ayuda.tipo === "glosario") {
-    const filas = Object.entries(capitulo.glosario).sort(([a], [b]) => a.localeCompare(b, "es"))
-      .map(([termino, significado]) => `<tr><th scope="row">${e(termino)}</th><td>${e(significado)}</td></tr>`).join("");
-    abrirAyuda(ayuda.titulo, `<table><thead><tr><th scope="col">Palabra</th><th scope="col">Significado</th></tr></thead>
-      <tbody>${filas}</tbody></table>`, origen, { incluirGlosario: false, tipo: "glosario" });
+    abrirAyuda(ayuda.titulo, fichasGlosario(capitulo), origen, { incluirGlosario: false, tipo: "glosario" });
   } else {
-    abrirAyuda(ayuda.titulo, ayuda.html, origen, { tipo: `tabla-${id}` });
+    const t = traduccionActiva(capitulo) ? traduccion(ayuda) : null;
+    abrirAyuda(ayuda.titulo, ayuda.html + (t?.html ? bloqueTraducido(t.html) : "") + mostrarVisuales(ayuda.visuales, capitulo.recursosVisuales, Boolean(t)), origen, { tipo: `tabla-${id}` });
   }
 }
 
@@ -1589,7 +1604,9 @@ juego.addEventListener("submit", evento => {
     return;
   }
   registrarRevision(mision, pregunta, ficha, revision, baseId);
-  if (ficha.acertada && !guardado.datos.xpIds.includes(pregunta.id)) guardado.datos.xpIds.push(pregunta.id);
+  // Una variante ya acertada en la misión acredita la pregunta recuperada, no XP duplicada por la variante.
+  const recompensaId = baseId && mision.preguntas[pregunta.id]?.acertada ? baseId : pregunta.id;
+  if (ficha.acertada && !guardado.datos.xpIds.includes(recompensaId)) guardado.datos.xpIds.push(recompensaId);
   if (mision.preguntas[baseId ?? pregunta.id].acertada) {
     const marcador = escena.querySelector(".mission-track [aria-current]");
     marcador.classList.add("hecha");
@@ -1602,6 +1619,33 @@ juego.addEventListener("submit", evento => {
 });
 
 const acciones = {
+  "alternar-traduccion": () => {
+    const idiomas = guardado.datos.preferencias.idiomas ??= {};
+    idiomas[capitulo.id] = !idiomas[capitulo.id];
+    guardado.guardar();
+    renderizar(false);
+    escena.querySelector('[data-action="alternar-traduccion"]')?.focus({ preventScroll: true });
+  },
+  "alternar-traduccion-biblioteca": () => {
+    const recurso = bibliotecaActiva?.recursos.get(bibliotecaActiva.recursoActual);
+    if (!recurso) return;
+    const idiomas = guardado.datos.preferencias.idiomas ??= {};
+    idiomas[recurso.modulo.id] = !idiomas[recurso.modulo.id];
+    guardado.guardar();
+    leerBiblioteca(bibliotecaActiva.recursoActual, false);
+    pantallaRpg.querySelector('[data-action="alternar-traduccion-biblioteca"]')?.focus({ preventScroll: true });
+  },
+  "alternar-traduccion-resultado": origen => {
+    const activar = origen.getAttribute("aria-pressed") !== "true";
+    origen.setAttribute("aria-pressed", String(activar));
+    origen.textContent = activar ? "Ocultar traducción" : "Traducir al español";
+    for (const bloque of pantallaRpg.querySelectorAll('.traduccion-resultado')) bloque.hidden = !activar;
+  },
+  "ampliar-visual": origen => {
+    const activo = origen.getAttribute("aria-pressed") !== "true";
+    origen.setAttribute("aria-pressed", String(activo));
+    origen.setAttribute("aria-label", `${activo ? "Reducir" : "Ampliar"} imagen: ${origen.closest("figure")?.querySelector("figcaption b")?.textContent ?? ""}`);
+  },
   inicio: mostrarInicio,
   "abrir-mundo": origen => entrarMateria(origen.dataset.id),
   "continuar-materia": origen => continuarMateria(origen.dataset.id),
@@ -1689,7 +1733,7 @@ const acciones = {
   ejemplo: abrirEjemplo,
   solucion: origen => {
     const actual = activa();
-    if (actual?.ficha.revision) abrirAyuda("Solución razonada", textoSolucion(actual.pregunta), origen, { tipo: "solucion" });
+    if (actual?.ficha.revision) abrirAyuda("Solución razonada", textoSolucion(actual.pregunta, traduccionActiva(capitulo, "practica"), capitulo.recursosVisuales), origen, { tipo: "solucion" });
   },
   consulta: origen => abrirConsulta(origen.dataset.id, origen),
   "agregar-ficha": origen => ordenarFicha(origen, true),
@@ -1732,6 +1776,9 @@ function cambiarAccesorio(nombre) {
 
 const accionesEncuentro = new Set(["pausar-simulacro", "reanudar-simulacro", "simulacro-inicio",
   "confirmar-abandono", "abandonar-simulacro", "examen-agregar-ficha", "examen-quitar-ficha", "exportar"]);
+document.addEventListener("error", evento => {
+  if (evento.target instanceof HTMLImageElement) evento.target.closest(".recurso-visual")?.setAttribute("hidden", "");
+}, true);
 document.addEventListener("click", evento => {
   const origen = evento.target.closest?.("[data-action]");
   if (!evento.target.closest?.(".nav-more")) document.querySelector(".nav-more")?.removeAttribute("open");

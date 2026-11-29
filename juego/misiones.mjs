@@ -112,10 +112,20 @@ export function prepararRefuerzo(mision, banco, ahora = Date.now(), azar = Math.
     const opciones = barajar([...banco.values()].filter(p => p.conceptoId === concepto
       && !usadas.has(p.id) && (!mision.preguntas[p.id]?.acertada)
       && (!vistos.has(p.id) || ahora - vistos.get(p.id) >= esperaParaRepetir)), azar);
-    const pregunta = opciones.find(p => p.id !== baseId && !Object.hasOwn(mision.preguntas, p.id) && !vistos.has(p.id))
+    let pregunta = opciones.find(p => p.id !== baseId && !Object.hasOwn(mision.preguntas, p.id) && !vistos.has(p.id))
       ?? opciones.find(p => p.id !== baseId && !vistos.has(p.id))
       ?? opciones.find(p => p.id !== baseId)
       ?? opciones.find(p => p.id === baseId);
+    // Si la misión ya abarca el banco entero, otra pregunta acertada sin ayuda
+    // puede servir como comprobación, pero nunca se repite inmediatamente la fallada.
+    if (!pregunta && [...banco.keys()].every(id => Object.hasOwn(mision.preguntas, id))) {
+      pregunta = barajar([...banco.values()].filter(p => {
+        const ficha = mision.preguntas[p.id];
+        return p.id !== baseId && p.conceptoId === concepto && !usadas.has(p.id)
+          && ficha?.acertada && ficha.ayudas.length === 0
+          && ficha.revisiones.length > 0 && ficha.revisiones.every(r => r.estado === "correcta" && r.ayudas.length === 0);
+      }), azar)[0];
+    }
     if (!pregunta) continue;
     usadas.add(pregunta.id);
     ejercicios.push({ baseId, preguntaId: pregunta.id, ficha: crearFicha(pregunta, azar) });

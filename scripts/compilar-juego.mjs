@@ -1,0 +1,104 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { copyFileSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { validarCatalogo } from "./validar-contenido.mjs";
+import { normalizarSprites } from "../juego/sprites-loki.mjs";
+
+const raiz = new URL("../", import.meta.url);
+const ruta = archivo => new URL(archivo, raiz);
+const leer = archivo => readFileSync(ruta(archivo), "utf8");
+const json = archivo => JSON.parse(leer(archivo));
+const urlDatos = (contenido, tipo) => `data:${tipo};base64,${Buffer.from(contenido).toString("base64")}`;
+const recurso = (archivo, tipo) => urlDatos(readFileSync(ruta(archivo)), tipo);
+const serializar = valor => JSON.stringify(valor).replace(/</gu, "\\u003c");
+
+validarCatalogo();
+const catalogo = json("contenido/catalogo.json");
+const capitulos = Object.fromEntries(catalogo.materias.flatMap(materia =>
+  materia.capitulos.map(entrada => [entrada.id, json(`contenido/${entrada.archivo}`)])
+));
+const paraPages = process.argv.includes("--pages");
+if (paraPages) {
+  for (const capitulo of Object.values(capitulos)) {
+    for (const fuente of capitulo.fuentes ?? []) {
+      fuente.titulo = "Guía de estudio";
+      delete fuente.archivo;
+      delete fuente.sha256;
+      fuente.alcance = "Contenido educativo y claves de la guía de estudio.";
+    }
+    for (const tema of capitulo.temas) {
+      if (tema.id !== "sociales-parcial1-plu2") continue;
+      tema.tituloOriginal = "10. Conflictos y fin del período";
+      tema.explicacionHtml = tema.explicacionHtml
+        .replace("En tu prueba fallaste justo aquí: el", "Repasemos el")
+        .replace("Errores de tu prueba:", "Errores frecuentes:");
+      for (const pregunta of tema.preguntas) {
+        if (typeof pregunta.pistaOriginal === "string") {
+          pregunta.pistaOriginal = pregunta.pistaOriginal.replace(/ \(En la prueba marcaste [FV]\.\)/gu, "");
+        }
+      }
+    }
+  }
+  const contenido = JSON.stringify(capitulos);
+  assert.doesNotMatch(contenido, /en tu prueba|errores de tu prueba|en la prueba marcaste|te equivocaste en la prueba|guía de estudios sociales de vale/iu,
+    "El contenido público contiene referencias a resultados personales.");
+}
+const sprites = normalizarSprites(json("assets/loki/states.json"));
+for (const pose of Object.values(sprites.states)) {
+  assert.match(pose.src, /^[a-z]+\.png$/u);
+  pose.src = recurso(`assets/loki/${pose.src}`, "image/png");
+}
+
+// El mapa de importaciones asigna un identificador a cada módulo del motor.
+// Chrome puede resolverlos también al abrir el archivo con file://.
+const directorioMotor = ruta("juego/");
+const importaciones = {};
+const nombreModulo = archivo => `@valequest/${archivo.slice(0, -4)}`;
+function empotrarModulo(archivo) {
+  const nombre = nombreModulo(archivo);
+  if (Object.hasOwn(importaciones, nombre)) return nombre;
+  importaciones[nombre] = null;
+  const fuente = readFileSync(new URL(archivo, directorioMotor), "utf8");
+  const codigo = fuente.replace(/(\bfrom\s+)["']\.\/([a-z-]+\.mjs)["']/gu,
+    (_, desde, dependencia) => `${desde}"${empotrarModulo(dependencia)}"`);
+  importaciones[nombre] = urlDatos(codigo, "text/javascript;charset=utf-8");
+  return nombre;
+}
+const entrada = empotrarModulo("entrenamiento.mjs");
+const escenario = recurso("assets/escenarios/sendero.webp", "image/webp");
+const escenarioGlobal = recurso("assets/escenarios/refugio-global.webp", "image/webp");
+const mapaSociales = recurso("assets/escenarios/mapa-sociales.webp", "image/webp");
+const salaDesafios = recurso("assets/escenarios/sala-desafios.webp", "image/webp");
+const escenarioBiblioteca = recurso("assets/escenarios/biblioteca.webp", "image/webp");
+const avatar = recurso("assets/vale/avatar-anime.png", "image/png");
+const dragon = recurso("assets/jefes/dragon.png", "image/png");
+const css = `:root{--escenario:url("${escenario}");--escenario-global:url("${escenarioGlobal}");--mapa-sociales:url("${mapaSociales}");--sala-desafios:url("${salaDesafios}");--escenario-biblioteca:url("${escenarioBiblioteca}")}\n${leer("juego/estilos.css")}\n${leer("juego/rpg.css")}`;
+const html = leer("juego/plantilla.html")
+  .replace("<!-- estilos -->", () => `<style>\n${css}\n</style>`)
+  .replace("<!-- datos -->", () => `<script id="datos-valequest" type="application/json">${serializar({ catalogo, capitulos, sprites, avatar, dragon })}</script>`)
+  .replace("<!-- motor -->", () => `<script type="importmap">${serializar({ imports: importaciones })}</script>
+  <script type="module">import "${entrada}";</script>`);
+
+if (paraPages) {
+  const directorio = ruta(".valequest-pages/");
+  mkdirSync(directorio, { recursive: true });
+  const archivosEsperados = new Set(["index.html", "service-worker.js", "manifest.webmanifest", "loki-icono.png"]);
+  assert.ok(readdirSync(directorio).every(nombre => archivosEsperados.has(nombre)),
+    "La carpeta de compilación contiene archivos ajenos. Revisa su contenido antes de compilar.");
+  const registro = `<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('./service-worker.js').catch(() => {});</script>`;
+  const pagina = html.replace("</head>", '<link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#281c40"></head>')
+    .replace("</body>", `${registro}</body>`);
+  const version = createHash("sha256").update(pagina).update(leer("juego/pages.webmanifest"))
+    .update(leer("juego/service-worker.js"))
+    .update(readFileSync(ruta("assets/loki/idle.png"))).digest("hex").slice(0, 20);
+  writeFileSync(new URL("index.html", directorio), pagina, "utf8");
+  writeFileSync(new URL("service-worker.js", directorio), leer("juego/service-worker.js").replace("__VERSION__", version), "utf8");
+  copyFileSync(ruta("juego/pages.webmanifest"), new URL("manifest.webmanifest", directorio));
+  copyFileSync(ruta("assets/loki/idle.png"), new URL("loki-icono.png", directorio));
+  console.log(`Compilación local para Pages · ${Math.round(Buffer.byteLength(pagina) / 1024)} KiB · ${version}`);
+} else {
+  mkdirSync(ruta("dist/"), { recursive: true });
+  writeFileSync(ruta("dist/valequest.html"), html, "utf8");
+  writeFileSync(ruta("index.html"), html, "utf8");
+  console.log(`index.html y dist/valequest.html · ${Math.round(Buffer.byteLength(html) / 1024)} KiB cada uno`);
+}

@@ -1,0 +1,12 @@
+{
+  "name": "ValeQuest",
+  "short_name": "ValeQuest",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#281c40",
+  "theme_color": "#281c40",
+  "icons": [
+    { "src": "loki-icono.png", "sizes": "384x384", "type": "image/png" }
+  ]
+}

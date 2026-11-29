@@ -1,0 +1,19 @@
+{
+  "character": "loki",
+  "canvas": {
+    "width": 384,
+    "height": 384
+  },
+  "states": {
+    "idle": "idle.png",
+    "happy": "happy.png",
+    "welcome": "welcome.png",
+    "explaining": "explaining.png",
+    "thinking": "thinking.png",
+    "encourage": "encourage.png",
+    "sleep": "sleep.png",
+    "celebrate": "celebrate.png"
+  },
+  "fallback": "idle",
+  "anchorsCalibrated": false
+}

@@ -1,0 +1,19 @@
+{
+  "character": "haru",
+  "canvas": {
+    "width": 384,
+    "height": 384
+  },
+  "states": {
+    "idle": "idle.png",
+    "happy": "happy.png",
+    "welcome": "welcome.png",
+    "selling": "selling.png",
+    "proud": "proud.png",
+    "thinking": "thinking.png",
+    "sleep": "sleep.png",
+    "celebrate": "celebrate.png"
+  },
+  "fallback": "idle",
+  "anchorsCalibrated": false
+}

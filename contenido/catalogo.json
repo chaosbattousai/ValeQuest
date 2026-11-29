@@ -1,0 +1,16 @@
+{
+  "versionEsquema": 1,
+  "materias": [
+    {
+      "id": "sociales",
+      "nombre": "Estudios Sociales",
+      "capitulos": [
+        {
+          "id": "sociales-parcial1",
+          "nombre": "Primer parcial",
+          "archivo": "sociales/parcial1.json"
+        }
+      ]
+    }
+  ]
+}

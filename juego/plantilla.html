@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <title>ValeQuest · Entrenamiento</title>
+  <!-- estilos -->
+</head>
+<body>
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-3-10-2v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-4-1-7 0-10 2Zm0 0v15M5 8c2 0 3 .5 4 1m-4 3c2 0 3 .5 4 1m6-4c1-.5 2-1 4-1m-4 5c1-.5 2-1 4-1"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4m0 1c5-4 9 3 14-1v11c-5 4-9-3-14 1"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2c.5 6 4 9.5 10 10-6 .5-9.5 4-10 10-.5-6-4-9.5-10-10 6-.5 9.5-4 10-10Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4m-5-6c-1-2-3-2.8-3-6a6 6 0 0 1 12 0c0 3.2-2 4-3 6H9Z"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M10 9v11"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+
+  <div class="game" id="juego">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button type="button" class="wordmark" data-action="inicio" aria-label="ValeQuest, ir al inicio">
+          <span class="gem" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="m16 2 11 14-11 14L5 16Z"/><path d="M16 2v28L5 16Z"/><path d="m16 2 11 14H16Z"/></svg></span>
+          <span>ValeQuest</span>
+        </button>
+        <nav class="top-actions" aria-label="Navegación principal">
+          <button type="button" data-action="mapa" data-requiere-mundo hidden><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg><span>Mapa</span></button>
+          <button type="button" data-action="ficha"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg><span>Ficha</span></button>
+          <button type="button" data-action="biblioteca"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span>Biblioteca</span></button>
+          <details class="nav-more">
+            <summary><span>Más</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <div class="nav-more-menu">
+              <button type="button" data-action="jefes" data-requiere-mundo hidden><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg><span>Jefes y simulacros</span></button>
+              <button type="button" data-action="misiones" data-requiere-mundo hidden><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg><span>Selector de misiones</span></button>
+              <button type="button" data-action="adulto"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span>Seguimiento adulto</span></button>
+              <button type="button" data-action="cuenta-nube">Cuenta y progreso en la nube</button>
+              <button type="button" data-action="crear-cuenta-adulto">Crear cuenta de adulto</button>
+            </div>
+          </details>
+          <button type="button" data-action="pausa" data-requiere-mundo hidden><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg><span>Pausar</span></button>
+        </nav>
+      </div>
+    </header>
+
+    <div class="game-scroll" id="desplazamiento">
+      <p id="estado-nube" role="status" style="text-align:center;margin:.25rem">Progreso guardado en este dispositivo.</p>
+      <main id="principal">
+        <section id="inicio-global" hidden></section>
+        <section id="mapa-global" class="mapa-pantalla" hidden aria-labelledby="mapa-titulo"></section>
+        <section id="pantalla-rpg" hidden aria-labelledby="titulo-rpg"></section>
+        <div id="aventura-global">
+        <header class="hero">
+          <div class="shell hero-inner">
+            <div class="hero-copy">
+              <p class="chapter" id="capitulo"></p>
+              <h1 id="tema"></h1>
+            </div>
+          </div>
+        </header>
+        <div class="shell mission-layout">
+          <button type="button" class="ruta-actual" data-action="mapa" id="ruta-actual"></button>
+          <nav class="steps" id="etapas" aria-label="Etapas de la misión"></nav>
+          <div class="mission-column">
+            <div class="storage-message" id="aviso-guardado" role="status" hidden></div>
+            <section class="parchment" id="escena" aria-labelledby="titulo-escena"></section>
+          </div>
+          <aside class="loki" id="loki" aria-label="Loki, tu compañero">
+            <div class="loki-portrait"><img id="loki-sprite" alt="Loki, un husky con pañuelo verde"></div>
+            <div class="loki-panel">
+              <div class="loki-heading">
+                <div>
+                  <p class="loki-name">Loki</p>
+                  <p class="loki-speech" id="loki-frase" aria-live="polite"></p>
+                </div>
+                <button class="loki-toggle" id="loki-control" type="button" aria-controls="loki-ayudas">
+                  <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
+                </button>
+              </div>
+              <div id="loki-ayudas" class="loki-actions"></div>
+            </div>
+          </aside>
+        </div>
+        </div>
+      </main>
+      <noscript><p class="shell">Activa JavaScript en el navegador para jugar ValeQuest.</p></noscript>
+    </div>
+  </div>
+
+  <dialog id="consulta" aria-labelledby="titulo-consulta">
+    <div class="dialog-layout">
+      <div class="dialog-card">
+        <div class="dialog-head">
+          <h2 id="titulo-consulta"></h2>
+          <button class="plain icon-button" type="button" data-action="cerrar" aria-label="Cerrar ventana" autofocus>
+            <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+          </button>
+        </div>
+        <div class="dialog-body" id="cuerpo-consulta"></div>
+      </div>
+      <div class="dialog-loki" id="loki-consulta" hidden></div>
+    </div>
+  </dialog>
+  <!-- datos -->
+  <!-- motor -->
+</body>
+</html>

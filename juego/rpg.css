@@ -1,0 +1,235 @@
+#pantalla-rpg { min-height: calc(100dvh - 70px); color: var(--ink); background: radial-gradient(ellipse at 80% 15%, #eee2f5, transparent 68%), #f7f1e6; }
+#pantalla-rpg h1, #pantalla-rpg h2, #pantalla-rpg h3 { font-family: Georgia, serif; line-height: 1.12; }
+#pantalla-rpg h2 { margin: 0 0 12px; }
+#pantalla-rpg h3 { margin: 0; }
+#pantalla-rpg :is(h1,h2)[tabindex="-1"]:focus { outline: none; }
+.top-actions [aria-current="page"] { color: #fff4d7; border-color: #cba56870; background: #fff2ce14; }
+.game:has(#pantalla-rpg:not([hidden])) .top-actions > [data-action="pausa"] { display: none; }
+.rpg-hero { color: #fff4df; border-bottom: 2px solid #be9762; background-color: #2b1c3f; background-size: cover; background-position: center; }
+.ficha-portada { background-image: linear-gradient(90deg,#241931ed,#31204d78 68%,#20142e35),var(--escenario-global); background-position: center,center 54%; }
+.desafios-portada, .encuentro-portada { background-image: linear-gradient(90deg,#1f132fec,#2a1b3890 62%,#21122610),var(--sala-desafios); }
+.encabezado-rpg { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 23px; min-height: 128px; }
+.desafios-portada .encabezado-rpg { min-height: 178px; }
+.encabezado-rpg h1 { margin: 0; font-size: clamp(2rem, 4vw, 3.45rem); letter-spacing: -.035em; text-wrap: balance; text-shadow: 0 2px 12px #200e2baf; }
+.encabezado-rpg p { margin: 0 0 6px; }
+.encabezado-rpg h1 + p { margin: 10px 0 0; }
+.secundario-oscuro { display: inline-flex; gap: 7px; align-items: center; justify-content: center; min-height: 44px; padding: 6px 12px; border: 1px solid #e4c28499; border-radius: 9px; color: #fff4dc; background: #251934e8; font-size: .82rem; font-weight: bold; }
+.secundario-oscuro:hover { background: #55346d; }
+.secundario-oscuro:focus-visible { outline-color: #f7d78d; }
+.ficha-cuerpo { display: grid; grid-template-columns: minmax(285px, .47fr) minmax(0, 1fr); gap: 24px; padding-block: 25px 42px; align-items: start; }
+.ficha-identidad { min-width: 0; background: #2e2145; color: #fff5e1; border: 1px solid #b99261; border-radius: 15px; box-shadow: 0 12px 28px #36224c20; }
+.ficha-retratos { position: relative; isolation: isolate; display: flex; align-items: end; justify-content: center; height: 230px; overflow: hidden; border-radius: 14px 14px 0 0; border-bottom: 1px solid #d5ae6d80; background: radial-gradient(ellipse at 46% 65%,#9e6aa963,transparent 70%),linear-gradient(135deg,#3c2a55,#251938); }
+.ficha-retratos::before { content: ""; position: absolute; z-index: -1; width: 196px; height: 196px; bottom: -14px; left: 12%; border-radius: 56% 56% 5% 5%; border: 1px solid #d9b77580; box-shadow: 0 0 0 6px #e2bd731a; }
+.retrato-vale-rpg { width: min(68%, 225px); height: 99%; object-fit: contain; object-position: bottom; filter: drop-shadow(0 5px 9px #150f1faa); }
+.retrato-loki-rpg { width: min(46%, 143px); height: 66%; object-fit: contain; object-position: bottom; margin: 0 0 1px -36px; filter: drop-shadow(0 5px 7px #150f1faa); }
+.ficha-identidad-texto { padding: 18px; }
+.ficha-nivel { display: flex; align-items: center; gap: 14px; margin-bottom: 15px; }
+.ficha-nivel h2 { margin: 0 0 4px !important; font-size: 1.8rem; }
+.ficha-nivel small { color: #e7d5f4; }
+.emblema-nivel { display: grid; place-items: center; width: 53px; height: 53px; flex: none; border: 1px solid #e6b968; border-radius: 12px; color: #ffdfa2; background: #654377; font: bold 1.65rem Georgia,serif; box-shadow: inset 0 0 0 4px #d1a46925; }
+.medidor-rpg { display: grid; gap: 5px; font-size: .8rem; }
+.medidor-rpg > span, .desafio-preparacion span { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 3px 10px; }
+.medidor-rpg progress, .desafio-preparacion progress { width: 100%; height: 10px; appearance: none; border: 0; border-radius: 12px; overflow: hidden; background: var(--fondo-barra, #e6daeb); }
+.medidor-rpg progress::-webkit-progress-bar, .desafio-preparacion progress::-webkit-progress-bar { background: var(--fondo-barra, #e6daeb); }
+.medidor-rpg progress::-webkit-progress-value, .desafio-preparacion progress::-webkit-progress-value { background: var(--color-barra, #8561b5); border-radius: 12px; }
+.medidor-rpg progress::-moz-progress-bar, .desafio-preparacion progress::-moz-progress-bar { background: var(--color-barra, #8561b5); border-radius: 12px; }
+.global-rpg { --color-barra: #edbe63; --fondo-barra: #171021; color: #fff2d6; }
+.dominio-rpg { --color-barra: #477a63; }
+.ficha-mochila { border-top: 1px solid #dcb87a54; margin-top: 19px; padding-top: 14px; }
+.ficha-mochila h3 { color: #ffe5aa; }
+.arte-coleccion { display: block; width: 45px; height: 45px; fill: #d8a752; stroke: #ffe5aa; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.arte-coleccion .figura-linea { fill: none; stroke-width: 2.5; }
+.ranuras-coleccion { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.ranura-objeto { display: grid; place-items: center; align-content: center; width: 77px; min-height: 74px; padding: 3px; border: 1px solid #987e9d; border-radius: 9px; background: #3e2d55; color: #fff3d8; }
+.ranura-objeto small { font-size: .67rem; }
+.ranura-objeto:hover, .ranura-objeto[aria-pressed="true"] { border-color: #ffdc98; background: #60437a; }
+.ranura-objeto[data-bloqueado="true"] svg { filter: saturate(.4); opacity: .71; }
+.ranura-objeto:focus-visible { outline-color: #ffe1a3; }
+.objeto-detalle { min-height: 79px; font-size: .85rem; }
+.objeto-detalle p { margin: 2px 0 4px; color: #f1e6fb; }
+.objeto-detalle small { color: #e9d7f4; }
+.objeto-detalle button { margin-top: 4px; }
+.insignia-equipada { position: absolute; bottom: 12px; right: 12%; background: #473155; border: 1px solid #d7b378; border-radius: 50%; animation: entrar-insignia .22s ease both; }
+.insignia-equipada svg { width: 36px; height: 36px; }
+@keyframes entrar-insignia { from { transform: scale(.85); opacity: .5; } }
+.ficha-contenido { display: grid; gap: 20px; min-width: 0; }
+.ficha-atributo, .galeria-logros article, .ficha-repaso, .resultado-repaso, .resultado-soluciones, .reto-rpg { border: 1px solid #d6bd97; border-radius: 13px; background: #fffaf0; box-shadow: 0 5px 17px #5038660c; }
+.ficha-atributo { padding: 15px 18px; }
+.ficha-atributo + .ficha-atributo { margin-top: 10px; }
+.atributo-cabecera { display: flex; gap: 12px; align-items: center; }
+.atributo-cabecera p, .ficha-cobertura { margin: 4px 0 0; font-size: .82rem; color: #62506e; }
+.insignia-rpg { display: grid; place-items: center; flex: none; width: 50px; height: 50px; border: 1px solid #ba9660; border-radius: 12px; background: linear-gradient(135deg,#694586,#382650); }
+.insignia-rpg svg { width: 39px; height: 39px; }
+.atributo-medidores { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; margin: 15px 0 9px; }
+.ficha-parcial { margin-top: 9px; padding: 8px 10px; border-radius: 8px; background: #f2e9f6; }
+.ficha-parcial summary, .ficha-temas summary, .dominio-nota summary, .resultado-soluciones summary { cursor: pointer; }
+.ficha-parcial summary small, .ficha-temas summary small { color: #674e73; margin-inline-start: 8px; }
+.ficha-temas { padding: 9px 0 2px 13px; display: grid; gap: 7px; font-size: .85rem; }
+.ficha-temas p, .ficha-temas ul { margin: 3px 0; }
+.dominio-nota { font-size: .82rem; margin-top: 8px; padding-left: 2px; }
+.dominio-nota p { margin-top: 3px; }
+.galeria-logros { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 9px; }
+.galeria-logros article { display: flex; align-items: center; gap: 8px; padding: 10px; font-size: .79rem; line-height: 1.3; }
+.galeria-logros small { display: block; margin-top: 4px; color: #655573; }
+.galeria-logros [data-obtenido="false"] .insignia-rpg { filter: saturate(.26); }
+.ficha-repaso { display: flex; align-items: center; gap: 13px; padding: 10px 15px 8px 8px; background: #f5edf9; border-color: #d6c3df; }
+.ficha-repaso img { width: 87px; height: 87px; object-fit: contain; }
+#pantalla-rpg .ficha-repaso h2 { margin-bottom: 5px; font-size: 1.2rem; }
+.ficha-repaso p { margin: 0; font-size: .87rem; }
+.ficha-repaso .backup-actions:empty { display: none; }
+.sala-desafios, .resultado-cuerpo { padding-block: 23px 38px; }
+.desafios-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 21px; }
+.desafio-carta { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(110px, .5fr) minmax(0, 1fr); align-items: center; padding: 22px; gap: 16px; border: 1px solid #bc9868; border-radius: 15px; min-height: 296px; box-shadow: 0 12px 22px #523b521c; }
+.desafio-parcial { background: radial-gradient(ellipse at 12% 50%,#f1d6a1,transparent 61%),#fff8e8; }
+.desafio-dragon { color: #fff7e5; background: radial-gradient(ellipse at 7% 70%,#6d4a8d,transparent 73%),linear-gradient(135deg,#3d2856,#2d1e42); }
+.desafio-arte { display: grid; place-items: center; }
+.desafio-arte > svg { width: min(100%,155px); height: auto; padding: 13px; background: #5c3c71; border: 2px solid #bc9868; border-radius: 52% 52% 40% 40%; box-shadow: inset 0 0 0 5px #9676a8; }
+.desafio-arte img { width: 100%; max-height: 205px; object-fit: contain; filter: drop-shadow(0 5px 8px #150d25aa); }
+.rpg-antetitulo { color: #6a476a; font-size: .72rem; font-weight: bold; letter-spacing: .08em; text-transform: uppercase; }
+.desafio-dragon .rpg-antetitulo { color: #f8d58e; }
+.desafio-texto p { margin: 0 0 9px; font-size: .86rem; }
+.desafio-preparacion { display: grid; gap: 4px; margin: 10px 0 14px; font-size: .8rem; }
+.desafio-parciales { border: 0; margin: 9px 0; padding: 0; min-width: 0; font-size: .82rem; }
+.desafio-parciales legend { margin-bottom: 4px; color: #fff2cf; font-weight: bold; }
+.desafio-parciales label { display: flex; align-items: center; gap: 7px; min-height: 42px; width: fit-content; border: 1px solid #ead1fa55; border-radius: 8px; background: #f5dcff11; padding-inline: 10px; cursor: pointer; }
+.desafio-parciales input { accent-color: #d5b4eb; }
+.desafio-dragon :focus-visible { outline-color: #f5d28e; }
+.desafio-reanudar, .sala-pie { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.desafio-reanudar { margin-bottom: 14px; padding: 10px 15px; background: #f0e4f6; border: 1px solid #c8aed6; border-radius: 10px; }
+.desafio-reanudar p { margin: 0; }
+.sala-pie { margin-top: 15px; }
+.sala-pie > span { display: flex; align-items: center; gap: 8px; font-size: .86rem; }
+.sala-pie img { width: 68px; height: 68px; object-fit: contain; }
+.encuentro-portada .encabezado-rpg { min-height: 158px; padding-block: 15px; }
+.encuentro-portada .medidor-rpg { margin-top: 10px; max-width: 310px; }
+.encuentro-arte { display: grid; place-items: center; width: clamp(86px,16vw,185px); height: 125px; }
+.encuentro-arte img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 3px 8px #1a1127); }
+.encuentro-arte svg { width: 84px; height: 84px; padding: 9px; border-radius: 15px; border: 1px solid #d8b677; background: #523161; }
+.encuentro-cuerpo { display: grid; grid-template-columns: minmax(0,1fr) minmax(180px,245px); align-items: start; gap: 23px; padding-block: 19px 35px; }
+.reto-rpg { min-width: 0; padding: clamp(15px,3vw,34px); }
+.reto-rpg .backup-actions { justify-content: space-between; margin-bottom: 0; }
+#aviso-examen:empty, #aviso-seleccion:empty, #aviso-guardado-examen:empty { display: none; }
+#aviso-examen { color: #753639; font-size: .87rem; }
+.loki-desafio { display: grid; justify-items: center; }
+.loki-desafio img { width: 146px; height: 135px; object-fit: contain; filter: drop-shadow(0 6px 7px #35204f30); }
+.loki-desafio div { padding: 12px; border: 1px solid #cdb8dd; border-radius: 12px; background: #f8f0fc; }
+.loki-desafio p { font-size: .85rem; margin: 0; }
+.resultado-cuerpo { display: grid; gap: 14px; }
+.resultado-resumen { display: grid; grid-template-columns: minmax(150px,205px) minmax(0,1fr) 140px; align-items: center; gap: 18px; padding: 15px 20px; border: 1px solid #cfaa73; border-radius: 13px; background: #fff2db; }
+.resultado-resumen[data-superado="true"] { background: #e8f1e7; border-color: #abc3a7; }
+.resultado-resumen p { margin: 4px 0; }
+.resultado-nota { display: grid; justify-items: center; align-content: center; text-align: center; border-radius: 10px; padding: 10px; border: 1px solid #daaf70; background: #fffaf0; font-size: .83rem; }
+.resultado-nota strong { font: bold 2.4rem Georgia,serif; color: #4d3467; }
+.loki-resultado { width: 100%; height: 130px; object-fit: contain; }
+.loki-festejo { animation: festejo-rpg .7s ease-out; }
+.loki-resultado, .sala-pie img { clip-path: inset(4.25% 0 0); }
+@keyframes festejo-rpg { 45% { transform: translateY(-7px) scale(1.035); } }
+.resultado-repaso, .resultado-soluciones { padding: 15px 18px; }
+.resultado-soluciones ol { padding-left: 22px; margin: 5px 0; }
+.resultado-soluciones li + li { margin-top: 8px; }
+.resultado-soluciones details { padding: 7px; border-radius: 8px; background: #f6edf7; }
+.resultado-soluciones details p { margin: 7px 0 1px; }
+.marca-respuesta { display: inline-block; padding: 3px 7px; border-radius: 5px; margin-right: 5px; background: #f9e1c3; color: #68421e; font-size: .71rem; font-weight: bold; }
+.marca-respuesta[data-acierto="true"] { background: #dcebd9; color: #254e36; }
+.resultado-soluciones .historial-lista { list-style: none; padding: 0; }
+.historial-intento { display: flex; align-items: center; gap: 11px; text-align: left; width: 100%; min-height: 58px; padding: 7px 10px; background: #f2e8f7; color: var(--ink); border: 1px solid #cdb6dc; border-radius: 8px; }
+.historial-intento:hover { background: #e9daf4; }
+.historial-intento span { flex: 1; }
+.historial-intento small { display: block; color: #63516d; }
+
+.biblioteca-portada { background-image: linear-gradient(90deg,#20142be0,#34234590 67%,#27173935),var(--escenario-biblioteca); }
+.seguimiento-portada { background: linear-gradient(110deg,#2b1e42,#4f3963); }
+.seguimiento-cuerpo { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0,1fr); align-items: start; gap: 17px; padding-block: 18px 36px; }
+.seguimiento-cuerpo .adult-form { grid-template-columns: repeat(2,minmax(0,1fr)); font-size: .85rem; }
+.seguimiento-cuerpo .adult-form input, .seguimiento-cuerpo .adult-form select, .seguimiento-cuerpo .adult-form textarea { min-width: 0; }
+.nota-ancha { grid-column: 1/-1; }
+#aviso-nota { margin: 0; }
+#aviso-nota:empty { display: none; }
+.seguimiento-registro { display: grid; gap: 10px; }
+.seguimiento-registro .ficha-atributo { margin: 0; }
+.seguimiento-registro h2 { font-size: 1.24rem; }
+.nota-filtro { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; font-size: .83rem; }
+.nota-filtro select { min-height: 43px; max-width: 100%; border: 1px solid #bbabc6; border-radius: 8px; padding-inline: 6px; color: var(--ink); background: #f8f0fb; }
+.notas-lista { list-style: none; display: grid; gap: 6px; padding: 0; margin-bottom: 0; }
+.nota-escolar { display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: start; gap: 8px; border: 1px solid #deccea; border-radius: 8px; padding: 10px; background: #f7eef9; font-size: .82rem; }
+.nota-escolar small { display: block; color: #645070; }
+.nota-escolar p { margin: 3px 0 0; }
+.biblioteca-cuerpo { display: grid; grid-template-columns: minmax(215px,280px) minmax(0,1fr) minmax(135px,198px); align-items: start; gap: 18px; padding-block: 20px 40px; }
+.biblioteca-indice, .biblioteca-lectura { min-width: 0; border: 1px solid #d4bd9d; border-radius: 13px; background: #fffaf0; }
+.biblioteca-indice { padding: 12px; box-shadow: 0 8px 15px #4f386519; }
+#pantalla-rpg .biblioteca-indice h2 { font-size: 1.12rem; margin-bottom: 6px; }
+.biblioteca-indice section + section { padding-top: 10px; }
+.biblioteca-indice summary { cursor: pointer; padding: 7px; border-radius: 7px; background: #f3e9f5; color: #513464; font-size: .83rem; font-weight: bold; }
+.biblioteca-enlaces { display: grid; gap: 3px; padding-top: 4px; }
+.biblioteca-enlace { display: flex; align-items: center; gap: 7px; width: 100%; min-height: 43px; border: 1px solid transparent; background: transparent; border-radius: 7px; text-align: left; padding: 4px 7px; color: #453350; font-size: .8rem; }
+.biblioteca-enlace:hover, .biblioteca-enlace[aria-current="true"] { background: #ecdef3; border-color: #d3b7e0; }
+.biblioteca-temas:not([open]) { margin-top: 3px; }
+.biblioteca-temas .biblioteca-enlace { padding-left: 12px; }
+.biblioteca-lectura { padding: clamp(14px,2.3vw,29px); }
+.biblioteca-lectura > p { margin: 0 0 5px; }
+.biblioteca-texto { line-height: 1.52; }
+.biblioteca-texto h3 { font-size: 1.12rem; padding-top: 8px; }
+.biblioteca-texto > :first-child { margin-top: 0; }
+.biblioteca-texto table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+.biblioteca-texto th, .biblioteca-texto td { padding: 8px; border: 1px solid #e6d8c4; text-align: left; vertical-align: top; }
+.biblioteca-texto th { background: #eee3f4; }
+.biblioteca-texto .table-scroll { margin-block: 10px; }
+.biblioteca-glosario { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),1fr)); gap: 8px; }
+.biblioteca-glosario div { padding: 8px 10px; border-radius: 7px; background: #f4ecf6; border: 1px solid #e2d4e8; }
+.biblioteca-glosario dt { font-weight: bold; color: #5c3c74; }
+.biblioteca-glosario dd { margin: 3px 0 0; font-size: .86rem; }
+.biblioteca-loki { position: sticky; top: 14px; }
+.ruta-actual { justify-content: flex-start; padding-block: 6px; }
+.ruta-actual > span:first-of-type { display: grid; line-height: 1.17; }
+.ruta-actual small { margin-top: 2px; color: #624e70; font-size: .74rem; font-weight: normal; }
+.ruta-enlace { margin-left: auto; display: flex; align-items: center; gap: 4px; font-size: .82rem; }
+.dialog-layout:has(.dialog-loki:not([hidden])) { position: relative; }
+.dialog-layout:has(.dialog-loki:not([hidden])) .dialog-card { border-color: #cfac70; }
+.dialog-loki:not([hidden])::after { position: absolute; z-index: -1; content: ""; width: 80%; height: 14%; bottom: 8%; left: 10%; background: #f8e4b642; border-radius: 50%; filter: blur(10px); }
+.dialog-loki:not([hidden]) { position: relative; isolation: isolate; }
+@media (min-width: 801px) {
+  .hero-inner { min-height: 210px; padding-block: 27px 42px; }
+  .dialog-layout:has(.dialog-loki:not([hidden])) .dialog-card::before { content: ""; position: absolute; top: 50%; left: calc(clamp(124px,19vw,174px) + 6px); width: 15px; height: 15px; transform: rotate(45deg); background: var(--paper); border: solid #cfac70; border-width: 0 0 1px 1px; }
+}
+@media (min-width: 801px) and (max-height: 820px) {
+  .hero-inner { min-height: 184px; padding-block: 21px 33px; }
+  .hero h1 { font-size: clamp(2rem,4vw,2.8rem); }
+  .mission-layout .parchment { padding-block: 21px; }
+  .mission-layout .steps { margin-bottom: 10px; }
+}
+
+@media (max-width: 1040px) {
+  .galeria-logros article { flex-direction: column; align-items: flex-start; }
+  .desafio-carta { grid-template-columns: minmax(70px,.38fr) minmax(0,1fr); padding: 15px; gap: 10px; }
+  .biblioteca-cuerpo { grid-template-columns: minmax(185px,225px) minmax(0,1fr); }
+  .biblioteca-loki { grid-column: 1/-1; position: static; display: flex; align-items: center; gap: 8px; }
+  .biblioteca-loki img { width: 84px; height: 75px; }
+}
+@media (max-width: 750px) {
+  .ficha-cuerpo, .desafios-grid, .encuentro-cuerpo, .seguimiento-cuerpo { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .ficha-retratos { height: 180px; }
+  .ficha-cuerpo, .sala-desafios, .resultado-cuerpo { padding-block: 12px 22px; }
+  .encabezado-rpg, .desafios-portada .encabezado-rpg { min-height: 106px; padding-block: 13px; }
+  .encabezado-rpg { flex-wrap: wrap; }
+  .encuentro-portada .encabezado-rpg { flex-wrap: nowrap; min-height: 105px; }
+  .encuentro-arte { height: 90px; }
+  .desafio-carta { min-height: 0; }
+  .loki-desafio { grid-template-columns: 62px minmax(0,1fr); gap: 5px; align-items: center; justify-items: start; }
+  .loki-desafio img { width: 62px; height: 62px; }
+  .resultado-resumen { grid-template-columns: minmax(0,1fr) minmax(60px,90px); }
+  .resultado-nota { grid-column: 1/-1; }
+  .loki-resultado { height: 85px; }
+  .biblioteca-cuerpo { grid-template-columns: minmax(0,1fr); gap: 10px; padding-block: 12px 25px; }
+  .biblioteca-loki { grid-row: 2; }
+  .biblioteca-enlaces { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .biblioteca-temas { grid-column: 1/-1; }
+}
+@media (max-width: 480px) {
+  .galeria-logros, .atributo-medidores { grid-template-columns: minmax(0,1fr); gap: 7px; }
+  .galeria-logros article { flex-direction: row; align-items: center; }
+  .sala-pie, .desafio-reanudar { align-items: flex-start; flex-direction: column; }
+  .ficha-repaso img { width: 65px; height: 65px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loki-festejo, .insignia-equipada { animation: none; }
+}

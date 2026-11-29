@@ -1,0 +1,160 @@
+import { escapar as e } from "./ayudas.mjs";
+import { solucion } from "./ejercicios.mjs";
+
+export const icono = nombre => `<svg class="icon" aria-hidden="true"><use href="#i-${nombre}"/></svg>`;
+export const boton = (accion, texto, clase = "secondary", figura = "") =>
+  `<button type="button" class="${clase}" data-action="${accion}">${figura ? icono(figura) : ""}${e(texto)}</button>`;
+
+export const titulosEtapa = { leccion: "Lección", practica: "Práctica", reto: "Reto", refuerzo: "Refuerzo" };
+const titulosTipo = {
+  "opcion-multiple": "Opción múltiple",
+  "verdadero-falso": "Verdadero o falso",
+  escrita: "Respuesta escrita",
+  unir: "Unir",
+  clasificar: "Clasificar",
+  ordenar: "Ordenar"
+};
+
+export function leccion(tema) {
+  return `<div id="texto-leccion">
+    <h2 id="titulo-escena" tabindex="-1">Antes de partir</h2>
+    <p class="lead">${e(tema.resumen)}</p>
+    <div class="callout">${tema.ejemploHtml}</div>
+  </div>
+  <div class="footer-actions">
+    ${boton("concepto", "Lección completa", "secondary", "book")}
+    ${boton("etapa-practica", "Empezar práctica", "primary", "arrow")}
+  </div>`;
+}
+
+export function pantallaPregunta({ pregunta, ficha, etapa, indice, ids, mision, siguiente }) {
+  return `
+    <div class="question-meta">
+      <span>${titulosEtapa[etapa]} · ${indice + 1} de ${ids.length} · ${titulosTipo[pregunta.tipo]}</span>
+      <ol class="mission-track" aria-label="Progreso de esta etapa">
+        ${ids.map((id, i) => `<li ${i === indice ? 'aria-current="step"' : ""} ${mision.preguntas[id].acertada ? 'class="hecha"' : ""}>
+          <span class="sr-only">Pregunta ${i + 1}${mision.preguntas[id].acertada ? ", resuelta" : ""}</span></li>`).join("")}
+      </ol>
+    </div>
+    <div id="texto-pregunta">
+      ${pregunta.contexto ? `<p class="question-context" id="contexto-pregunta">${e(pregunta.contexto)}</p>` : ""}
+      <h2 id="titulo-escena" tabindex="-1" ${pregunta.contexto ? 'aria-describedby="contexto-pregunta"' : ""}>${e(pregunta.enunciado)}</h2>
+    </div>
+    <form id="ejercicio" class="exercise" aria-labelledby="titulo-escena">
+      ${controles(pregunta, ficha)}
+    </form>
+    <div id="retroalimentacion" aria-live="polite" aria-atomic="true"></div>
+    <div class="footer-actions">
+      ${boton("anterior", "Anterior", "plain", "back")}
+      <div class="forward">
+        <button class="primary" type="submit" form="ejercicio">${icono("check")}Revisar</button>
+        ${boton("siguiente", siguiente, "secondary", "arrow")}
+      </div>
+    </div>`;
+}
+
+const comprobar = (a, b) => a === b ? " checked" : "";
+const seleccionar = (a, b) => a === b ? " selected" : "";
+
+export function controles(pregunta, ficha, prefijo = "") {
+  const { tipo, elementos, opciones } = pregunta;
+  const { borrador, orden } = ficha;
+  if (tipo === "opcion-multiple" || tipo === "verdadero-falso") {
+    const lista = tipo === "verdadero-falso"
+      ? [{ id: true, texto: "Verdadero" }, { id: false, texto: "Falso" }]
+      : orden.opciones.map(id => opciones.find(candidata => candidata.id === id));
+    return `<fieldset class="options"><legend class="sr-only">Elige una respuesta</legend>
+      ${lista.map(({ id, texto }) => `<label class="option">
+        <input type="radio" name="opcion" value="${e(id)}"${comprobar(id, borrador)}>
+        <span>${e(texto)}</span></label>`).join("")}
+    </fieldset>`;
+  }
+  if (tipo === "escrita") {
+    return `<label class="write">Tu respuesta
+      <input type="text" name="escrita" value="${e(typeof borrador === "string" ? borrador : "")}" autocomplete="off" spellcheck="false" maxlength="500">
+    </label>`;
+  }
+  if (tipo === "ordenar") {
+    return `<p class="question-note" id="${prefijo}instruccion-orden">Toca las fichas en orden. Para quitar una, selecciónala en «Tu orden».</p>
+      <div class="order-columns" id="${prefijo}tablero-fichas" aria-describedby="${prefijo}instruccion-orden">${tableroOrden(pregunta, ficha, prefijo)}</div>`;
+  }
+  return `<fieldset><legend class="sr-only">${tipo === "unir" ? "Une cada fila con su respuesta" : "Elige una categoría para cada fila"}</legend>
+    ${orden.elementos.map(id => {
+      const elemento = elementos.find(candidato => candidato.id === id);
+      return `<div class="assignment">
+        <label for="${prefijo}fila-${e(id)}">${e(elemento.texto)}</label>
+        <select id="${prefijo}fila-${e(id)}" name="${e(id)}" aria-describedby="${prefijo}revision-${e(id)}">
+          <option value="">Elige una opción</option>
+          ${orden.opciones.map(opcionId => {
+            const opcion = opciones.find(candidata => candidata.id === opcionId);
+            return `<option value="${e(opcionId)}"${seleccionar(opcionId, borrador?.[id])}>${e(opcion.texto)}</option>`;
+          }).join("")}</select>
+        <span class="row-result" id="${prefijo}revision-${e(id)}" data-fila="${e(id)}" hidden></span>
+      </div>`;
+    }).join("")}
+  </fieldset>`;
+}
+
+export function tableroOrden({ elementos }, { orden, borrador }, prefijo = "") {
+  const elegidas = Array.isArray(borrador) ? borrador : [];
+  const etiqueta = id => elementos.find(ficha => ficha.id === id)?.texto ?? "";
+  const fichas = (ids, accion) => ids.map((id, i) => {
+    const agregar = accion === "agregar-ficha";
+    const texto = agregar ? etiqueta(id) : `${i + 1}. ${etiqueta(id)}`;
+    const aria = agregar ? "" : ` aria-label="Quitar: ${e(texto)}"`;
+    return `<button type="button" class="secondary" data-action="${prefijo}${accion}" data-ficha="${e(id)}"${aria}
+      ${agregar && elegidas.includes(id) ? "disabled" : ""}>${e(texto)}</button>`;
+  }).join("");
+  return `<section class="order-box" aria-label="Fichas disponibles">
+    <h3>Fichas disponibles</h3><div class="order-tiles">${fichas(orden.elementos, "agregar-ficha")}</div>
+  </section><section class="order-box built" aria-label="Tu orden">
+    <h3>Tu orden</h3><div class="order-tiles">${elegidas.length ? fichas(elegidas, "quitar-ficha") : '<span class="order-empty">Elige la primera ficha.</span>'}</div>
+  </section>`;
+}
+
+export function textoSolucion(pregunta) {
+  const claves = solucion(pregunta);
+  const respuestas = claves.length === 1 ? `<p><b>${e(claves[0])}</b></p>` :
+    `<ul>${claves.map(clave => `<li>${e(clave)}</li>`).join("")}</ul>`;
+  return `${respuestas}<p>${e(pregunta.explicacion)}</p>`;
+}
+
+export function retroalimentacion(pregunta, estado) {
+  const mensajes = {
+    vacia: ["Falta responder", "Elige o escribe una respuesta y vuelve a revisar."],
+    incompleta: ["Faltan elementos", "Completa las fichas o las filas que quedan."],
+    correcta: ["¡Bien hecho!", pregunta.explicacion],
+    incorrecta: ["Vamos a revisarlo", pregunta.pistas[0]]
+  };
+  const [titulo, detalle] = mensajes[estado];
+  const mostrar = estado === "incorrecta" && pregunta.mostrarSolucionAlFallar;
+  return `<div class="feedback" data-estado="${estado}">
+    <strong>${titulo}</strong>
+    ${mostrar ? textoSolucion(pregunta) : `<p>${e(detalle)}</p>`}
+  </div>`;
+}
+
+export function resumen(mision, pendientes, hayHistorial, resultado, siguiente) {
+  const total = mision.fases.practica.length + mision.fases.reto.length;
+  const resueltas = total - pendientes.length;
+  const retomar = mision.refuerzo && !mision.refuerzo.finalizado;
+  const conceptos = [...new Set(pendientes)];
+  return `<h2 id="titulo-escena" tabindex="-1">Fin de la misión</h2>
+    <div class="summary-stats"><strong>${resueltas} de ${total}</strong><span>preguntas resueltas</span></div>
+    <p>${resultado.superada ? "¡Meta alcanzada!" : `Meta para avanzar: ${resultado.meta} de ${total}. Te faltan ${resultado.meta - resultado.aciertos}.`}</p>
+    <p>${pendientes.length
+      ? `Te quedan ${pendientes.length} ${pendientes.length === 1 ? "pregunta pendiente" : "preguntas pendientes"}. El refuerzo conserva tus aciertos.`
+      : "¡Superaste la práctica y el reto con Loki!"}</p>
+    ${conceptos.length ? `<div class="callout"><b>Conceptos por reforzar</b><ul>${conceptos.map(nombre => `<li>${e(nombre)}</li>`).join("")}</ul></div>` : ""}
+    <p class="storage-message" id="aviso-refuerzo" role="status" hidden></p>
+    <div class="footer-actions">
+      ${boton("misiones", "Elegir tema", "plain", "back")}
+      <div class="forward">
+        ${resultado.superada && siguiente ? boton("continuar-campana", "Continuar aventura", "primary", "arrow") : ""}
+        ${boton("mapa", "Ver mapa", "secondary", "compass")}
+        ${hayHistorial ? boton("intentos", "Intentos guardados", "plain") : ""}
+        ${boton("otra", "Nuevo desafío", pendientes.length ? "secondary" : "primary", "arrow")}
+        ${pendientes.length ? boton("reforzar", retomar ? "Continuar refuerzo" : "Reforzar pendientes", "primary", "compass") : ""}
+      </div>
+    </div>`;
+}

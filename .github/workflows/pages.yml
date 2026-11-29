@@ -1,0 +1,48 @@
+name: Publicar ValeQuest
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: valequest-pages
+  cancel-in-progress: false
+
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verificar el juego
+        run: |
+          node scripts/probar-entrenamiento.mjs
+          node scripts/probar-nube.mjs
+          node scripts/validar-contenido.mjs
+      - name: Preparar sitio
+        run: node scripts/compilar-juego.mjs --pages
+      - name: Comprobar contenido preparado
+        run: node scripts/verificar-pages.mjs
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: .valequest-pages
+
+  publicar:
+    needs: compilar
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@v4

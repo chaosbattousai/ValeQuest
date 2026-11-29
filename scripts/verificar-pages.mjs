@@ -1,0 +1,39 @@
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+
+const raiz = new URL("../", import.meta.url);
+const leer = archivo => readFileSync(new URL(archivo, raiz), "utf8");
+const html = leer(".valequest-pages/index.html");
+const bloque = html.match(/<script id="datos-valequest" type="application\/json">([^<]+)<\/script>/u)?.[1];
+assert.ok(bloque, "Faltan los datos educativos compilados.");
+const { catalogo, capitulos } = JSON.parse(bloque);
+const original = JSON.parse(leer("contenido/catalogo.json"));
+assert.deepEqual(catalogo, original, "Cambió el catálogo de materias y parciales.");
+
+for (const materia of original.materias) {
+  for (const entrada of materia.capitulos) {
+    const anterior = JSON.parse(leer(`contenido/${entrada.archivo}`));
+    const publicado = capitulos[entrada.id];
+    assert.deepEqual(publicado.temas.map(tema => tema.id), anterior.temas.map(tema => tema.id));
+    for (const [indice, tema] of anterior.temas.entries()) {
+      const preguntas = publicado.temas[indice].preguntas;
+      assert.equal(preguntas.length, tema.preguntas.length, tema.id);
+      for (const [posicion, pregunta] of tema.preguntas.entries()) {
+        const { pistaOriginal: anteriorPista, ...anteriorPregunta } = pregunta;
+        const { pistaOriginal: publicaPista, ...publicaPregunta } = preguntas[posicion];
+        assert.deepEqual(publicaPregunta, anteriorPregunta, pregunta.id);
+        const prevista = anteriorPista?.replace(/ \(En la prueba marcaste [FV]\.\)/gu, "");
+        assert.equal(publicaPista, prevista, pregunta.id);
+      }
+    }
+    for (const fuente of publicado.fuentes ?? []) {
+      assert.equal(fuente.archivo, undefined, "Una fuente incluye una ruta de material original.");
+      assert.equal(fuente.sha256, undefined, "Una fuente incluye una huella del material original.");
+    }
+  }
+}
+
+assert.doesNotMatch(JSON.stringify(capitulos), /en tu prueba|errores de tu prueba|en la prueba marcaste|te equivocaste en la prueba|guía de estudios sociales de vale/iu);
+assert.deepEqual(readdirSync(new URL("../.valequest-pages/", import.meta.url)).sort(),
+  ["index.html", "loki-icono.png", "manifest.webmanifest", "service-worker.js"].sort());
+console.log("Compilación pública: preguntas, respuestas e identificadores conservados y referencias personales conocidas retiradas.");

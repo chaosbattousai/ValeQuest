@@ -73,11 +73,17 @@ const escenarioBiblioteca = recurso("assets/escenarios/biblioteca.webp", "image/
 const avatar = recurso("assets/vale/avatar-anime.png", "image/png");
 const dragon = recurso("assets/jefes/dragon.png", "image/png");
 const css = `:root{--escenario:url("${escenario}");--escenario-global:url("${escenarioGlobal}");--mapa-sociales:url("${mapaSociales}");--sala-desafios:url("${salaDesafios}");--escenario-biblioteca:url("${escenarioBiblioteca}")}\n${leer("juego/estilos.css")}\n${leer("juego/rpg.css")}`;
-const html = leer("juego/plantilla.html")
+const versionAplicacion = leer("VERSION").trim();
+assert.match(versionAplicacion, /^\d+\.\d+\.\d+$/, "VERSION debe tener el formato mayor.menor.parche.");
+const plantillaCompilada = leer("juego/plantilla.html")
   .replace("<!-- estilos -->", () => `<style>\n${css}\n</style>`)
   .replace("<!-- datos -->", () => `<script id="datos-valequest" type="application/json">${serializar({ catalogo, capitulos, sprites, avatar, dragon })}</script>`)
   .replace("<!-- motor -->", () => `<script type="importmap">${serializar({ imports: importaciones })}</script>
   <script type="module">import "${entrada}";</script>`);
+
+const huella = createHash("sha256").update(plantillaCompilada).digest("hex").slice(0, 8);
+const versionVisible = `${versionAplicacion}+${huella}`;
+const html = plantillaCompilada.replaceAll("__APP_VERSION__", versionVisible);
 
 if (paraPages) {
   const directorio = ruta(".valequest-pages/");
@@ -95,7 +101,7 @@ if (paraPages) {
   writeFileSync(new URL("service-worker.js", directorio), leer("juego/service-worker.js").replace("__VERSION__", version), "utf8");
   copyFileSync(ruta("juego/pages.webmanifest"), new URL("manifest.webmanifest", directorio));
   copyFileSync(ruta("assets/loki/idle.png"), new URL("loki-icono.png", directorio));
-  console.log(`Compilación local para Pages · ${Math.round(Buffer.byteLength(pagina) / 1024)} KiB · ${version}`);
+  console.log(`Compilación local para Pages · v${versionVisible} · ${Math.round(Buffer.byteLength(pagina) / 1024)} KiB · ${version}`);
 } else {
   mkdirSync(ruta("dist/"), { recursive: true });
   writeFileSync(ruta("dist/valequest.html"), html, "utf8");

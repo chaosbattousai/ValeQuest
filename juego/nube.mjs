@@ -115,6 +115,7 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
   }
   async function conectar(correo, contrasena, importar, obtenerDatos) {
     importarActual = importar; obtenerDatosActual = obtenerDatos;
+    if (conexion?.pendiente) throw new Error("Hay progreso pendiente en este navegador. Reanuda la sincronización o descarga una copia antes de cargar otra partida.");
     await autenticar(correo, contrasena);
     const partida = await obtener();
     pausa = true;

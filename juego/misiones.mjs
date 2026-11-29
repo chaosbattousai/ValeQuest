@@ -93,7 +93,7 @@ export function resultadoMision(mision) {
   return { total, aciertos, meta, superada: total > 0 && aciertos >= meta };
 }
 
-export function prepararRefuerzo(mision, banco, ahora = Date.now(), azar = Math.random) {
+export function prepararRefuerzo(mision, banco, ahora = Date.now(), azar = Math.random, soloIds = null) {
   if (mision.refuerzo && !mision.refuerzo.finalizado) return mision.refuerzo;
   const vistos = new Map();
   const seguir = (id, ficha) => {
@@ -107,7 +107,7 @@ export function prepararRefuerzo(mision, banco, ahora = Date.now(), azar = Math.
 
   const usadas = new Set();
   const ejercicios = [];
-  for (const baseId of pendientesDe(mision)) {
+  for (const baseId of pendientesDe(mision).filter(id => !soloIds || soloIds.includes(id))) {
     const concepto = banco.get(baseId).conceptoId;
     const opciones = barajar([...banco.values()].filter(p => p.conceptoId === concepto
       && !usadas.has(p.id) && (!mision.preguntas[p.id]?.acertada)

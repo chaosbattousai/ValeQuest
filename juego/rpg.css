@@ -233,3 +233,44 @@
 @media (prefers-reduced-motion: reduce) {
   .loki-festejo, .insignia-equipada { animation: none; }
 }
+.encuentro-arte[data-fase="1"] img { filter: brightness(1.12) saturate(1.18); }
+.encuentro-arte[data-fase="2"] img { filter: brightness(1.25) saturate(1.4) drop-shadow(0 0 14px #d78eff); }
+.mapa-aviso-entrenamientos { display: flex; align-items: center; gap: .55rem; min-height: 42px; margin: 0 0 .8rem; padding: .3rem .75rem; border: 1px solid #dfc99e; border-radius: .7rem; background: #fff9eecf; color: #4b3559; font-size: .85rem; }
+.campana-progreso > button { grid-column: 2; grid-row: 3; }
+.campana-progreso .mapa-selector, .campana-progreso .mapa-parcial { grid-column: 1; grid-row: 3; justify-self: start; }
+.campana-progreso progress { grid-column: 1 / -1; grid-row: 2; }
+.campana-progreso > div { grid-column: 1 / -1; grid-row: 1; }
+.mapa-aviso-entrenamientos > span:first-child { color: #936a31; }
+.mapa-aviso-entrenamientos button { margin-left: auto; white-space: nowrap; }
+.mapa-entrenamientos { scroll-margin-top: 1rem; margin: 1.2rem 0 1.5rem; padding: 1rem 1.2rem; border: 1px solid #bca078; border-radius: 1rem; background: linear-gradient(135deg,#fffaf0,#f2e5cf); box-shadow: inset 0 0 0 4px #fff8e9,0 8px 20px #37233b18; color: #342943; }
+.tablon-cabecera { display: flex; align-items: center; gap: .75rem; padding-bottom: .7rem; border-bottom: 1px solid #d9c6a5; }
+.tablon-cabecera h2 { margin: 0; color: #3e2951; font: bold 1.35rem Georgia,serif; }
+.tablon-cabecera .mapa-kicker { margin: 0 0 .15rem; }
+.tablon-emblema, .mision-tablon-icono { display: grid; flex: none; place-items: center; width: 38px; height: 38px; border: 1px solid #b89251; border-radius: 50%; background: #5c3d70; color: #ffe7a8; }
+.tablon-cantidad { margin-left: auto; color: #695576; font-size: .75rem; white-space: nowrap; }
+.tablon-lista { list-style: none; margin: 0; padding: 0; }
+.mision-tablon { display: grid; grid-template-columns: 36px minmax(0,1fr) minmax(90px,135px) auto; align-items: center; gap: .7rem; padding: .65rem .2rem; border-bottom: 1px solid #e2d3b9; }
+.mision-tablon[hidden] { display: none; }
+.mision-tablon-icono { width: 32px; height: 32px; background: #efe1c6; color: #745291; }
+.mision-tablon-nombre { min-width: 0; }
+.mision-tablon-nombre b, .mision-tablon-nombre small, .mision-tablon-dominio small { display: block; }
+.mision-tablon-nombre b { color: #38294d; font-size: .88rem; overflow-wrap: anywhere; }
+.mision-tablon-nombre small, .mision-tablon-dominio small { color: #74617d; font-size: .73rem; }
+.mision-tablon-dominio { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .2rem .35rem; font-size: .75rem; }
+.mision-tablon-dominio small { grid-column: 1 / -1; }
+.mision-tablon-dominio progress { width: 100%; height: .45rem; accent-color: #805ba2; }
+.mision-tablon-accion { min-height: 34px; padding: .35rem .7rem; font-size: .8rem; }
+.tablon-todas { margin-top: .7rem; }
+.tablon-todas summary { color: #684688; font-weight: 700; cursor: pointer; }
+.tablon-filtro { display: flex; align-items: center; gap: .6rem; margin: .7rem 0; font-size: .85rem; }
+.tablon-lista-completa { max-height: 22rem; overflow-y: auto; padding-right: .3rem; }
+.tablon-vacio, .tablon-sin-filtro { color: #665973; font-size: .9rem; }
+.mapa-nodo-estado { display: none; }
+@media (max-width: 600px) {
+  .mapa-entrenamientos { padding: .8rem; }
+  .mision-tablon { grid-template-columns: 32px minmax(0,1fr) auto; gap: .4rem; }
+  .mision-tablon-dominio { grid-column: 2; grid-row: 2; max-width: 150px; }
+  .mision-tablon-accion { grid-column: 3; grid-row: 1 / span 2; }
+  .tablon-cantidad { font-size: .67rem; }
+  .mapa-aviso-entrenamientos { font-size: .76rem; }
+}

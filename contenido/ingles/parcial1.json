@@ -6338,13 +6338,13 @@
         "ingles-parcial1-s16-reglas"
       ],
       "preguntasPorSeccionOriginal": 4,
-      "cantidadPreguntasMision": 4,
+      "cantidadPreguntasMision": 6,
       "preguntas": [
         {
           "id": "ingles-parcial1-s16-p1",
           "conceptoId": "ingles-parcial1-s16-concepto",
           "dificultad": 1,
-          "enunciado": " Elige la palabra que corresponde al dibujo.",
+          "enunciado": "Elige la oración correcta: ella puede tocar el piano (she = ella; play = tocar).",
           "pistas": [
             "Revisa la explicación de ¿Cuál está bien escrita? (can) ✅❌ y piensa en el contexto antes de responder.",
             "can + verbo normal, sin -s."
@@ -6377,7 +6377,7 @@
           "id": "ingles-parcial1-s16-p2",
           "conceptoId": "ingles-parcial1-s16-concepto",
           "dificultad": 1,
-          "enunciado": " Elige la palabra que corresponde al dibujo.",
+          "enunciado": "Elige la oración correcta: yo no puedo nadar (I = yo; swim = nadar).",
           "pistas": [
             "Revisa la explicación de ¿Cuál está bien escrita? (can) ✅❌ y piensa en el contexto antes de responder.",
             "can't + verbo normal (sin to, sin -ing)."
@@ -6410,7 +6410,7 @@
           "id": "ingles-parcial1-s16-p3",
           "conceptoId": "ingles-parcial1-s16-concepto",
           "dificultad": 1,
-          "enunciado": " Elige la palabra que corresponde al dibujo.",
+          "enunciado": "Elige la pregunta correcta: ¿puedes cantar? (you = tú; sing = cantar).",
           "pistas": [
             "Revisa la explicación de ¿Cuál está bien escrita? (can) ✅❌ y piensa en el contexto antes de responder.",
             "Pregunta: Can + sujeto + verbo?"
@@ -6443,7 +6443,7 @@
           "id": "ingles-parcial1-s16-p4",
           "conceptoId": "ingles-parcial1-s16-concepto",
           "dificultad": 1,
-          "enunciado": " Elige la palabra que corresponde al dibujo.",
+          "enunciado": "Elige la oración correcta: los robots pueden trabajar en Marte (work = trabajar; on Mars = en Marte).",
           "pistas": [
             "Revisa la explicación de ¿Cuál está bien escrita? (can) ✅❌ y piensa en el contexto antes de responder.",
             "can + verbo normal."
@@ -6471,6 +6471,42 @@
           "respuesta": {
             "opcionId": "o2"
           }
+        },
+        {
+          "id": "ingles-parcial1-s16-p5",
+          "conceptoId": "ingles-parcial1-s16-concepto",
+          "dificultad": 1,
+          "enunciado": "Elige la oración correcta: ella no puede cantar (she = ella; sing = cantar).",
+          "pistas": ["Busca la forma negativa de can.", "Después de can't usa el verbo sin cambios."],
+          "explicacion": "She can't sing significa «ella no puede cantar». Después de can't se usa el verbo base, sin -s ni to.",
+          "ayudas": ["ingles-parcial1-s16-reglas"],
+          "fuenteId": "guia-ingles",
+          "origen": "Ejercicio nuevo adaptado de la regla can de la guía.",
+          "tipo": "opcion-multiple",
+          "opciones": [
+            { "id": "o1", "texto": "She can't sings." },
+            { "id": "o2", "texto": "She can't sing." },
+            { "id": "o3", "texto": "She can't to sing." }
+          ],
+          "respuesta": { "opcionId": "o2" }
+        },
+        {
+          "id": "ingles-parcial1-s16-p6",
+          "conceptoId": "ingles-parcial1-s16-concepto",
+          "dificultad": 2,
+          "enunciado": "¿Cómo preguntas «¿ella puede nadar?» (she = ella; swim = nadar)?",
+          "pistas": ["En una pregunta, can va antes de la persona.", "La estructura es Can + persona + verbo base."],
+          "explicacion": "Can she swim? significa «¿ella puede nadar?». La pregunta empieza con can y termina con el verbo base.",
+          "ayudas": ["ingles-parcial1-s16-reglas"],
+          "fuenteId": "guia-ingles",
+          "origen": "Ejercicio nuevo adaptado de la regla can de la guía.",
+          "tipo": "opcion-multiple",
+          "opciones": [
+            { "id": "o1", "texto": "Can she swim?" },
+            { "id": "o2", "texto": "Can she swims?" },
+            { "id": "o3", "texto": "Does she can swim?" }
+          ],
+          "respuesta": { "opcionId": "o1" }
         }
       ]
     },

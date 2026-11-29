@@ -72,12 +72,13 @@ const salaDesafios = recurso("assets/escenarios/sala-desafios.webp", "image/webp
 const escenarioBiblioteca = recurso("assets/escenarios/biblioteca.webp", "image/webp");
 const avatar = recurso("assets/vale/avatar-anime.png", "image/png");
 const dragon = recurso("assets/jefes/dragon.png", "image/png");
+const golem = recurso("assets/jefes/golem.png", "image/png");
 const css = `:root{--escenario:url("${escenario}");--escenario-global:url("${escenarioGlobal}");--mapa-sociales:url("${mapaSociales}");--sala-desafios:url("${salaDesafios}");--escenario-biblioteca:url("${escenarioBiblioteca}")}\n${leer("juego/estilos.css")}\n${leer("juego/rpg.css")}`;
 const versionAplicacion = leer("VERSION").trim();
 assert.match(versionAplicacion, /^\d+\.\d+\.\d+$/, "VERSION debe tener el formato mayor.menor.parche.");
 const plantillaCompilada = leer("juego/plantilla.html")
   .replace("<!-- estilos -->", () => `<style>\n${css}\n</style>`)
-  .replace("<!-- datos -->", () => `<script id="datos-valequest" type="application/json">${serializar({ catalogo, capitulos, sprites, avatar, dragon })}</script>`)
+  .replace("<!-- datos -->", () => `<script id="datos-valequest" type="application/json">${serializar({ catalogo, capitulos, sprites, avatar, dragon, golem })}</script>`)
   .replace("<!-- motor -->", () => `<script type="importmap">${serializar({ imports: importaciones })}</script>
   <script type="module">import "${entrada}";</script>`);
 

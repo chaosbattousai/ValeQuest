@@ -14,7 +14,11 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
   async function peticion(ruta, opciones = {}, autenticar = true) {
     const headers = { apikey: clave, "Content-Type": "application/json", ...opciones.headers };
     if (autenticar) headers.Authorization = `Bearer ${sesion.access_token}`;
-    const respuesta = await solicitar(`${url}${ruta}`, { ...opciones, headers });
+    const controlador = new AbortController();
+    const limite = setTimeout(() => controlador.abort(), 12000);
+    let respuesta;
+    try { respuesta = await solicitar(`${url}${ruta}`, { ...opciones, headers, signal: controlador.signal }); }
+    finally { clearTimeout(limite); }
     const resultado = await respuesta.json().catch(() => null);
     if (!respuesta.ok) {
       const error = new Error(resultado?.message || resultado?.msg || "No se pudo conectar con Supabase.");
@@ -102,14 +106,18 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
     avisar("Progreso cargado de Supabase.");
   }
   function salir() {
-    if (pendiente || conexion?.pendiente || ocupado) {
-      avisar("Hay cambios pendientes. Espera a que termine la sincronización antes de cerrar sesión.");
+    if (ocupado) {
+      avisar("Se está enviando el progreso. Espera un momento y vuelve a intentar.");
       return false;
     }
+    const habiaPendientes = pendiente || conexion?.pendiente;
     sesion = null; conexion = null; pendiente = false;
     almacenamiento.removeItem(sesionClave); almacenamiento.removeItem(estadoClave);
-    avisar("Sesión cerrada. El progreso queda en este navegador.");
+    avisar(habiaPendientes
+      ? "Sesión cerrada. Los cambios pendientes siguen en este navegador; descarga una copia antes de cargar otra partida."
+      : "Sesión cerrada. El progreso queda en este navegador.");
     return true;
   }
   return { conectar, reanudar, marcar, reintentar: datos => { if (conexion?.pendiente) { pendiente = true; void enviar(datos); } }, salir, conectado: () => Boolean(sesion && conexion) };
 }
+

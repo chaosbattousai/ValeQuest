@@ -1260,8 +1260,10 @@ function abrirRegistroAdulto(origen) {
 
 function abrirCuentaNube(origen) {
   ventana.mostrar("Progreso en la nube", nube.conectado()
-    ? `<p>Tu cuenta está conectada. El progreso se guarda en Supabase cuando hay conexión.</p>${boton("cerrar-sesion-nube", "Cerrar sesión")}`
-    : `<p>Inicia sesión con la cuenta adulta vinculada. Se cargará la partida guardada en Supabase en este dispositivo.</p>
+    ? `<p>La sesión está guardada en este dispositivo. Revisa el estado de sincronización para saber si el progreso está en la nube.</p>
+      <p id="aviso-cerrar-nube" role="status"></p>${boton("cerrar-sesion-nube", "Cerrar sesión")}`
+    : `<p>Inicia sesión con la cuenta adulta vinculada. Se cargará la partida de Supabase y reemplazará la que ves en este dispositivo. Si necesitas conservar la partida local, descarga una copia primero.</p>
+      ${boton("exportar", "Descargar progreso local")}
       <form id="inicio-nube" class="adult-form">
         <label>Correo electrónico <input name="correo" type="email" autocomplete="email" required></label>
         <label>Contraseña <input name="contrasena" type="password" autocomplete="current-password" required></label>
@@ -1503,7 +1505,10 @@ const acciones = {
   adulto: abrirAdulto,
   "crear-cuenta-adulto": abrirRegistroAdulto,
   "cuenta-nube": abrirCuentaNube,
-  "cerrar-sesion-nube": () => { if (nube.salir()) ventana.cerrar(); },
+  "cerrar-sesion-nube": () => {
+    if (nube.salir()) ventana.cerrar();
+    else $("#aviso-cerrar-nube").textContent = "Se está enviando el progreso. Espera un momento y vuelve a intentar.";
+  },
   "editar-nota": origen => abrirAdulto(origen, origen.dataset.id),
   "ir-parada": origen => {
     if (!disponibleEn(origen.dataset.id, enMapa ? capituloMapa : capitulo)) return;
@@ -1641,3 +1646,4 @@ try {
 } catch {
   $("#estado-nube").textContent = "Sin conexión con Supabase. El progreso queda en este navegador.";
 } finally { juego.inert = false; }
+

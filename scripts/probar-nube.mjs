@@ -42,4 +42,12 @@ await new Promise(resolve => setTimeout(resolve, 0));
 assert.match(estado, /otro dispositivo/);
 assert.equal(remoto.preferencias.color, "azul");
 assert.equal(envios, 3);
-console.log("Sincronización: inicio, guardado, reconexión y conflicto verificados.");
+assert.equal(reiniciada.salir(), true, "Debe permitir cerrar sesión con cambios pendientes");
+assert.equal(local.preferencias.color, "rojo", "Cerrar sesión no debe borrar el progreso local");
+assert.equal(almacen.has("valequest.estado.nube"), false);
+assert.match(estado, /cambios pendientes siguen en este navegador/);
+await reiniciada.conectar("adulto@example.com", "secreto", datos => { local = datos; }, () => local);
+assert.equal(local.preferencias.color, "azul", "Al reconectar carga la partida de la cuenta");
+assert.equal(reiniciada.conectado(), true);
+console.log("Sincronización: inicio, guardado, reconexión, conflicto y cierre con cambios pendientes verificados.");
+

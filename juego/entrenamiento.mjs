@@ -536,7 +536,7 @@ function renderizarMapa(idSeleccionado = tema.id) {
   const intento = guardado.datos.misiones[elegida];
   const completada = superado(elegida);
   const abierta = disponibleEn(elegida, capituloMapa);
-  const enCurso = Boolean(intento && !completada && intento.etapa !== "resumen");
+  const enCurso = Boolean(intento && intento.etapa !== "resumen" && (!completada || intento.entrenamientoLibre));
   const refuerzo = Boolean(intento && pendientesDe(intento).length && intento.etapa === "resumen");
   const estado = completada ? "Superada" : enCurso ? "En curso" : abierta ? "Disponible" : "Bloqueada";
   const nodos = paradas.map((parada, i) => {
@@ -577,7 +577,7 @@ function renderizarMapa(idSeleccionado = tema.id) {
     requisito = `<p class="mapa-requisito">Se abre al superar <b>${e(anterior.nombre)}</b>${resultado ? ` (${resultado.meta} de ${resultado.total} respuestas correctas)` : ""}.</p>`;
   }
   const resultado = intento && resultadoMision(intento);
-  const accion = abierta ? `<button type="button" class="primary mapa-accion" data-action="ir-parada" data-id="${e(elegida)}">${enCurso ? "Continuar misión" : completada ? "Repasar misión" : "Iniciar misión"}${icono("arrow")}</button>`
+  const accion = abierta ? `<button type="button" class="primary mapa-accion" data-action="ir-parada" data-id="${e(elegida)}">${enCurso ? "Continuar misión" : intento?.etapa === "resumen" || completada ? "Practicar de nuevo" : "Iniciar misión"}${icono("arrow")}</button>`
     : '<button type="button" class="secondary mapa-accion" disabled>Completa la parada anterior</button>';
   const selector = materiaMapa.capitulos.length > 1 ? `<label class="mapa-selector">Parcial<select id="selector-capitulo-mapa">${materiaMapa.capitulos.map(c => `<option value="${e(c.id)}" ${c.id === capituloMapa.id ? "selected" : ""}>${e(c.nombre)}</option>`).join("")}</select></label>` : `<span class="mapa-parcial">${e(capituloMapa.nombre)}</span>`;
   vistaMapa.innerHTML = `<div class="shell campana"><header class="campana-cabecera">
@@ -1538,24 +1538,20 @@ function entrenarTema(id) {
   const entrada = temas.get(id);
   if (!entrada) return;
   const actual = guardado.datos.misiones[id];
-  const pendientes = actual ? pendientesDe(actual).filter(p => actual.preguntas[p]?.revisiones.some(r => r.estado === "incorrecta")) : [];
-  if (pendientes.length) {
-    cargarTema(entrada, false);
-    iniciarRefuerzo(pendientes);
+  if (actual?.entrenamientoLibre && actual.etapa !== "resumen") {
+    cargarTema(entrada, true);
     return;
   }
   const datos = evidencias().filter(d => d.temaId === id);
   const info = evaluarTema(datos);
-  const conceptos = info.conceptos.length ? info.conceptos : [...new Set(datos.map(d => d.conceptoId))];
-  const elegibles = entrada.tema.preguntas.filter(p => conceptos.includes(p.conceptoId));
-  if (!elegibles.length) { cargarTema(entrada, true); return; }
+  const conceptos = info.conceptos;
   if (actual) (guardado.datos.historial[id] ??= []).push(actual);
-  const nuevo = crearMision({ ...entrada.tema, preguntas: elegibles, cantidadPreguntasMision: Math.min(3, elegibles.length) },
+  const nuevo = crearMision(entrada.tema,
     datos.map(d => d.preguntaId), Math.random, conceptos);
   nuevo.entrenamientoLibre = true;
   nuevo.etapa = "practica";
   guardado.datos.misiones[id] = nuevo;
-  (guardado.datos.preferencias.repasos ??= {})[conceptos[0]] = Date.now();
+  if (conceptos.length) (guardado.datos.preferencias.repasos ??= {})[conceptos[0]] = Date.now();
   cargarTema(entrada, true);
   guardado.guardar();
 }
@@ -1710,7 +1706,9 @@ const acciones = {
     if (!disponibleEn(origen.dataset.id, enMapa ? capituloMapa : capitulo)) return;
     const entrada = temas.get(origen.dataset.id);
     ventana.cerrar(false);
-    cargarTema(entrada, true);
+    const actual = guardado.datos.misiones[entrada.tema.id];
+    if (actual?.etapa === "resumen" || (!actual && superado(entrada.tema.id))) entrenarTema(entrada.tema.id);
+    else cargarTema(entrada, true);
   },
   "continuar-campana": () => {
     const siguiente = siguienteTema();
@@ -1723,7 +1721,7 @@ const acciones = {
   respaldo: abrirRespaldo,
   exportar: exportarProgreso,
   importar: importarProgreso,
-  reforzar: () => iniciarRefuerzo(),
+  reforzar: () => entrenarTema(tema.id),
   intentos: abrirIntentos,
   "retomar-intento": retomarIntento,
   pista: abrirPista,

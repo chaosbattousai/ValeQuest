@@ -162,13 +162,12 @@ export function retroalimentacion(pregunta, estado, traducir = false) {
 export function resumen(mision, pendientes, hayHistorial, resultado, siguiente) {
   const total = mision.fases.practica.length + mision.fases.reto.length;
   const resueltas = total - pendientes.length;
-  const retomar = mision.refuerzo && !mision.refuerzo.finalizado;
   const conceptos = [...new Set(pendientes)];
   return `<h2 id="titulo-escena" tabindex="-1">Fin de la misión</h2>
     <div class="summary-stats"><strong>${resueltas} de ${total}</strong><span>preguntas resueltas</span></div>
     <p>${resultado.superada ? "¡Meta alcanzada!" : `Meta para avanzar: ${resultado.meta} de ${total}. Te faltan ${resultado.meta - resultado.aciertos}.`}</p>
     <p>${pendientes.length
-      ? `Te quedan ${pendientes.length} ${pendientes.length === 1 ? "pregunta pendiente" : "preguntas pendientes"}. El refuerzo conserva tus aciertos.`
+      ? `Te quedan ${pendientes.length} ${pendientes.length === 1 ? "pregunta pendiente" : "preguntas pendientes"}. Puedes practicar de nuevo para demostrar lo que aprendiste.`
       : "¡Superaste la práctica y el reto con Loki!"}</p>
     ${conceptos.length ? `<div class="callout"><b>Conceptos por reforzar</b><ul>${conceptos.map(nombre => `<li>${e(nombre)}</li>`).join("")}</ul></div>` : ""}
     <p class="storage-message" id="aviso-refuerzo" role="status" hidden></p>
@@ -179,7 +178,7 @@ export function resumen(mision, pendientes, hayHistorial, resultado, siguiente) 
         ${boton("mapa", "Ver mapa", "secondary", "compass")}
         ${hayHistorial ? boton("intentos", "Intentos guardados", "plain") : ""}
         ${boton("otra", "Nuevo desafío", pendientes.length ? "secondary" : "primary", "arrow")}
-        ${pendientes.length ? boton("reforzar", retomar ? "Continuar refuerzo" : "Reforzar pendientes", "primary", "compass") : ""}
+        ${pendientes.length ? boton("reforzar", "Practicar de nuevo", "primary", "compass") : ""}
       </div>
     </div>`;
 }

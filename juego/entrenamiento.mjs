@@ -474,8 +474,7 @@ function superado(id) {
 }
 
 function disponibleEn(id, cap = capitulo) {
-  const indice = cap.temas.findIndex(entrada => entrada.id === id);
-  return indice >= 0 && (indice === 0 || cap.temas.slice(0, indice).every(entrada => superado(entrada.id)));
+  return cap.temas.some(entrada => entrada.id === id);
 }
 
 function disponible(id) {
@@ -538,7 +537,6 @@ function renderizarMapa(idSeleccionado = tema.id) {
   const abierta = disponibleEn(elegida, capituloMapa);
   const enCurso = Boolean(intento && intento.etapa !== "resumen" && (!completada || intento.entrenamientoLibre));
   const refuerzo = Boolean(intento && pendientesDe(intento).length && intento.etapa === "resumen");
-  const estado = completada ? "Superada" : enCurso ? "En curso" : abierta ? "Disponible" : "Bloqueada";
   const nodos = paradas.map((parada, i) => {
     const guardada = guardado.datos.misiones[parada.id];
     const hecha = superado(parada.id);
@@ -570,19 +568,12 @@ function renderizarMapa(idSeleccionado = tema.id) {
     const concepto = entrada.preguntas.find(p => p.id === id)?.conceptoId;
     return capituloMapa.conceptos.find(c => c.id === concepto)?.nombre;
   }).filter(Boolean))] : [];
-  let requisito = "";
-  if (!abierta && indice > 0) {
-    const anterior = paradas[indice - 1];
-    const resultado = guardado.datos.misiones[anterior.id] && resultadoMision(guardado.datos.misiones[anterior.id]);
-    requisito = `<p class="mapa-requisito">Se abre al superar <b>${e(anterior.nombre)}</b>${resultado ? ` (${resultado.meta} de ${resultado.total} respuestas correctas)` : ""}.</p>`;
-  }
   const resultado = intento && resultadoMision(intento);
-  const accion = abierta ? `<button type="button" class="primary mapa-accion" data-action="ir-parada" data-id="${e(elegida)}">${enCurso ? "Continuar misión" : intento?.etapa === "resumen" || completada ? "Practicar de nuevo" : "Iniciar misión"}${icono("arrow")}</button>`
-    : '<button type="button" class="secondary mapa-accion" disabled>Completa la parada anterior</button>';
+  const accion = `<button type="button" class="primary mapa-accion" data-action="ir-parada" data-id="${e(elegida)}">${enCurso ? "Continuar misión" : intento?.etapa === "resumen" || completada ? "Practicar de nuevo" : "Iniciar misión"}${icono("arrow")}</button>`;
   const selector = materiaMapa.capitulos.length > 1 ? `<label class="mapa-selector">Parcial<select id="selector-capitulo-mapa">${materiaMapa.capitulos.map(c => `<option value="${e(c.id)}" ${c.id === capituloMapa.id ? "selected" : ""}>${e(c.nombre)}</option>`).join("")}</select></label>` : `<span class="mapa-parcial">${e(capituloMapa.nombre)}</span>`;
   vistaMapa.innerHTML = `<div class="shell campana"><header class="campana-cabecera">
     <div class="campana-titulo"><p class="chapter">${e(materiaMapa.nombre)} <span aria-hidden="true">/</span> ${e(capituloMapa.nombre)}</p><h1 id="mapa-titulo">Camino de aventura</h1>
-      <p>Una parada a la vez, Vale. El sendero se abre con cada misión superada.</p></div>
+      <p>Elige la misión que quieras estudiar y avanza a tu ritmo.</p></div>
     <div class="campana-progreso"><div><b>Ruta del parcial</b><span>${terminadas} de ${paradas.length} misiones superadas</span></div>
       <progress max="${paradas.length || 1}" value="${terminadas}" aria-label="Misiones superadas de ${e(capituloMapa.nombre)}"></progress>
       ${selector}<button type="button" class="primary" data-action="continuar-materia" data-id="${e(materiaMapa.id)}">Continuar aventura</button></div></header>
@@ -591,13 +582,13 @@ function renderizarMapa(idSeleccionado = tema.id) {
       <svg class="mapa-ruta-svg" viewBox="0 0 1000 667" preserveAspectRatio="none" aria-hidden="true"><path class="mapa-ruta-sombra" d="${ruta}"/><path class="mapa-ruta-trazo" d="${ruta}"/></svg>
       ${nodos}<button type="button" class="mapa-jefe" data-action="jefes" aria-label="Abrir jefes y simulacros del parcial"><span class="mapa-jefe-arte">${dibujoHito(0, true)}</span><span><b>Jefe del parcial</b><small>${(guardado.datos.simulacros ?? []).some(i => i.combate && i.seleccion.includes(capituloMapa.id) && resultadoJefe(i).victoria) ? "Superado · volver a desafiar" : "Desafío disponible"}</small></span></button>
       <span class="mapa-companeros" aria-hidden="true" style="--nodo-x:${(puntos[indice].x * 100).toFixed(2)}%;--nodo-y:${(puntos[indice].y * 100).toFixed(2)}%"><img src="${avatar}" alt=""><img src="${sprites.states.idle.src}" alt=""></span>
-    </div><div class="mapa-leyenda" aria-label="Estados de las paradas"><span><i class="leyenda-check">✓</i> Superada</span><span><i class="leyenda-actual">◆</i> En curso</span><span><i class="leyenda-disponible">1</i> Disponible</span><span><i class="leyenda-bloqueada">${iconoCandado()}</i> Bloqueada</span><span><i class="leyenda-refuerzo">•</i> Refuerzo pendiente</span></div></section>
+    </div><div class="mapa-leyenda" aria-label="Estados de las paradas"><span><i class="leyenda-check">✓</i> Superada</span><span><i class="leyenda-actual">◆</i> En curso</span><span><i class="leyenda-disponible">1</i> Disponible</span><span><i class="leyenda-refuerzo">•</i> Refuerzo pendiente</span></div></section>
     <aside class="mapa-detalle" aria-live="polite" aria-labelledby="mapa-parada-titulo"><p class="mapa-kicker">PARADA ${indice + 1} DE ${paradas.length}</p><h2 id="mapa-parada-titulo">${e(entrada.nombre)}</h2>
       <p class="mapa-estado ${completada ? "estado-verde" : enCurso ? "estado-morado" : abierta ? "estado-dorado" : "estado-cerrado"}">${completada ? "Misión superada" : intento?.etapa === "resumen" ? "Actividades terminadas" : enCurso ? "Aventura en curso" : abierta ? "Parada disponible · sin empezar" : "Parada bloqueada · sin empezar"}${informacion.get(elegida).dificultad ? " · Requiere entrenamiento" : informacion.get(elegida).dominado ? " · Dominado" : ""}</p>
       ${intento ? `<div class="mapa-intento"><b>Este intento</b><span>${resultado.aciertos} de ${resultado.total} respuestas correctas</span><progress max="${resultado.total || 1}" value="${resultado.aciertos}" aria-label="Aciertos de la misión"></progress><div class="mapa-fases">${fases}</div></div>` : '<p class="mapa-sin-intento">Todavía no hay un intento guardado para esta parada.</p>'}
       <div class="mapa-datos"><div><small>Dominio académico</small><b>${e(conocimiento)}</b></div><div><small>Cobertura</small><b>${cobertura} de ${preguntas} preguntas</b></div><div><small>Experiencia de la misión</small><b>${xp} XP</b></div></div>
       ${pendientes.length ? `<div class="mapa-pendientes"><b>Conceptos pendientes en este intento</b><p>${pendientes.map(e).join(" · ")}</p></div>` : refuerzo ? '<p class="mapa-refuerzo">Esta misión conserva respuestas pendientes que puedes reforzar.</p>' : ""}
-      ${requisito}${accion}${informacion.get(elegida).dificultad || informacion.get(elegida).repaso ? `<button type="button" class="secondary mapa-accion" data-action="entrenar-tema" data-id="${e(elegida)}">Entrenar habilidad ${icono("spark")}</button>` : ""}<button type="button" class="plain mapa-secundaria" data-action="jefes">Enfrentarse al jefe ${icono("arrow")}</button>
+      ${accion}${informacion.get(elegida).dificultad || informacion.get(elegida).repaso ? `<button type="button" class="secondary mapa-accion" data-action="entrenar-tema" data-id="${e(elegida)}">Entrenar habilidad ${icono("spark")}</button>` : ""}<button type="button" class="plain mapa-secundaria" data-action="jefes">Enfrentarse al jefe ${icono("arrow")}</button>
     </aside></div>
     <section class="mapa-entrenamientos" id="tablon-entrenamiento" aria-labelledby="titulo-entrenamientos" tabindex="-1"><div class="tablon-cabecera"><span class="tablon-emblema" aria-hidden="true">${icono("spark")}</span><div><p class="mapa-kicker">EL TABLÓN DE LOKI</p><h2 id="titulo-entrenamientos">Misiones de entrenamiento</h2></div><span class="tablon-cantidad">${recomendados.length} recomendadas</span></div>
       ${recomendados.length ? `<ol class="tablon-lista">${recomendados.slice(0, 3).map(filaEntrenamiento).join("")}</ol>` : "<p class=\"tablon-vacio\">No hay entrenamientos recomendados por ahora. Tus aventuras te esperan en el mapa.</p>"}
@@ -1343,7 +1334,7 @@ function abrirMisiones(origen) {
     }).join("");
     return `<section class="mission-group"><h3>${e(m.nombre)} \u00b7 ${e(refCapitulo.nombre)}</h3><div class="mission-list selector-misiones">${botones}</div></section>`;
   }).join("")).join("");
-  ventana.mostrar("Selector de misiones", `<p>El mapa muestra qu\u00e9 paradas est\u00e1n abiertas. Puedes regresar a cualquier tema para estudiar; la campa\u00f1a conserva sus requisitos de avance.</p>${html}`, origen);
+  ventana.mostrar("Selector de misiones", `<p>Elige cualquier misi\u00f3n para estudiar y vuelve cuando quieras a las que tengas en curso.</p>${html}`, origen);
 }
 
 function abrirPausa(origen) {

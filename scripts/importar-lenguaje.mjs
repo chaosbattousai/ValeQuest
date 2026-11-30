@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 const ruta='material/lenguaje/guia_lenguaje_vale(1).html';
 const bytes=readFileSync(ruta); const script=bytes.toString('utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
 const datos=JSON.parse(runInNewContext(script.slice(0,script.indexOf('// ===== motor ====='))+'\nJSON.stringify({PARTS,SECS,POP:Object.fromEntries(Object.entries(POP).map(([k,v])=>[k,{...v,h:v.h()}])),GL})',{}, {timeout:1000}));
-const limpiar=s=>String(s??'').replace(/<u>/gi,'?').replace(/<\/u>/gi,'?').replace(/<br\s*\/?\s*>/gi,' ').replace(/<[^>]*>/g,'').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim();
+const limpiar=s=>String(s??'').replace(/<u>/gi,'“').replace(/<\/u>/gi,'”').replace(/palabra subrayada/gi,'palabra entre comillas').replace(/<br\s*\/?\s*>/gi,' ').replace(/<[^>]*>/g,'').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim();
 const html=s=>String(s).replace(/<h4>/g,'<p><b>').replace(/<\/h4>/g,'</b></p>').replace(/<div class="(?:err|ex)">/g,'<div>').replace(/<u>/g,'<b>').replace(/<\/u>/g,'</b>').replace(/&nbsp;/g,' ');
 const pref='lenguaje-parcial1-'; const secciones=datos.SECS.filter(s=>s.id!=='mz');
 const ayudas=Object.fromEntries(Object.entries(datos.POP).map(([k,v])=>[pref+k,{titulo:limpiar(v.t),etiqueta:limpiar(v.b),tipo:'html',html:html(v.h)}]));

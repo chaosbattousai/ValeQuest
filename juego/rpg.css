@@ -263,7 +263,7 @@
 .tablon-todas { margin-top: .7rem; }
 .tablon-todas summary { color: #684688; font-weight: 700; cursor: pointer; }
 .tablon-filtro { display: flex; align-items: center; gap: .6rem; margin: .7rem 0; font-size: .85rem; }
-.tablon-lista-completa { max-height: 22rem; overflow-y: auto; padding-right: .3rem; }
+.tablon-lista-completa { padding-right: .3rem; }
 .tablon-vacio, .tablon-sin-filtro { color: #665973; font-size: .9rem; }
 .mapa-nodo-estado { display: none; }
 @media (max-width: 600px) {

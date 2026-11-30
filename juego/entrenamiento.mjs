@@ -516,13 +516,13 @@ function renderizarMapa(idSeleccionado = tema.id) {
   const entrenamientos = materiaMapa.capitulos.flatMap(c => capitulos[c.id].temas.map(t => {
     const info = informacion.get(t.id);
     return { tema: t, parcial: capitulos[c.id], info, prioridad: info.prioridad };
-  })).filter(x => x.info.evaluado || x.info.dificultad || x.info.inicial).sort(compararEntrenamientos);
+  })).sort(compararEntrenamientos);
   const recomendados = entrenamientos.filter(x => x.info.dificultad || x.info.repaso || x.info.inicial);
-  const filaEntrenamiento = ({ tema: t, parcial, info, prioridad }) => `<li class="mision-tablon" data-parcial-entrenamiento="${e(parcial.id)}">
+  const filaEntrenamiento = ({ tema: t, parcial, info, prioridad }) => `<li class="mision-tablon${info.dificultad ? " necesita-refuerzo" : ""}" data-parcial-entrenamiento="${e(parcial.id)}"${info.dificultad ? ' style="border-left: 4px solid #b76729; background: #fff2dc; padding-left: .5rem"' : ""}>
     <span class="mision-tablon-icono" aria-hidden="true">${icono("spark")}</span>
-    <span class="mision-tablon-nombre"><b>${e(t.nombre)}</b><small>${e(parcial.nombre)} · ${e(prioridad.categoria)}</small></span>
+    <span class="mision-tablon-nombre"><b>${e(t.nombre)}</b><small>${e(parcial.nombre)} · ${info.dificultad ? "Necesita refuerzo" : info.repaso ? "Repaso recomendado" : info.evaluado ? e(prioridad.categoria) : guardado.datos.misiones[t.id] ? "En curso" : "Sin empezar"}</small></span>
     <span class="mision-tablon-dominio"><small>Dominio</small>${prioridad.dominio === null ? "<b>Sin evaluar</b>" : `<progress max="100" value="${prioridad.dominio}" aria-label="Dominio de ${e(t.nombre)}"></progress><b>${prioridad.dominio} %</b>`}</span>
-    <button type="button" class="secondary mision-tablon-accion" data-action="entrenar-tema" data-id="${e(t.id)}" aria-label="Entrenar ${e(t.nombre)}">Entrenar</button></li>`;
+    <button type="button" class="secondary mision-tablon-accion" data-action="abrir-mision-tablon" data-id="${e(t.id)}" aria-label="Abrir misión ${e(t.nombre)}">Abrir</button></li>`;
   const puntos = puntosDeRuta(paradas.length);
   const ruta = svgDeRuta(puntos);
   const activoGuardado = guardado.datos.temaActivo;
@@ -590,11 +590,9 @@ function renderizarMapa(idSeleccionado = tema.id) {
       ${pendientes.length ? `<div class="mapa-pendientes"><b>Conceptos pendientes en este intento</b><p>${pendientes.map(e).join(" · ")}</p></div>` : refuerzo ? '<p class="mapa-refuerzo">Esta misión conserva respuestas pendientes que puedes reforzar.</p>' : ""}
       ${accion}${informacion.get(elegida).dificultad || informacion.get(elegida).repaso ? `<button type="button" class="secondary mapa-accion" data-action="entrenar-tema" data-id="${e(elegida)}">Entrenar habilidad ${icono("spark")}</button>` : ""}<button type="button" class="plain mapa-secundaria" data-action="jefes">Enfrentarse al jefe ${icono("arrow")}</button>
     </aside></div>
-    <section class="mapa-entrenamientos" id="tablon-entrenamiento" aria-labelledby="titulo-entrenamientos" tabindex="-1"><div class="tablon-cabecera"><span class="tablon-emblema" aria-hidden="true">${icono("spark")}</span><div><p class="mapa-kicker">EL TABLÓN DE LOKI</p><h2 id="titulo-entrenamientos">Misiones de entrenamiento</h2></div><span class="tablon-cantidad">${recomendados.length} recomendadas</span></div>
-      ${recomendados.length ? `<ol class="tablon-lista">${recomendados.slice(0, 3).map(filaEntrenamiento).join("")}</ol>` : "<p class=\"tablon-vacio\">No hay entrenamientos recomendados por ahora. Tus aventuras te esperan en el mapa.</p>"}
-      ${entrenamientos.length ? `<details class="tablon-todas"><summary>Ver todas las misiones de entrenamiento (${entrenamientos.length})</summary>
-        ${materiaMapa.capitulos.length > 1 ? `<label class="tablon-filtro">Parcial <select id="filtro-entrenamientos"><option value="">Todos los parciales</option>${materiaMapa.capitulos.map(c => `<option value="${e(c.id)}">${e(c.nombre)}</option>`).join("")}</select></label>` : ""}
-        <ul class="tablon-lista tablon-lista-completa">${entrenamientos.map(filaEntrenamiento).join("")}</ul><p class="tablon-sin-filtro" hidden>No hay misiones en este parcial.</p></details>` : ""}
+    <section class="mapa-entrenamientos" id="tablon-entrenamiento" aria-labelledby="titulo-entrenamientos" tabindex="-1"><div class="tablon-cabecera"><span class="tablon-emblema" aria-hidden="true">${icono("spark")}</span><div><p class="mapa-kicker">EL TABLÓN DE LOKI</p><h2 id="titulo-entrenamientos">Todas las misiones</h2></div><span class="tablon-cantidad">${entrenamientos.length} misiones</span></div>
+      ${materiaMapa.capitulos.length > 1 ? `<label class="tablon-filtro">Parcial <select id="filtro-entrenamientos"><option value="">Todos los parciales</option>${materiaMapa.capitulos.map(c => `<option value="${e(c.id)}">${e(c.nombre)}</option>`).join("")}</select></label>` : ""}
+      <ul class="tablon-lista tablon-lista-completa">${entrenamientos.map(filaEntrenamiento).join("")}</ul><p class="tablon-sin-filtro" hidden>No hay misiones en este parcial.</p>
     </section></div>`;
   vistaMapa.hidden = false;
   $("#aventura-global").hidden = true;
@@ -1693,6 +1691,14 @@ const acciones = {
     else $("#aviso-cerrar-nube").textContent = "Se está enviando el progreso. Espera un momento y vuelve a intentar.";
   },
   "editar-nota": origen => abrirAdulto(origen, origen.dataset.id),
+  "abrir-mision-tablon": origen => {
+    const entrada = temas.get(origen.dataset.id);
+    if (!entrada) return;
+    ventana.cerrar(false);
+    const actual = guardado.datos.misiones[entrada.tema.id];
+    if (actual?.etapa === "resumen" || (!actual && superado(entrada.tema.id))) entrenarTema(entrada.tema.id);
+    else cargarTema(entrada, true);
+  },
   "ir-parada": origen => {
     if (!disponibleEn(origen.dataset.id, enMapa ? capituloMapa : capitulo)) return;
     const entrada = temas.get(origen.dataset.id);

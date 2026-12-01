@@ -846,12 +846,12 @@
       "titulo": "Coastal Region forests",
       "etiqueta": "Coastal Region forests",
       "tipo": "html",
-      "html": "<p><b>Coastal Region forests</b></p><p><p>Dry forest</p><p>Coastal dry forests have low rainfall and trees adapted to dry conditions.</p><p>Deciduous trees</p><p>Many dry-forest trees lose their leaves in the dry season.</p><p>Ceibo</p><p>The ceibo is an example of a tree in Ecuador&#x27;s coastal dry forest.</p><p>Mangrove forest</p><p>Mangroves grow at the boundary of land and sea and tolerate saline conditions.</p><p>Mangrove habitat</p><p>Mangroves provide shelter and breeding areas for fish, crustaceans and other animals.</p></p><p><b>From your book</b></p><p>Ecuador has about fourteen types of forests across its four natural regions.</p><p>Dry forests: along the Pacific coast and, in the south, the Tumbes-Piura area. They are influenced by the warm El Niño current and the cold Humboldt current, receive less than 2,000 mm of rain a year and have mostly flat land. One in every five of their plant and tree species is endemic. Plants: ceibo, faique, guarango, agave, porotillo, guayacán, cabuya, palo santo and cacti. They support more than 65,000 people.</p><p>Mangroves: important wetlands between land, estuaries and the sea, very vulnerable to destruction. Bromeliads, orchids and ferns grow on their trees as epiphytes, without parasitizing them. Pelicans, cormorants, the coastal crocodile, fish, crabs, shrimps and clams live or feed there.</p>",
+      "html": "<p><b>Coastal Region forests</b></p><p><p>Dry forest</p><p>Coastal dry forests have low rainfall and trees adapted to dry conditions.</p><p>Deciduous trees</p><p>Many dry-forest trees lose their leaves in the dry season.</p><p>Ceibo</p><p>The ceibo is an example of a tree in Ecuador&#x27;s coastal dry forest.</p><p>Mangrove forest</p><p>Mangroves grow at the boundary of land and sea and tolerate saline conditions.</p><p>Mangrove habitat</p><p>Mangroves provide shelter and breeding areas for fish, crustaceans and other animals.</p></p><p><b>From your book</b></p><p>Ecuador has about fourteen types of forests across its four natural regions.</p><p>Dry forests: along the Pacific coast and, in the south, the Tumbes-Piura area. They are influenced by the warm El Niño current and the cold Humboldt current, receive less than 2,000 mm of rain a year and have mostly flat land. One in every five of their plant and tree species is endemic. Plants: ceibo, faique, guarango, agave, porotillo, guayacán, cabuya, palo santo and cacti. They support more than 65,000 people.</p><p>Mangroves: important wetlands between land, estuaries and the sea, very vulnerable to destruction. Bromeliads, orchids and ferns grow on their trees as epiphytes, without parasitizing them. Pelicans, cormorants, the coastal crocodile, fish, crabs, shrimps and clams live or feed there.</p><table><thead><tr><th>Forest</th><th>Plant examples</th><th>Animal examples</th></tr></thead><tbody><tr><td>Dry forest</td><td>ceibo, faique, guarango, penco or agave, porotillo, guayacán, cabuya, palo santo, cacti</td><td>the book pages do not list any</td></tr><tr><td>Mangrove forest</td><td>mangrove trees, bromeliads, orchids, ferns</td><td>pelicans, cormorants, coastal crocodile, fish, crabs, shrimps, clams</td></tr></tbody></table>",
       "traducciones": {
         "es": {
           "titulo": "Bosques de la región Costa",
           "etiqueta": "Bosques de la región Costa",
-          "html": "<p><b>Bosques de la región Costa</b></p><p><b>Bosque seco</b></p><p>Los bosques secos de la Costa reciben poca lluvia y tienen árboles adaptados a condiciones secas.</p><p><b>árboles caducifolios</b></p><p>Muchos árboles del bosque seco pierden sus hojas durante la estación seca.</p><p><b>Ceibo</b></p><p>El ceibo es un ejemplo de árbol del bosque seco de la Costa ecuatoriana.</p><p><b>Manglar</b></p><p>Los manglares crecen en el límite entre la tierra y el mar y toleran condiciones salinas.</p><p><b>Hábitat del manglar</b></p><p>Los manglares ofrecen refugio y zonas de reproducción a peces, crustáceos y otros animales.</p><p><b>De tu libro</b></p><p>Ecuador tiene unos catorce tipos de bosques en sus cuatro regiones naturales.</p><p>Bosques secos: en la costa del Pacífico y, al sur, en la zona Tumbes-Piura. Reciben la influencia de la corriente cálida de El Niño y la fría de Humboldt, menos de 2000 mm de lluvia al año y tienen relieve casi plano. Una de cada cinco de sus especies de plantas y árboles es endémica. Plantas: ceibo, faique, guarango, agave, porotillo, guayacán, cabuya, palo santo y cactus. Sostienen a más de 65 000 personas.</p><p>Manglares: humedales importantes entre la tierra, los estuarios y el mar, muy vulnerables a la destrucción. Bromelias, orquídeas y helechos crecen sobre sus árboles como epífitas, sin parasitarlos. Allí viven o se alimentan pelícanos, cormoranes, el cocodrilo de la costa, peces, cangrejos, camarones y conchas.</p>"
+          "html": "<p><b>Bosques de la región Costa</b></p><p><b>Bosque seco</b></p><p>Los bosques secos de la Costa reciben poca lluvia y tienen árboles adaptados a condiciones secas.</p><p><b>árboles caducifolios</b></p><p>Muchos árboles del bosque seco pierden sus hojas durante la estación seca.</p><p><b>Ceibo</b></p><p>El ceibo es un ejemplo de árbol del bosque seco de la Costa ecuatoriana.</p><p><b>Manglar</b></p><p>Los manglares crecen en el límite entre la tierra y el mar y toleran condiciones salinas.</p><p><b>Hábitat del manglar</b></p><p>Los manglares ofrecen refugio y zonas de reproducción a peces, crustáceos y otros animales.</p><p><b>De tu libro</b></p><p>Ecuador tiene unos catorce tipos de bosques en sus cuatro regiones naturales.</p><p>Bosques secos: en la costa del Pacífico y, al sur, en la zona Tumbes-Piura. Reciben la influencia de la corriente cálida de El Niño y la fría de Humboldt, menos de 2000 mm de lluvia al año y tienen relieve casi plano. Una de cada cinco de sus especies de plantas y árboles es endémica. Plantas: ceibo, faique, guarango, agave, porotillo, guayacán, cabuya, palo santo y cactus. Sostienen a más de 65 000 personas.</p><p>Manglares: humedales importantes entre la tierra, los estuarios y el mar, muy vulnerables a la destrucción. Bromelias, orquídeas y helechos crecen sobre sus árboles como epífitas, sin parasitarlos. Allí viven o se alimentan pelícanos, cormoranes, el cocodrilo de la costa, peces, cangrejos, camarones y conchas.</p><table><thead><tr><th>Bosque</th><th>Ejemplos de plantas</th><th>Ejemplos de animales</th></tr></thead><tbody><tr><td>Bosque seco</td><td>ceibo, faique, guarango, penco o agave, porotillo, guayacán, cabuya, palo santo, cactus</td><td>las páginas del libro no mencionan ninguno</td></tr><tr><td>Manglar</td><td>mangles, bromelias, orquídeas, helechos</td><td>pelícanos, cormoranes, cocodrilo de la costa, peces, cangrejos, camarones, conchas</td></tr></tbody></table>"
         }
       }
     },
@@ -859,12 +859,12 @@
       "titulo": "Insular Region",
       "etiqueta": "Insular Region",
       "tipo": "html",
-      "html": "<p><b>Insular Region</b></p><p><p>Galapagos</p><p>The Galápagos Islands are volcanic islands influenced by ocean currents, where the Nazca and Cocos plates converge.</p><p>Endemism</p><p>Endemic species occur naturally only in a particular geographical area.</p><p>Marine iguana</p><p>The marine iguana is an example of Galápagos fauna shown in the textbook.</p></p><p><b>From your book</b></p><p>The Galápagos have a volcanic origin, are influenced by ocean currents and lie where the Nazca and Cocos plates converge, so there is high seismic and volcanic activity.</p><p>Forests range from xerophytic forests (dominated by cacti) to cloud forests with miconia shrubs, ferns, orchids and mosses. Endemism is high.</p><p>Typical animals: giant tortoises, land and marine iguanas, finches, cuckoos, giant manta rays, hammerhead sharks and many mollusks.</p>",
+      "html": "<p><b>Insular Region</b></p><p><p>Galapagos</p><p>The Galápagos Islands are volcanic islands influenced by ocean currents, where the Nazca and Cocos plates converge.</p><p>Endemism</p><p>Endemic species occur naturally only in a particular geographical area.</p><p>Marine iguana</p><p>The marine iguana is an example of Galápagos fauna shown in the textbook.</p></p><p><b>From your book</b></p><p>The Galápagos have a volcanic origin, are influenced by ocean currents and lie where the Nazca and Cocos plates converge, so there is high seismic and volcanic activity.</p><p>Forests range from xerophytic forests (dominated by cacti) to cloud forests with miconia shrubs, ferns, orchids and mosses. Endemism is high.</p><p>Typical animals: giant tortoises, land and marine iguanas, finches, cuckoos, giant manta rays, hammerhead sharks and many mollusks.</p><table><thead><tr><th>Forest</th><th>Plant examples</th><th>Animal examples</th></tr></thead><tbody><tr><td>Galápagos forests</td><td>cacti, miconia, ferns, orchids, mosses</td><td>giant tortoises, land and marine iguanas, finches, cuckoos, giant manta rays, hammerhead sharks, mollusks</td></tr></tbody></table>",
       "traducciones": {
         "es": {
           "titulo": "Región Insular",
           "etiqueta": "Región Insular",
-          "html": "<p><b>Región Insular</b></p><p><b>Galápagos</b></p><p>Las islas Galápagos son islas volcánicas influidas por corrientes marinas, donde convergen las placas de Nazca y Cocos.</p><p><b>Endemismo</b></p><p>Las especies endémicas se encuentran de manera natural en una zona geográfica determinada.</p><p><b>Iguana marina</b></p><p>La iguana marina es un ejemplo de la fauna de Galápagos que aparece en el libro.</p><p><b>De tu libro</b></p><p>Las Galápagos son de origen volcánico, reciben la influencia de corrientes marinas y están donde convergen las placas de Nazca y Cocos; por eso hay mucha actividad sísmica y volcánica.</p><p>Sus bosques van desde los xerófilos (dominados por cactus) hasta bosques nublados con miconia, helechos, orquídeas y musgos. El endemismo es alto.</p><p>Animales típicos: tortugas gigantes, iguanas terrestres y marinas, pinzones, cuclillos, mantarrayas gigantes, tiburones martillo y muchos moluscos.</p>"
+          "html": "<p><b>Región Insular</b></p><p><b>Galápagos</b></p><p>Las islas Galápagos son islas volcánicas influidas por corrientes marinas, donde convergen las placas de Nazca y Cocos.</p><p><b>Endemismo</b></p><p>Las especies endémicas se encuentran de manera natural en una zona geográfica determinada.</p><p><b>Iguana marina</b></p><p>La iguana marina es un ejemplo de la fauna de Galápagos que aparece en el libro.</p><p><b>De tu libro</b></p><p>Las Galápagos son de origen volcánico, reciben la influencia de corrientes marinas y están donde convergen las placas de Nazca y Cocos; por eso hay mucha actividad sísmica y volcánica.</p><p>Sus bosques van desde los xerófilos (dominados por cactus) hasta bosques nublados con miconia, helechos, orquídeas y musgos. El endemismo es alto.</p><p>Animales típicos: tortugas gigantes, iguanas terrestres y marinas, pinzones, cuclillos, mantarrayas gigantes, tiburones martillo y muchos moluscos.</p><table><thead><tr><th>Bosque</th><th>Ejemplos de plantas</th><th>Ejemplos de animales</th></tr></thead><tbody><tr><td>Bosques de Galápagos</td><td>cactus, miconia, helechos, orquídeas, musgos</td><td>tortugas gigantes, iguanas terrestres y marinas, pinzones, cuclillos, mantarrayas gigantes, tiburones martillo, moluscos</td></tr></tbody></table>"
         }
       }
     },
@@ -872,12 +872,12 @@
       "titulo": "Inter-Andean Region forests",
       "etiqueta": "Inter-Andean Region forests",
       "tipo": "html",
-      "html": "<p><b>Inter-Andean Region forests</b></p><p><p>Cloud forest</p><p>Cloud forests grow on Andean slopes at approximately 1,600–3,000 meters and have lush vegetation.</p><p>Cloud forest plants</p><p>Orchids and other plants thrive in the humid cloud forest.</p><p>Shrub páramo forest</p><p>The shrub páramo forest occurs at high elevations, approximately 3,200–4,500 meters, with shrubs and grasses.</p><p>Páramo fauna</p><p>The textbook lists animals such as the Andean bear, páramo wolves and birds including condors.</p></p><p><b>Glaciers and páramo ecosystems</b></p><p>The unit introduction connects climate change and glacier retreat with water availability and páramo ecosystems.</p><p><b>From your book</b></p><p>Cloud forest: 1,600–3,000 m on the eastern and western slopes of the Andes. It is also called the Andean \"ceja\" (brow) and is one of the most diverse ecosystems. It resembles a tropical rainforest, but its slope lets more sunlight reach deep inside.</p><p>Cloud forest life: orchids, paper trees (polylepis), nettles and yerba mora; hummingbirds, sword-billed hummingbirds and Andean guans; pumas, opossums, deer and glass frogs.</p><p>Shrub páramo forest (sub-Andean rainforest): 3,200–4,500 m on the foothills of the inter-Andean valley. It is very humid and rainy, and virgin patches remain because it is hard to reach. The loamy soil has much silt. Plants: chuquiragua, mosses, ferns, polylepis and tussock grasses. Animals: trout, páramo wolves, pumas, rabbits, Andean bears, condors, eagles, owls, frogs and lizards.</p>",
+      "html": "<p><b>Inter-Andean Region forests</b></p><p><p>Cloud forest</p><p>Cloud forests grow on Andean slopes at approximately 1,600–3,000 meters and have lush vegetation.</p><p>Cloud forest plants</p><p>Orchids and other plants thrive in the humid cloud forest.</p><p>Shrub páramo forest</p><p>The shrub páramo forest occurs at high elevations, approximately 3,200–4,500 meters, with shrubs and grasses.</p><p>Páramo fauna</p><p>The textbook lists animals such as the Andean bear, páramo wolves and birds including condors.</p></p><p><b>Glaciers and páramo ecosystems</b></p><p>The unit introduction connects climate change and glacier retreat with water availability and páramo ecosystems.</p><p><b>From your book</b></p><p>Cloud forest: 1,600–3,000 m on the eastern and western slopes of the Andes. It is also called the Andean \"ceja\" (brow) and is one of the most diverse ecosystems. It resembles a tropical rainforest, but its slope lets more sunlight reach deep inside.</p><p>Cloud forest life: orchids, paper trees (polylepis), nettles and yerba mora; hummingbirds, sword-billed hummingbirds and Andean guans; pumas, opossums, deer and glass frogs.</p><p>Shrub páramo forest (sub-Andean rainforest): 3,200–4,500 m on the foothills of the inter-Andean valley. It is very humid and rainy, and virgin patches remain because it is hard to reach. The loamy soil has much silt. Plants: chuquiragua, mosses, ferns, polylepis and tussock grasses. Animals: trout, páramo wolves, pumas, rabbits, Andean bears, condors, eagles, owls, frogs and lizards.</p><table><thead><tr><th>Forest</th><th>Plant examples</th><th>Animal examples</th></tr></thead><tbody><tr><td>Cloud forest</td><td>orchids, paper trees (polylepis), caballo chupa, nettles, yerba mora</td><td>hummingbirds, sword-billed hummingbirds, Andean guans, huiracchuros, pumas, opossums, deer, glass frogs</td></tr><tr><td>Shrub páramo forest</td><td>chuquiragua, mosses, ferns, polylepis, tussock grasses</td><td>trout, voladero, páramo wolves, pumas, rabbits, Andean bears, condors, eagles, owls, frogs, lizards</td></tr></tbody></table>",
       "traducciones": {
         "es": {
           "titulo": "Bosques de la región Interandina",
           "etiqueta": "Bosques de la región Interandina",
-          "html": "<p><b>Bosques de la región Interandina</b></p><p><b>Bosque nublado</b></p><p>Los bosques nublados crecen en las laderas andinas aproximadamente entre los 1600 y 3000 metros y tienen vegetación abundante.</p><p><b>Plantas del bosque nublado</b></p><p>Las orquídeas y otras plantas prosperan en el húmedo bosque nublado.</p><p><b>Bosque de páramo arbustivo</b></p><p>El bosque de páramo arbustivo se encuentra a gran altitud, aproximadamente entre los 3200 y 4500 metros, y tiene arbustos y hierbas.</p><p><b>Fauna del páramo</b></p><p>El libro menciona animales como el oso andino, los lobos de páramo y aves como los cóndores.</p><p><b>Retroceso de los glaciares</b></p><p>La introducción de la unidad relaciona el cambio climático y el retroceso de los glaciares con la disponibilidad de agua y los ecosistemas de páramo.</p><p><b>De tu libro</b></p><p>Bosque nublado: de 1600 a 3000 m en las laderas orientales y occidentales de los Andes. También se llama «ceja» andina y es de los ecosistemas más diversos. Se parece a la selva tropical, pero la pendiente deja entrar más luz al interior.</p><p>Vida del bosque nublado: orquídeas, árboles de papel (polylepis), ortigas y hierba mora; colibríes, colibrí pico espada y pavas andinas; pumas, zarigüeyas, venados y ranas de cristal.</p><p>Bosque arbustivo de páramo (selva subandina): de 3200 a 4500 m en las estribaciones del valle interandino. Es muy húmedo y lluvioso, y quedan parches vírgenes porque es difícil llegar. El suelo franco tiene mucho limo. Plantas: chuquiragua, musgos, helechos, polylepis y pajonales. Animales: truchas, lobos de páramo, pumas, conejos, osos andinos, cóndores, águilas, búhos, ranas y lagartijas.</p>"
+          "html": "<p><b>Bosques de la región Interandina</b></p><p><b>Bosque nublado</b></p><p>Los bosques nublados crecen en las laderas andinas aproximadamente entre los 1600 y 3000 metros y tienen vegetación abundante.</p><p><b>Plantas del bosque nublado</b></p><p>Las orquídeas y otras plantas prosperan en el húmedo bosque nublado.</p><p><b>Bosque de páramo arbustivo</b></p><p>El bosque de páramo arbustivo se encuentra a gran altitud, aproximadamente entre los 3200 y 4500 metros, y tiene arbustos y hierbas.</p><p><b>Fauna del páramo</b></p><p>El libro menciona animales como el oso andino, los lobos de páramo y aves como los cóndores.</p><p><b>Retroceso de los glaciares</b></p><p>La introducción de la unidad relaciona el cambio climático y el retroceso de los glaciares con la disponibilidad de agua y los ecosistemas de páramo.</p><p><b>De tu libro</b></p><p>Bosque nublado: de 1600 a 3000 m en las laderas orientales y occidentales de los Andes. También se llama «ceja» andina y es de los ecosistemas más diversos. Se parece a la selva tropical, pero la pendiente deja entrar más luz al interior.</p><p>Vida del bosque nublado: orquídeas, árboles de papel (polylepis), ortigas y hierba mora; colibríes, colibrí pico espada y pavas andinas; pumas, zarigüeyas, venados y ranas de cristal.</p><p>Bosque arbustivo de páramo (selva subandina): de 3200 a 4500 m en las estribaciones del valle interandino. Es muy húmedo y lluvioso, y quedan parches vírgenes porque es difícil llegar. El suelo franco tiene mucho limo. Plantas: chuquiragua, musgos, helechos, polylepis y pajonales. Animales: truchas, lobos de páramo, pumas, conejos, osos andinos, cóndores, águilas, búhos, ranas y lagartijas.</p><table><thead><tr><th>Bosque</th><th>Ejemplos de plantas</th><th>Ejemplos de animales</th></tr></thead><tbody><tr><td>Bosque nublado</td><td>orquídeas, árboles de papel (polylepis), caballo chupa, ortigas, hierba mora</td><td>colibríes, colibrí pico espada, pavas andinas, huiracchuros, pumas, zarigüeyas, venados, ranas de cristal</td></tr><tr><td>Bosque arbustivo de páramo</td><td>chuquiragua, musgos, helechos, polylepis, pajonales</td><td>truchas, voladeros, lobos de páramo, pumas, conejos, osos andinos, cóndores, águilas, búhos, ranas, lagartijas</td></tr></tbody></table>"
         }
       }
     },
@@ -885,12 +885,12 @@
       "titulo": "Amazon Region forests",
       "etiqueta": "Amazon Region forests",
       "tipo": "html",
-      "html": "<p><b>Amazon Region forests</b></p><p><p>Very humid tropical forest</p><p>The Amazon forest has abundant rainfall, high humidity and rich biodiversity.</p><p>Amazon climate</p><p>The textbook describes average annual temperatures of 24–26°C and rainfall of 4,000–8,000 mm per year.</p><p>Amazon vegetation</p><p>The Amazon forest includes palms, shrubs, cacao, lianas and epiphytes.</p><p>Amazon fauna</p><p>The Amazon forest supports jaguars, pumas, ocelots, tapirs, macaws, parrots and many other animals.</p><p>Biodiversity</p><p>The variety of living organisms is especially rich in the very humid Amazon forest.</p></p><p><b>From your book</b></p><p>It stretches from the foothills of the eastern Andes down to about 600 m. Temperature: 24–26°C. Rainfall: 4,000–8,000 mm a year.</p><p>The humidity comes from heavy rain and from the relief, which blocks moist air. The result is high relative humidity, many clouds and less solar radiation.</p><p>Plants: palms, shrubs, achiote, wild avocado, morete, sangre de drago, cacao, balsa, lianas and epiphytes. Animals: jaguars, pumas, ocelots, tapirs, peccaries, macaws, parrots, caimans, frogs, lizards, catfish, peacock bass, pacus and many insects.</p>",
+      "html": "<p><b>Amazon Region forests</b></p><p><p>Very humid tropical forest</p><p>The Amazon forest has abundant rainfall, high humidity and rich biodiversity.</p><p>Amazon climate</p><p>The textbook describes average annual temperatures of 24–26°C and rainfall of 4,000–8,000 mm per year.</p><p>Amazon vegetation</p><p>The Amazon forest includes palms, shrubs, cacao, lianas and epiphytes.</p><p>Amazon fauna</p><p>The Amazon forest supports jaguars, pumas, ocelots, tapirs, macaws, parrots and many other animals.</p><p>Biodiversity</p><p>The variety of living organisms is especially rich in the very humid Amazon forest.</p></p><p><b>From your book</b></p><p>It stretches from the foothills of the eastern Andes down to about 600 m. Temperature: 24–26°C. Rainfall: 4,000–8,000 mm a year.</p><p>The humidity comes from heavy rain and from the relief, which blocks moist air. The result is high relative humidity, many clouds and less solar radiation.</p><p>Plants: palms, shrubs, achiote, wild avocado, morete, sangre de drago, cacao, balsa, lianas and epiphytes. Animals: jaguars, pumas, ocelots, tapirs, peccaries, macaws, parrots, caimans, frogs, lizards, catfish, peacock bass, pacus and many insects.</p><table><thead><tr><th>Forest</th><th>Plant examples</th><th>Animal examples</th></tr></thead><tbody><tr><td>Very humid tropical forest</td><td>palms, shrubs, achiote, wild avocado, morete palm, sangre de drago, cacao, balsa, lianas, epiphytes</td><td>jaguars, pumas, ocelots, tapirs, peccaries, macaws, parrots, caimans, frogs, lizards, catfish, peacock bass, pacus, insects</td></tr></tbody></table>",
       "traducciones": {
         "es": {
           "titulo": "Bosques de la región Amazónica",
           "etiqueta": "Bosques de la región Amazónica",
-          "html": "<p><b>Bosques de la región Amazónica</b></p><p><b>Bosque tropical muy húmedo</b></p><p>El bosque amazónico presenta lluvias abundantes, mucha humedad y gran biodiversidad.</p><p><b>Clima amazónico</b></p><p>El libro describe temperaturas medias anuales de 24 a 26 ¿C y lluvias de 4000 a 8000 mm al año.</p><p><b>Vegetación amazónica</b></p><p>El bosque amazónico incluye palmas, arbustos, cacao, lianas y epífitas.</p><p><b>Fauna amazónica</b></p><p>El bosque amazónico alberga jaguares, pumas, ocelotes, tapires, guacamayos, loros y muchos otros animales.</p><p><b>Biodiversidad</b></p><p>La variedad de seres vivos es especialmente rica en el bosque amazónico muy húmedo.</p><p><b>De tu libro</b></p><p>Se extiende desde las estribaciones de los Andes orientales hasta unos 600 m. Temperatura: 24–26 °C. Lluvia: 4000–8000 mm al año.</p><p>La humedad se debe a las lluvias y al relieve, que frena el aire húmedo. El resultado es alta humedad relativa, muchas nubes y menos radiación solar.</p><p>Plantas: palmas, arbustos, achiote, aguacatillo, morete, sangre de drago, cacao, balsa, lianas y epífitas. Animales: jaguares, pumas, ocelotes, tapires, pecaríes, guacamayos, loros, caimanes, ranas, lagartijas, bagres, tucunarés, pacos e insectos.</p>"
+          "html": "<p><b>Bosques de la región Amazónica</b></p><p><b>Bosque tropical muy húmedo</b></p><p>El bosque amazónico presenta lluvias abundantes, mucha humedad y gran biodiversidad.</p><p><b>Clima amazónico</b></p><p>El libro describe temperaturas medias anuales de 24 a 26 ¿C y lluvias de 4000 a 8000 mm al año.</p><p><b>Vegetación amazónica</b></p><p>El bosque amazónico incluye palmas, arbustos, cacao, lianas y epífitas.</p><p><b>Fauna amazónica</b></p><p>El bosque amazónico alberga jaguares, pumas, ocelotes, tapires, guacamayos, loros y muchos otros animales.</p><p><b>Biodiversidad</b></p><p>La variedad de seres vivos es especialmente rica en el bosque amazónico muy húmedo.</p><p><b>De tu libro</b></p><p>Se extiende desde las estribaciones de los Andes orientales hasta unos 600 m. Temperatura: 24–26 °C. Lluvia: 4000–8000 mm al año.</p><p>La humedad se debe a las lluvias y al relieve, que frena el aire húmedo. El resultado es alta humedad relativa, muchas nubes y menos radiación solar.</p><p>Plantas: palmas, arbustos, achiote, aguacatillo, morete, sangre de drago, cacao, balsa, lianas y epífitas. Animales: jaguares, pumas, ocelotes, tapires, pecaríes, guacamayos, loros, caimanes, ranas, lagartijas, bagres, tucunarés, pacos e insectos.</p><table><thead><tr><th>Bosque</th><th>Ejemplos de plantas</th><th>Ejemplos de animales</th></tr></thead><tbody><tr><td>Bosque tropical muy húmedo</td><td>palmas, arbustos, achiote, aguacatillo, morete, sangre de drago, cacao, balsa, lianas, epífitas</td><td>jaguares, pumas, ocelotes, tapires, pecaríes, guacamayos, loros, caimanes, ranas, lagartijas, bagres, tucunarés, pacos, insectos</td></tr></tbody></table>"
         }
       }
     },
@@ -7209,7 +7209,7 @@
         "Understand and apply: Mangrove forest",
         "Understand and apply: Mangrove habitat"
       ],
-      "explicacionHtml": "<p><b>Coastal Region forests</b></p><p><p>Dry forest</p><p>Coastal dry forests have low rainfall and trees adapted to dry conditions.</p><p>Deciduous trees</p><p>Many dry-forest trees lose their leaves in the dry season.</p><p>Ceibo</p><p>The ceibo is an example of a tree in Ecuador&#x27;s coastal dry forest.</p><p>Mangrove forest</p><p>Mangroves grow at the boundary of land and sea and tolerate saline conditions.</p><p>Mangrove habitat</p><p>Mangroves provide shelter and breeding areas for fish, crustaceans and other animals.</p></p><p><b>From your book</b></p><p>Ecuador has about fourteen types of forests across its four natural regions.</p><p>Dry forests: along the Pacific coast and, in the south, the Tumbes-Piura area. They are influenced by the warm El Niño current and the cold Humboldt current, receive less than 2,000 mm of rain a year and have mostly flat land. One in every five of their plant and tree species is endemic. Plants: ceibo, faique, guarango, agave, porotillo, guayacán, cabuya, palo santo and cacti. They support more than 65,000 people.</p><p>Mangroves: important wetlands between land, estuaries and the sea, very vulnerable to destruction. Bromeliads, orchids and ferns grow on their trees as epiphytes, without parasitizing them. Pelicans, cormorants, the coastal crocodile, fish, crabs, shrimps and clams live or feed there.</p>",
+      "explicacionHtml": "<p><b>Coastal Region forests</b></p><p><p>Dry forest</p><p>Coastal dry forests have low rainfall and trees adapted to dry conditions.</p><p>Deciduous trees</p><p>Many dry-forest trees lose their leaves in the dry season.</p><p>Ceibo</p><p>The ceibo is an example of a tree in Ecuador&#x27;s coastal dry forest.</p><p>Mangrove forest</p><p>Mangroves grow at the boundary of land and sea and tolerate saline conditions.</p><p>Mangrove habitat</p><p>Mangroves provide shelter and breeding areas for fish, crustaceans and other animals.</p></p><p><b>From your book</b></p><p>Ecuador has about fourteen types of forests across its four natural regions.</p><p>Dry forests: along the Pacific coast and, in the south, the Tumbes-Piura area. They are influenced by the warm El Niño current and the cold Humboldt current, receive less than 2,000 mm of rain a year and have mostly flat land. One in every five of their plant and tree species is endemic. Plants: ceibo, faique, guarango, agave, porotillo, guayacán, cabuya, palo santo and cacti. They support more than 65,000 people.</p><p>Mangroves: important wetlands between land, estuaries and the sea, very vulnerable to destruction. Bromeliads, orchids and ferns grow on their trees as epiphytes, without parasitizing them. Pelicans, cormorants, the coastal crocodile, fish, crabs, shrimps and clams live or feed there.</p><table><thead><tr><th>Forest</th><th>Plant examples</th><th>Animal examples</th></tr></thead><tbody><tr><td>Dry forest</td><td>ceibo, faique, guarango, penco or agave, porotillo, guayacán, cabuya, palo santo, cacti</td><td>the book pages do not list any</td></tr><tr><td>Mangrove forest</td><td>mangrove trees, bromeliads, orchids, ferns</td><td>pelicans, cormorants, coastal crocodile, fish, crabs, shrimps, clams</td></tr></tbody></table>",
       "ejemploHtml": "<p>Coastal dry forests have low rainfall and trees adapted to dry conditions.</p>",
       "ayudas": [
         "science-coast-lesson"
@@ -8294,6 +8294,195 @@
               "explicacion": "La Costa tiene bosques secos y manglares."
             }
           }
+        },
+        {
+          "id": "science-coast-libro-10",
+          "conceptoId": "science-coast-c03",
+          "tipo": "seleccion-multiple",
+          "dificultad": 2,
+          "nivelPedagogico": "aplicacion",
+          "enunciado": "Select the three plants of the dry forest.",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "Ceibo"
+            },
+            {
+              "id": "o2",
+              "texto": "Chuquiragua"
+            },
+            {
+              "id": "o3",
+              "texto": "Faique"
+            },
+            {
+              "id": "o4",
+              "texto": "Cacao"
+            },
+            {
+              "id": "o5",
+              "texto": "Palo santo"
+            }
+          ],
+          "respuesta": {
+            "opcionesIds": [
+              "o1",
+              "o3",
+              "o5"
+            ]
+          },
+          "pistas": [
+            "Think of plants that survive with little rain.",
+            "Leave out the plant of the cold highlands and the one used for chocolate."
+          ],
+          "explicacion": "The dry forest plants here are: Ceibo, Faique, Palo santo.",
+          "ayudas": [
+            "science-coast-lesson"
+          ],
+          "fuenteId": "science-material",
+          "traducciones": {
+            "es": {
+              "enunciado": "Selecciona las tres plantas del bosque seco.",
+              "opciones": {
+                "o1": "Ceibo",
+                "o2": "Chuquiragua",
+                "o3": "Faique",
+                "o4": "Cacao",
+                "o5": "Palo santo"
+              },
+              "pistas": [
+                "Piensa en plantas que sobreviven con poca lluvia.",
+                "Descarta la planta de las alturas frías y la que sirve para el chocolate."
+              ],
+              "explicacion": "Del bosque seco son: Ceibo, Faique, Palo santo."
+            }
+          }
+        },
+        {
+          "id": "science-coast-libro-11",
+          "conceptoId": "science-coast-c04",
+          "tipo": "seleccion-multiple",
+          "dificultad": 2,
+          "nivelPedagogico": "aplicacion",
+          "enunciado": "Select the three plants of the mangrove forest.",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "Mangrove trees"
+            },
+            {
+              "id": "o2",
+              "texto": "Ceibo"
+            },
+            {
+              "id": "o3",
+              "texto": "Bromeliads"
+            },
+            {
+              "id": "o4",
+              "texto": "Chuquiragua"
+            },
+            {
+              "id": "o5",
+              "texto": "Ferns"
+            }
+          ],
+          "respuesta": {
+            "opcionesIds": [
+              "o1",
+              "o3",
+              "o5"
+            ]
+          },
+          "pistas": [
+            "Think of the wetland and the plants that grow on its trees.",
+            "Leave out the big dry-forest tree and the highland flower."
+          ],
+          "explicacion": "The mangrove forest plants here are: Mangrove trees, Bromeliads, Ferns.",
+          "ayudas": [
+            "science-coast-lesson"
+          ],
+          "fuenteId": "science-material",
+          "traducciones": {
+            "es": {
+              "enunciado": "Selecciona las tres plantas del manglar.",
+              "opciones": {
+                "o1": "Mangles",
+                "o2": "Ceibo",
+                "o3": "Bromelias",
+                "o4": "Chuquiragua",
+                "o5": "Helechos"
+              },
+              "pistas": [
+                "Piensa en el humedal y en las plantas que crecen sobre sus árboles.",
+                "Descarta el árbol grande del bosque seco y la flor de las alturas."
+              ],
+              "explicacion": "Del manglar son: Mangles, Bromelias, Helechos."
+            }
+          }
+        },
+        {
+          "id": "science-coast-libro-12",
+          "conceptoId": "science-coast-c05",
+          "tipo": "seleccion-multiple",
+          "dificultad": 2,
+          "nivelPedagogico": "aplicacion",
+          "enunciado": "Select the three animals of the mangrove forest.",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "Pelicans"
+            },
+            {
+              "id": "o2",
+              "texto": "Andean bears"
+            },
+            {
+              "id": "o3",
+              "texto": "Crabs"
+            },
+            {
+              "id": "o4",
+              "texto": "Condors"
+            },
+            {
+              "id": "o5",
+              "texto": "Coastal crocodile"
+            }
+          ],
+          "respuesta": {
+            "opcionesIds": [
+              "o1",
+              "o3",
+              "o5"
+            ]
+          },
+          "pistas": [
+            "Think of animals that live next to salty water.",
+            "Leave out the two animals of the high mountains."
+          ],
+          "explicacion": "The mangrove forest animals here are: Pelicans, Crabs, Coastal crocodile.",
+          "ayudas": [
+            "science-coast-lesson"
+          ],
+          "fuenteId": "science-material",
+          "traducciones": {
+            "es": {
+              "enunciado": "Selecciona los tres animales del manglar.",
+              "opciones": {
+                "o1": "Pelícanos",
+                "o2": "Osos andinos",
+                "o3": "Cangrejos",
+                "o4": "Cóndores",
+                "o5": "Cocodrilo de la costa"
+              },
+              "pistas": [
+                "Piensa en animales que viven junto al agua salada.",
+                "Descarta los dos animales de las montañas altas."
+              ],
+              "explicacion": "Del manglar son: Pelícanos, Cangrejos, Cocodrilo de la costa."
+            }
+          }
         }
       ],
       "traducciones": {
@@ -8307,7 +8496,7 @@
             "Comprender y aplicar: Manglar",
             "Comprender y aplicar: Hábitat del manglar"
           ],
-          "explicacionHtml": "<p><b>Bosques de la región Costa</b></p><p><b>Bosque seco</b></p><p>Los bosques secos de la Costa reciben poca lluvia y tienen árboles adaptados a condiciones secas.</p><p><b>árboles caducifolios</b></p><p>Muchos árboles del bosque seco pierden sus hojas durante la estación seca.</p><p><b>Ceibo</b></p><p>El ceibo es un ejemplo de árbol del bosque seco de la Costa ecuatoriana.</p><p><b>Manglar</b></p><p>Los manglares crecen en el límite entre la tierra y el mar y toleran condiciones salinas.</p><p><b>Hábitat del manglar</b></p><p>Los manglares ofrecen refugio y zonas de reproducción a peces, crustáceos y otros animales.</p><p><b>De tu libro</b></p><p>Ecuador tiene unos catorce tipos de bosques en sus cuatro regiones naturales.</p><p>Bosques secos: en la costa del Pacífico y, al sur, en la zona Tumbes-Piura. Reciben la influencia de la corriente cálida de El Niño y la fría de Humboldt, menos de 2000 mm de lluvia al año y tienen relieve casi plano. Una de cada cinco de sus especies de plantas y árboles es endémica. Plantas: ceibo, faique, guarango, agave, porotillo, guayacán, cabuya, palo santo y cactus. Sostienen a más de 65 000 personas.</p><p>Manglares: humedales importantes entre la tierra, los estuarios y el mar, muy vulnerables a la destrucción. Bromelias, orquídeas y helechos crecen sobre sus árboles como epífitas, sin parasitarlos. Allí viven o se alimentan pelícanos, cormoranes, el cocodrilo de la costa, peces, cangrejos, camarones y conchas.</p>",
+          "explicacionHtml": "<p><b>Bosques de la región Costa</b></p><p><b>Bosque seco</b></p><p>Los bosques secos de la Costa reciben poca lluvia y tienen árboles adaptados a condiciones secas.</p><p><b>árboles caducifolios</b></p><p>Muchos árboles del bosque seco pierden sus hojas durante la estación seca.</p><p><b>Ceibo</b></p><p>El ceibo es un ejemplo de árbol del bosque seco de la Costa ecuatoriana.</p><p><b>Manglar</b></p><p>Los manglares crecen en el límite entre la tierra y el mar y toleran condiciones salinas.</p><p><b>Hábitat del manglar</b></p><p>Los manglares ofrecen refugio y zonas de reproducción a peces, crustáceos y otros animales.</p><p><b>De tu libro</b></p><p>Ecuador tiene unos catorce tipos de bosques en sus cuatro regiones naturales.</p><p>Bosques secos: en la costa del Pacífico y, al sur, en la zona Tumbes-Piura. Reciben la influencia de la corriente cálida de El Niño y la fría de Humboldt, menos de 2000 mm de lluvia al año y tienen relieve casi plano. Una de cada cinco de sus especies de plantas y árboles es endémica. Plantas: ceibo, faique, guarango, agave, porotillo, guayacán, cabuya, palo santo y cactus. Sostienen a más de 65 000 personas.</p><p>Manglares: humedales importantes entre la tierra, los estuarios y el mar, muy vulnerables a la destrucción. Bromelias, orquídeas y helechos crecen sobre sus árboles como epífitas, sin parasitarlos. Allí viven o se alimentan pelícanos, cormoranes, el cocodrilo de la costa, peces, cangrejos, camarones y conchas.</p><table><thead><tr><th>Bosque</th><th>Ejemplos de plantas</th><th>Ejemplos de animales</th></tr></thead><tbody><tr><td>Bosque seco</td><td>ceibo, faique, guarango, penco o agave, porotillo, guayacán, cabuya, palo santo, cactus</td><td>las páginas del libro no mencionan ninguno</td></tr><tr><td>Manglar</td><td>mangles, bromelias, orquídeas, helechos</td><td>pelícanos, cormoranes, cocodrilo de la costa, peces, cangrejos, camarones, conchas</td></tr></tbody></table>",
           "ejemploHtml": "<p>Los bosques secos de la Costa reciben poca lluvia y tienen árboles adaptados a condiciones secas.</p>"
         }
       },
@@ -8315,7 +8504,7 @@
         "science-visual-regiones",
         "science-visual-bosques"
       ],
-      "cantidadPreguntasMision": 20
+      "cantidadPreguntasMision": 23
     },
     {
       "id": "science-insular",
@@ -8326,7 +8515,7 @@
         "Understand and apply: Endemism",
         "Understand and apply: Marine iguana"
       ],
-      "explicacionHtml": "<p><b>Insular Region</b></p><p><p>Galapagos</p><p>The Galápagos Islands are volcanic islands influenced by ocean currents, where the Nazca and Cocos plates converge.</p><p>Endemism</p><p>Endemic species occur naturally only in a particular geographical area.</p><p>Marine iguana</p><p>The marine iguana is an example of Galápagos fauna shown in the textbook.</p></p><p><b>From your book</b></p><p>The Galápagos have a volcanic origin, are influenced by ocean currents and lie where the Nazca and Cocos plates converge, so there is high seismic and volcanic activity.</p><p>Forests range from xerophytic forests (dominated by cacti) to cloud forests with miconia shrubs, ferns, orchids and mosses. Endemism is high.</p><p>Typical animals: giant tortoises, land and marine iguanas, finches, cuckoos, giant manta rays, hammerhead sharks and many mollusks.</p>",
+      "explicacionHtml": "<p><b>Insular Region</b></p><p><p>Galapagos</p><p>The Galápagos Islands are volcanic islands influenced by ocean currents, where the Nazca and Cocos plates converge.</p><p>Endemism</p><p>Endemic species occur naturally only in a particular geographical area.</p><p>Marine iguana</p><p>The marine iguana is an example of Galápagos fauna shown in the textbook.</p></p><p><b>From your book</b></p><p>The Galápagos have a volcanic origin, are influenced by ocean currents and lie where the Nazca and Cocos plates converge, so there is high seismic and volcanic activity.</p><p>Forests range from xerophytic forests (dominated by cacti) to cloud forests with miconia shrubs, ferns, orchids and mosses. Endemism is high.</p><p>Typical animals: giant tortoises, land and marine iguanas, finches, cuckoos, giant manta rays, hammerhead sharks and many mollusks.</p><table><thead><tr><th>Forest</th><th>Plant examples</th><th>Animal examples</th></tr></thead><tbody><tr><td>Galápagos forests</td><td>cacti, miconia, ferns, orchids, mosses</td><td>giant tortoises, land and marine iguanas, finches, cuckoos, giant manta rays, hammerhead sharks, mollusks</td></tr></tbody></table>",
       "ejemploHtml": "<p>The Galápagos Islands are volcanic islands influenced by ocean currents, where the Nazca and Cocos plates converge.</p>",
       "ayudas": [
         "science-insular-lesson"
@@ -9033,6 +9222,132 @@
               "explicacion": "Muchas de sus especies son endémicas."
             }
           }
+        },
+        {
+          "id": "science-insular-libro-7",
+          "conceptoId": "science-insular-c01",
+          "tipo": "seleccion-multiple",
+          "dificultad": 2,
+          "nivelPedagogico": "aplicacion",
+          "enunciado": "Select the three plants of the Galápagos forests.",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "Cacti"
+            },
+            {
+              "id": "o2",
+              "texto": "Cacao"
+            },
+            {
+              "id": "o3",
+              "texto": "Miconia"
+            },
+            {
+              "id": "o4",
+              "texto": "Chuquiragua"
+            },
+            {
+              "id": "o5",
+              "texto": "Mosses"
+            }
+          ],
+          "respuesta": {
+            "opcionesIds": [
+              "o1",
+              "o3",
+              "o5"
+            ]
+          },
+          "pistas": [
+            "The islands have both dry forests and misty forests.",
+            "Leave out the chocolate plant and the Andean flower."
+          ],
+          "explicacion": "The Galápagos forests plants here are: Cacti, Miconia, Mosses.",
+          "ayudas": [
+            "science-insular-lesson"
+          ],
+          "fuenteId": "science-material",
+          "traducciones": {
+            "es": {
+              "enunciado": "Selecciona las tres plantas del bosque de Galápagos.",
+              "opciones": {
+                "o1": "Cactus",
+                "o2": "Cacao",
+                "o3": "Miconia",
+                "o4": "Chuquiragua",
+                "o5": "Musgos"
+              },
+              "pistas": [
+                "Las islas tienen bosques secos y bosques con neblina.",
+                "Descarta la planta del chocolate y la flor andina."
+              ],
+              "explicacion": "Del bosque de Galápagos son: Cactus, Miconia, Musgos."
+            }
+          }
+        },
+        {
+          "id": "science-insular-libro-8",
+          "conceptoId": "science-insular-c03",
+          "tipo": "seleccion-multiple",
+          "dificultad": 2,
+          "nivelPedagogico": "aplicacion",
+          "enunciado": "Select the three animals of the Galápagos forests.",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "Giant tortoises"
+            },
+            {
+              "id": "o2",
+              "texto": "Jaguars"
+            },
+            {
+              "id": "o3",
+              "texto": "Finches"
+            },
+            {
+              "id": "o4",
+              "texto": "Andean bears"
+            },
+            {
+              "id": "o5",
+              "texto": "Hammerhead sharks"
+            }
+          ],
+          "respuesta": {
+            "opcionesIds": [
+              "o1",
+              "o3",
+              "o5"
+            ]
+          },
+          "pistas": [
+            "Think of island and ocean animals.",
+            "Leave out the big cat and the mountain mammal."
+          ],
+          "explicacion": "The Galápagos forests animals here are: Giant tortoises, Finches, Hammerhead sharks.",
+          "ayudas": [
+            "science-insular-lesson"
+          ],
+          "fuenteId": "science-material",
+          "traducciones": {
+            "es": {
+              "enunciado": "Selecciona los tres animales del bosque de Galápagos.",
+              "opciones": {
+                "o1": "Tortugas gigantes",
+                "o2": "Jaguares",
+                "o3": "Pinzones",
+                "o4": "Osos andinos",
+                "o5": "Tiburones martillo"
+              },
+              "pistas": [
+                "Piensa en animales de islas y del océano.",
+                "Descarta el gran felino y el mamífero de montaña."
+              ],
+              "explicacion": "Del bosque de Galápagos son: Tortugas gigantes, Pinzones, Tiburones martillo."
+            }
+          }
         }
       ],
       "traducciones": {
@@ -9044,14 +9359,14 @@
             "Comprender y aplicar: Endemismo",
             "Comprender y aplicar: Iguana marina"
           ],
-          "explicacionHtml": "<p><b>Región Insular</b></p><p><b>Galápagos</b></p><p>Las islas Galápagos son islas volcánicas influidas por corrientes marinas, donde convergen las placas de Nazca y Cocos.</p><p><b>Endemismo</b></p><p>Las especies endémicas se encuentran de manera natural en una zona geográfica determinada.</p><p><b>Iguana marina</b></p><p>La iguana marina es un ejemplo de la fauna de Galápagos que aparece en el libro.</p><p><b>De tu libro</b></p><p>Las Galápagos son de origen volcánico, reciben la influencia de corrientes marinas y están donde convergen las placas de Nazca y Cocos; por eso hay mucha actividad sísmica y volcánica.</p><p>Sus bosques van desde los xerófilos (dominados por cactus) hasta bosques nublados con miconia, helechos, orquídeas y musgos. El endemismo es alto.</p><p>Animales típicos: tortugas gigantes, iguanas terrestres y marinas, pinzones, cuclillos, mantarrayas gigantes, tiburones martillo y muchos moluscos.</p>",
+          "explicacionHtml": "<p><b>Región Insular</b></p><p><b>Galápagos</b></p><p>Las islas Galápagos son islas volcánicas influidas por corrientes marinas, donde convergen las placas de Nazca y Cocos.</p><p><b>Endemismo</b></p><p>Las especies endémicas se encuentran de manera natural en una zona geográfica determinada.</p><p><b>Iguana marina</b></p><p>La iguana marina es un ejemplo de la fauna de Galápagos que aparece en el libro.</p><p><b>De tu libro</b></p><p>Las Galápagos son de origen volcánico, reciben la influencia de corrientes marinas y están donde convergen las placas de Nazca y Cocos; por eso hay mucha actividad sísmica y volcánica.</p><p>Sus bosques van desde los xerófilos (dominados por cactus) hasta bosques nublados con miconia, helechos, orquídeas y musgos. El endemismo es alto.</p><p>Animales típicos: tortugas gigantes, iguanas terrestres y marinas, pinzones, cuclillos, mantarrayas gigantes, tiburones martillo y muchos moluscos.</p><table><thead><tr><th>Bosque</th><th>Ejemplos de plantas</th><th>Ejemplos de animales</th></tr></thead><tbody><tr><td>Bosques de Galápagos</td><td>cactus, miconia, helechos, orquídeas, musgos</td><td>tortugas gigantes, iguanas terrestres y marinas, pinzones, cuclillos, mantarrayas gigantes, tiburones martillo, moluscos</td></tr></tbody></table>",
           "ejemploHtml": "<p>Las islas Galápagos son islas volcánicas influidas por corrientes marinas, donde convergen las placas de Nazca y Cocos.</p>"
         }
       },
       "visuales": [
         "science-visual-regiones"
       ],
-      "cantidadPreguntasMision": 13
+      "cantidadPreguntasMision": 15
     },
     {
       "id": "science-andes",
@@ -9064,7 +9379,7 @@
         "Understand and apply: Páramo fauna",
         "Understand glacier retreat and water availability"
       ],
-      "explicacionHtml": "<p><b>Inter-Andean Region forests</b></p><p><p>Cloud forest</p><p>Cloud forests grow on Andean slopes at approximately 1,600–3,000 meters and have lush vegetation.</p><p>Cloud forest plants</p><p>Orchids and other plants thrive in the humid cloud forest.</p><p>Shrub páramo forest</p><p>The shrub páramo forest occurs at high elevations, approximately 3,200–4,500 meters, with shrubs and grasses.</p><p>Páramo fauna</p><p>The textbook lists animals such as the Andean bear, páramo wolves and birds including condors.</p></p><p><b>Glaciers and páramo ecosystems</b></p><p>The unit introduction connects climate change and glacier retreat with water availability and páramo ecosystems.</p><p><b>From your book</b></p><p>Cloud forest: 1,600–3,000 m on the eastern and western slopes of the Andes. It is also called the Andean \"ceja\" (brow) and is one of the most diverse ecosystems. It resembles a tropical rainforest, but its slope lets more sunlight reach deep inside.</p><p>Cloud forest life: orchids, paper trees (polylepis), nettles and yerba mora; hummingbirds, sword-billed hummingbirds and Andean guans; pumas, opossums, deer and glass frogs.</p><p>Shrub páramo forest (sub-Andean rainforest): 3,200–4,500 m on the foothills of the inter-Andean valley. It is very humid and rainy, and virgin patches remain because it is hard to reach. The loamy soil has much silt. Plants: chuquiragua, mosses, ferns, polylepis and tussock grasses. Animals: trout, páramo wolves, pumas, rabbits, Andean bears, condors, eagles, owls, frogs and lizards.</p>",
+      "explicacionHtml": "<p><b>Inter-Andean Region forests</b></p><p><p>Cloud forest</p><p>Cloud forests grow on Andean slopes at approximately 1,600–3,000 meters and have lush vegetation.</p><p>Cloud forest plants</p><p>Orchids and other plants thrive in the humid cloud forest.</p><p>Shrub páramo forest</p><p>The shrub páramo forest occurs at high elevations, approximately 3,200–4,500 meters, with shrubs and grasses.</p><p>Páramo fauna</p><p>The textbook lists animals such as the Andean bear, páramo wolves and birds including condors.</p></p><p><b>Glaciers and páramo ecosystems</b></p><p>The unit introduction connects climate change and glacier retreat with water availability and páramo ecosystems.</p><p><b>From your book</b></p><p>Cloud forest: 1,600–3,000 m on the eastern and western slopes of the Andes. It is also called the Andean \"ceja\" (brow) and is one of the most diverse ecosystems. It resembles a tropical rainforest, but its slope lets more sunlight reach deep inside.</p><p>Cloud forest life: orchids, paper trees (polylepis), nettles and yerba mora; hummingbirds, sword-billed hummingbirds and Andean guans; pumas, opossums, deer and glass frogs.</p><p>Shrub páramo forest (sub-Andean rainforest): 3,200–4,500 m on the foothills of the inter-Andean valley. It is very humid and rainy, and virgin patches remain because it is hard to reach. The loamy soil has much silt. Plants: chuquiragua, mosses, ferns, polylepis and tussock grasses. Animals: trout, páramo wolves, pumas, rabbits, Andean bears, condors, eagles, owls, frogs and lizards.</p><table><thead><tr><th>Forest</th><th>Plant examples</th><th>Animal examples</th></tr></thead><tbody><tr><td>Cloud forest</td><td>orchids, paper trees (polylepis), caballo chupa, nettles, yerba mora</td><td>hummingbirds, sword-billed hummingbirds, Andean guans, huiracchuros, pumas, opossums, deer, glass frogs</td></tr><tr><td>Shrub páramo forest</td><td>chuquiragua, mosses, ferns, polylepis, tussock grasses</td><td>trout, voladero, páramo wolves, pumas, rabbits, Andean bears, condors, eagles, owls, frogs, lizards</td></tr></tbody></table>",
       "ejemploHtml": "<p>Cloud forests grow on Andean slopes at approximately 1,600–3,000 meters and have lush vegetation.</p>",
       "ayudas": [
         "science-andes-lesson"
@@ -10149,6 +10464,258 @@
               "explicacion": "La región Interandina tiene bosques nublados y bosques arbustivos de páramo."
             }
           }
+        },
+        {
+          "id": "science-andes-libro-10",
+          "conceptoId": "science-andes-c02",
+          "tipo": "seleccion-multiple",
+          "dificultad": 2,
+          "nivelPedagogico": "aplicacion",
+          "enunciado": "Select the three plants of the cloud forest.",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "Orchids"
+            },
+            {
+              "id": "o2",
+              "texto": "Ceibo"
+            },
+            {
+              "id": "o3",
+              "texto": "Nettles"
+            },
+            {
+              "id": "o4",
+              "texto": "Cacao"
+            },
+            {
+              "id": "o5",
+              "texto": "Paper trees (polylepis)"
+            }
+          ],
+          "respuesta": {
+            "opcionesIds": [
+              "o1",
+              "o3",
+              "o5"
+            ]
+          },
+          "pistas": [
+            "Think of plants of misty mountain slopes.",
+            "Leave out the dry coast tree and the chocolate plant."
+          ],
+          "explicacion": "The cloud forest plants here are: Orchids, Nettles, Paper trees (polylepis).",
+          "ayudas": [
+            "science-andes-lesson"
+          ],
+          "fuenteId": "science-material",
+          "traducciones": {
+            "es": {
+              "enunciado": "Selecciona las tres plantas del bosque nublado.",
+              "opciones": {
+                "o1": "Orquídeas",
+                "o2": "Ceibo",
+                "o3": "Ortigas",
+                "o4": "Cacao",
+                "o5": "Árboles de papel (polylepis)"
+              },
+              "pistas": [
+                "Piensa en plantas de laderas de montaña con neblina.",
+                "Descarta el árbol de la costa seca y la planta del chocolate."
+              ],
+              "explicacion": "Del bosque nublado son: Orquídeas, Ortigas, Árboles de papel (polylepis)."
+            }
+          }
+        },
+        {
+          "id": "science-andes-libro-11",
+          "conceptoId": "science-andes-c02",
+          "tipo": "seleccion-multiple",
+          "dificultad": 2,
+          "nivelPedagogico": "aplicacion",
+          "enunciado": "Select the three animals of the cloud forest.",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "Andean guans"
+            },
+            {
+              "id": "o2",
+              "texto": "Marine iguanas"
+            },
+            {
+              "id": "o3",
+              "texto": "Glass frogs"
+            },
+            {
+              "id": "o4",
+              "texto": "Pelicans"
+            },
+            {
+              "id": "o5",
+              "texto": "Opossums"
+            }
+          ],
+          "respuesta": {
+            "opcionesIds": [
+              "o1",
+              "o3",
+              "o5"
+            ]
+          },
+          "pistas": [
+            "Think of animals of humid mountain forests.",
+            "Leave out the two animals that depend on the sea."
+          ],
+          "explicacion": "The cloud forest animals here are: Andean guans, Glass frogs, Opossums.",
+          "ayudas": [
+            "science-andes-lesson"
+          ],
+          "fuenteId": "science-material",
+          "traducciones": {
+            "es": {
+              "enunciado": "Selecciona los tres animales del bosque nublado.",
+              "opciones": {
+                "o1": "Pavas andinas",
+                "o2": "Iguanas marinas",
+                "o3": "Ranas de cristal",
+                "o4": "Pelícanos",
+                "o5": "Zarigüeyas"
+              },
+              "pistas": [
+                "Piensa en animales de bosques húmedos de montaña.",
+                "Descarta los dos animales que dependen del mar."
+              ],
+              "explicacion": "Del bosque nublado son: Pavas andinas, Ranas de cristal, Zarigüeyas."
+            }
+          }
+        },
+        {
+          "id": "science-andes-libro-12",
+          "conceptoId": "science-andes-c03",
+          "tipo": "seleccion-multiple",
+          "dificultad": 2,
+          "nivelPedagogico": "aplicacion",
+          "enunciado": "Select the three plants of the shrub páramo forest.",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "Chuquiragua"
+            },
+            {
+              "id": "o2",
+              "texto": "Ceibo"
+            },
+            {
+              "id": "o3",
+              "texto": "Mosses"
+            },
+            {
+              "id": "o4",
+              "texto": "Mangrove trees"
+            },
+            {
+              "id": "o5",
+              "texto": "Tussock grasses"
+            }
+          ],
+          "respuesta": {
+            "opcionesIds": [
+              "o1",
+              "o3",
+              "o5"
+            ]
+          },
+          "pistas": [
+            "Think of plants of cold, high places.",
+            "Leave out the trees of the coast."
+          ],
+          "explicacion": "The shrub páramo forest plants here are: Chuquiragua, Mosses, Tussock grasses.",
+          "ayudas": [
+            "science-andes-lesson"
+          ],
+          "fuenteId": "science-material",
+          "traducciones": {
+            "es": {
+              "enunciado": "Selecciona las tres plantas del bosque arbustivo de páramo.",
+              "opciones": {
+                "o1": "Chuquiragua",
+                "o2": "Ceibo",
+                "o3": "Musgos",
+                "o4": "Mangles",
+                "o5": "Pajonales"
+              },
+              "pistas": [
+                "Piensa en plantas de lugares altos y fríos.",
+                "Descarta los árboles de la costa."
+              ],
+              "explicacion": "Del bosque arbustivo de páramo son: Chuquiragua, Musgos, Pajonales."
+            }
+          }
+        },
+        {
+          "id": "science-andes-libro-13",
+          "conceptoId": "science-andes-c04",
+          "tipo": "seleccion-multiple",
+          "dificultad": 2,
+          "nivelPedagogico": "aplicacion",
+          "enunciado": "Select the three animals of the shrub páramo forest.",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "Andean bears"
+            },
+            {
+              "id": "o2",
+              "texto": "Caimans"
+            },
+            {
+              "id": "o3",
+              "texto": "Condors"
+            },
+            {
+              "id": "o4",
+              "texto": "Hammerhead sharks"
+            },
+            {
+              "id": "o5",
+              "texto": "Rabbits"
+            }
+          ],
+          "respuesta": {
+            "opcionesIds": [
+              "o1",
+              "o3",
+              "o5"
+            ]
+          },
+          "pistas": [
+            "Think of animals of the cold highlands.",
+            "Leave out the animals of warm rivers and of the ocean."
+          ],
+          "explicacion": "The shrub páramo forest animals here are: Andean bears, Condors, Rabbits.",
+          "ayudas": [
+            "science-andes-lesson"
+          ],
+          "fuenteId": "science-material",
+          "traducciones": {
+            "es": {
+              "enunciado": "Selecciona los tres animales del bosque arbustivo de páramo.",
+              "opciones": {
+                "o1": "Osos andinos",
+                "o2": "Caimanes",
+                "o3": "Cóndores",
+                "o4": "Tiburones martillo",
+                "o5": "Conejos"
+              },
+              "pistas": [
+                "Piensa en animales de las alturas frías.",
+                "Descarta los animales de ríos cálidos y del océano."
+              ],
+              "explicacion": "Del bosque arbustivo de páramo son: Osos andinos, Cóndores, Conejos."
+            }
+          }
         }
       ],
       "traducciones": {
@@ -10162,7 +10729,7 @@
             "Comprender y aplicar: Fauna del páramo",
             "Comprender y aplicar: Retroceso de los glaciares"
           ],
-          "explicacionHtml": "<p><b>Bosques de la región Interandina</b></p><p><b>Bosque nublado</b></p><p>Los bosques nublados crecen en las laderas andinas aproximadamente entre los 1600 y 3000 metros y tienen vegetación abundante.</p><p><b>Plantas del bosque nublado</b></p><p>Las orquídeas y otras plantas prosperan en el húmedo bosque nublado.</p><p><b>Bosque de páramo arbustivo</b></p><p>El bosque de páramo arbustivo se encuentra a gran altitud, aproximadamente entre los 3200 y 4500 metros, y tiene arbustos y hierbas.</p><p><b>Fauna del páramo</b></p><p>El libro menciona animales como el oso andino, los lobos de páramo y aves como los cóndores.</p><p><b>Retroceso de los glaciares</b></p><p>La introducción de la unidad relaciona el cambio climático y el retroceso de los glaciares con la disponibilidad de agua y los ecosistemas de páramo.</p><p><b>De tu libro</b></p><p>Bosque nublado: de 1600 a 3000 m en las laderas orientales y occidentales de los Andes. También se llama «ceja» andina y es de los ecosistemas más diversos. Se parece a la selva tropical, pero la pendiente deja entrar más luz al interior.</p><p>Vida del bosque nublado: orquídeas, árboles de papel (polylepis), ortigas y hierba mora; colibríes, colibrí pico espada y pavas andinas; pumas, zarigüeyas, venados y ranas de cristal.</p><p>Bosque arbustivo de páramo (selva subandina): de 3200 a 4500 m en las estribaciones del valle interandino. Es muy húmedo y lluvioso, y quedan parches vírgenes porque es difícil llegar. El suelo franco tiene mucho limo. Plantas: chuquiragua, musgos, helechos, polylepis y pajonales. Animales: truchas, lobos de páramo, pumas, conejos, osos andinos, cóndores, águilas, búhos, ranas y lagartijas.</p>",
+          "explicacionHtml": "<p><b>Bosques de la región Interandina</b></p><p><b>Bosque nublado</b></p><p>Los bosques nublados crecen en las laderas andinas aproximadamente entre los 1600 y 3000 metros y tienen vegetación abundante.</p><p><b>Plantas del bosque nublado</b></p><p>Las orquídeas y otras plantas prosperan en el húmedo bosque nublado.</p><p><b>Bosque de páramo arbustivo</b></p><p>El bosque de páramo arbustivo se encuentra a gran altitud, aproximadamente entre los 3200 y 4500 metros, y tiene arbustos y hierbas.</p><p><b>Fauna del páramo</b></p><p>El libro menciona animales como el oso andino, los lobos de páramo y aves como los cóndores.</p><p><b>Retroceso de los glaciares</b></p><p>La introducción de la unidad relaciona el cambio climático y el retroceso de los glaciares con la disponibilidad de agua y los ecosistemas de páramo.</p><p><b>De tu libro</b></p><p>Bosque nublado: de 1600 a 3000 m en las laderas orientales y occidentales de los Andes. También se llama «ceja» andina y es de los ecosistemas más diversos. Se parece a la selva tropical, pero la pendiente deja entrar más luz al interior.</p><p>Vida del bosque nublado: orquídeas, árboles de papel (polylepis), ortigas y hierba mora; colibríes, colibrí pico espada y pavas andinas; pumas, zarigüeyas, venados y ranas de cristal.</p><p>Bosque arbustivo de páramo (selva subandina): de 3200 a 4500 m en las estribaciones del valle interandino. Es muy húmedo y lluvioso, y quedan parches vírgenes porque es difícil llegar. El suelo franco tiene mucho limo. Plantas: chuquiragua, musgos, helechos, polylepis y pajonales. Animales: truchas, lobos de páramo, pumas, conejos, osos andinos, cóndores, águilas, búhos, ranas y lagartijas.</p><table><thead><tr><th>Bosque</th><th>Ejemplos de plantas</th><th>Ejemplos de animales</th></tr></thead><tbody><tr><td>Bosque nublado</td><td>orquídeas, árboles de papel (polylepis), caballo chupa, ortigas, hierba mora</td><td>colibríes, colibrí pico espada, pavas andinas, huiracchuros, pumas, zarigüeyas, venados, ranas de cristal</td></tr><tr><td>Bosque arbustivo de páramo</td><td>chuquiragua, musgos, helechos, polylepis, pajonales</td><td>truchas, voladeros, lobos de páramo, pumas, conejos, osos andinos, cóndores, águilas, búhos, ranas, lagartijas</td></tr></tbody></table>",
           "ejemploHtml": "<p>Los bosques nublados crecen en las laderas andinas aproximadamente entre los 1600 y 3000 metros y tienen vegetación abundante.</p>"
         }
       },
@@ -10170,7 +10737,7 @@
         "science-visual-regiones",
         "science-visual-bosques"
       ],
-      "cantidadPreguntasMision": 20
+      "cantidadPreguntasMision": 24
     },
     {
       "id": "science-amazon",
@@ -10183,7 +10750,7 @@
         "Understand and apply: Amazon fauna",
         "Understand and apply: Biodiversity"
       ],
-      "explicacionHtml": "<p><b>Amazon Region forests</b></p><p><p>Very humid tropical forest</p><p>The Amazon forest has abundant rainfall, high humidity and rich biodiversity.</p><p>Amazon climate</p><p>The textbook describes average annual temperatures of 24–26°C and rainfall of 4,000–8,000 mm per year.</p><p>Amazon vegetation</p><p>The Amazon forest includes palms, shrubs, cacao, lianas and epiphytes.</p><p>Amazon fauna</p><p>The Amazon forest supports jaguars, pumas, ocelots, tapirs, macaws, parrots and many other animals.</p><p>Biodiversity</p><p>The variety of living organisms is especially rich in the very humid Amazon forest.</p></p><p><b>From your book</b></p><p>It stretches from the foothills of the eastern Andes down to about 600 m. Temperature: 24–26°C. Rainfall: 4,000–8,000 mm a year.</p><p>The humidity comes from heavy rain and from the relief, which blocks moist air. The result is high relative humidity, many clouds and less solar radiation.</p><p>Plants: palms, shrubs, achiote, wild avocado, morete, sangre de drago, cacao, balsa, lianas and epiphytes. Animals: jaguars, pumas, ocelots, tapirs, peccaries, macaws, parrots, caimans, frogs, lizards, catfish, peacock bass, pacus and many insects.</p>",
+      "explicacionHtml": "<p><b>Amazon Region forests</b></p><p><p>Very humid tropical forest</p><p>The Amazon forest has abundant rainfall, high humidity and rich biodiversity.</p><p>Amazon climate</p><p>The textbook describes average annual temperatures of 24–26°C and rainfall of 4,000–8,000 mm per year.</p><p>Amazon vegetation</p><p>The Amazon forest includes palms, shrubs, cacao, lianas and epiphytes.</p><p>Amazon fauna</p><p>The Amazon forest supports jaguars, pumas, ocelots, tapirs, macaws, parrots and many other animals.</p><p>Biodiversity</p><p>The variety of living organisms is especially rich in the very humid Amazon forest.</p></p><p><b>From your book</b></p><p>It stretches from the foothills of the eastern Andes down to about 600 m. Temperature: 24–26°C. Rainfall: 4,000–8,000 mm a year.</p><p>The humidity comes from heavy rain and from the relief, which blocks moist air. The result is high relative humidity, many clouds and less solar radiation.</p><p>Plants: palms, shrubs, achiote, wild avocado, morete, sangre de drago, cacao, balsa, lianas and epiphytes. Animals: jaguars, pumas, ocelots, tapirs, peccaries, macaws, parrots, caimans, frogs, lizards, catfish, peacock bass, pacus and many insects.</p><table><thead><tr><th>Forest</th><th>Plant examples</th><th>Animal examples</th></tr></thead><tbody><tr><td>Very humid tropical forest</td><td>palms, shrubs, achiote, wild avocado, morete palm, sangre de drago, cacao, balsa, lianas, epiphytes</td><td>jaguars, pumas, ocelots, tapirs, peccaries, macaws, parrots, caimans, frogs, lizards, catfish, peacock bass, pacus, insects</td></tr></tbody></table>",
       "ejemploHtml": "<p>The Amazon forest has abundant rainfall, high humidity and rich biodiversity.</p>",
       "ayudas": [
         "science-amazon-lesson"
@@ -11052,6 +11619,132 @@
               "explicacion": "Los caimanes, bagres y pacos viven en la Amazonía."
             }
           }
+        },
+        {
+          "id": "science-amazon-libro-6",
+          "conceptoId": "science-amazon-c03",
+          "tipo": "seleccion-multiple",
+          "dificultad": 2,
+          "nivelPedagogico": "aplicacion",
+          "enunciado": "Select the three plants of the very humid tropical forest.",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "Cacao"
+            },
+            {
+              "id": "o2",
+              "texto": "Chuquiragua"
+            },
+            {
+              "id": "o3",
+              "texto": "Achiote"
+            },
+            {
+              "id": "o4",
+              "texto": "Faique"
+            },
+            {
+              "id": "o5",
+              "texto": "Lianas"
+            }
+          ],
+          "respuesta": {
+            "opcionesIds": [
+              "o1",
+              "o3",
+              "o5"
+            ]
+          },
+          "pistas": [
+            "Think of plants of a hot and rainy forest.",
+            "Leave out the highland flower and the dry-forest plant."
+          ],
+          "explicacion": "The very humid tropical forest plants here are: Cacao, Achiote, Lianas.",
+          "ayudas": [
+            "science-amazon-lesson"
+          ],
+          "fuenteId": "science-material",
+          "traducciones": {
+            "es": {
+              "enunciado": "Selecciona las tres plantas del bosque tropical muy húmedo.",
+              "opciones": {
+                "o1": "Cacao",
+                "o2": "Chuquiragua",
+                "o3": "Achiote",
+                "o4": "Faique",
+                "o5": "Lianas"
+              },
+              "pistas": [
+                "Piensa en plantas de un bosque cálido y lluvioso.",
+                "Descarta la flor de las alturas y la planta del bosque seco."
+              ],
+              "explicacion": "Del bosque tropical muy húmedo son: Cacao, Achiote, Lianas."
+            }
+          }
+        },
+        {
+          "id": "science-amazon-libro-7",
+          "conceptoId": "science-amazon-c04",
+          "tipo": "seleccion-multiple",
+          "dificultad": 2,
+          "nivelPedagogico": "aplicacion",
+          "enunciado": "Select the three animals of the very humid tropical forest.",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "Jaguars"
+            },
+            {
+              "id": "o2",
+              "texto": "Marine iguanas"
+            },
+            {
+              "id": "o3",
+              "texto": "Tapirs"
+            },
+            {
+              "id": "o4",
+              "texto": "Andean bears"
+            },
+            {
+              "id": "o5",
+              "texto": "Macaws"
+            }
+          ],
+          "respuesta": {
+            "opcionesIds": [
+              "o1",
+              "o3",
+              "o5"
+            ]
+          },
+          "pistas": [
+            "Think of animals of the warm eastern jungle.",
+            "Leave out the island reptile and the mountain mammal."
+          ],
+          "explicacion": "The very humid tropical forest animals here are: Jaguars, Tapirs, Macaws.",
+          "ayudas": [
+            "science-amazon-lesson"
+          ],
+          "fuenteId": "science-material",
+          "traducciones": {
+            "es": {
+              "enunciado": "Selecciona los tres animales del bosque tropical muy húmedo.",
+              "opciones": {
+                "o1": "Jaguares",
+                "o2": "Iguanas marinas",
+                "o3": "Tapires",
+                "o4": "Osos andinos",
+                "o5": "Guacamayos"
+              },
+              "pistas": [
+                "Piensa en animales de la selva cálida del oriente.",
+                "Descarta el reptil de las islas y el mamífero de montaña."
+              ],
+              "explicacion": "Del bosque tropical muy húmedo son: Jaguares, Tapires, Guacamayos."
+            }
+          }
         }
       ],
       "traducciones": {
@@ -11065,7 +11758,7 @@
             "Comprender y aplicar: Fauna amazónica",
             "Comprender y aplicar: Biodiversidad"
           ],
-          "explicacionHtml": "<p><b>Bosques de la región Amazónica</b></p><p><b>Bosque tropical muy húmedo</b></p><p>El bosque amazónico presenta lluvias abundantes, mucha humedad y gran biodiversidad.</p><p><b>Clima amazónico</b></p><p>El libro describe temperaturas medias anuales de 24 a 26 ¿C y lluvias de 4000 a 8000 mm al año.</p><p><b>Vegetación amazónica</b></p><p>El bosque amazónico incluye palmas, arbustos, cacao, lianas y epífitas.</p><p><b>Fauna amazónica</b></p><p>El bosque amazónico alberga jaguares, pumas, ocelotes, tapires, guacamayos, loros y muchos otros animales.</p><p><b>Biodiversidad</b></p><p>La variedad de seres vivos es especialmente rica en el bosque amazónico muy húmedo.</p><p><b>De tu libro</b></p><p>Se extiende desde las estribaciones de los Andes orientales hasta unos 600 m. Temperatura: 24–26 °C. Lluvia: 4000–8000 mm al año.</p><p>La humedad se debe a las lluvias y al relieve, que frena el aire húmedo. El resultado es alta humedad relativa, muchas nubes y menos radiación solar.</p><p>Plantas: palmas, arbustos, achiote, aguacatillo, morete, sangre de drago, cacao, balsa, lianas y epífitas. Animales: jaguares, pumas, ocelotes, tapires, pecaríes, guacamayos, loros, caimanes, ranas, lagartijas, bagres, tucunarés, pacos e insectos.</p>",
+          "explicacionHtml": "<p><b>Bosques de la región Amazónica</b></p><p><b>Bosque tropical muy húmedo</b></p><p>El bosque amazónico presenta lluvias abundantes, mucha humedad y gran biodiversidad.</p><p><b>Clima amazónico</b></p><p>El libro describe temperaturas medias anuales de 24 a 26 ¿C y lluvias de 4000 a 8000 mm al año.</p><p><b>Vegetación amazónica</b></p><p>El bosque amazónico incluye palmas, arbustos, cacao, lianas y epífitas.</p><p><b>Fauna amazónica</b></p><p>El bosque amazónico alberga jaguares, pumas, ocelotes, tapires, guacamayos, loros y muchos otros animales.</p><p><b>Biodiversidad</b></p><p>La variedad de seres vivos es especialmente rica en el bosque amazónico muy húmedo.</p><p><b>De tu libro</b></p><p>Se extiende desde las estribaciones de los Andes orientales hasta unos 600 m. Temperatura: 24–26 °C. Lluvia: 4000–8000 mm al año.</p><p>La humedad se debe a las lluvias y al relieve, que frena el aire húmedo. El resultado es alta humedad relativa, muchas nubes y menos radiación solar.</p><p>Plantas: palmas, arbustos, achiote, aguacatillo, morete, sangre de drago, cacao, balsa, lianas y epífitas. Animales: jaguares, pumas, ocelotes, tapires, pecaríes, guacamayos, loros, caimanes, ranas, lagartijas, bagres, tucunarés, pacos e insectos.</p><table><thead><tr><th>Bosque</th><th>Ejemplos de plantas</th><th>Ejemplos de animales</th></tr></thead><tbody><tr><td>Bosque tropical muy húmedo</td><td>palmas, arbustos, achiote, aguacatillo, morete, sangre de drago, cacao, balsa, lianas, epífitas</td><td>jaguares, pumas, ocelotes, tapires, pecaríes, guacamayos, loros, caimanes, ranas, lagartijas, bagres, tucunarés, pacos, insectos</td></tr></tbody></table>",
           "ejemploHtml": "<p>El bosque amazónico presenta lluvias abundantes, mucha humedad y gran biodiversidad.</p>"
         }
       },
@@ -11073,7 +11766,7 @@
         "science-visual-regiones",
         "science-visual-bosques"
       ],
-      "cantidadPreguntasMision": 16
+      "cantidadPreguntasMision": 18
     }
   ],
   "gruposOriginales": [

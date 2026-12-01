@@ -79,7 +79,7 @@ function atributo(materia, capitulos, evidencias, xpIds, superado, errores) {
   </section>`;
 }
 
-export function fichaAventurera({ catalogo, capitulos, evidencias, xpIds, equipado, elegido, avatar, sprites, superado, errores, terminado, repaso, recomendaciones }) {
+export function fichaAventurera({ catalogo, capitulos, evidencias, xpIds, equipado, oro, elegido, avatar, sprites, superado, errores, terminado, repaso, recomendaciones }) {
   const xp = xpIds.size * 10;
   const nivel = Math.floor(xp / 100) + 1;
   const logros = [
@@ -97,7 +97,7 @@ export function fichaAventurera({ catalogo, capitulos, evidencias, xpIds, equipa
       <span id="insignia-equipada-rpg" class="insignia-equipada" ${equipado ? "" : "hidden"}>${equipado ? arteColeccion(equipado) : ""}</span>
     </div><div class="ficha-identidad-texto">
       <div class="ficha-nivel"><span class="emblema-nivel">${nivel}</span><div><h2>Vale</h2><small>Nivel ${nivel} · ${xp} XP globales</small></div></div>
-      <p>Oro ganado · ${xpIds.size}</p>
+      <p>Oro ganado · ${oro}</p>
       <label class="medidor-rpg global-rpg"><span>XP para el siguiente nivel <b>${xp % 100} / 100</b></span>
         <progress max="100" value="${xp % 100}"></progress></label>
       <section class="ficha-mochila" aria-labelledby="titulo-mochila"><h3 id="titulo-mochila">Mochila de Loki</h3>

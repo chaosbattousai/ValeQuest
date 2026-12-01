@@ -33,6 +33,7 @@ jobs:
           node scripts/probar-idiomas.mjs
           node scripts/probar-traducciones-science.mjs
           node scripts/probar-visuales.mjs
+          node scripts/probar-reglas.mjs
           node scripts/validar-contenido.mjs
       - name: Preparar sitio
         run: node scripts/compilar-juego.mjs --pages

@@ -93,6 +93,19 @@ export function resultadoMision(mision) {
   return { total, aciertos, meta, superada: total > 0 && aciertos >= meta };
 }
 
+// Un repaso breve no sustituye a la misión completa. Los guardados antes de marcarse
+// como repaso se reconocen por ser más cortos y de un solo concepto.
+export function cuentaParaCampana(mision, tema) {
+  if (mision.repaso) return false;
+  const ids = [...mision.fases.practica, ...mision.fases.reto];
+  const esperado = Math.min(tema.cantidadPreguntasMision ?? 8, tema.preguntas.length);
+  return ids.length >= esperado
+    || new Set(ids.map(id => tema.preguntas.find(p => p.id === id)?.conceptoId)).size > 1;
+}
+
+export const temaSuperado = (tema, intentos) =>
+  intentos.some(intento => cuentaParaCampana(intento, tema) && resultadoMision(intento).superada);
+
 export function prepararRefuerzo(mision, banco, ahora = Date.now(), azar = Math.random, soloIds = null) {
   if (mision.refuerzo && !mision.refuerzo.finalizado) return mision.refuerzo;
   const vistos = new Map();

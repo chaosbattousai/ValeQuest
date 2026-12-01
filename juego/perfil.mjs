@@ -1,5 +1,6 @@
 import { registro, restaurarMision } from "./misiones.mjs";
 import { evaluar } from "./ejercicios.mjs";
+import { premiosValidos } from "./premios.mjs";
 
 export const clavePerfil = "valequest.perfil";
 const claveAnterior = "valequest.entrenamiento";
@@ -38,6 +39,7 @@ function validarPerfil(perfil, temas) {
   const preguntas = new Map([...temas.values()].flatMap(tema => tema.preguntas.map(p => [p.id, { pregunta: p, temaId: tema.id }])));
   if (perfil.xpIds !== undefined && (!Array.isArray(perfil.xpIds)
     || new Set(perfil.xpIds).size !== perfil.xpIds.length || !perfil.xpIds.every(id => preguntas.has(id)))) return false;
+  if (perfil.premios !== undefined && !premiosValidos(perfil.premios)) return false;
   const validarSimulacro = (intento, activo) => registro(intento) && ["jefe", "dragon"].includes(intento.tipo)
     && Array.isArray(intento.seleccion) && intento.seleccion.length > 0 && intento.seleccion.every(id => typeof id === "string")
     && Array.isArray(intento.preguntas) && intento.preguntas.length > 0

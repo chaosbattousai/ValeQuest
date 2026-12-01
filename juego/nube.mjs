@@ -4,7 +4,7 @@ const sesionClave = "valequest.sesion.nube";
 const estadoClave = "valequest.estado.nube";
 
 // La contraseña solo se usa en la petición de inicio; nunca se almacena.
-export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas }) {
+export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas, fusionar }) {
   let sesion = null, conexion = null, pendiente = false, ocupado = false, pausa = false;
   let temporizador = null, demora = 2000, importarActual, obtenerDatosActual;
   const iguales = (a, b) => {
@@ -75,6 +75,7 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
   async function enviar(obtenerDatos) {
     if (ocupado || !conexion || !sesion) return;
     ocupado = true;
+    let fusiones = 0, combinada = false;
     try {
       while (pendiente) {
         pendiente = false;
@@ -96,7 +97,19 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
         } catch (error) {
           if (error.codigo !== "40001" || !conexion.envio) throw error;
           const remota = await obtener();
-          if (remota.perfil_id !== conexion.perfil || remota.revision !== conexion.envio.revision + 1 || !iguales(remota.datos, conexion.envio.datos)) throw error;
+          if (remota.perfil_id !== conexion.perfil) throw error;
+          if (remota.revision !== conexion.envio.revision + 1 || !iguales(remota.datos, conexion.envio.datos)) {
+            // Otro dispositivo avanzó: se combinan ambas partidas y se vuelve a enviar.
+            if (!fusionar || !importarActual || fusiones++ >= 2) throw error;
+            const unida = fusionar(JSON.parse(JSON.stringify(obtenerDatos())), remota.datos);
+            pausa = true;
+            try { importarActual(unida); } finally { pausa = false; }
+            delete conexion.envio;
+            conexion.revision = remota.revision;
+            escribir(estadoClave, conexion);
+            pendiente = combinada = true;
+            continue;
+          }
           revision = remota.revision;
           pendiente = true;
         }
@@ -106,7 +119,7 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
         escribir(estadoClave, conexion);
       }
       cancelar(); demora = 2000;
-      avisar("Progreso guardado en Supabase.");
+      avisar(combinada ? "Se combinó el avance de ambos dispositivos y se guardó en Supabase." : "Progreso guardado en Supabase.");
     } catch (error) {
       pendiente = true;
       avisar(error.codigo === "40001" ? "El progreso cambió en otro dispositivo. Descarga una copia y pide ayuda al adulto antes de continuar." : "Sin sincronizar. El avance sigue en este navegador; se intentará de nuevo al recuperar la conexión.");
@@ -134,8 +147,11 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
       if (partida.perfil_id !== conexion.perfil) throw new Error("La cuenta no corresponde a la partida guardada.");
       // El usuario pudo guardar mientras se esperaba la respuesta.
       if (conexion.pendiente) { pendiente = true; return; }
-      pausa = true;
-      try { importarActual(partida.datos); } finally { pausa = false; }
+      // Sin cambios remotos no se recarga la pantalla en la que está estudiando.
+      if (partida.revision !== conexion.revision) {
+        pausa = true;
+        try { importarActual(partida.datos); } finally { pausa = false; }
+      }
       conexion.revision = partida.revision;
       escribir(estadoClave, conexion);
       cancelar(); demora = 2000;

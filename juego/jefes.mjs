@@ -42,6 +42,13 @@ export function programarRefuerzo(intento, tema, preparar, barajar, config = con
   return true;
 }
 
+// La protección llega a cero justo cuando los aciertos iniciales bastan para vencer.
+export function proteccionJefe(intento, config = configuracionJefe) {
+  const originales = intento.preguntas.filter(p => !p.refuerzo);
+  const total = Math.max(1, Math.ceil(originales.length * config.victoria - 1e-9));
+  return { total, restante: Math.max(0, total - originales.filter(p => p.correcta).length) };
+}
+
 export function resultadoJefe(intento, config = configuracionJefe) {
   const originales = intento.preguntas.filter(p => !p.refuerzo);
   const correctas = originales.filter(p => p.correcta).length;

@@ -68,4 +68,3 @@ export function equipoMascota(datos, animal) {
     return [ranura, tieneAccesorio(datos, id) ? id : null];
   }));
 }
-

@@ -3,6 +3,8 @@ name: Publicar ValeQuest
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -39,12 +41,17 @@ jobs:
         run: node scripts/compilar-juego.mjs --pages
       - name: Comprobar contenido preparado
         run: node scripts/verificar-pages.mjs
+      - name: Compilar el HTML autónomo
+        run: node scripts/compilar-juego.mjs
       - uses: actions/configure-pages@v5
+        if: github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request'
         with:
           path: .valequest-pages
 
   publicar:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: compilar
     runs-on: ubuntu-latest
     permissions:

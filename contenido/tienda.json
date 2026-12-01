@@ -1,0 +1,8 @@
+[
+  { "id": "panuelo-azul", "nombre": "Pañuelo azul", "ranura": "cuello", "arte": "panuelo", "precio": 20, "agarre": [48, 22], "escala": 2.05 },
+  { "id": "chapita-lunar", "nombre": "Chapita lunar", "ranura": "cuello", "arte": "chapita", "precio": 20, "agarre": [48, 15] },
+  { "id": "collar-explorador", "nombre": "Collar de explorador", "ranura": "cuello", "arte": "collar", "precio": 50, "agarre": [48, 38], "escala": 1.8 },
+  { "id": "gorrito-bosque", "nombre": "Gorrito de bosque", "ranura": "cabeza", "arte": "gorrito", "precio": 50, "agarre": [48, 68] },
+  { "id": "sombrero-viajero", "nombre": "Sombrero de viajero", "ranura": "cabeza", "arte": "sombrero", "precio": 100, "agarre": [49, 64] },
+  { "id": "corona-estrella", "nombre": "Corona de estrella", "ranura": "cabeza", "arte": "corona", "precio": 160, "agarre": [48, 67] }
+]

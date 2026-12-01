@@ -2,10 +2,10 @@ import { crearDialogo, crearGlosario, escapar as e, prepararTablas } from "./ayu
 import { barajar, evaluar, secuenciaDeOpciones, solucion } from "./ejercicios.mjs";
 import { conceptosParaRepaso, dominio } from "./dominio.mjs";
 import { evaluarTema, prioridadEntrenamiento, compararEntrenamientos } from "./recomendaciones.mjs";
-import { configuracionJefe, elegirPreguntasTema, proteccionJefe, seleccionarJefe, programarRefuerzo, resultadoJefe } from "./jefes.mjs";
+import { configuracionJefe, elegirPreguntasTema, proteccionJefe, repartirPreguntas, seleccionarJefe, programarRefuerzo, resultadoJefe } from "./jefes.mjs";
 import { crearLoki } from "./loki.mjs";
-import { anotarAyuda, crearMision, pendientesDe, prepararRefuerzo, registrarRevision, resultadoMision, temaSuperado } from "./misiones.mjs";
-import { oroTotal, premiarDragon, premiarRepaso } from "./premios.mjs";
+import { anotarAyuda, contarRespondidas, crearMision, cuentaParaCampana, idIntento, pendientesDe, prepararRefuerzo, registrarRevision, resultadoMision, temaSuperado } from "./misiones.mjs";
+import { premiarDragon, premiarRepaso } from "./premios.mjs";
 import { fusionarPartidas } from "./fusion.mjs";
 import { abrirPerfil } from "./perfil.mjs";
 import { registrarAdulto } from "./cuenta-adulto.mjs";
@@ -13,13 +13,26 @@ import { crearNube } from "./nube.mjs";
 import { puntosDeRuta, svgDeRuta } from "./mapa.mjs";
 import { traduccion, permiteTraduccion } from "./idiomas.mjs";
 import { mostrarVisuales } from "./visuales.mjs";
-import { fichaAventurera, arteColeccion, mochilaLoki, puedeEquipar, tituloDesafio } from "./pantallas-rpg.mjs";
+import { fichaAventurera, arteColeccion, crearAvisosLogros, mochilaLoki, puedeEquipar, tituloDesafio } from "./pantallas-rpg.mjs";
+import { confirmarAccesorio, indicadorTienda, listaTienda, mochilaTienda, pantallaTienda, probadorAccesorio } from "./tienda.mjs";
+import { capasMascota, equipoMascota, retratoMascota } from "./accesorios.mjs";
+import { galeriaDeLogros, logrosObtenidos, registrarAvanceLogros, registrarEncuentro } from "./logros.mjs";
+import { compraPara, saldoTienda, tieneAccesorio } from "./compras.mjs";
 import {
   boton, controles, icono, leccion, pantallaPregunta, resumen, retroalimentacion, tableroOrden, textoSolucion, textoSolucionTraducido, titulosEtapa
 } from "./vista.mjs";
 
 const $ = selector => document.querySelector(selector);
-const { catalogo, capitulos, sprites, avatar, dragon, golem } = JSON.parse($("#datos-valequest").textContent);
+const avisarLogros = crearAvisosLogros($("#aviso-logro"), $("#anuncio-logro"));
+const { catalogo, capitulos, sprites, avatar, dragon, golem, accesorios, haru } = JSON.parse($("#datos-valequest").textContent);
+const mascotas = { haru, loki: sprites };
+const equipoActual = animal => equipoMascota(guardado.datos, animal);
+const equiposTienda = () => ({ haru: equipoActual("haru"), loki: equipoActual("loki") });
+const compraPendiente = id => nube.compraPendiente(id);
+let avisoCompra = "";
+let compraEnCurso;
+let mascotaMochila = "loki";
+const retratoLokiEquipado = (pose, opciones) => retratoMascota(sprites, pose, equipoActual("loki"), accesorios, opciones);
 const temas = new Map();
 for (const materia of catalogo.materias) {
   for (const entrada of materia.capitulos) {
@@ -38,16 +51,14 @@ const panelLoki = $("#loki");
 const ayudasLoki = $("#loki-ayudas");
 const controlLoki = $("#loki-control");
 const spriteLoki = $("#loki-sprite");
-const retratoLoki = spriteLoki.parentElement;
+const lokiConCapas = spriteLoki.parentElement;
+const retratoLoki = lokiConCapas.parentElement;
+const capasLoki = lokiConCapas.querySelector(".capas-loki");
 const retratoConsulta = $("#loki-consulta");
 const dialogo = $("#consulta");
 const glosario = crearGlosario(() => guardarAyuda("glosario"));
 const ventana = crearDialogo({
   dialogo, titulo: $("#titulo-consulta"), cuerpo: $("#cuerpo-consulta"), glosario
-});
-const loki = crearLoki({
-  raiz: panelLoki, imagen: spriteLoki, frase: $("#loki-frase"), recursos: sprites,
-  movimientoReducido: matchMedia("(prefers-reduced-motion: reduce)")
 });
 let avisoGuardado = "";
 const guardado = abrirPerfil({
@@ -62,6 +73,11 @@ const guardado = abrirPerfil({
     aviso.hidden = false;
   }
 });
+const loki = crearLoki({
+  raiz: panelLoki, imagen: spriteLoki, frase: $("#loki-frase"), recursos: sprites,
+  movimientoReducido: matchMedia("(prefers-reduced-motion: reduce)"),
+  alCambiarPose: pintarCapasLoki
+});
 const movil = matchMedia("(max-width: 800px), (max-height: 655px)");
 const diccionarios = new Map();
 let materia, capitulo, tema, mision, banco, diccionario;
@@ -71,6 +87,7 @@ let enMapa = false;
 let materiaMapa;
 let capituloMapa;
 let regresoRpg;
+let regresoTienda;
 let objetoSeleccionado = "";
 let materiaDesafio, capituloDesafio;
 let bibliotecaActiva;
@@ -81,6 +98,7 @@ const traduccionActiva = (modulo, actividad = "leccion") =>
 const bloqueTraducido = contenido => contenido ? `<div class="traduccion" lang="es">${contenido}</div>` : "";
 
 function mostrarPantallaRpg(tipo, html, origen) {
+  if (tipo !== "tienda") regresoTienda = null;
   if (pantallaRpg.hidden) {
     const base = $("#principal > :not([hidden]):not(#pantalla-rpg)");
     regresoRpg = { base, origen, posicion: scroll.scrollTop };
@@ -95,13 +113,17 @@ function mostrarPantallaRpg(tipo, html, origen) {
   const enEncuentro = tipo === "encuentro";
   $(".topbar").inert = enEncuentro;
   $(".top-actions").hidden = enEncuentro;
-  if (tipo === "ficha") $("[data-action='ficha']").setAttribute("aria-current", "page");
-  else $("[data-action='ficha']").removeAttribute("aria-current");
-  $("[data-action='mapa']").removeAttribute("aria-current");
-  if (tipo === "biblioteca") $("[data-action='biblioteca']").setAttribute("aria-current", "page");
-  else $("[data-action='biblioteca']").removeAttribute("aria-current");
+  marcarNavegacionRpg(tipo);
   scroll.scrollTop = 0;
   $("#titulo-rpg")?.focus({ preventScroll: true });
+}
+
+function marcarNavegacionRpg(tipo) {
+  for (const vista of ["mapa", "ficha", "tienda", "biblioteca"]) {
+    const control = $(`.top-actions > [data-action="${vista}"]`);
+    if (tipo === vista) control.setAttribute("aria-current", "page");
+    else control.removeAttribute("aria-current");
+  }
 }
 
 function cerrarPantallaRpg(volver = false) {
@@ -111,11 +133,10 @@ function cerrarPantallaRpg(volver = false) {
   pantallaRpg.replaceChildren();
   $(".topbar").inert = false;
   $(".top-actions").hidden = false;
-  $("[data-action='ficha']").removeAttribute("aria-current");
-  $("[data-action='biblioteca']").removeAttribute("aria-current");
-  if (base === vistaMapa) $("[data-action='mapa']").setAttribute("aria-current", "page");
+  marcarNavegacionRpg(base === vistaMapa ? "mapa" : null);
   if (base) base.hidden = false;
   regresoRpg = null;
+  regresoTienda = null;
   if (volver) {
     scroll.scrollTop = posicion;
     const foco = origen?.isConnected && !origen.closest("[hidden], details:not([open])") ? origen
@@ -180,6 +201,7 @@ for (const evento of ["pointerdown", "focusin", "keydown"]) {
 
 function cargarTema(entrada, enfocar = false) {
   cerrarPantallaRpg();
+  pintarCapasLoki(panelLoki.dataset.pose);
   panelLoki.dataset.accesorio = guardado.datos.preferencias.accesorioLoki ?? "";
   enInicio = false;
   enMapa = false;
@@ -226,15 +248,14 @@ function mostrarInicio() {
     const simulacro = guardado.datos.simulacrosMateria?.[m.id];
     const estado = simulacro ? `Simulacro en pausa · pregunta ${simulacro.indice + 1} de ${simulacro.preguntas.length}`
       : sesion.pausada ? "En pausa" : sesion.etapa === "resumen" ? "Misión terminada" : "En curso";
-    const respondidas = Object.values(sesion.preguntas).filter(ficha => ficha.revisiones?.length).length;
-    return { m, entrada, sesion, simulacro, resultado, respondidas, estado, fecha: sesiones[m.id].actualizado ?? 0 };
+    return { m, entrada, sesion, simulacro, resultado, estado, fecha: sesiones[m.id].actualizado ?? 0 };
   }).filter(Boolean).sort((a, b) => b.fecha - a.fecha);
   const etapa = { leccion: "Lección", practica: "Práctica", reto: "Reto", refuerzo: "Refuerzo", resumen: "Resumen" };
   const lista = aventuras.map(a => {
-    const avance = a.simulacro ? a.simulacro.indice : a.respondidas;
+    const avance = a.simulacro ? a.simulacro.indice : a.resultado.respondidas;
     const maximo = a.simulacro ? a.simulacro.preguntas.length : a.resultado.total;
     const detalle = a.simulacro ? `${a.estado} · ${avance} de ${maximo} respondidas`
-      : `${etapa[a.sesion.etapa] ?? "Aventura"} · ${a.respondidas} de ${a.resultado.total} respondidas · ${a.resultado.aciertos} correctas`;
+      : `${etapa[a.sesion.etapa] ?? "Aventura"} · ${avance} de ${maximo} respondidas · ${a.resultado.aciertos} correctas`;
     return `<article class="inicio-aventura">
       <div class="inicio-aventura-cabecera"><span class="inicio-etiqueta">${e(a.m.nombre)} <span aria-hidden="true">·</span> ${e(a.entrada.capitulo.nombre)}</span>
         <span class="inicio-estado">${e(a.estado)}</span></div>
@@ -275,7 +296,7 @@ function mostrarInicio() {
       </div></div>
       <div class="inicio-companeros" aria-label="Vale y Loki, listos para la aventura">
         <figure class="inicio-personaje inicio-vale"><img src="${avatar}" alt="Vale, avatar de aventurera"><figcaption>Vale</figcaption></figure>
-        <figure class="inicio-personaje inicio-loki"><img src="${sprites.states.idle.src}" alt="Loki, compañero husky"><figcaption>Loki</figcaption></figure>
+        <figure class="inicio-personaje inicio-loki">${retratoLokiEquipado("idle", { alt: "Loki, compañero husky" })}<figcaption>Loki</figcaption></figure>
       </div></div></header>
     <main class="shell inicio-contenido">
       <div class="inicio-tablero">
@@ -345,7 +366,7 @@ function etiquetaSiguiente({ etapa, ids, indice }) {
 function renderizar(enfocar = true) {
   glosario.ocultar();
   if (mision.etapa === "resumen" && mision.repaso && mision.oroRepaso === undefined && resultadoMision(mision).superada) {
-    mision.oroRepaso = premiarRepaso(guardado.datos);
+    conAvisoLogros(() => { mision.oroRepaso = premiarRepaso(guardado.datos); });
   }
   const posicion = capitulo.temas.findIndex(entrada => entrada.id === tema.id) + 1;
   const proxima = siguienteTema();
@@ -518,17 +539,23 @@ function renderizarMapa(idSeleccionado = tema.id) {
     const inicial = (capitulos[c.id].prioridades ?? []).some(p => t.preguntas.some(q => q.conceptoId === p.conceptoId) && !evidencia.some(m => m.conceptoId === p.conceptoId));
     const prioridad = prioridadEntrenamiento(info, evidencia, falladas);
     if (inicial && !info.dificultad) { prioridad.categoria = "Recomendación inicial"; prioridad.grupo = 2; }
-    return [t.id, { ...info, prioridad, inicial, evaluado: evidencia.length > 0 }];
+    const avance = m && resultadoMision(m);
+    const repasoActual = m && !cuentaParaCampana(m, t);
+    return [t.id, { ...info, prioridad, inicial, avance, repasoActual }];
   })));
   const entrenamientos = materiaMapa.capitulos.flatMap(c => capitulos[c.id].temas.map(t => {
     const info = informacion.get(t.id);
     return { tema: t, parcial: capitulos[c.id], info, prioridad: info.prioridad };
   })).sort(compararEntrenamientos);
   const recomendados = entrenamientos.filter(x => x.info.dificultad || x.info.repaso || x.info.inicial);
-  const filaEntrenamiento = ({ tema: t, parcial, info, prioridad }) => `<li class="mision-tablon${info.dificultad ? " necesita-refuerzo" : ""}" data-parcial-entrenamiento="${e(parcial.id)}"${info.dificultad ? ' style="border-left: 4px solid #b76729; background: #fff2dc; padding-left: .5rem"' : ""}>
+  const filaEntrenamiento = ({ tema: t, parcial, info }) => `<li class="mision-tablon${info.dificultad ? " necesita-refuerzo" : ""}" data-parcial-entrenamiento="${e(parcial.id)}"${info.dificultad ? ' style="border-left: 4px solid #b76729; background: #fff2dc; padding-left: .5rem"' : ""}>
     <span class="mision-tablon-icono" aria-hidden="true">${icono("spark")}</span>
-    <span class="mision-tablon-nombre"><b>${e(t.nombre)}</b><small>${e(parcial.nombre)} · ${info.dificultad ? "Necesita refuerzo" : info.repaso ? "Repaso recomendado" : info.evaluado ? e(prioridad.categoria) : guardado.datos.misiones[t.id] ? "En curso" : "Sin empezar"}</small></span>
-    <span class="mision-tablon-dominio"><small>Dominio</small>${prioridad.dominio === null ? "<b>Sin evaluar</b>" : `<progress max="100" value="${prioridad.dominio}" aria-label="Dominio de ${e(t.nombre)}"></progress><b>${prioridad.dominio} %</b>`}</span>
+    <span class="mision-tablon-nombre"><b>${e(t.nombre)}</b><small>${e(parcial.nombre)}${info.dificultad ? " · Necesita refuerzo" : info.repaso ? " · Repaso recomendado" : info.dominado ? " · Dominado" : ""}</small></span>
+    <div class="mision-tablon-medidas">
+      <div><small>${info.repasoActual ? "Avance del repaso" : "Avance del intento"}</small>
+        ${info.avance ? `<b>${info.avance.respondidas} de ${info.avance.total} respondidas</b><progress max="${info.avance.total || 1}" value="${info.avance.respondidas}" aria-label="Preguntas respondidas en ${e(t.nombre)}"></progress>` : "<b>Sin empezar</b>"}</div>
+      <div><small>Dominio estimado</small><b>${e(info.conocimiento)}</b></div>
+    </div>
     <button type="button" class="secondary mision-tablon-accion" data-action="abrir-mision-tablon" data-id="${e(t.id)}" aria-label="Abrir misión ${e(t.nombre)}">Abrir</button></li>`;
   const puntos = puntosDeRuta(paradas.length);
   const ruta = svgDeRuta(puntos);
@@ -568,14 +595,15 @@ function renderizarMapa(idSeleccionado = tema.id) {
   const xp = (guardado.datos.xpIds ?? []).filter(id => entrada.preguntas.some(p => p.id === id)).length * 10;
   const fases = intento ? ["practica", "reto"].map(fase => {
     const ids = intento.fases[fase] ?? [];
-    const respondidas = ids.filter(id => intento.preguntas[id]?.revisiones?.length).length;
+    const respondidas = contarRespondidas(intento, ids);
     return `<span><b>${fase === "practica" ? "Práctica" : "Reto"}</b><small>${respondidas} de ${ids.length} respondidas</small></span>`;
   }).join("") : '<span><b>Práctica</b><small>Aún sin empezar</small></span><span><b>Reto</b><small>Aún sin empezar</small></span>';
   const pendientes = intento ? [...new Set(pendientesDe(intento).filter(id => intento.preguntas[id]?.revisiones?.some(r => r.estado === "incorrecta")).map(id => {
     const concepto = entrada.preguntas.find(p => p.id === id)?.conceptoId;
     return capituloMapa.conceptos.find(c => c.id === concepto)?.nombre;
   }).filter(Boolean))] : [];
-  const resultado = intento && resultadoMision(intento);
+  const resultado = informacion.get(elegida).avance;
+  const repasoActual = informacion.get(elegida).repasoActual;
   const accion = `<button type="button" class="primary mapa-accion" data-action="ir-parada" data-id="${e(elegida)}">${enCurso ? "Continuar misión" : intento?.etapa === "resumen" || completada ? "Practicar de nuevo" : "Iniciar misión"}${icono("arrow")}</button>`;
   const selector = materiaMapa.capitulos.length > 1 ? `<label class="mapa-selector">Parcial<select id="selector-capitulo-mapa">${materiaMapa.capitulos.map(c => `<option value="${e(c.id)}" ${c.id === capituloMapa.id ? "selected" : ""}>${e(c.nombre)}</option>`).join("")}</select></label>` : `<span class="mapa-parcial">${e(capituloMapa.nombre)}</span>`;
   vistaMapa.innerHTML = `<div class="shell campana"><header class="campana-cabecera">
@@ -588,16 +616,20 @@ function renderizarMapa(idSeleccionado = tema.id) {
     <div class="campana-layout"><section class="mapa-marco" aria-label="Mapa del capítulo"><div class="mapa-lienzo" role="group" aria-label="Ruta con ${paradas.length} misiones y el guardián del parcial">
       <svg class="mapa-ruta-svg" viewBox="0 0 1000 667" preserveAspectRatio="none" aria-hidden="true"><path class="mapa-ruta-sombra" d="${ruta}"/><path class="mapa-ruta-trazo" d="${ruta}"/></svg>
       ${nodos}<button type="button" class="mapa-jefe" data-action="jefes" aria-label="Abrir jefes y simulacros del parcial"><span class="mapa-jefe-arte">${dibujoHito(0, true)}</span><span><b>Jefe del parcial</b><small>${(guardado.datos.simulacros ?? []).some(i => i.combate && i.seleccion.includes(capituloMapa.id) && resultadoJefe(i).victoria) ? "Superado · volver a desafiar" : "Desafío disponible"}</small></span></button>
-      <span class="mapa-companeros" aria-hidden="true" style="--nodo-x:${(puntos[indice].x * 100).toFixed(2)}%;--nodo-y:${(puntos[indice].y * 100).toFixed(2)}%"><img src="${avatar}" alt=""><img src="${sprites.states.idle.src}" alt=""></span>
+      <span class="mapa-companeros" aria-hidden="true" style="--nodo-x:${(puntos[indice].x * 100).toFixed(2)}%;--nodo-y:${(puntos[indice].y * 100).toFixed(2)}%"><img src="${avatar}" alt="">${retratoLokiEquipado("idle")}</span>
     </div><div class="mapa-leyenda" aria-label="Estados de las paradas"><span><i class="leyenda-check">✓</i> Superada</span><span><i class="leyenda-actual">◆</i> En curso</span><span><i class="leyenda-disponible">1</i> Disponible</span><span><i class="leyenda-refuerzo">•</i> Refuerzo pendiente</span></div></section>
     <aside class="mapa-detalle" aria-live="polite" aria-labelledby="mapa-parada-titulo"><p class="mapa-kicker">PARADA ${indice + 1} DE ${paradas.length}</p><h2 id="mapa-parada-titulo">${e(entrada.nombre)}</h2>
       <p class="mapa-estado ${completada ? "estado-verde" : enCurso ? "estado-morado" : abierta ? "estado-dorado" : "estado-cerrado"}">${completada ? "Misión superada" : intento?.etapa === "resumen" ? "Actividades terminadas" : enCurso ? "Aventura en curso" : abierta ? "Parada disponible · sin empezar" : "Parada bloqueada · sin empezar"}${informacion.get(elegida).dificultad ? " · Requiere entrenamiento" : informacion.get(elegida).dominado ? " · Dominado" : ""}</p>
-      ${intento ? `<div class="mapa-intento"><b>Este intento</b><span>${resultado.aciertos} de ${resultado.total} respuestas correctas</span><progress max="${resultado.total || 1}" value="${resultado.aciertos}" aria-label="Aciertos de la misión"></progress><div class="mapa-fases">${fases}</div></div>` : '<p class="mapa-sin-intento">Todavía no hay un intento guardado para esta parada.</p>'}
-      <div class="mapa-datos"><div><small>Dominio académico</small><b>${e(conocimiento)}</b></div><div><small>Cobertura</small><b>${cobertura} de ${preguntas} preguntas</b></div><div><small>Experiencia de la misión</small><b>${xp} XP</b></div></div>
+      ${intento ? `<div class="mapa-intento"><b>${repasoActual ? "Avance del repaso" : "Avance del intento"}</b><span>${resultado.respondidas} de ${resultado.total} respondidas</span><progress max="${resultado.total || 1}" value="${resultado.respondidas}" aria-label="Preguntas respondidas en este intento"></progress>
+        <span>${resultado.aciertos} de ${resultado.total} correctas · Meta: ${resultado.meta} aciertos</span><div class="mapa-fases">${fases}</div></div>` : '<p class="mapa-sin-intento">Todavía no hay un intento guardado para esta parada.</p>'}
+      <div class="mapa-datos"><div><small>Dominio estimado</small><b>${e(conocimiento)}</b></div><div><small>Preguntas evaluadas en el historial</small><b>${cobertura} de ${preguntas} preguntas</b></div><div><small>Experiencia de la misión</small><b>${xp} XP</b></div></div>
       ${pendientes.length ? `<div class="mapa-pendientes"><b>Conceptos pendientes en este intento</b><p>${pendientes.map(e).join(" · ")}</p></div>` : refuerzo ? '<p class="mapa-refuerzo">Esta misión conserva respuestas pendientes que puedes reforzar.</p>' : ""}
       ${accion}${informacion.get(elegida).dificultad || informacion.get(elegida).repaso ? `<button type="button" class="secondary mapa-accion" data-action="entrenar-tema" data-id="${e(elegida)}">Entrenar habilidad ${icono("spark")}</button>` : ""}<button type="button" class="plain mapa-secundaria" data-action="jefes">Enfrentarse al jefe ${icono("arrow")}</button>
     </aside></div>
     <section class="mapa-entrenamientos" id="tablon-entrenamiento" aria-labelledby="titulo-entrenamientos" tabindex="-1"><div class="tablon-cabecera"><span class="tablon-emblema" aria-hidden="true">${icono("spark")}</span><div><p class="mapa-kicker">EL TABLÓN DE LOKI</p><h2 id="titulo-entrenamientos">Todas las misiones</h2></div><span class="tablon-cantidad">${entrenamientos.length} misiones</span></div>
+      <details class="tablon-todas"><summary>¿Cómo se calculan el avance y el dominio?</summary>
+        <p>El avance cuenta las preguntas que ya revisaste en este intento, incluidas las recuperadas en el refuerzo. Para superar la misión necesitas acertar al menos el 80 %.</p>
+        <p>El dominio se estima a partir de tus respuestas en el tema, con un mínimo de 3 preguntas distintas. Los aciertos con ayuda cuentan la mitad y las respuestas recientes pesan más.</p></details>
       ${materiaMapa.capitulos.length > 1 ? `<label class="tablon-filtro">Parcial <select id="filtro-entrenamientos"><option value="">Todos los parciales</option>${materiaMapa.capitulos.map(c => `<option value="${e(c.id)}">${e(c.nombre)}</option>`).join("")}</select></label>` : ""}
       <ul class="tablon-lista tablon-lista-completa">${entrenamientos.map(filaEntrenamiento).join("")}</ul><p class="tablon-sin-filtro" hidden>No hay misiones en este parcial.</p>
     </section></div>`;
@@ -638,6 +670,8 @@ function abrirJefes(origen) {
   const temasEvaluados = capituloDesafio.temas.filter(t => t.preguntas.some(p => p.aptaParaSimulacro !== false)).length;
   const superadas = capituloDesafio.temas.filter(t => superado(t.id)).length;
   const activo = guardado.datos.simulacroActivo ?? guardado.datos.simulacrosMateria?.[materiaDesafio.id];
+  const alternativos = (guardado.datos.simulacrosAlternativos ?? []).map((intento, indice) => ({ intento, indice }))
+    .filter(({ intento }) => materiaDeSimulacro(intento) === materiaDesafio.id);
   const accionesCabecera = boton("volver-rpg", enMapa ? "Volver al mapa" : "Volver", "secundario-oscuro", "back");
   mostrarPantallaRpg("desafios", `<header class="rpg-hero desafios-portada"><div class="shell encabezado-rpg">
     <div><p class="chapter">${e(materiaDesafio.nombre)} · ${e(capituloDesafio.nombre)}</p>
@@ -646,10 +680,13 @@ function abrirJefes(origen) {
     <div class="shell sala-desafios">
       ${activo ? `<div class="desafio-reanudar"><div><b>${tituloDesafio(activo.tipo)} en pausa</b><p>${activo.indice} de ${activo.preguntas.length} respuestas registradas</p></div>
         ${boton("reanudar-simulacro", "Continuar simulacro", "primary", "arrow")}</div>` : ""}
+      ${alternativos.map(({ intento, indice }) => `<div class="desafio-reanudar"><div><b>${tituloDesafio(intento.tipo)} en pausa</b>
+        <p>${intento.indice} de ${intento.preguntas.length} respuestas registradas · Otro intento sincronizado</p></div>
+        <button type="button" class="secondary" data-action="reanudar-alternativo" data-id="${indice}">Continuar este intento</button></div>`).join("")}
       <div class="desafios-grid">
         <section class="desafio-carta desafio-parcial"><div class="desafio-arte">${golem ? `<img src="${golem}" alt="">` : arteColeccion("castillo")}</div>
           <div class="desafio-texto"><p class="rpg-antetitulo">${e(capituloDesafio.nombre)}</p><h2>Gólem Ancestral</h2>
-            <p>Hasta tres preguntas diferentes por cada uno de ${temasEvaluados} temas, con refuerzo cuando sea posible.</p>
+            <p>Hasta tres preguntas distintas por tema, con refuerzo cuando sea posible. Máximo ${configuracionJefe.maximoPreguntas} en total.</p>
             <div class="desafio-preparacion"><span>Misiones superadas <b>${superadas} / ${capituloDesafio.temas.length}</b></span>
               <progress max="${capituloDesafio.temas.length || 1}" value="${superadas}" aria-label="Misiones superadas"></progress></div>
             ${activo || !temasEvaluados ? "" : boton("iniciar-jefe", "Desafiar al jefe", "primary", "flag")}</div></section>
@@ -659,9 +696,13 @@ function abrirJefes(origen) {
             ${activo ? "" : `<fieldset class="desafio-parciales"><legend>Parciales a evaluar</legend>${opciones}</fieldset>
               <p id="aviso-seleccion" role="status"></p>${boton("iniciar-dragon", "Enfrentar al Dragón", "primary", "flag")}`}</div></section>
       </div>
-      <footer class="sala-pie"><span><img src="${sprites.states.encourage.src}" alt=""><span><b>Loki</b> · Tómate tu tiempo. Estoy contigo.</span></span>
+      <footer class="sala-pie"><span>${retratoLokiEquipado("encourage")}<span><b>Loki</b> · Tómate tu tiempo. Estoy contigo.</span></span>
         ${boton("historial-simulacros", "Historial de simulacros", "secondary", "book")}</footer>
     </div>`, origen);
+}
+
+function materiaDeSimulacro(intento) {
+  return intento.materiaId ?? temas.get(intento.preguntas[0]?.temaId)?.materia.id;
 }
 
 function iniciarSimulacro(tipo) {
@@ -683,7 +724,9 @@ function iniciarSimulacro(tipo) {
     };
     const elegido = seleccionarJefe(capituloDesafio, barajar, preparar);
     if (!elegido.preguntas.length) return;
-    guardado.datos.simulacroActivo = { tipo, seleccion, ...elegido, indice: 0, combate: true };
+    guardado.datos.simulacroActivo = { id: idIntento(), materiaId: materiaDesafio.id, tipo, seleccion, ...elegido,
+      indice: 0, combate: true, reglasEstrellas: 2 };
+    registrarEncuentro(guardado.datos, guardado.datos.simulacroActivo, materiaDesafio.id);
     guardado.guardar();
     mostrarSimulacro();
     return;
@@ -691,7 +734,9 @@ function iniciarSimulacro(tipo) {
   const anteriores = new Set((guardado.datos.simulacros ?? []).at(-1)?.preguntas.map(p => p.id) ?? []);
   const formatos = ["opcion-multiple", "verdadero-falso", "escrita", "unir", "clasificar", "ordenar"];
   const tiposUsados = new Set();
+  const gruposPorCapitulo = [];
   for (const id of seleccion) {
+    const grupos = [];
     const frecuencia = Object.fromEntries(formatos.map(tipo => [tipo,
       capitulos[id].temas.filter(seccion => seccion.preguntas.some(p => p.aptaParaSimulacro !== false && p.tipo === tipo)).length]));
     for (const seccion of barajar([...capitulos[id].temas])) {
@@ -699,18 +744,24 @@ function iniciarSimulacro(tipo) {
       const tipoBuscado = formatos.filter(tipo => !tiposUsados.has(tipo) && bancoTema.some(p => p.tipo === tipo))
         .sort((a, b) => frecuencia[a] - frecuencia[b])[0];
       const preferidas = elegirPreguntasTema(bancoTema, anteriores, tipoBuscado);
-      for (const pregunta of preferidas) {
+      grupos.push(preferidas.map(pregunta => {
         tiposUsados.add(pregunta.tipo);
         const orden = secuenciaDeOpciones(pregunta);
-        preguntas.push({ id: pregunta.id, capituloId: id, temaId: seccion.id, fase: capitulos[id].nombre,
-          opciones: orden.opciones, elementos: orden.elementos, borrador: null, respuesta: null, correcta: null });
-      }
+        return { id: pregunta.id, capituloId: id, temaId: seccion.id, fase: capitulos[id].nombre,
+          opciones: orden.opciones, elementos: orden.elementos, borrador: null, respuesta: null, correcta: null };
+      }));
     }
+    gruposPorCapitulo.push(grupos);
   }
-  if (tipo === "dragon" && seleccion.length > 1) {
+  const grupos = repartirPreguntas(gruposPorCapitulo, Infinity);
+  preguntas.push(...repartirPreguntas(grupos, configuracionJefe.maximoPreguntas)
+    .sort((a, b) => seleccion.indexOf(a.capituloId) - seleccion.indexOf(b.capituloId)));
+  const coberturaReducida = preguntas.length < grupos.reduce((total, grupo) => total + grupo.length, 0);
+  if (seleccion.length > 1) {
     const usados = new Set(preguntas.map(p => p.id));
     const conceptos = new Set();
     for (const id of seleccion) {
+      if (preguntas.length >= configuracionJefe.maximoPreguntas) break;
       const candidatas = barajar(capituloPreguntas(id).filter(({ pregunta }) =>
         pregunta.aptaParaSimulacro !== false && !usados.has(pregunta.id) && !conceptos.has(pregunta.conceptoId)));
       const elegida = candidatas[0];
@@ -724,7 +775,9 @@ function iniciarSimulacro(tipo) {
     }
   }
   if (!preguntas.length) return;
-  guardado.datos.simulacroActivo = { tipo, seleccion, preguntas, indice: 0 };
+  guardado.datos.simulacroActivo = { id: idIntento(), materiaId: materiaDesafio.id, tipo, seleccion, preguntas, indice: 0,
+    coberturaReducida };
+  registrarEncuentro(guardado.datos, guardado.datos.simulacroActivo, materiaDesafio.id);
   guardado.guardar();
   mostrarSimulacro();
 }
@@ -778,7 +831,7 @@ function mostrarSimulacro() {
           ${boton("pausar-simulacro", "Pausar", "secondary", "pause")}
           <button type="submit" class="primary">${intento.indice + 1 === intento.preguntas.length ? "Entregar simulacro" : "Responder y continuar"} ${icono("arrow")}</button></div>
       </form>
-      <aside class="loki-desafio"><img src="${sprites.states.idle.src}" alt=""><div><b>Loki</b><p>${intento.combate ? "Cada intento te ayuda a aprender." : "Lee con calma. Las soluciones estarán al final."}</p>
+      <aside class="loki-desafio">${retratoLokiEquipado("idle")}<div><b>Loki</b><p>${intento.combate ? "Cada intento te ayuda a aprender." : "Lee con calma. Las soluciones estarán al final."}</p>
         <p id="aviso-guardado-examen" role="status">${e(avisoGuardado)}</p></div></aside>
     </div>`, null);
 }
@@ -797,7 +850,9 @@ function pausarSimulacro() {
 function guardarSimulacroEIrInicio() {
   const intento = guardado.datos.simulacroActivo;
   if (!intento) return;
-  (guardado.datos.simulacrosMateria ??= {})[materiaDesafio.id] = intento;
+  const porMateria = guardado.datos.simulacrosMateria ??= {};
+  if (porMateria[materiaDesafio.id]) (guardado.datos.simulacrosAlternativos ??= []).push(porMateria[materiaDesafio.id]);
+  porMateria[materiaDesafio.id] = intento;
   guardado.datos.simulacroActivo = null;
   guardado.guardar();
   ventana.cerrar(false);
@@ -810,6 +865,10 @@ function confirmarAbandono() {
 }
 
 function abandonarSimulacro() {
+  const intento = guardado.datos.simulacroActivo;
+  if (intento) registrarEncuentro(guardado.datos, intento, materiaDeSimulacro(intento));
+  const id = intento?.id;
+  if (id) (guardado.datos.simulacrosAbandonados ??= []).push(id);
   guardado.datos.simulacroActivo = null;
   guardado.guardar();
   abrirJefes(null);
@@ -873,13 +932,15 @@ pantallaRpg.addEventListener("input", evento => {
   else if (control.type === "checkbox" && pregunta.tipo === "seleccion-multiple") ficha.borrador = [...control.form.querySelectorAll('input[name="opcion"]:checked')].map(input => input.value);
   else if (control.type === "text") ficha.borrador = control.value;
   else if (control.tagName === "SELECT") ficha.borrador = { ...ficha.borrador, [control.name]: control.value };
+  else return;
+  ficha.editadoEn = Date.now();
   guardado.guardar();
 });
 
 pantallaRpg.addEventListener("submit", evento => {
   if (evento.target.id !== "formulario-examen") return;
   evento.preventDefault();
-  responderSimulacro();
+  conAvisoLogros(responderSimulacro);
 });
 
 pantallaRpg.addEventListener("keydown", evento => {
@@ -895,6 +956,7 @@ function ordenarExamen(origen, agregar) {
   const pregunta = preguntaSimulacro(ficha);
   const anterior = Array.isArray(ficha.borrador) ? ficha.borrador : [];
   ficha.borrador = agregar ? [...anterior, origen.dataset.ficha] : anterior.filter(id => id !== origen.dataset.ficha);
+  ficha.editadoEn = Date.now();
   const tablero = $("#examen-tablero-fichas");
   tablero.innerHTML = tableroOrden(pregunta, { orden: { elementos: ficha.elementos }, borrador: ficha.borrador }, "examen-");
   (tablero.querySelector("[data-action='examen-agregar-ficha']:not(:disabled)") ?? tablero.querySelector("[data-action='examen-quitar-ficha']"))?.focus();
@@ -938,12 +1000,14 @@ function mostrarResultadoSimulacro(intento, recienTerminado = false) {
           <p>${e(intento.seleccion.map(id => capitulos[id]?.nombre).filter(Boolean).join(" · "))}
             ${numeroIntento > 0 ? ` · Intento ${numeroIntento} · ${e(new Date(intento.fecha).toLocaleDateString("es-EC"))}` : ""}</p></div>
         ${!resultado && intento.xpGanada !== undefined ? `<p>${intento.xpGanada} XP · ${intento.xpGanada / 10 + (intento.oroBono ?? 0)} monedas${intento.oroBono ? " (incluye el premio semanal del Dragón)" : ""}</p>` : ""}
-        <img class="loki-resultado ${superar && recienTerminado ? "loki-festejo" : ""}" src="${sprites.states[pose].src}" alt=""></section>
+        ${retratoLokiEquipado(pose, { clase: superar && recienTerminado ? "loki-resultado loki-festejo" : "loki-resultado" })}</section>
       ${resultado ? `<section class="resultado-repaso"><h2>Tu aventura por temas</h2>
         <p>${resultado.estrellas ? `${resultado.estrellas} de 3 estrellas · ` : ""}${intento.xpGanada ?? 0} XP · ${(intento.xpGanada ?? 0) / 10} monedas · ${resultado.refuerzosCorrectos} aciertos de refuerzo</p>
         <ul>${resultado.porTema.map(t => `<li>${e(temas.get(t.id)?.tema.nombre ?? t.id)}: ${t.correctas} de ${t.total} correctas en preguntas iniciales</li>`).join("")}</ul>
         ${intento.insuficientes?.length ? `<p>Faltan preguntas en: ${intento.insuficientes.map(t => `${e(temas.get(t.temaId)?.tema.nombre ?? t.temaId)} (${t.disponibles} disponibles)`).join(" · ")}.</p>` : ""}
         <p>Mejor resultado: ${Math.round(mejor.proporcion * 100)} % · ${mejor.estrellas} estrellas</p></section>` : ""}
+      ${intento.coberturaReducida ? `<p>El límite de ${configuracionJefe.maximoPreguntas} preguntas redujo la cobertura. Se evaluaron
+        ${new Set(intento.preguntas.map(p => p.temaId)).size} de ${intento.seleccion.reduce((n, id) => n + (capitulos[id]?.temas.length ?? 0), 0)} temas.</p>` : ""}
       <section class="resultado-repaso"><h2>Conceptos para reforzar</h2>
         <p>${conceptos.length ? conceptos.map(e).join(" · ") : "Ninguno en este intento."}</p>
         <div class="backup-actions">${temasRepaso.map((id, i) => `<button type="button" class="${i ? "secondary" : "primary"}" data-action="cambiar-tema" data-id="${e(id)}">Repasar ${e(temas.get(id).tema.nombre)}</button>`).join("")}
@@ -1014,7 +1078,30 @@ function evidencias() {
   return [...resultado.values()];
 }
 
+function leerLogros() {
+  return galeriaDeLogros({ catalogo, capitulos, datos: guardado.datos, superado, materiaDeIntento: materiaDeSimulacro });
+}
+
+function idsDeLogrosObtenidos() {
+  return new Set(logrosObtenidos(leerLogros()).map(logro => logro.id));
+}
+
+function anunciarLogrosNuevos(anteriores) {
+  avisarLogros(logrosObtenidos(leerLogros()).filter(logro => !anteriores.has(logro.id)));
+}
+
+function conAvisoLogros(accion) {
+  const anteriores = idsDeLogrosObtenidos();
+  accion();
+  anunciarLogrosNuevos(anteriores);
+}
+
 function abrirFicha(origen) {
+  let cambioLogros = false;
+  for (const mundo of catalogo.materias) {
+    if (registrarAvanceLogros(guardado.datos, mundo, capitulos, superado)) cambioLogros = true;
+  }
+  if (cambioLogros) guardado.guardar();
   const datos = evidencias();
   const equipado = guardado.datos.preferencias.accesorioLoki ?? "";
   objetoSeleccionado = equipado;
@@ -1026,13 +1113,112 @@ function abrirFicha(origen) {
   const repaso = conceptosParaRepaso(datos, guardado.datos.preferencias.repasos ?? {}, Date.now()).length > 0;
   mostrarPantallaRpg("ficha", fichaAventurera({
     catalogo, capitulos, evidencias: datos, xpIds: new Set(guardado.datos.xpIds),
-    equipado, oro: oroTotal(guardado.datos), elegido: objetoSeleccionado, avatar, sprites, superado, repaso, recomendaciones,
-    terminado: Boolean(guardado.datos.simulacros?.length),
+    equipado, oro: saldoTienda(guardado.datos), elegido: objetoSeleccionado, avatar, sprites, superado, repaso, recomendaciones,
+    equipoLoki: equipoActual("loki"), accesorios,
+    mochilaCompras: mochilaTienda(mascotaMochila, mascotas, equiposTienda(), accesorios, guardado.datos),
+    logros: leerLogros(),
     errores(id) {
       const intento = guardado.datos.misiones[id];
       return intento ? pendientesDe(intento).filter(p => intento.preguntas[p].revisiones.some(r => r.estado === "incorrecta")).length : 0;
     }
   }), origen);
+}
+
+function abrirTienda(origen) {
+  if (!pantallaRpg.hidden && pantallaRpg.dataset.vista === "tienda") return;
+  if (!pantallaRpg.hidden) {
+    regresoTienda = {
+      vista: pantallaRpg.dataset.vista,
+      contenido: [...pantallaRpg.childNodes],
+      posicion: scroll.scrollTop,
+      origen
+    };
+  }
+  mostrarPantallaRpg("tienda", pantallaTienda({ accesorios, datos: guardado.datos, haru, equipo: equipoActual("haru"),
+    pendiente: compraPendiente, aviso: avisoCompra }), origen);
+  poseHaru("welcome", 2400);
+}
+
+function poseHaru(pose, duracion = 0) {
+  const retrato = $("#haru-tienda");
+  if (!retrato) return;
+  retrato.querySelector("image").setAttribute("href", haru.states[pose].src);
+  retrato.dataset.poseMascota = pose;
+  retrato.querySelector(".capas-mascota").innerHTML = capasMascota(haru, pose, equipoActual("haru"), accesorios);
+  if (duracion) setTimeout(() => {
+    if (retrato.isConnected && retrato.dataset.poseMascota === pose) poseHaru("idle");
+  }, duracion);
+}
+
+function actualizarTienda() {
+  const vitrina = $(".tienda-vitrina");
+  if (!vitrina) return;
+  const saldo = $(".tienda-saldo");
+  const aviso = $("#aviso-compra-tienda");
+  const oro = saldoTienda(guardado.datos);
+  if (Number(saldo.querySelector("strong").textContent) !== oro) saldo.innerHTML = indicadorTienda(oro);
+  if (aviso.textContent !== avisoCompra) aviso.textContent = avisoCompra;
+  const estado = JSON.stringify([oro, (guardado.datos.compras ?? []).map(c => [c.accesorio, compraPendiente(c.id)])]);
+  if (vitrina.dataset.estado === estado) return;
+  const foco = vitrina.contains(document.activeElement) ? document.activeElement : null;
+  vitrina.dataset.estado = estado;
+  vitrina.innerHTML = listaTienda(guardado.datos, accesorios, compraPendiente);
+  if (foco?.dataset.action) vitrina.querySelector(`[data-action="${CSS.escape(foco.dataset.action)}"][data-id="${CSS.escape(foco.dataset.id)}"]`)
+    ?.focus({ preventScroll: true });
+}
+
+function abrirCompra(origen) {
+  const accesorio = accesorios.find(objeto => objeto.id === origen.dataset.id);
+  if (!accesorio || tieneAccesorio(guardado.datos, accesorio.id) || saldoTienda(guardado.datos) < accesorio.precio) return;
+  compraEnCurso = accesorio.id;
+  poseHaru("selling");
+  ventana.mostrar("Confirmar compra", confirmarAccesorio(accesorio, saldoTienda(guardado.datos)), origen, {
+    alCerrar() { if ($("#haru-tienda")?.dataset.poseMascota === "selling") poseHaru("idle"); }
+  });
+}
+
+function completarCompra(origen) {
+  if (!dialogo.open || !$("#haru-tienda") || compraEnCurso !== origen.dataset.id) return;
+  const accesorio = accesorios.find(objeto => objeto.id === compraEnCurso);
+  compraEnCurso = null;
+  const datos = guardado.datos;
+  const compra = compraPara(datos, accesorio, idIntento(), Date.now());
+  if (!compra) avisoCompra = "El saldo o la mochila cambiaron. Revisa el catálogo.";
+  else {
+    const anterior = datos.compras;
+    datos.compras = [...(anterior ?? []), compra];
+    if (guardado.guardar()) {
+      avisoCompra = `${accesorio.nombre} está en tu mochila.`;
+      poseHaru("celebrate", 2400);
+    } else {
+      if (anterior) datos.compras = anterior;
+      else delete datos.compras;
+      avisoCompra = "No se pudo guardar la compra. Tu oro sigue disponible.";
+    }
+  }
+  ventana.cerrar(false);
+  actualizarTienda();
+  const tarjeta = $(`.tienda-accesorio[data-accesorio="${CSS.escape(origen.dataset.id)}"]`);
+  (tarjeta?.querySelector(".tienda-estado-objeto[tabindex], [data-action='comprar-accesorio']")
+    ?? $("[data-action='mochila-desde-tienda']")).focus({ preventScroll: true });
+}
+
+function volverDeTienda() {
+  if (!regresoTienda) {
+    cerrarPantallaRpg(true);
+    return;
+  }
+  const { vista, contenido, posicion, origen } = regresoTienda;
+  regresoTienda = null;
+  pantallaRpg.dataset.vista = vista;
+  pantallaRpg.replaceChildren(...contenido);
+  if (vista === "ficha") {
+    $(".ficha-oro").innerHTML = indicadorTienda(saldoTienda(guardado.datos));
+    $("#mochila-tienda").innerHTML = mochilaTienda(mascotaMochila, mascotas, equiposTienda(), accesorios, guardado.datos);
+  }
+  marcarNavegacionRpg(vista);
+  scroll.scrollTop = posicion;
+  (origen?.isConnected ? origen : $(".top-actions > [data-action='tienda']")).focus({ preventScroll: true });
 }
 
 function iniciarRepasoEspaciado() {
@@ -1058,13 +1244,15 @@ function opcionesConceptos(id, elegidos = []) {
 }
 
 function abrirAdulto(origen, editarId = "", mensaje = "") {
-  const notas = guardado.datos.notasReales ?? [];
+  const locales = new Map((guardado.datos.notasLocales ?? [])
+    .filter(borrador => borrador.perfil === nube.perfil()).map(({ nota }) => [nota.id, nota]));
+  const notas = notasConEdicionesLocales(locales);
   const nota = notas.find(n => n.id === editarId);
   const materiaFormulario = catalogo.materias.find(m => m.id === nota?.materiaId) ?? materia;
   const moduloFormulario = materiaFormulario.capitulos.find(c => c.id === (nota?.capituloId ?? capitulo.id))?.id
     ?? materiaFormulario.capitulos[0].id;
   const materias = catalogo.materias.map(m => `<option value="${e(m.id)}" ${m === materiaFormulario ? "selected" : ""}>${e(m.nombre)}</option>`).join("");
-  const errores = new Set(notas.flatMap(n => n.conceptos ?? []));
+  const errores = new Set((guardado.datos.notasReales ?? []).flatMap(n => n.conceptos ?? []));
   const repasar = [...temas.values()].filter(entrada => entrada.tema.preguntas.some(p => errores.has(p.conceptoId)));
   const sugerencias = repasar.map(({ tema }) => `<button type="button" class="secondary" data-action="cambiar-tema" data-id="${e(tema.id)}">Repasar ${e(tema.nombre)}</button>`).join("");
   const historial = [...notas].sort((a, b) => b.fecha.localeCompare(a.fecha)).map(n => {
@@ -1073,7 +1261,7 @@ function abrirAdulto(origen, editarId = "", mensaje = "") {
     const conceptos = (n.conceptos ?? []).map(id => modulo?.conceptos.find(c => c.id === id)?.nombre ?? id);
     return `<li class="nota-escolar" data-materia="${e(n.materiaId)}" data-capitulo="${e(n.capituloId)}">
       <div><b>${e(registro?.nombre ?? n.materiaId)} · ${e(modulo?.nombre ?? n.capituloId)}</b>
-        <small>${e(n.fecha)}${n.formato ? ` · ${e(n.formato)}` : ""}</small>
+        <small>${e(n.fecha)}${n.formato ? ` · ${e(n.formato)}` : ""} · ${locales.has(n.id) ? "Pendiente de sincronizar" : nube.perfil() ? "Sincronizada" : "Guardada en este dispositivo"}</small>
         ${conceptos.length ? `<p>Conceptos señalados · ${conceptos.map(e).join(" · ")}</p>` : ""}
         ${n.observaciones ? `<p>${e(n.observaciones)}</p>` : ""}</div>
       <div><strong>${n.nota} / ${n.maximo}</strong><small>${Math.round(n.nota / n.maximo * 100)} %</small></div>
@@ -1110,6 +1298,12 @@ function abrirAdulto(origen, editarId = "", mensaje = "") {
   if (nota) $("#titulo-form-nota").focus();
 }
 
+function notasConEdicionesLocales(locales) {
+  const notas = new Map((guardado.datos.notasReales ?? []).map(nota => [nota.id, nota]));
+  for (const [id, nota] of locales) notas.set(id, nota);
+  return [...notas.values()];
+}
+
 function opcionesParciales(materia, actual) {
   return materia.capitulos.map(c => `<option value="${e(c.id)}" ${c.id === actual ? "selected" : ""}>${e(c.nombre)}</option>`).join("");
 }
@@ -1130,7 +1324,7 @@ pantallaRpg.addEventListener("change", evento => {
   }
 });
 
-pantallaRpg.addEventListener("submit", evento => {
+pantallaRpg.addEventListener("submit", async evento => {
   if (evento.target.getAttribute("id") !== "form-nota") return;
   evento.preventDefault();
   const datos = new FormData(evento.target);
@@ -1144,7 +1338,7 @@ pantallaRpg.addEventListener("submit", evento => {
     return;
   }
   const notas = guardado.datos.notasReales ??= [];
-  const id = datos.get("id") || crypto.randomUUID();
+  const id = datos.get("id") || idIntento();
   const conceptos = datos.getAll("conceptos");
   if (!conceptos.every(id => capitulos[capituloId].conceptos.some(concepto => concepto.id === id))) {
     $("#aviso-nota").textContent = "Elige conceptos que pertenezcan al parcial seleccionado.";
@@ -1152,15 +1346,55 @@ pantallaRpg.addEventListener("submit", evento => {
   }
   const nota = { id, materiaId, capituloId, fecha: datos.get("fecha"), nota: obtenida, maximo, conceptos,
     formato: String(datos.get("formato")), observaciones: String(datos.get("observaciones")) };
-  const indice = notas.findIndex(n => n.id === id);
-  if (indice < 0) notas.push(nota); else notas[indice] = nota;
-  guardado.guardar();
-  abrirAdulto(null, "", "Resultado guardado.");
+  const perfil = nube.perfil();
+  const ponerNota = valor => {
+    const actuales = guardado.datos.notasReales ??= [];
+    const indice = actuales.findIndex(n => n.id === id);
+    if (indice >= 0) actuales.splice(indice, 1, ...[valor].filter(Boolean));
+    else if (valor) actuales.push(valor);
+  };
+  if (!perfil) {
+    ponerNota(nota);
+    const persistida = guardado.guardar();
+    abrirAdulto(null, "", persistida ? "Resultado guardado en este dispositivo." : "Resultado en memoria. Descarga una copia para conservarlo.");
+    return;
+  }
+  const ediciones = guardado.datos.notasLocales ?? [];
+  const borrador = ediciones.find(b => b.perfil === perfil && b.nota.id === id);
+  const anterior = borrador && Object.hasOwn(borrador, "anterior") ? borrador.anterior : notas.find(n => n.id === id) ?? null;
+  guardado.datos.notasLocales = [...ediciones.filter(b => b !== borrador), { perfil, nota, anterior }];
+  const persistida = guardado.guardar();
+  const formulario = evento.target;
+  const control = formulario.querySelector('button[type="submit"]');
+  const aviso = formulario.querySelector("#aviso-nota");
+  control.disabled = true;
+  aviso.textContent = "Enviando nota…";
+  let mensaje;
+  try {
+    await nube.guardarNota(nota, anterior);
+    guardado.datos.notasLocales = (guardado.datos.notasLocales ?? []).filter(b => b.perfil !== perfil || b.nota.id !== id);
+    ponerNota(nota);
+    guardado.guardar();
+    mensaje = "Resultado sincronizado.";
+  } catch (error) {
+    const estado = persistida ? "La edición quedó pendiente en este dispositivo." : "La edición quedó en memoria.";
+    mensaje = error.codigo === "42501" ? `${estado} Entra con una cuenta adulta con permiso para editar notas.`
+      : error.codigo === "40001" ? `${estado} La nota cambió en otro dispositivo. Vuelve a abrirla antes de decidir si quieres aplicar tu edición.`
+        : `${estado} Vuelve a abrir la nota y guarda de nuevo cuando tengas conexión con la cuenta adulta.`;
+    if (Object.hasOwn(error, "notaActual")) {
+      ponerNota(error.notaActual);
+      const pendiente = guardado.datos.notasLocales?.find(b => b.perfil === perfil && b.nota.id === id);
+      if (pendiente) pendiente.anterior = error.notaActual;
+      guardado.guardar();
+      if (error.notaActual) mensaje += ` La nota sincronizada es ${error.notaActual.nota} de ${error.notaActual.maximo}.`;
+    }
+  } finally { control.disabled = false; }
+  if (formulario.isConnected) abrirAdulto(null, "", mensaje);
 });
 
 function devolverLoki() {
   if (retratoConsulta.hidden) return;
-  retratoLoki.append(spriteLoki);
+  retratoLoki.append(lokiConCapas);
   retratoConsulta.hidden = true;
   loki.cerrarAyuda();
 }
@@ -1175,7 +1409,7 @@ function abrirAyuda(titulo, html, origen, { pista = false, incluirGlosario = tru
   guardarAyuda(tipo);
   loki.abrirAyuda(pista);
   if (retratoConsulta.hidden) {
-    retratoConsulta.append(spriteLoki);
+    retratoConsulta.append(lokiConCapas);
     retratoConsulta.hidden = false;
   }
   ventana.mostrar(titulo, html, origen, {
@@ -1190,10 +1424,14 @@ function abrirPista(origen, avanzar = false) {
   const { ficha, pregunta } = actual;
   if (!ficha.pistasVistas || avanzar) ficha.pistasVistas = Math.min(pregunta.pistas.length, ficha.pistasVistas + 1);
   const numero = ficha.pistasVistas;
-  const otra = numero < pregunta.pistas.length ? boton("otra-pista", "Dame otra pista", "secondary", "bulb") : "";
+  const revela = pregunta.pistasReveladoras?.includes(numero);
+  const siguienteRevela = pregunta.pistasReveladoras?.includes(numero + 1);
+  const otra = numero < pregunta.pistas.length
+    ? boton("otra-pista", siguienteRevela ? "Ver solución" : "Dame otra pista", "secondary", "bulb") : "";
   const pistaTraducida = permiteTraduccion(capitulo, "practica") && guardado.datos.preferencias.idiomas?.[capitulo.id] ? traduccion(pregunta)?.pistas?.[numero - 1] : null;
-  abrirAyuda(`Pista ${numero} de ${pregunta.pistas.length}`, `<p>${e(pregunta.pistas[numero - 1])}</p>${pistaTraducida ? `<p class="traduccion" lang="es">${e(pistaTraducida)}</p>` : ""}${mostrarVisuales(pregunta.visualesPistas?.[numero - 1], capitulo.recursosVisuales, Boolean(pistaTraducida))}${otra}`, origen,
-    { pista: true, tipo: `pista-${numero}` });
+  abrirAyuda(revela ? "Solución razonada" : `Pista ${numero} de ${pregunta.pistas.length}`,
+    `<p>${e(pregunta.pistas[numero - 1])}</p>${pistaTraducida ? `<p class="traduccion" lang="es">${e(pistaTraducida)}</p>` : ""}${mostrarVisuales(pregunta.visualesPistas?.[numero - 1], capitulo.recursosVisuales, Boolean(pistaTraducida))}${otra}`, origen,
+    { pista: !revela, tipo: revela ? "solucion" : `pista-${numero}` });
 }
 
 function abrirConcepto(origen) {
@@ -1276,7 +1514,7 @@ function abrirBiblioteca(origen) {
     ${boton("volver-rpg", desdeEstudio ? "Volver a la misión" : "Volver", "secundario-oscuro", "back")}</div></header>
     <div class="shell biblioteca-cuerpo"><nav class="biblioteca-indice" aria-label="Recursos de la biblioteca">${capitulosHtml}</nav>
       <article class="biblioteca-lectura" id="lectura-biblioteca" aria-labelledby="titulo-lectura"></article>
-      <aside class="loki-desafio biblioteca-loki"><img src="${sprites.states.explaining.src}" alt=""><div><b>Loki</b>
+      <aside class="loki-desafio biblioteca-loki">${retratoLokiEquipado("explaining")}<div><b>Loki</b>
         <p>Elige una lección o consulta el glosario y las tablas del parcial.</p></div></aside></div>`, origen);
   const inicial = desdeEstudio ? `${capitulo.id}:${tema.id}` : [...recursos.keys()].find(id => id.startsWith(`${actual.id}:`));
   leerBiblioteca(inicial, false);
@@ -1340,8 +1578,8 @@ function abrirMisiones(origen) {
       const enCurso = Boolean(intento && !terminada && intento.etapa !== "resumen");
       const estado = terminada ? "Superada" : enCurso ? intento.pausada ? "En pausa" : "En curso"
         : disponibleEn(registro.id, modulo) ? "Disponible" : "Bloqueada en la campa\u00f1a";
-      const respondidas = intento ? Object.values(intento.preguntas).filter(f => f.revisiones?.length).length : 0;
-      const maximo = intento ? intento.fases.practica.length + intento.fases.reto.length : 0;
+      const respondidas = resultado?.respondidas ?? 0;
+      const maximo = resultado?.total ?? 0;
       return `<button type="button" class="selector-mision ${registro.id === tema.id ? "selector-mision-actual" : ""}" data-action="cambiar-tema" data-id="${e(registro.id)}" ${registro.id === tema.id ? 'aria-current="true"' : ""}>
         <span class="selector-mision-numero">${indice + 1}</span><span class="selector-mision-texto"><b>${e(registro.nombre)}</b><small>${estado}${intento ? ` \u00b7 ${respondidas} de ${maximo} respondidas \u00b7 ${resultado.aciertos} correctas` : " \u00b7 Sin empezar"}</small></span>
         <span class="selector-mision-progreso">${terminada ? icono("check") : !disponibleEn(registro.id, modulo) ? iconoCandado() : icono("arrow")}</span>
@@ -1568,6 +1806,7 @@ function ordenarFicha(botonFicha, agregar) {
   const id = botonFicha.dataset.ficha;
   const anterior = Array.isArray(ficha.borrador) ? ficha.borrador : [];
   ficha.borrador = agregar ? [...anterior, id] : anterior.filter(fichaId => fichaId !== id);
+  ficha.editadoEn = Date.now();
   const tablero = $("#tablero-fichas");
   tablero.innerHTML = tableroOrden(pregunta, ficha);
   const foco = agregar ? tablero.querySelector("[data-action='agregar-ficha']:not(:disabled)") :
@@ -1590,7 +1829,8 @@ juego.addEventListener("input", evento => {
     ficha.borrador = control.value;
   } else if (control.tagName === "SELECT") {
     ficha.borrador = { ...ficha.borrador, [control.name]: control.value };
-  }
+  } else return;
+  ficha.editadoEn = Date.now();
   if (ficha.revision || $("#retroalimentacion").firstElementChild) pintarRevision(actual);
   guardado.guardar();
 });
@@ -1605,10 +1845,12 @@ juego.addEventListener("submit", evento => {
     pintarRevision(actual, revision.estado);
     return;
   }
+  const logrosAnteriores = idsDeLogrosObtenidos();
   registrarRevision(mision, pregunta, ficha, revision, baseId);
   // Una variante ya acertada en la misión acredita la pregunta recuperada, no XP duplicada por la variante.
   const recompensaId = baseId && mision.preguntas[pregunta.id]?.acertada ? baseId : pregunta.id;
   if (ficha.acertada && !guardado.datos.xpIds.includes(recompensaId)) guardado.datos.xpIds.push(recompensaId);
+  if (ficha.acertada && superado(tema.id)) registrarAvanceLogros(guardado.datos, materia, capitulos, superado);
   if (mision.preguntas[baseId ?? pregunta.id].acertada) {
     const marcador = escena.querySelector(".mission-track [aria-current]");
     marcador.classList.add("hecha");
@@ -1618,6 +1860,7 @@ juego.addEventListener("submit", evento => {
   actualizarAyudas(actual);
   loki.reaccionar(revision.estado === "correcta" ? "happy" : "encourage");
   guardado.guardar();
+  anunciarLogrosNuevos(logrosAnteriores);
 });
 
 const acciones = {
@@ -1674,9 +1917,17 @@ const acciones = {
     tablon?.focus({ preventScroll: true });
   },
   jefes: abrirJefes,
-  "iniciar-jefe": () => iniciarSimulacro("jefe"),
-  "iniciar-dragon": () => iniciarSimulacro("dragon"),
+  "iniciar-jefe": () => conAvisoLogros(() => iniciarSimulacro("jefe")),
+  "iniciar-dragon": () => conAvisoLogros(() => iniciarSimulacro("dragon")),
   "reanudar-simulacro": reanudarSimulacro,
+  "reanudar-alternativo": origen => {
+    if (guardado.datos.simulacroActivo) return;
+    const [intento] = guardado.datos.simulacrosAlternativos.splice(Number(origen.dataset.id), 1);
+    if (!intento) return;
+    guardado.datos.simulacroActivo = intento;
+    guardado.guardar();
+    mostrarSimulacro();
+  },
   "pausar-simulacro": pausarSimulacro,
   "simulacro-inicio": guardarSimulacroEIrInicio,
   "confirmar-abandono": confirmarAbandono,
@@ -1686,6 +1937,40 @@ const acciones = {
   "historial-simulacros": historialSimulacros,
   "resultado-simulacro": origen => mostrarResultadoSimulacro(guardado.datos.simulacros[Number(origen.dataset.id)]),
   ficha: abrirFicha,
+  tienda: abrirTienda,
+  "volver-tienda": volverDeTienda,
+  "comprar-accesorio": abrirCompra,
+  "confirmar-compra": origen => conAvisoLogros(() => completarCompra(origen)),
+  "cancelar-compra": () => ventana.cerrar(),
+  "mochila-desde-tienda": origen => {
+    abrirFicha(origen);
+    $("#titulo-equipo-tienda").focus();
+  },
+  "probar-accesorio": origen => {
+    const accesorio = accesorios.find(objeto => objeto.id === origen.dataset.id && objeto.agarre);
+    if (accesorio) ventana.mostrar(accesorio.nombre, probadorAccesorio(accesorio, mascotas, equiposTienda(), accesorios), origen);
+  },
+  "elegir-mascota-equipo": origen => {
+    if (!Object.hasOwn(mascotas, origen.dataset.id)) return;
+    mascotaMochila = origen.dataset.id;
+    refrescarMochilaTienda(origen);
+  },
+  "alternar-accesorio-tienda": origen => {
+    const accesorio = accesorios.find(objeto => objeto.id === origen.dataset.id);
+    if (!accesorio?.agarre || !tieneAccesorio(guardado.datos, accesorio.id)) return;
+    const clave = mascotaMochila + "-" + accesorio.ranura;
+    const preferencias = (guardado.datos.preferencias.equipoTienda ??= {});
+    const id = preferencias[clave]?.id === accesorio.id ? null : accesorio.id;
+    preferencias[clave] = { id, momento: Math.max(Date.now(), (preferencias[clave]?.momento ?? 0) + 1) };
+    guardado.guardar();
+    refrescarMochilaTienda(origen);
+    if (mascotaMochila === "loki") {
+      pintarCapasLoki(panelLoki.dataset.pose);
+      for (const retrato of juego.querySelectorAll('[data-mascota="loki"]')) {
+        retrato.querySelector(".capas-mascota").innerHTML = capasMascota(sprites, retrato.dataset.poseMascota, equipoActual("loki"), accesorios);
+      }
+    }
+  },
   "ver-accesorio": origen => {
     objetoSeleccionado = origen.dataset.id;
     actualizarMochila();
@@ -1767,6 +2052,16 @@ const acciones = {
   }
 };
 
+function pintarCapasLoki(pose) {
+  capasLoki.innerHTML = capasMascota(sprites, pose, equipoActual("loki"), accesorios);
+}
+
+function refrescarMochilaTienda(origen) {
+  const mochila = $("#mochila-tienda");
+  mochila.innerHTML = mochilaTienda(mascotaMochila, mascotas, equiposTienda(), accesorios, guardado.datos);
+  mochila.querySelector(`[data-action="${CSS.escape(origen.dataset.action)}"][data-id="${CSS.escape(origen.dataset.id)}"]`)?.focus({ preventScroll: true });
+}
+
 function actualizarMochila(mensaje = "") {
   const equipado = guardado.datos.preferencias.accesorioLoki ?? "";
   $("#mochila-rpg").innerHTML = mochilaLoki(guardado.datos.xpIds.length * 10, equipado, objetoSeleccionado);
@@ -1838,28 +2133,50 @@ mostrarInicio();
 if (guardado.datos.simulacroActivo) mostrarSimulacro();
 
 const preguntasNube = new Map([...temas.values()].flatMap(({ materia, tema }) => tema.preguntas.map(p => [p.id, materia.id])));
-const nube = crearNube({ almacenamiento: localStorage, preguntas: preguntasNube, fusionar: fusionarPartidas,
-  estado: texto => { $("#estado-nube").textContent = texto; } });
+const espacioNube = {
+  getItem: clave => localStorage.getItem(clave),
+  setItem: (clave, valor) => localStorage.setItem(clave, valor),
+  removeItem: clave => localStorage.removeItem(clave)
+};
+const nube = crearNube({ almacenamiento: espacioNube, preguntas: preguntasNube,
+  fusionar: (local, remota) => fusionarPartidas(local, remota, materiaDeSimulacro),
+  estado: texto => { $("#estado-nube").textContent = texto; actualizarTienda(); } });
 const guardarLocal = guardado.guardar;
 // Navegar guarda en local; a la nube solo va lo que realmente cambió.
-let marcado = JSON.stringify(guardado.datos);
+const estadoJuego = ({ notasLocales, notasReales, ...datos }) => JSON.stringify(datos);
+let marcado = estadoJuego(guardado.datos);
 guardado.guardar = () => {
   const resultado = guardarLocal();
-  const texto = JSON.stringify(guardado.datos);
+  const texto = estadoJuego(guardado.datos);
   if (resultado && texto !== marcado) {
     marcado = texto;
     nube.marcar(() => guardado.datos);
   }
   return resultado;
 };
-function cargarPartidaNube(datos) {
-  const validada = guardado.leerCopia(JSON.stringify(datos));
+function cargarPartidaNube(datos, perfil, { fusion = false } = {}) {
+  const enTienda = Boolean($("#haru-tienda"));
+  const posicionTienda = scroll.scrollTop;
+  const anuladas = fusion ? (guardado.datos.compras ?? []).filter(compra => !tieneAccesorio(datos, compra.accesorio)) : [];
+  const locales = guardado.datos.notasLocales ?? [];
+  const previas = nube.perfil() ? [] : guardado.datos.notasReales ?? [];
+  const idsRemotos = new Set((datos.notasReales ?? []).map(n => n.id));
+  const pendientes = [...locales, ...previas.filter(nota => !idsRemotos.has(nota.id)).map(nota => ({ perfil, nota }))];
+  const validada = guardado.leerCopia(JSON.stringify({ ...datos, notasLocales: pendientes }));
   if (!guardado.importar(validada)) throw new Error("No se pudo guardar la partida en este navegador.");
+  if (anuladas.length) {
+    avisoCompra = anuladas.length === 1 ? "Una compra quedó sin efecto porque el oro se gastó en otro dispositivo."
+      : "Algunas compras quedaron sin efecto porque el oro se gastó en otro dispositivo.";
+  }
   iniciarXP();
   restaurarPreferenciaLoki();
   cargarTema(temas.get(guardado.datos.temaActivo) ?? temas.values().next().value, true);
   mostrarInicio();
   if (guardado.datos.simulacroActivo) mostrarSimulacro();
+  else if (enTienda) {
+    abrirTienda($(".top-actions > [data-action='tienda']"));
+    scroll.scrollTop = posicionTienda;
+  }
 }
 window.addEventListener("online", () => nube.reintentar(() => guardado.datos));
 document.addEventListener("visibilitychange", () => {

@@ -37,8 +37,8 @@ function generador(semilla) {
   };
 }
 
-test("el motor corrige las 194 preguntas con las claves y variantes publicadas", () => {
-  assert.equal(preguntas.length, 194);
+test("el motor corrige las 213 preguntas con las claves y variantes publicadas", () => {
+  assert.equal(preguntas.length, 213);
   for (const pregunta of preguntas) {
     const { aceptadas, opcionId, valor, asignaciones, orden } = pregunta.respuesta;
     for (const respuesta of aceptadas ?? [opcionId ?? valor ?? asignaciones ?? orden]) {

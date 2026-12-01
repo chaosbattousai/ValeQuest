@@ -1,5 +1,4 @@
 ﻿import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { createHash } from 'node:crypto';
 import { runInNewContext } from 'node:vm';
 const ruta='material/ingles/guia_estudio_vale.html';
 const bytes=readFileSync(ruta), source=bytes.toString('utf8');
@@ -31,7 +30,7 @@ for (const grupo of datos) {
  }
  grupos.push({titulo:limpiar(grupo.titulo),color:'#6a3fb5',temaIds:ids});
 }
-const capitulo={versionEsquema:1,materiaId:'ingles',id:'ingles-parcial1',nombre:'Primer parcial',descripcion:'Vocabulario, futuro, pasado, formas negativas, habilidades y posesivos en inglés.',fuentes:[{id:'guia-ingles',titulo:'Guía de estudio de Inglés',archivo:ruta,sha256:createHash('sha256').update(bytes).digest('hex')}],conceptos,glosario:diccionario,ayudas,temas:capitulos,gruposOriginales:grupos};
+const capitulo={versionEsquema:1,materiaId:'ingles',id:'ingles-parcial1',nombre:'Primer parcial',descripcion:'Vocabulario, futuro, pasado, formas negativas, habilidades y posesivos en inglés.',fuentes:[{id:'guia-ingles',titulo:'Guía de estudio de Inglés'}],conceptos,glosario:diccionario,ayudas,temas:capitulos,gruposOriginales:grupos};
 mkdirSync('contenido/ingles',{recursive:true});writeFileSync('contenido/ingles/parcial1.json',JSON.stringify(capitulo,null,2)+'\n');
 const catalogo=JSON.parse(readFileSync('contenido/catalogo.json','utf8'));catalogo.materias=catalogo.materias.filter(m=>m.id!=='ingles');catalogo.materias.push({id:'ingles',nombre:'Inglés',capitulos:[{id:capitulo.id,nombre:capitulo.nombre,archivo:'ingles/parcial1.json'}]});writeFileSync('contenido/catalogo.json',JSON.stringify(catalogo,null,2)+'\n');
 console.log(`${capitulos.length} secciones, ${capitulos.reduce((n,t)=>n+t.preguntas.length,0)} preguntas`);

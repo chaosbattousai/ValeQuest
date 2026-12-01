@@ -14,6 +14,15 @@
     <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></symbol>
     <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4m0 1c5-4 9 3 14-1v11c-5 4-9-3-14 1"/></symbol>
     <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2c.5 6 4 9.5 10 10-6 .5-9.5 4-10 10-.5-6-4-9.5-10-10 6-.5 9.5-4 10-10Z"/></symbol>
+    <symbol id="i-tienda" viewBox="0 0 24 24"><path d="M4 10v10h16V10M3 6l2-3h14l2 3v4a3 3 0 0 1-4.5 2.6 3 3 0 0 1-4.5 0 3 3 0 0 1-4.5 0A3 3 0 0 1 3 10Zm0 2h18M9 20v-4h6v4"/></symbol>
+    <symbol id="i-moneda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#edbe63" stroke="#ffe5aa"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#8b5627"/><path d="m12 8.5 2.5 3.5-2.5 3.5-2.5-3.5Z" fill="#8b5627" stroke="none"/></symbol>
+    <symbol id="i-bolsa-oro" viewBox="0 0 64 56">
+      <path d="M23 18 17 7q5-4 10-1 5-3 10 0l5-1-6 13c2 5 9 10 13 16 7 12 1 18-19 18S5 46 10 35c3-7 10-12 13-17Z" fill="#ad703e" stroke="#f3cb88" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M23 20c-2 6-11 13-11 21 0 5 4 8 10 9-6-3-7-6-5-12 1-5 5-9 7-15Zm5-13 2 9m5-9-2 9" fill="#dca568" stroke="#dca568" stroke-linecap="round"/>
+      <path d="M22 18q7 3 15 0m-3 2 7 5m-8-5 2 7" fill="none" stroke="#ffe0a1" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="m27 29 10 2 2 9-8 6-9-5 1-9Z" fill="#71452d" stroke="#e1ad6c" stroke-dasharray="1.5 1.4"/>
+      <path d="m30 32 4 6-4 5-4-5Z" fill="#ffda8b"/>
+    </symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
     <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
@@ -33,6 +42,7 @@
         <nav class="top-actions" aria-label="Navegación principal">
           <button type="button" data-action="mapa" data-requiere-mundo hidden><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg><span>Mapa</span></button>
           <button type="button" data-action="ficha"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg><span>Ficha</span></button>
+          <button type="button" data-action="tienda"><svg class="icon" aria-hidden="true"><use href="#i-tienda"/></svg><span>Tienda</span></button>
           <button type="button" data-action="biblioteca"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span>Biblioteca</span></button>
           <details class="nav-more">
             <summary><span>Más</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
@@ -72,7 +82,10 @@
             <section class="parchment" id="escena" aria-labelledby="titulo-escena"></section>
           </div>
           <aside class="loki" id="loki" aria-label="Loki, tu compañero">
-            <div class="loki-portrait"><img id="loki-sprite" alt="Loki, un husky con pañuelo verde"></div>
+            <div class="loki-portrait"><span id="loki-con-capas" class="loki-con-capas">
+              <img id="loki-sprite" alt="Loki, compañero husky">
+              <svg class="capas-loki" viewBox="0 0 384 384" aria-hidden="true"></svg>
+            </span></div>
             <div class="loki-panel">
               <div class="loki-heading">
                 <div>
@@ -107,6 +120,8 @@
       <div class="dialog-loki" id="loki-consulta" hidden></div>
     </div>
   </dialog>
+  <aside id="aviso-logro" class="aviso-logro" aria-hidden="true" hidden></aside>
+  <div id="anuncio-logro" class="sr-only" role="status" aria-atomic="true"></div>
   <!-- datos -->
   <!-- motor -->
 </body>

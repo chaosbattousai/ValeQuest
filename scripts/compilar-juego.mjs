@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { copyFileSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { validarCatalogo } from "./validar-contenido.mjs";
 import { normalizarSprites } from "../juego/sprites-loki.mjs";
+import { arteAccesorio, ranurasAccesorios } from "../juego/accesorios.mjs";
 
 const raiz = new URL("../", import.meta.url);
 const ruta = archivo => new URL(archivo, raiz);
@@ -14,6 +15,21 @@ const serializar = valor => JSON.stringify(valor).replace(/</gu, "\\u003c");
 
 validarCatalogo();
 const catalogo = json("contenido/catalogo.json");
+const accesorios = json("contenido/tienda.json");
+const idsAccesorios = new Set();
+for (const { id, nombre, ranura, arte, precio, agarre, escala = 1 } of accesorios) {
+  assert.match(id, /^[a-z0-9-]+$/u);
+  assert.ok(!idsAccesorios.has(id), `Accesorio duplicado: ${id}`);
+  assert.ok(typeof nombre === "string" && nombre.trim() && ranurasAccesorios.includes(ranura), `Accesorio inválido: ${id}`);
+  assert.ok(arteAccesorio(arte), `Ilustración inválida: ${id}`);
+  assert.ok(Number.isSafeInteger(precio) && precio > 0, `Precio inválido: ${id}`);
+  if (agarre !== undefined) {
+    assert.ok(Array.isArray(agarre) && agarre.length === 2
+      && agarre.every(n => Number.isFinite(n) && n >= 0 && n <= 96), `Agarre inválido: ${id}`);
+  }
+  assert.ok(Number.isFinite(escala) && escala > 0, `Escala inválida: ${id}`);
+  idsAccesorios.add(id);
+}
 const capitulos = Object.fromEntries(catalogo.materias.flatMap(materia =>
   materia.capitulos.map(entrada => [entrada.id, json(`contenido/${entrada.archivo}`)])
 ));
@@ -57,11 +73,31 @@ if (paraPages) {
   assert.doesNotMatch(contenido, /en tu prueba|errores de tu prueba|en la prueba marcaste|te equivocaste en la prueba|guía de estudios sociales de vale/iu,
     "El contenido público contiene referencias a resultados personales.");
 }
-const sprites = normalizarSprites(json("assets/loki/states.json"));
+function datosMascota(nombre) {
+  const datos = json(`assets/${nombre}/states.json`);
+  const { width, height } = datos.canvas;
+  for (const pose of Object.keys(datos.states)) {
+    for (const ranura of ranurasAccesorios) {
+      const anclaje = datos.anclajes?.[pose]?.[ranura];
+      assert.ok(anclaje === null || (Array.isArray(anclaje) && anclaje.length === 4 && anclaje.every(Number.isFinite)
+        && anclaje[0] >= 0 && anclaje[0] <= width && anclaje[1] >= 0 && anclaje[1] <= height
+        && anclaje[2] > 0), `Anclaje inválido: ${nombre}/${pose}/${ranura}`);
+    }
+  }
+  return { ...datos, width, height };
+}
+
+const sprites = normalizarSprites(datosMascota("loki"));
 for (const pose of Object.values(sprites.states)) {
   assert.match(pose.src, /^[a-z]+\.png$/u);
   pose.src = recurso(`assets/loki/${pose.src}`, "image/png");
 }
+const haru = datosMascota("haru");
+haru.states = Object.fromEntries(["welcome", "idle", "selling", "celebrate"].map(estado => {
+  const archivo = haru.states[estado];
+  assert.match(archivo, /^[a-z]+\.png$/u);
+  return [estado, { src: recurso(`assets/haru/${archivo}`, "image/png") }];
+}));
 
 // El mapa de importaciones asigna un identificador a cada módulo del motor.
 // Chrome puede resolverlos también al abrir el archivo con file://.
@@ -92,7 +128,7 @@ const versionAplicacion = leer("VERSION").trim();
 assert.match(versionAplicacion, /^\d+\.\d+\.\d+$/, "VERSION debe tener el formato mayor.menor.parche.");
 const plantillaCompilada = leer("juego/plantilla.html")
   .replace("<!-- estilos -->", () => `<style>\n${css}\n</style>`)
-  .replace("<!-- datos -->", () => `<script id="datos-valequest" type="application/json">${serializar({ catalogo, capitulos, sprites, avatar, dragon, golem })}</script>`)
+  .replace("<!-- datos -->", () => `<script id="datos-valequest" type="application/json">${serializar({ catalogo, capitulos, sprites, avatar, dragon, golem, accesorios, haru })}</script>`)
   .replace("<!-- motor -->", () => `<script type="importmap">${serializar({ imports: importaciones })}</script>
   <script type="module">import "${entrada}";</script>`);
 

@@ -1,5 +1,4 @@
 ﻿import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
-import {createHash} from 'node:crypto';
 import {retos} from './science-dominio.mjs';
 const ruta='material/science/science.json';
 const bytes=readFileSync(ruta); const datos=JSON.parse(bytes);
@@ -26,7 +25,7 @@ for (const tema of temas) {
 if (Object.keys(retos).length!==temas.length) throw Error('Hay retos sin tema');
 const preguntas=datos.topics.flatMap(t=>t.questions);
 const prioridades=[...new Set(datos.recommendedReinforcementQuestionIds.map(id=>{const q=preguntas.find(q=>q.id===id); if(!q) throw Error(`Prioridad desconocida ${id}`);return q.conceptId;}))].map(conceptoId=>({conceptoId,fuenteId:'science-material',motivo:'Recomendación inicial del material entregado.'}));
-const cap={versionEsquema:1,materiaId:'science',id:capId,nombre:'Primer parcial',descripcion:'Reproduction, living things and biodiversity.',fuentes:[{id:'science-material',titulo:'Material de Science',archivo:ruta,sha256:createHash('sha256').update(bytes).digest('hex')}],conceptos,glosario,ayudas,temas,gruposOriginales:datos.groups.map((g,i)=>({titulo:g.title,color:i?'#417d78':'#7061a8',temaIds:g.topicIds})),prioridades};
+const cap={versionEsquema:1,materiaId:'science',id:capId,nombre:'Primer parcial',descripcion:'Reproduction, living things and biodiversity.',fuentes:[{id:'science-material',titulo:'Material de Science'}],conceptos,glosario,ayudas,temas,gruposOriginales:datos.groups.map((g,i)=>({titulo:g.title,color:i?'#417d78':'#7061a8',temaIds:g.topicIds})),prioridades};
 mkdirSync('contenido/science',{recursive:true});writeFileSync('contenido/science/parcial1.json',JSON.stringify(cap,null,2)+'\n');
 const cat=JSON.parse(readFileSync('contenido/catalogo.json'));cat.materias=cat.materias.filter(m=>m.id!=='science');cat.materias.push({id:'science',nombre:'Science',capitulos:[{id:capId,nombre:cap.nombre,archivo:'science/parcial1.json'}]});writeFileSync('contenido/catalogo.json',JSON.stringify(cat,null,2)+'\n');
 await import('./integrar-traducciones-science.mjs');

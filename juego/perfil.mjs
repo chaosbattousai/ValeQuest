@@ -1,6 +1,7 @@
 import { registro, restaurarMision } from "./misiones.mjs";
 import { evaluar } from "./ejercicios.mjs";
 import { premiosValidos } from "./premios.mjs";
+import { comprasValidas, equipoValido } from "./compras.mjs";
 
 export const clavePerfil = "valequest.perfil";
 const claveAnterior = "valequest.entrenamiento";
@@ -40,7 +41,12 @@ function validarPerfil(perfil, temas) {
   if (perfil.xpIds !== undefined && (!Array.isArray(perfil.xpIds)
     || new Set(perfil.xpIds).size !== perfil.xpIds.length || !perfil.xpIds.every(id => preguntas.has(id)))) return false;
   if (perfil.premios !== undefined && !premiosValidos(perfil.premios)) return false;
+  if (!comprasValidas(perfil) || !equipoValido(perfil)) return false;
+  if (perfil.hitosLogros !== undefined && (!Array.isArray(perfil.hitosLogros)
+    || new Set(perfil.hitosLogros).size !== perfil.hitosLogros.length
+    || !perfil.hitosLogros.every(id => typeof id === "string" && /^(mundo|parcial|enfrentar-jefe|enfrentar-dragon):[a-z0-9-]+$/u.test(id)))) return false;
   const validarSimulacro = (intento, activo) => registro(intento) && ["jefe", "dragon"].includes(intento.tipo)
+    && (intento.id === undefined || typeof intento.id === "string")
     && Array.isArray(intento.seleccion) && intento.seleccion.length > 0 && intento.seleccion.every(id => typeof id === "string")
     && Array.isArray(intento.preguntas) && intento.preguntas.length > 0
     && Number.isInteger(intento.indice) && (activo ? intento.indice >= 0 && intento.indice < intento.preguntas.length : intento.indice === intento.preguntas.length)
@@ -60,11 +66,18 @@ function validarPerfil(perfil, temas) {
   if (perfil.simulacroActivo != null && !validarSimulacro(perfil.simulacroActivo, true)) return false;
   if (perfil.simulacrosMateria !== undefined && (!registro(perfil.simulacrosMateria) ||
     !Object.values(perfil.simulacrosMateria).every(intento => validarSimulacro(intento, true)))) return false;
+  if (perfil.simulacrosAlternativos !== undefined && (!Array.isArray(perfil.simulacrosAlternativos) ||
+    !perfil.simulacrosAlternativos.every(intento => validarSimulacro(intento, true)))) return false;
+  if (perfil.simulacrosAbandonados !== undefined && (!Array.isArray(perfil.simulacrosAbandonados) ||
+    !perfil.simulacrosAbandonados.every(id => typeof id === "string"))) return false;
   if (perfil.simulacros !== undefined && (!Array.isArray(perfil.simulacros) || !perfil.simulacros.every(i => validarSimulacro(i, false)))) return false;
-  if (perfil.notasReales !== undefined && (!Array.isArray(perfil.notasReales) || !perfil.notasReales.every(n =>
-    registro(n) && ["id", "materiaId", "capituloId", "fecha", "formato", "observaciones"].every(campo => typeof n[campo] === "string")
+  const notaValida = n => registro(n) && ["id", "materiaId", "capituloId", "fecha", "formato", "observaciones"].every(campo => typeof n[campo] === "string")
     && Number.isFinite(n.nota) && Number.isFinite(n.maximo) && n.maximo > 0 && n.nota >= 0 && n.nota <= n.maximo
-    && (n.conceptos === undefined || Array.isArray(n.conceptos) && n.conceptos.every(id => typeof id === "string"))))) return false;
+    && (n.conceptos === undefined || Array.isArray(n.conceptos) && n.conceptos.every(id => typeof id === "string"));
+  if (perfil.notasReales !== undefined && (!Array.isArray(perfil.notasReales) || !perfil.notasReales.every(notaValida))) return false;
+  if (perfil.notasLocales !== undefined && (!Array.isArray(perfil.notasLocales)
+    || !perfil.notasLocales.every(n => registro(n) && typeof n.perfil === "string" && notaValida(n.nota)
+      && (n.anterior == null || notaValida(n.anterior))))) return false;
   return Object.entries(perfil.misiones).every(([id, mision]) => temas.has(id) && restaurarMision(temas.get(id), mision))
     && Object.entries(perfil.historial).every(([id, misiones]) => temas.has(id) && Array.isArray(misiones)
       && misiones.every(mision => restaurarMision(temas.get(id), mision)));

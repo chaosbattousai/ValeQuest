@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync } from "node:fs";
 
 const raiz = new URL("../", import.meta.url);
@@ -12,6 +13,9 @@ assert.ok(bloque, "Faltan los datos educativos compilados.");
 const { catalogo, capitulos } = JSON.parse(bloque);
 const original = JSON.parse(leer("contenido/catalogo.json"));
 assert.deepEqual(catalogo, original, "Cambió el catálogo de materias y parciales.");
+const privados = /^(?:material|documentacion|pruebas|references|dist|\.valequest-pages|\.publicacion-preparada)\/|^(?:valequest-(?:progreso|rescate|migracion)|ValeQuest-respaldo)/iu;
+const versionados = execFileSync("git", ["ls-files", "-z"], { cwd: raiz, encoding: "utf8" }).split("\0");
+assert.deepEqual(versionados.filter(archivo => privados.test(archivo)), [], "Git contiene archivos privados.");
 
 for (const materia of original.materias) {
   for (const entrada of materia.capitulos) {

@@ -7,9 +7,7 @@
   "fuentes": [
     {
       "id": "guia-ingles",
-      "titulo": "Guía de estudio de Inglés",
-      "archivo": "material/ingles/guia_estudio_vale.html",
-      "sha256": "23b000bd67ab3adb1ecf87d8cf2c74c4e48377922679939346b8d907ea899119"
+      "titulo": "Guía de estudio de Inglés"
     }
   ],
   "conceptos": [
@@ -603,7 +601,7 @@
           "dificultad": 1,
           "enunciado": "🖥️ Elige la palabra que corresponde al dibujo.",
           "pistas": [
-            "Revisa la explicación de Technology: ¿qué es? 👀 y piensa en el contexto antes de responder.",
+            "Identifica el objeto o la acción del dibujo. Piensa qué función tiene antes de mirar las opciones.",
             "La respuesta de la guía es: screen."
           ],
           "explicacion": "La respuesta de la guía es: screen.",
@@ -668,7 +666,10 @@
           ],
           "respuesta": {
             "opcionId": "o1"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s1-p2",
@@ -676,7 +677,7 @@
           "dificultad": 1,
           "enunciado": "🎧 Elige la palabra que corresponde al dibujo.",
           "pistas": [
-            "Revisa la explicación de Technology: ¿qué es? 👀 y piensa en el contexto antes de responder.",
+            "Identifica el objeto o la acción del dibujo. Piensa qué función tiene antes de mirar las opciones.",
             "La respuesta de la guía es: headphones."
           ],
           "explicacion": "La respuesta de la guía es: headphones.",
@@ -741,7 +742,10 @@
           ],
           "respuesta": {
             "opcionId": "o2"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s1-p3",
@@ -749,7 +753,7 @@
           "dificultad": 1,
           "enunciado": "🎤 Elige la palabra que corresponde al dibujo.",
           "pistas": [
-            "Revisa la explicación de Technology: ¿qué es? 👀 y piensa en el contexto antes de responder.",
+            "Identifica el objeto o la acción del dibujo. Piensa qué función tiene antes de mirar las opciones.",
             "La respuesta de la guía es: microphone."
           ],
           "explicacion": "La respuesta de la guía es: microphone.",
@@ -814,7 +818,10 @@
           ],
           "respuesta": {
             "opcionId": "o3"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s1-p4",
@@ -822,7 +829,7 @@
           "dificultad": 1,
           "enunciado": "📁 Elige la palabra que corresponde al dibujo.",
           "pistas": [
-            "Revisa la explicación de Technology: ¿qué es? 👀 y piensa en el contexto antes de responder.",
+            "Identifica el objeto o la acción del dibujo. Piensa qué función tiene antes de mirar las opciones.",
             "La respuesta de la guía es: file."
           ],
           "explicacion": "La respuesta de la guía es: file.",
@@ -887,7 +894,10 @@
           ],
           "respuesta": {
             "opcionId": "o4"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s1-p5",
@@ -895,7 +905,7 @@
           "dificultad": 1,
           "enunciado": "📧 Elige la palabra que corresponde al dibujo.",
           "pistas": [
-            "Revisa la explicación de Technology: ¿qué es? 👀 y piensa en el contexto antes de responder.",
+            "Identifica el objeto o la acción del dibujo. Piensa qué función tiene antes de mirar las opciones.",
             "La respuesta de la guía es: email."
           ],
           "explicacion": "La respuesta de la guía es: email.",
@@ -960,7 +970,10 @@
           ],
           "respuesta": {
             "opcionId": "o5"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s1-p6",
@@ -968,7 +981,7 @@
           "dificultad": 1,
           "enunciado": "⬆️☁️ Elige la palabra que corresponde al dibujo.",
           "pistas": [
-            "Revisa la explicación de Technology: ¿qué es? 👀 y piensa en el contexto antes de responder.",
+            "Identifica el objeto o la acción del dibujo. Piensa qué función tiene antes de mirar las opciones.",
             "La respuesta de la guía es: upload."
           ],
           "explicacion": "La respuesta de la guía es: upload.",
@@ -1033,7 +1046,10 @@
           ],
           "respuesta": {
             "opcionId": "o6"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s1-p7",
@@ -1041,7 +1057,7 @@
           "dificultad": 1,
           "enunciado": "📱🔲 Elige la palabra que corresponde al dibujo.",
           "pistas": [
-            "Revisa la explicación de Technology: ¿qué es? 👀 y piensa en el contexto antes de responder.",
+            "Identifica el objeto o la acción del dibujo. Piensa qué función tiene antes de mirar las opciones.",
             "La respuesta de la guía es: app."
           ],
           "explicacion": "La respuesta de la guía es: app.",
@@ -1106,7 +1122,10 @@
           ],
           "respuesta": {
             "opcionId": "o7"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s1-p8",
@@ -1114,7 +1133,7 @@
           "dificultad": 1,
           "enunciado": "🎮 Elige la palabra que corresponde al dibujo.",
           "pistas": [
-            "Revisa la explicación de Technology: ¿qué es? 👀 y piensa en el contexto antes de responder.",
+            "Identifica el objeto o la acción del dibujo. Piensa qué función tiene antes de mirar las opciones.",
             "La respuesta de la guía es: video games."
           ],
           "explicacion": "La respuesta de la guía es: video games.",
@@ -1179,7 +1198,10 @@
           ],
           "respuesta": {
             "opcionId": "o8"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s1-p9",
@@ -1187,7 +1209,7 @@
           "dificultad": 1,
           "enunciado": "💬 Elige la palabra que corresponde al dibujo.",
           "pistas": [
-            "Revisa la explicación de Technology: ¿qué es? 👀 y piensa en el contexto antes de responder.",
+            "Identifica el objeto o la acción del dibujo. Piensa qué función tiene antes de mirar las opciones.",
             "La respuesta de la guía es: chat."
           ],
           "explicacion": "La respuesta de la guía es: chat.",
@@ -1252,7 +1274,10 @@
           ],
           "respuesta": {
             "opcionId": "o9"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s1-p10",
@@ -1260,7 +1285,7 @@
           "dificultad": 1,
           "enunciado": "🏆 Elige la palabra que corresponde al dibujo.",
           "pistas": [
-            "Revisa la explicación de Technology: ¿qué es? 👀 y piensa en el contexto antes de responder.",
+            "Identifica el objeto o la acción del dibujo. Piensa qué función tiene antes de mirar las opciones.",
             "La respuesta de la guía es: competition."
           ],
           "explicacion": "La respuesta de la guía es: competition.",
@@ -1325,7 +1350,10 @@
           ],
           "respuesta": {
             "opcionId": "o10"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s1-p11",
@@ -1333,7 +1361,7 @@
           "dificultad": 1,
           "enunciado": "🔊🗣️ Elige la palabra que corresponde al dibujo.",
           "pistas": [
-            "Revisa la explicación de Technology: ¿qué es? 👀 y piensa en el contexto antes de responder.",
+            "Identifica el objeto o la acción del dibujo. Piensa qué función tiene antes de mirar las opciones.",
             "La respuesta de la guía es: smart speaker."
           ],
           "explicacion": "La respuesta de la guía es: smart speaker.",
@@ -1398,7 +1426,10 @@
           ],
           "respuesta": {
             "opcionId": "o11"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s1-p12",
@@ -1406,7 +1437,7 @@
           "dificultad": 1,
           "enunciado": "💡✅ Elige la palabra que corresponde al dibujo.",
           "pistas": [
-            "Revisa la explicación de Technology: ¿qué es? 👀 y piensa en el contexto antes de responder.",
+            "Identifica el objeto o la acción del dibujo. Piensa qué función tiene antes de mirar las opciones.",
             "La respuesta de la guía es: turn on."
           ],
           "explicacion": "La respuesta de la guía es: turn on.",
@@ -1471,7 +1502,10 @@
           ],
           "respuesta": {
             "opcionId": "o12"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s1-p13",
@@ -1479,7 +1513,7 @@
           "dificultad": 1,
           "enunciado": "💡❌ Elige la palabra que corresponde al dibujo.",
           "pistas": [
-            "Revisa la explicación de Technology: ¿qué es? 👀 y piensa en el contexto antes de responder.",
+            "Identifica el objeto o la acción del dibujo. Piensa qué función tiene antes de mirar las opciones.",
             "La respuesta de la guía es: turn off."
           ],
           "explicacion": "La respuesta de la guía es: turn off.",
@@ -1544,7 +1578,10 @@
           ],
           "respuesta": {
             "opcionId": "o13"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         }
       ]
     },
@@ -1569,7 +1606,7 @@
           "dificultad": 1,
           "enunciado": "🐉 Elige la palabra que corresponde al dibujo.",
           "pistas": [
-            "Revisa la explicación de Myths y Space: ¿qué es? 🐉🚀 y piensa en el contexto antes de responder.",
+            "Decide si el dibujo representa un ser fantástico o algo relacionado con el espacio. Descarta el otro grupo.",
             "La respuesta de la guía es: dragon."
           ],
           "explicacion": "La respuesta de la guía es: dragon.",
@@ -1630,7 +1667,10 @@
           ],
           "respuesta": {
             "opcionId": "o5"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s2-p2",
@@ -1638,7 +1678,7 @@
           "dificultad": 1,
           "enunciado": "🦄 Elige la palabra que corresponde al dibujo.",
           "pistas": [
-            "Revisa la explicación de Myths y Space: ¿qué es? 🐉🚀 y piensa en el contexto antes de responder.",
+            "Decide si el dibujo representa un ser fantástico o algo relacionado con el espacio. Descarta el otro grupo.",
             "La respuesta de la guía es: unicorn."
           ],
           "explicacion": "La respuesta de la guía es: unicorn.",
@@ -1699,7 +1739,10 @@
           ],
           "respuesta": {
             "opcionId": "o12"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s2-p3",
@@ -1707,7 +1750,7 @@
           "dificultad": 1,
           "enunciado": "🧜‍♀️ Elige la palabra que corresponde al dibujo.",
           "pistas": [
-            "Revisa la explicación de Myths y Space: ¿qué es? 🐉🚀 y piensa en el contexto antes de responder.",
+            "Decide si el dibujo representa un ser fantástico o algo relacionado con el espacio. Descarta el otro grupo.",
             "La respuesta de la guía es: mermaid."
           ],
           "explicacion": "La respuesta de la guía es: mermaid.",
@@ -1768,7 +1811,10 @@
           ],
           "respuesta": {
             "opcionId": "o8"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s2-p4",
@@ -1776,7 +1822,7 @@
           "dificultad": 1,
           "enunciado": "🦅🦁 Elige la palabra que corresponde al dibujo.",
           "pistas": [
-            "Revisa la explicación de Myths y Space: ¿qué es? 🐉🚀 y piensa en el contexto antes de responder.",
+            "Decide si el dibujo representa un ser fantástico o algo relacionado con el espacio. Descarta el otro grupo.",
             "La respuesta de la guía es: griffin."
           ],
           "explicacion": "La respuesta de la guía es: griffin.",
@@ -1837,7 +1883,10 @@
           ],
           "respuesta": {
             "opcionId": "o7"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s2-p5",
@@ -1845,7 +1894,7 @@
           "dificultad": 1,
           "enunciado": "🏹🐎 Elige la palabra que corresponde al dibujo.",
           "pistas": [
-            "Revisa la explicación de Myths y Space: ¿qué es? 🐉🚀 y piensa en el contexto antes de responder.",
+            "Decide si el dibujo representa un ser fantástico o algo relacionado con el espacio. Descarta el otro grupo.",
             "La respuesta de la guía es: centaur."
           ],
           "explicacion": "La respuesta de la guía es: centaur.",
@@ -1906,7 +1955,10 @@
           ],
           "respuesta": {
             "opcionId": "o4"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s2-p6",
@@ -1914,7 +1966,7 @@
           "dificultad": 1,
           "enunciado": "🚀 Elige la palabra que corresponde al dibujo.",
           "pistas": [
-            "Revisa la explicación de Myths y Space: ¿qué es? 🐉🚀 y piensa en el contexto antes de responder.",
+            "Decide si el dibujo representa un ser fantástico o algo relacionado con el espacio. Descarta el otro grupo.",
             "La respuesta de la guía es: rocket."
           ],
           "explicacion": "La respuesta de la guía es: rocket.",
@@ -1975,7 +2027,10 @@
           ],
           "respuesta": {
             "opcionId": "o10"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s2-p7",
@@ -1983,7 +2038,7 @@
           "dificultad": 1,
           "enunciado": "👨‍🚀 Elige la palabra que corresponde al dibujo.",
           "pistas": [
-            "Revisa la explicación de Myths y Space: ¿qué es? 🐉🚀 y piensa en el contexto antes de responder.",
+            "Decide si el dibujo representa un ser fantástico o algo relacionado con el espacio. Descarta el otro grupo.",
             "La respuesta de la guía es: astronaut."
           ],
           "explicacion": "La respuesta de la guía es: astronaut.",
@@ -2044,7 +2099,10 @@
           ],
           "respuesta": {
             "opcionId": "o3"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s2-p8",
@@ -2052,7 +2110,7 @@
           "dificultad": 1,
           "enunciado": "🌙 Elige la palabra que corresponde al dibujo.",
           "pistas": [
-            "Revisa la explicación de Myths y Space: ¿qué es? 🐉🚀 y piensa en el contexto antes de responder.",
+            "Decide si el dibujo representa un ser fantástico o algo relacionado con el espacio. Descarta el otro grupo.",
             "La respuesta de la guía es: moon."
           ],
           "explicacion": "La respuesta de la guía es: moon.",
@@ -2113,7 +2171,10 @@
           ],
           "respuesta": {
             "opcionId": "o9"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s2-p9",
@@ -2121,7 +2182,7 @@
           "dificultad": 1,
           "enunciado": "🔴🪐 Elige la palabra que corresponde al dibujo.",
           "pistas": [
-            "Revisa la explicación de Myths y Space: ¿qué es? 🐉🚀 y piensa en el contexto antes de responder.",
+            "Decide si el dibujo representa un ser fantástico o algo relacionado con el espacio. Descarta el otro grupo.",
             "La respuesta de la guía es: Mars."
           ],
           "explicacion": "La respuesta de la guía es: Mars.",
@@ -2182,7 +2243,10 @@
           ],
           "respuesta": {
             "opcionId": "o2"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s2-p10",
@@ -2190,7 +2254,7 @@
           "dificultad": 1,
           "enunciado": "🌍 Elige la palabra que corresponde al dibujo.",
           "pistas": [
-            "Revisa la explicación de Myths y Space: ¿qué es? 🐉🚀 y piensa en el contexto antes de responder.",
+            "Decide si el dibujo representa un ser fantástico o algo relacionado con el espacio. Descarta el otro grupo.",
             "La respuesta de la guía es: Earth."
           ],
           "explicacion": "La respuesta de la guía es: Earth.",
@@ -2251,7 +2315,10 @@
           ],
           "respuesta": {
             "opcionId": "o1"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s2-p11",
@@ -2259,7 +2326,7 @@
           "dificultad": 1,
           "enunciado": "🧳📸 Elige la palabra que corresponde al dibujo.",
           "pistas": [
-            "Revisa la explicación de Myths y Space: ¿qué es? 🐉🚀 y piensa en el contexto antes de responder.",
+            "Decide si el dibujo representa un ser fantástico o algo relacionado con el espacio. Descarta el otro grupo.",
             "La respuesta de la guía es: tourist."
           ],
           "explicacion": "La respuesta de la guía es: tourist.",
@@ -2320,7 +2387,10 @@
           ],
           "respuesta": {
             "opcionId": "o11"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s2-p12",
@@ -2328,7 +2398,7 @@
           "dificultad": 1,
           "enunciado": "🪶 Elige la palabra que corresponde al dibujo.",
           "pistas": [
-            "Revisa la explicación de Myths y Space: ¿qué es? 🐉🚀 y piensa en el contexto antes de responder.",
+            "Decide si el dibujo representa un ser fantástico o algo relacionado con el espacio. Descarta el otro grupo.",
             "La respuesta de la guía es: feathers."
           ],
           "explicacion": "La respuesta de la guía es: feathers.",
@@ -2389,7 +2459,10 @@
           ],
           "respuesta": {
             "opcionId": "o6"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         }
       ]
     },
@@ -2414,7 +2487,7 @@
           "dificultad": 2,
           "enunciado": "🖥️ Escribe en inglés la palabra que corresponde al dibujo.",
           "pistas": [
-            "Revisa la explicación de Spell it! Escribe la palabra ✏️ y piensa en el contexto antes de responder.",
+            "Identifica el dibujo, di la palabra en voz alta y usa la primera letra disponible para revisar cómo se escribe.",
             "Es: screen (s-c-r-e-e-n)"
           ],
           "explicacion": "Es: screen (s-c-r-e-e-n)",
@@ -2428,7 +2501,10 @@
               "screen"
             ],
             "ignorarTildes": false
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s3-p2",
@@ -2436,7 +2512,7 @@
           "dificultad": 2,
           "enunciado": "🎧 Escribe en inglés la palabra que corresponde al dibujo.",
           "pistas": [
-            "Revisa la explicación de Spell it! Escribe la palabra ✏️ y piensa en el contexto antes de responder.",
+            "Identifica el dibujo, di la palabra en voz alta y usa la primera letra disponible para revisar cómo se escribe.",
             "Es: headphones (head + phones)"
           ],
           "explicacion": "Es: headphones (head + phones)",
@@ -2450,7 +2526,10 @@
               "headphones"
             ],
             "ignorarTildes": false
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s3-p3",
@@ -2458,7 +2537,7 @@
           "dificultad": 2,
           "enunciado": "🎤 Escribe en inglés la palabra que corresponde al dibujo.",
           "pistas": [
-            "Revisa la explicación de Spell it! Escribe la palabra ✏️ y piensa en el contexto antes de responder.",
+            "Identifica el dibujo, di la palabra en voz alta y usa la primera letra disponible para revisar cómo se escribe.",
             "Es: microphone (micro + phone)"
           ],
           "explicacion": "Es: microphone (micro + phone)",
@@ -2472,7 +2551,10 @@
               "microphone"
             ],
             "ignorarTildes": false
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s3-p4",
@@ -2480,7 +2562,7 @@
           "dificultad": 2,
           "enunciado": "⬆️☁️ Escribe en inglés la palabra que corresponde al dibujo.",
           "pistas": [
-            "Revisa la explicación de Spell it! Escribe la palabra ✏️ y piensa en el contexto antes de responder.",
+            "Identifica el dibujo, di la palabra en voz alta y usa la primera letra disponible para revisar cómo se escribe.",
             "Es: upload (up + load)"
           ],
           "explicacion": "Es: upload (up + load)",
@@ -2494,7 +2576,10 @@
               "upload"
             ],
             "ignorarTildes": false
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s3-p5",
@@ -2502,7 +2587,7 @@
           "dificultad": 2,
           "enunciado": "🏆 Escribe en inglés la palabra que corresponde al dibujo.",
           "pistas": [
-            "Revisa la explicación de Spell it! Escribe la palabra ✏️ y piensa en el contexto antes de responder.",
+            "Identifica el dibujo, di la palabra en voz alta y usa la primera letra disponible para revisar cómo se escribe.",
             "Es: competition"
           ],
           "explicacion": "Es: competition",
@@ -2516,7 +2601,10 @@
               "competition"
             ],
             "ignorarTildes": false
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s3-p6",
@@ -2524,7 +2612,7 @@
           "dificultad": 2,
           "enunciado": "📧 Escribe en inglés la palabra que corresponde al dibujo.",
           "pistas": [
-            "Revisa la explicación de Spell it! Escribe la palabra ✏️ y piensa en el contexto antes de responder.",
+            "Identifica el dibujo, di la palabra en voz alta y usa la primera letra disponible para revisar cómo se escribe.",
             "Es: email"
           ],
           "explicacion": "Es: email",
@@ -2538,7 +2626,10 @@
               "email"
             ],
             "ignorarTildes": false
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s3-p7",
@@ -2546,7 +2637,7 @@
           "dificultad": 2,
           "enunciado": "🔴🪐 Escribe en inglés la palabra que corresponde al dibujo.",
           "pistas": [
-            "Revisa la explicación de Spell it! Escribe la palabra ✏️ y piensa en el contexto antes de responder.",
+            "Identifica el dibujo, di la palabra en voz alta y usa la primera letra disponible para revisar cómo se escribe.",
             "Es: Mars"
           ],
           "explicacion": "Es: Mars",
@@ -2560,7 +2651,10 @@
               "Mars"
             ],
             "ignorarTildes": false
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s3-p8",
@@ -2568,7 +2662,7 @@
           "dificultad": 2,
           "enunciado": "🧳📸 Escribe en inglés la palabra que corresponde al dibujo.",
           "pistas": [
-            "Revisa la explicación de Spell it! Escribe la palabra ✏️ y piensa en el contexto antes de responder.",
+            "Identifica el dibujo, di la palabra en voz alta y usa la primera letra disponible para revisar cómo se escribe.",
             "Es: tourist"
           ],
           "explicacion": "Es: tourist",
@@ -2582,7 +2676,10 @@
               "tourist"
             ],
             "ignorarTildes": false
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s3-p9",
@@ -2590,7 +2687,7 @@
           "dificultad": 2,
           "enunciado": "👨‍🚀 Escribe en inglés la palabra que corresponde al dibujo.",
           "pistas": [
-            "Revisa la explicación de Spell it! Escribe la palabra ✏️ y piensa en el contexto antes de responder.",
+            "Identifica el dibujo, di la palabra en voz alta y usa la primera letra disponible para revisar cómo se escribe.",
             "Es: astronaut"
           ],
           "explicacion": "Es: astronaut",
@@ -2604,7 +2701,10 @@
               "astronaut"
             ],
             "ignorarTildes": false
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s3-p10",
@@ -2612,7 +2712,7 @@
           "dificultad": 2,
           "enunciado": "🦄 Escribe en inglés la palabra que corresponde al dibujo.",
           "pistas": [
-            "Revisa la explicación de Spell it! Escribe la palabra ✏️ y piensa en el contexto antes de responder.",
+            "Identifica el dibujo, di la palabra en voz alta y usa la primera letra disponible para revisar cómo se escribe.",
             "Es: unicorn"
           ],
           "explicacion": "Es: unicorn",
@@ -2626,7 +2726,10 @@
               "unicorn"
             ],
             "ignorarTildes": false
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         }
       ]
     },
@@ -2651,7 +2754,7 @@
           "dificultad": 1,
           "enunciado": "🎧 I listen to music with my ___.",
           "pistas": [
-            "Revisa la explicación de Completa con la palabra correcta 🧩 y piensa en el contexto antes de responder.",
+            "Busca la acción de la oración. ¿Qué objeto sirve para hacerla o qué palabra completa esa acción?",
             "¿Con qué escuchas música? 🎧"
           ],
           "explicacion": "¿Con qué escuchas música? 🎧",
@@ -2716,7 +2819,10 @@
           ],
           "respuesta": {
             "opcionId": "o2"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s4-p2",
@@ -2724,7 +2830,7 @@
           "dificultad": 1,
           "enunciado": "🎤 I sing into the ___.",
           "pistas": [
-            "Revisa la explicación de Completa con la palabra correcta 🧩 y piensa en el contexto antes de responder.",
+            "Busca la acción de la oración. ¿Qué objeto sirve para hacerla o qué palabra completa esa acción?",
             "¿En qué cantas? 🎤"
           ],
           "explicacion": "¿En qué cantas? 🎤",
@@ -2789,7 +2895,10 @@
           ],
           "respuesta": {
             "opcionId": "o3"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s4-p3",
@@ -2797,7 +2906,7 @@
           "dificultad": 1,
           "enunciado": "📺 Please ___ the TV. It's too loud!",
           "pistas": [
-            "Revisa la explicación de Completa con la palabra correcta 🧩 y piensa en el contexto antes de responder.",
+            "Busca la acción de la oración. ¿Qué objeto sirve para hacerla o qué palabra completa esa acción?",
             "El TV está muy fuerte… hay que APAGARLO."
           ],
           "explicacion": "El TV está muy fuerte… hay que APAGARLO.",
@@ -2862,7 +2971,10 @@
           ],
           "respuesta": {
             "opcionId": "o13"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s4-p4",
@@ -2870,7 +2982,7 @@
           "dificultad": 1,
           "enunciado": "📧 I send an ___ to my teacher.",
           "pistas": [
-            "Revisa la explicación de Completa con la palabra correcta 🧩 y piensa en el contexto antes de responder.",
+            "Busca la acción de la oración. ¿Qué objeto sirve para hacerla o qué palabra completa esa acción?",
             "Envías un correo electrónico."
           ],
           "explicacion": "Envías un correo electrónico.",
@@ -2935,7 +3047,10 @@
           ],
           "respuesta": {
             "opcionId": "o5"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s4-p5",
@@ -2943,7 +3058,7 @@
           "dificultad": 1,
           "enunciado": "📸 I ___ my photos to the internet.",
           "pistas": [
-            "Revisa la explicación de Completa con la palabra correcta 🧩 y piensa en el contexto antes de responder.",
+            "Busca la acción de la oración. ¿Qué objeto sirve para hacerla o qué palabra completa esa acción?",
             "Subir fotos a internet."
           ],
           "explicacion": "Subir fotos a internet.",
@@ -3008,7 +3123,10 @@
           ],
           "respuesta": {
             "opcionId": "o6"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s4-p6",
@@ -3016,7 +3134,7 @@
           "dificultad": 1,
           "enunciado": "🎮 My brother plays ___ every day.",
           "pistas": [
-            "Revisa la explicación de Completa con la palabra correcta 🧩 y piensa en el contexto antes de responder.",
+            "Busca la acción de la oración. ¿Qué objeto sirve para hacerla o qué palabra completa esa acción?",
             "Juega videojuegos."
           ],
           "explicacion": "Juega videojuegos.",
@@ -3081,7 +3199,10 @@
           ],
           "respuesta": {
             "opcionId": "o8"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s4-p7",
@@ -3089,7 +3210,7 @@
           "dificultad": 1,
           "enunciado": "🏆 I won the ___!",
           "pistas": [
-            "Revisa la explicación de Completa con la palabra correcta 🧩 y piensa en el contexto antes de responder.",
+            "Busca la acción de la oración. ¿Qué objeto sirve para hacerla o qué palabra completa esa acción?",
             "Ganaste un concurso."
           ],
           "explicacion": "Ganaste un concurso.",
@@ -3154,7 +3275,10 @@
           ],
           "respuesta": {
             "opcionId": "o10"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s4-p8",
@@ -3162,7 +3286,7 @@
           "dificultad": 1,
           "enunciado": "🔊 The ___ plays music when I talk to it.",
           "pistas": [
-            "Revisa la explicación de Completa con la palabra correcta 🧩 y piensa en el contexto antes de responder.",
+            "Busca la acción de la oración. ¿Qué objeto sirve para hacerla o qué palabra completa esa acción?",
             "Un parlante inteligente te escucha."
           ],
           "explicacion": "Un parlante inteligente te escucha.",
@@ -3227,7 +3351,10 @@
           ],
           "respuesta": {
             "opcionId": "o11"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s4-p9",
@@ -3235,7 +3362,7 @@
           "dificultad": 1,
           "enunciado": "💬 I ___ with my friends on my phone.",
           "pistas": [
-            "Revisa la explicación de Completa con la palabra correcta 🧩 y piensa en el contexto antes de responder.",
+            "Busca la acción de la oración. ¿Qué objeto sirve para hacerla o qué palabra completa esa acción?",
             "Conversas por mensajes."
           ],
           "explicacion": "Conversas por mensajes.",
@@ -3300,7 +3427,10 @@
           ],
           "respuesta": {
             "opcionId": "o9"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s4-p10",
@@ -3308,7 +3438,7 @@
           "dificultad": 1,
           "enunciado": "📱 My tablet has a big ___.",
           "pistas": [
-            "Revisa la explicación de Completa con la palabra correcta 🧩 y piensa en el contexto antes de responder.",
+            "Busca la acción de la oración. ¿Qué objeto sirve para hacerla o qué palabra completa esa acción?",
             "La parte donde ves las imágenes."
           ],
           "explicacion": "La parte donde ves las imágenes.",
@@ -3373,7 +3503,10 @@
           ],
           "respuesta": {
             "opcionId": "o1"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s4-p11",
@@ -3381,7 +3514,7 @@
           "dificultad": 1,
           "enunciado": "🌑 It's dark! Please ___ the lights.",
           "pistas": [
-            "Revisa la explicación de Completa con la palabra correcta 🧩 y piensa en el contexto antes de responder.",
+            "Busca la acción de la oración. ¿Qué objeto sirve para hacerla o qué palabra completa esa acción?",
             "Está oscuro… hay que ENCENDER."
           ],
           "explicacion": "Está oscuro… hay que ENCENDER.",
@@ -3446,7 +3579,10 @@
           ],
           "respuesta": {
             "opcionId": "o12"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s4-p12",
@@ -3454,7 +3590,7 @@
           "dificultad": 1,
           "enunciado": "📲 I have a new ___ on my phone for English.",
           "pistas": [
-            "Revisa la explicación de Completa con la palabra correcta 🧩 y piensa en el contexto antes de responder.",
+            "Busca la acción de la oración. ¿Qué objeto sirve para hacerla o qué palabra completa esa acción?",
             "Una aplicación."
           ],
           "explicacion": "Una aplicación.",
@@ -3519,7 +3655,10 @@
           ],
           "respuesta": {
             "opcionId": "o7"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         }
       ]
     },
@@ -3544,7 +3683,7 @@
           "dificultad": 1,
           "enunciado": "I ___ going to visit my grandma.",
           "pistas": [
-            "Revisa la explicación de am / is / are + going to 🎯 y piensa en el contexto antes de responder.",
+            "Subraya el sujeto y cámbialo por I, he, she, it, we o they. Eso te indica la forma del verbo be.",
             "Con I siempre va AM."
           ],
           "explicacion": "Con I siempre va AM.",
@@ -3569,7 +3708,10 @@
           ],
           "respuesta": {
             "opcionId": "o1"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s5-p2",
@@ -3577,7 +3719,7 @@
           "dificultad": 1,
           "enunciado": "The dragon ___ going to breathe fire.",
           "pistas": [
-            "Revisa la explicación de am / is / are + going to 🎯 y piensa en el contexto antes de responder.",
+            "Subraya el sujeto y cámbialo por I, he, she, it, we o they. Eso te indica la forma del verbo be.",
             "The dragon = it → IS."
           ],
           "explicacion": "The dragon = it → IS.",
@@ -3602,7 +3744,10 @@
           ],
           "respuesta": {
             "opcionId": "o2"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s5-p3",
@@ -3610,7 +3755,7 @@
           "dificultad": 1,
           "enunciado": "The astronauts ___ going to float in space.",
           "pistas": [
-            "Revisa la explicación de am / is / are + going to 🎯 y piensa en el contexto antes de responder.",
+            "Subraya el sujeto y cámbialo por I, he, she, it, we o they. Eso te indica la forma del verbo be.",
             "The astronauts = they → ARE."
           ],
           "explicacion": "The astronauts = they → ARE.",
@@ -3635,7 +3780,10 @@
           ],
           "respuesta": {
             "opcionId": "o3"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s5-p4",
@@ -3643,7 +3791,7 @@
           "dificultad": 1,
           "enunciado": "We ___ going to upload the photos.",
           "pistas": [
-            "Revisa la explicación de am / is / are + going to 🎯 y piensa en el contexto antes de responder.",
+            "Subraya el sujeto y cámbialo por I, he, she, it, we o they. Eso te indica la forma del verbo be.",
             "We → ARE."
           ],
           "explicacion": "We → ARE.",
@@ -3668,7 +3816,10 @@
           ],
           "respuesta": {
             "opcionId": "o3"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s5-p5",
@@ -3676,7 +3827,7 @@
           "dificultad": 1,
           "enunciado": "She ___ going to send an email.",
           "pistas": [
-            "Revisa la explicación de am / is / are + going to 🎯 y piensa en el contexto antes de responder.",
+            "Subraya el sujeto y cámbialo por I, he, she, it, we o they. Eso te indica la forma del verbo be.",
             "She → IS."
           ],
           "explicacion": "She → IS.",
@@ -3701,7 +3852,10 @@
           ],
           "respuesta": {
             "opcionId": "o2"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s5-p6",
@@ -3709,7 +3863,7 @@
           "dificultad": 1,
           "enunciado": "My brother ___ going to play video games.",
           "pistas": [
-            "Revisa la explicación de am / is / are + going to 🎯 y piensa en el contexto antes de responder.",
+            "Subraya el sujeto y cámbialo por I, he, she, it, we o they. Eso te indica la forma del verbo be.",
             "My brother = he → IS."
           ],
           "explicacion": "My brother = he → IS.",
@@ -3734,7 +3888,10 @@
           ],
           "respuesta": {
             "opcionId": "o2"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s5-p7",
@@ -3742,7 +3899,7 @@
           "dificultad": 1,
           "enunciado": "You ___ going to win the competition!",
           "pistas": [
-            "Revisa la explicación de am / is / are + going to 🎯 y piensa en el contexto antes de responder.",
+            "Subraya el sujeto y cámbialo por I, he, she, it, we o they. Eso te indica la forma del verbo be.",
             "You → ARE."
           ],
           "explicacion": "You → ARE.",
@@ -3767,7 +3924,10 @@
           ],
           "respuesta": {
             "opcionId": "o3"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s5-p8",
@@ -3775,7 +3935,7 @@
           "dificultad": 1,
           "enunciado": "Vale and her mom ___ going to study English.",
           "pistas": [
-            "Revisa la explicación de am / is / are + going to 🎯 y piensa en el contexto antes de responder.",
+            "Subraya el sujeto y cámbialo por I, he, she, it, we o they. Eso te indica la forma del verbo be.",
             "Vale and her mom = they (2 personas) → ARE."
           ],
           "explicacion": "Vale and her mom = they (2 personas) → ARE.",
@@ -3800,7 +3960,10 @@
           ],
           "respuesta": {
             "opcionId": "o3"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         }
       ]
     },
@@ -3825,7 +3988,7 @@
           "dificultad": 1,
           "enunciado": "☁️ Look at those black clouds! It ___ rain.",
           "pistas": [
-            "Revisa la explicación de will o going to? 🤔 y piensa en el contexto antes de responder.",
+            "Busca si la frase muestra una señal presente, un plan ya pensado, una opinión o una decisión del momento.",
             "Dice LOOK y vemos las nubes → going to. It → is."
           ],
           "explicacion": "Dice LOOK y vemos las nubes → going to. It → is.",
@@ -3854,7 +4017,10 @@
           ],
           "respuesta": {
             "opcionId": "o3"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s6-p2",
@@ -3862,7 +4028,7 @@
           "dificultad": 1,
           "enunciado": "🤖 I think robots ___ work on Mars one day.",
           "pistas": [
-            "Revisa la explicación de will o going to? 🤔 y piensa en el contexto antes de responder.",
+            "Busca si la frase muestra una señal presente, un plan ya pensado, una opinión o una decisión del momento.",
             "I THINK + futuro lejano → will."
           ],
           "explicacion": "I THINK + futuro lejano → will.",
@@ -3891,7 +4057,10 @@
           ],
           "respuesta": {
             "opcionId": "o1"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s6-p3",
@@ -3899,7 +4068,7 @@
           "dificultad": 1,
           "enunciado": "🧺 We have the food. We ___ have a picnic tomorrow.",
           "pistas": [
-            "Revisa la explicación de will o going to? 🤔 y piensa en el contexto antes de responder.",
+            "Busca si la frase muestra una señal presente, un plan ya pensado, una opinión o una decisión del momento.",
             "Ya tenemos la comida: es un plan → going to. We → are."
           ],
           "explicacion": "Ya tenemos la comida: es un plan → going to. We → are.",
@@ -3928,7 +4097,10 @@
           ],
           "respuesta": {
             "opcionId": "o4"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s6-p4",
@@ -3936,7 +4108,7 @@
           "dificultad": 1,
           "enunciado": "🐉 The dragon is flying toward the castle. It ___ attack it!",
           "pistas": [
-            "Revisa la explicación de will o going to? 🤔 y piensa en el contexto antes de responder.",
+            "Busca si la frase muestra una señal presente, un plan ya pensado, una opinión o una decisión del momento.",
             "Vemos lo que pasa → going to. It → is."
           ],
           "explicacion": "Vemos lo que pasa → going to. It → is.",
@@ -3965,7 +4137,10 @@
           ],
           "respuesta": {
             "opcionId": "o3"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s6-p5",
@@ -3973,7 +4148,7 @@
           "dificultad": 1,
           "enunciado": "☀️ In the future, rockets ___ use solar energy.",
           "pistas": [
-            "Revisa la explicación de will o going to? 🤔 y piensa en el contexto antes de responder.",
+            "Busca si la frase muestra una señal presente, un plan ya pensado, una opinión o una decisión del momento.",
             "IN THE FUTURE → will."
           ],
           "explicacion": "IN THE FUTURE → will.",
@@ -4002,7 +4177,10 @@
           ],
           "respuesta": {
             "opcionId": "o1"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s6-p6",
@@ -4010,7 +4188,7 @@
           "dificultad": 1,
           "enunciado": "🙋‍♀️ Your bag is heavy. I ___ help you!",
           "pistas": [
-            "Revisa la explicación de will o going to? 🤔 y piensa en el contexto antes de responder.",
+            "Busca si la frase muestra una señal presente, un plan ya pensado, una opinión o una decisión del momento.",
             "Decides en el momento ayudar → will."
           ],
           "explicacion": "Decides en el momento ayudar → will.",
@@ -4039,7 +4217,10 @@
           ],
           "respuesta": {
             "opcionId": "o1"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s6-p7",
@@ -4047,7 +4228,7 @@
           "dificultad": 1,
           "enunciado": "🎟️ I bought a ticket. I ___ visit my cousins next week.",
           "pistas": [
-            "Revisa la explicación de will o going to? 🤔 y piensa en el contexto antes de responder.",
+            "Busca si la frase muestra una señal presente, un plan ya pensado, una opinión o una decisión del momento.",
             "Ya compraste el boleto: plan → going to. I → am."
           ],
           "explicacion": "Ya compraste el boleto: plan → going to. I → am.",
@@ -4076,7 +4257,10 @@
           ],
           "respuesta": {
             "opcionId": "o2"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s6-p8",
@@ -4084,7 +4268,7 @@
           "dificultad": 1,
           "enunciado": "🚀 Maybe people ___ live on the moon.",
           "pistas": [
-            "Revisa la explicación de will o going to? 🤔 y piensa en el contexto antes de responder.",
+            "Busca si la frase muestra una señal presente, un plan ya pensado, una opinión o una decisión del momento.",
             "MAYBE (tal vez) es una predicción → will."
           ],
           "explicacion": "MAYBE (tal vez) es una predicción → will.",
@@ -4113,7 +4297,10 @@
           ],
           "respuesta": {
             "opcionId": "o1"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s6-p9",
@@ -4121,7 +4308,7 @@
           "dificultad": 1,
           "enunciado": "🎤 She has the microphone. She ___ sing a song.",
           "pistas": [
-            "Revisa la explicación de will o going to? 🤔 y piensa en el contexto antes de responder.",
+            "Busca si la frase muestra una señal presente, un plan ya pensado, una opinión o una decisión del momento.",
             "Vemos que tiene el micrófono → going to. She → is."
           ],
           "explicacion": "Vemos que tiene el micrófono → going to. She → is.",
@@ -4150,7 +4337,10 @@
           ],
           "respuesta": {
             "opcionId": "o3"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s6-p10",
@@ -4158,7 +4348,7 @@
           "dificultad": 1,
           "enunciado": "🌍 One day I ___ travel to space.",
           "pistas": [
-            "Revisa la explicación de will o going to? 🤔 y piensa en el contexto antes de responder.",
+            "Busca si la frase muestra una señal presente, un plan ya pensado, una opinión o una decisión del momento.",
             "ONE DAY (algún día) → will."
           ],
           "explicacion": "ONE DAY (algún día) → will.",
@@ -4187,7 +4377,10 @@
           ],
           "respuesta": {
             "opcionId": "o1"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         }
       ]
     },
@@ -4212,7 +4405,7 @@
           "dificultad": 2,
           "enunciado": "play → ___",
           "pistas": [
-            "Revisa la explicación de Escribe el verbo en pasado ✏️ y piensa en el contexto antes de responder.",
+            "Decide si el verbo es regular. Si lo es, revisa cómo termina la forma base antes de añadir la terminación.",
             "Regular: + ed"
           ],
           "explicacion": "Regular: + ed",
@@ -4227,7 +4420,10 @@
             ],
             "ignorarTildes": false
           },
-          "mostrarSolucionAlFallar": true
+          "mostrarSolucionAlFallar": true,
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s7-p2",
@@ -4235,7 +4431,7 @@
           "dificultad": 2,
           "enunciado": "watch → ___",
           "pistas": [
-            "Revisa la explicación de Escribe el verbo en pasado ✏️ y piensa en el contexto antes de responder.",
+            "Decide si el verbo es regular. Si lo es, revisa cómo termina la forma base antes de añadir la terminación.",
             "Regular: + ed"
           ],
           "explicacion": "Regular: + ed",
@@ -4250,7 +4446,10 @@
             ],
             "ignorarTildes": false
           },
-          "mostrarSolucionAlFallar": true
+          "mostrarSolucionAlFallar": true,
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s7-p3",
@@ -4258,7 +4457,7 @@
           "dificultad": 2,
           "enunciado": "study → ___",
           "pistas": [
-            "Revisa la explicación de Escribe el verbo en pasado ✏️ y piensa en el contexto antes de responder.",
+            "Decide si el verbo es regular. Si lo es, revisa cómo termina la forma base antes de añadir la terminación.",
             "Termina en consonante + y: cambia y por ied"
           ],
           "explicacion": "Termina en consonante + y: cambia y por ied",
@@ -4273,7 +4472,10 @@
             ],
             "ignorarTildes": false
           },
-          "mostrarSolucionAlFallar": true
+          "mostrarSolucionAlFallar": true,
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s7-p4",
@@ -4281,7 +4483,7 @@
           "dificultad": 2,
           "enunciado": "dance → ___",
           "pistas": [
-            "Revisa la explicación de Escribe el verbo en pasado ✏️ y piensa en el contexto antes de responder.",
+            "Decide si el verbo es regular. Si lo es, revisa cómo termina la forma base antes de añadir la terminación.",
             "Termina en e: solo + d"
           ],
           "explicacion": "Termina en e: solo + d",
@@ -4296,7 +4498,10 @@
             ],
             "ignorarTildes": false
           },
-          "mostrarSolucionAlFallar": true
+          "mostrarSolucionAlFallar": true,
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s7-p5",
@@ -4304,7 +4509,7 @@
           "dificultad": 2,
           "enunciado": "chat → ___",
           "pistas": [
-            "Revisa la explicación de Escribe el verbo en pasado ✏️ y piensa en el contexto antes de responder.",
+            "Decide si el verbo es regular. Si lo es, revisa cómo termina la forma base antes de añadir la terminación.",
             "Corto: se duplica la t + ed"
           ],
           "explicacion": "Corto: se duplica la t + ed",
@@ -4319,7 +4524,10 @@
             ],
             "ignorarTildes": false
           },
-          "mostrarSolucionAlFallar": true
+          "mostrarSolucionAlFallar": true,
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s7-p6",
@@ -4327,7 +4535,7 @@
           "dificultad": 2,
           "enunciado": "upload → ___",
           "pistas": [
-            "Revisa la explicación de Escribe el verbo en pasado ✏️ y piensa en el contexto antes de responder.",
+            "Decide si el verbo es regular. Si lo es, revisa cómo termina la forma base antes de añadir la terminación.",
             "Regular: + ed"
           ],
           "explicacion": "Regular: + ed",
@@ -4342,7 +4550,10 @@
             ],
             "ignorarTildes": false
           },
-          "mostrarSolucionAlFallar": true
+          "mostrarSolucionAlFallar": true,
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s7-p7",
@@ -4350,7 +4561,7 @@
           "dificultad": 2,
           "enunciado": "go → ___",
           "pistas": [
-            "Revisa la explicación de Escribe el verbo en pasado ✏️ y piensa en el contexto antes de responder.",
+            "Decide si el verbo es regular. Si lo es, revisa cómo termina la forma base antes de añadir la terminación.",
             "Irregular. Mira la tabla."
           ],
           "explicacion": "Irregular. Mira la tabla.",
@@ -4365,7 +4576,10 @@
             ],
             "ignorarTildes": false
           },
-          "mostrarSolucionAlFallar": true
+          "mostrarSolucionAlFallar": true,
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s7-p8",
@@ -4373,7 +4587,7 @@
           "dificultad": 2,
           "enunciado": "eat → ___",
           "pistas": [
-            "Revisa la explicación de Escribe el verbo en pasado ✏️ y piensa en el contexto antes de responder.",
+            "Decide si el verbo es regular. Si lo es, revisa cómo termina la forma base antes de añadir la terminación.",
             "Irregular. Mira la tabla."
           ],
           "explicacion": "Irregular. Mira la tabla.",
@@ -4388,7 +4602,10 @@
             ],
             "ignorarTildes": false
           },
-          "mostrarSolucionAlFallar": true
+          "mostrarSolucionAlFallar": true,
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s7-p9",
@@ -4396,7 +4613,7 @@
           "dificultad": 2,
           "enunciado": "see → ___",
           "pistas": [
-            "Revisa la explicación de Escribe el verbo en pasado ✏️ y piensa en el contexto antes de responder.",
+            "Decide si el verbo es regular. Si lo es, revisa cómo termina la forma base antes de añadir la terminación.",
             "Irregular. Mira la tabla."
           ],
           "explicacion": "Irregular. Mira la tabla.",
@@ -4411,7 +4628,10 @@
             ],
             "ignorarTildes": false
           },
-          "mostrarSolucionAlFallar": true
+          "mostrarSolucionAlFallar": true,
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s7-p10",
@@ -4419,7 +4639,7 @@
           "dificultad": 2,
           "enunciado": "win → ___",
           "pistas": [
-            "Revisa la explicación de Escribe el verbo en pasado ✏️ y piensa en el contexto antes de responder.",
+            "Decide si el verbo es regular. Si lo es, revisa cómo termina la forma base antes de añadir la terminación.",
             "Irregular. Mira la tabla."
           ],
           "explicacion": "Irregular. Mira la tabla.",
@@ -4434,7 +4654,10 @@
             ],
             "ignorarTildes": false
           },
-          "mostrarSolucionAlFallar": true
+          "mostrarSolucionAlFallar": true,
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s7-p11",
@@ -4442,7 +4665,7 @@
           "dificultad": 2,
           "enunciado": "send → ___",
           "pistas": [
-            "Revisa la explicación de Escribe el verbo en pasado ✏️ y piensa en el contexto antes de responder.",
+            "Decide si el verbo es regular. Si lo es, revisa cómo termina la forma base antes de añadir la terminación.",
             "Irregular. Mira la tabla."
           ],
           "explicacion": "Irregular. Mira la tabla.",
@@ -4457,7 +4680,10 @@
             ],
             "ignorarTildes": false
           },
-          "mostrarSolucionAlFallar": true
+          "mostrarSolucionAlFallar": true,
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s7-p12",
@@ -4465,7 +4691,7 @@
           "dificultad": 2,
           "enunciado": "fly → ___",
           "pistas": [
-            "Revisa la explicación de Escribe el verbo en pasado ✏️ y piensa en el contexto antes de responder.",
+            "Decide si el verbo es regular. Si lo es, revisa cómo termina la forma base antes de añadir la terminación.",
             "Irregular. Mira la tabla."
           ],
           "explicacion": "Irregular. Mira la tabla.",
@@ -4480,7 +4706,10 @@
             ],
             "ignorarTildes": false
           },
-          "mostrarSolucionAlFallar": true
+          "mostrarSolucionAlFallar": true,
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s7-p13",
@@ -4488,7 +4717,7 @@
           "dificultad": 2,
           "enunciado": "have → ___",
           "pistas": [
-            "Revisa la explicación de Escribe el verbo en pasado ✏️ y piensa en el contexto antes de responder.",
+            "Decide si el verbo es regular. Si lo es, revisa cómo termina la forma base antes de añadir la terminación.",
             "Irregular. Mira la tabla."
           ],
           "explicacion": "Irregular. Mira la tabla.",
@@ -4503,7 +4732,10 @@
             ],
             "ignorarTildes": false
           },
-          "mostrarSolucionAlFallar": true
+          "mostrarSolucionAlFallar": true,
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s7-p14",
@@ -4511,7 +4743,7 @@
           "dificultad": 2,
           "enunciado": "buy → ___",
           "pistas": [
-            "Revisa la explicación de Escribe el verbo en pasado ✏️ y piensa en el contexto antes de responder.",
+            "Decide si el verbo es regular. Si lo es, revisa cómo termina la forma base antes de añadir la terminación.",
             "Irregular. Mira la tabla."
           ],
           "explicacion": "Irregular. Mira la tabla.",
@@ -4526,7 +4758,10 @@
             ],
             "ignorarTildes": false
           },
-          "mostrarSolucionAlFallar": true
+          "mostrarSolucionAlFallar": true,
+          "pistasReveladoras": [
+            2
+          ]
         }
       ]
     },
@@ -4551,7 +4786,7 @@
           "dificultad": 2,
           "enunciado": "Yesterday I ___ video games with my brother. (play)",
           "pistas": [
-            "Revisa la explicación de Completa la oración en pasado 📖 y piensa en el contexto antes de responder.",
+            "Busca cuándo ocurrió la acción. Después decide si el verbo entre paréntesis sigue la regla regular.",
             "Regular: play + ed"
           ],
           "explicacion": "Regular: play + ed",
@@ -4565,7 +4800,10 @@
               "played"
             ],
             "ignorarTildes": false
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s8-p2",
@@ -4573,7 +4811,7 @@
           "dificultad": 2,
           "enunciado": "Last week we ___ to the beach. (go)",
           "pistas": [
-            "Revisa la explicación de Completa la oración en pasado 📖 y piensa en el contexto antes de responder.",
+            "Busca cuándo ocurrió la acción. Después decide si el verbo entre paréntesis sigue la regla regular.",
             "Irregular: go → went"
           ],
           "explicacion": "Irregular: go → went",
@@ -4587,7 +4825,10 @@
               "went"
             ],
             "ignorarTildes": false
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s8-p3",
@@ -4595,7 +4836,7 @@
           "dificultad": 2,
           "enunciado": "She ___ an email to her teacher. (send)",
           "pistas": [
-            "Revisa la explicación de Completa la oración en pasado 📖 y piensa en el contexto antes de responder.",
+            "Busca cuándo ocurrió la acción. Después decide si el verbo entre paréntesis sigue la regla regular.",
             "Irregular: send → sent"
           ],
           "explicacion": "Irregular: send → sent",
@@ -4609,7 +4850,10 @@
               "sent"
             ],
             "ignorarTildes": false
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s8-p4",
@@ -4617,7 +4861,7 @@
           "dificultad": 2,
           "enunciado": "The first man ___ on the moon in 1969. (walk)",
           "pistas": [
-            "Revisa la explicación de Completa la oración en pasado 📖 y piensa en el contexto antes de responder.",
+            "Busca cuándo ocurrió la acción. Después decide si el verbo entre paréntesis sigue la regla regular.",
             "Regular: walk + ed"
           ],
           "explicacion": "Regular: walk + ed",
@@ -4631,7 +4875,10 @@
               "walked"
             ],
             "ignorarTildes": false
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s8-p5",
@@ -4639,7 +4886,7 @@
           "dificultad": 2,
           "enunciado": "My team ___ the competition last year! (win)",
           "pistas": [
-            "Revisa la explicación de Completa la oración en pasado 📖 y piensa en el contexto antes de responder.",
+            "Busca cuándo ocurrió la acción. Después decide si el verbo entre paréntesis sigue la regla regular.",
             "Irregular: win → won"
           ],
           "explicacion": "Irregular: win → won",
@@ -4653,7 +4900,10 @@
               "won"
             ],
             "ignorarTildes": false
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s8-p6",
@@ -4661,7 +4911,7 @@
           "dificultad": 2,
           "enunciado": "I ___ a dragon in a movie yesterday. (see)",
           "pistas": [
-            "Revisa la explicación de Completa la oración en pasado 📖 y piensa en el contexto antes de responder.",
+            "Busca cuándo ocurrió la acción. Después decide si el verbo entre paréntesis sigue la regla regular.",
             "Irregular: see → saw"
           ],
           "explicacion": "Irregular: see → saw",
@@ -4675,7 +4925,10 @@
               "saw"
             ],
             "ignorarTildes": false
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s8-p7",
@@ -4683,7 +4936,7 @@
           "dificultad": 2,
           "enunciado": "They ___ the photos to the computer. (upload)",
           "pistas": [
-            "Revisa la explicación de Completa la oración en pasado 📖 y piensa en el contexto antes de responder.",
+            "Busca cuándo ocurrió la acción. Después decide si el verbo entre paréntesis sigue la regla regular.",
             "Regular: upload + ed"
           ],
           "explicacion": "Regular: upload + ed",
@@ -4697,7 +4950,10 @@
               "uploaded"
             ],
             "ignorarTildes": false
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s8-p8",
@@ -4705,7 +4961,7 @@
           "dificultad": 2,
           "enunciado": "We ___ pizza for dinner last night. (eat)",
           "pistas": [
-            "Revisa la explicación de Completa la oración en pasado 📖 y piensa en el contexto antes de responder.",
+            "Busca cuándo ocurrió la acción. Después decide si el verbo entre paréntesis sigue la regla regular.",
             "Irregular: eat → ate"
           ],
           "explicacion": "Irregular: eat → ate",
@@ -4719,7 +4975,10 @@
               "ate"
             ],
             "ignorarTildes": false
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         }
       ]
     },
@@ -4744,7 +5003,7 @@
           "dificultad": 1,
           "enunciado": "I ___ playing video games at 8 o'clock.",
           "pistas": [
-            "Revisa la explicación de was o were? 🎬 y piensa en el contexto antes de responder.",
+            "Ubica el sujeto antes del espacio y decide si es I, he, she, it o un plural.",
             "I → was"
           ],
           "explicacion": "I → was",
@@ -4765,7 +5024,10 @@
           ],
           "respuesta": {
             "opcionId": "o1"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s9-p2",
@@ -4773,7 +5035,7 @@
           "dificultad": 1,
           "enunciado": "My mom ___ cooking dinner.",
           "pistas": [
-            "Revisa la explicación de was o were? 🎬 y piensa en el contexto antes de responder.",
+            "Ubica el sujeto antes del espacio y decide si es I, he, she, it o un plural.",
             "My mom = she → was"
           ],
           "explicacion": "My mom = she → was",
@@ -4794,7 +5056,10 @@
           ],
           "respuesta": {
             "opcionId": "o1"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s9-p3",
@@ -4802,7 +5067,7 @@
           "dificultad": 1,
           "enunciado": "We ___ watching a movie about dragons.",
           "pistas": [
-            "Revisa la explicación de was o were? 🎬 y piensa en el contexto antes de responder.",
+            "Ubica el sujeto antes del espacio y decide si es I, he, she, it o un plural.",
             "We → were"
           ],
           "explicacion": "We → were",
@@ -4823,7 +5088,10 @@
           ],
           "respuesta": {
             "opcionId": "o2"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s9-p4",
@@ -4831,7 +5099,7 @@
           "dificultad": 1,
           "enunciado": "The astronauts ___ floating in space.",
           "pistas": [
-            "Revisa la explicación de was o were? 🎬 y piensa en el contexto antes de responder.",
+            "Ubica el sujeto antes del espacio y decide si es I, he, she, it o un plural.",
             "The astronauts = they → were"
           ],
           "explicacion": "The astronauts = they → were",
@@ -4852,7 +5120,10 @@
           ],
           "respuesta": {
             "opcionId": "o2"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s9-p5",
@@ -4860,7 +5131,7 @@
           "dificultad": 1,
           "enunciado": "She ___ chatting with her friends.",
           "pistas": [
-            "Revisa la explicación de was o were? 🎬 y piensa en el contexto antes de responder.",
+            "Ubica el sujeto antes del espacio y decide si es I, he, she, it o un plural.",
             "She → was"
           ],
           "explicacion": "She → was",
@@ -4881,7 +5152,10 @@
           ],
           "respuesta": {
             "opcionId": "o1"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s9-p6",
@@ -4889,7 +5163,7 @@
           "dificultad": 1,
           "enunciado": "You ___ singing into the microphone.",
           "pistas": [
-            "Revisa la explicación de was o were? 🎬 y piensa en el contexto antes de responder.",
+            "Ubica el sujeto antes del espacio y decide si es I, he, she, it o un plural.",
             "You → were"
           ],
           "explicacion": "You → were",
@@ -4910,7 +5184,10 @@
           ],
           "respuesta": {
             "opcionId": "o2"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s9-p7",
@@ -4918,7 +5195,7 @@
           "dificultad": 1,
           "enunciado": "It ___ raining yesterday morning.",
           "pistas": [
-            "Revisa la explicación de was o were? 🎬 y piensa en el contexto antes de responder.",
+            "Ubica el sujeto antes del espacio y decide si es I, he, she, it o un plural.",
             "It → was"
           ],
           "explicacion": "It → was",
@@ -4939,7 +5216,10 @@
           ],
           "respuesta": {
             "opcionId": "o1"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s9-p8",
@@ -4947,7 +5227,7 @@
           "dificultad": 1,
           "enunciado": "My cousins ___ swimming in the sea.",
           "pistas": [
-            "Revisa la explicación de was o were? 🎬 y piensa en el contexto antes de responder.",
+            "Ubica el sujeto antes del espacio y decide si es I, he, she, it o un plural.",
             "My cousins = they → were"
           ],
           "explicacion": "My cousins = they → were",
@@ -4968,7 +5248,10 @@
           ],
           "respuesta": {
             "opcionId": "o2"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         }
       ]
     },
@@ -4993,7 +5276,7 @@
           "dificultad": 2,
           "enunciado": "I was ___ (read) a book.",
           "pistas": [
-            "Revisa la explicación de Escribe el verbo con -ing ✏️ y piensa en el contexto antes de responder.",
+            "Mira cómo termina el verbo base. Revisa si conserva todas sus letras antes de añadir -ing.",
             "read + ing"
           ],
           "explicacion": "read + ing",
@@ -5008,7 +5291,10 @@
             ],
             "ignorarTildes": false
           },
-          "mostrarSolucionAlFallar": true
+          "mostrarSolucionAlFallar": true,
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s10-p2",
@@ -5016,7 +5302,7 @@
           "dificultad": 2,
           "enunciado": "She was ___ (dance) at the party.",
           "pistas": [
-            "Revisa la explicación de Escribe el verbo con -ing ✏️ y piensa en el contexto antes de responder.",
+            "Mira cómo termina el verbo base. Revisa si conserva todas sus letras antes de añadir -ing.",
             "Quita la e: danc + ing"
           ],
           "explicacion": "Quita la e: danc + ing",
@@ -5031,7 +5317,10 @@
             ],
             "ignorarTildes": false
           },
-          "mostrarSolucionAlFallar": true
+          "mostrarSolucionAlFallar": true,
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s10-p3",
@@ -5039,7 +5328,7 @@
           "dificultad": 2,
           "enunciado": "They were ___ (swim) in the pool.",
           "pistas": [
-            "Revisa la explicación de Escribe el verbo con -ing ✏️ y piensa en el contexto antes de responder.",
+            "Mira cómo termina el verbo base. Revisa si conserva todas sus letras antes de añadir -ing.",
             "Duplica la m: swimm + ing"
           ],
           "explicacion": "Duplica la m: swimm + ing",
@@ -5054,7 +5343,10 @@
             ],
             "ignorarTildes": false
           },
-          "mostrarSolucionAlFallar": true
+          "mostrarSolucionAlFallar": true,
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s10-p4",
@@ -5062,7 +5354,7 @@
           "dificultad": 2,
           "enunciado": "He was ___ (run) in the park.",
           "pistas": [
-            "Revisa la explicación de Escribe el verbo con -ing ✏️ y piensa en el contexto antes de responder.",
+            "Mira cómo termina el verbo base. Revisa si conserva todas sus letras antes de añadir -ing.",
             "Duplica la n: runn + ing"
           ],
           "explicacion": "Duplica la n: runn + ing",
@@ -5077,7 +5369,10 @@
             ],
             "ignorarTildes": false
           },
-          "mostrarSolucionAlFallar": true
+          "mostrarSolucionAlFallar": true,
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s10-p5",
@@ -5085,7 +5380,7 @@
           "dificultad": 2,
           "enunciado": "We were ___ (study) English.",
           "pistas": [
-            "Revisa la explicación de Escribe el verbo con -ing ✏️ y piensa en el contexto antes de responder.",
+            "Mira cómo termina el verbo base. Revisa si conserva todas sus letras antes de añadir -ing.",
             "study + ing (la y se queda)"
           ],
           "explicacion": "study + ing (la y se queda)",
@@ -5100,7 +5395,10 @@
             ],
             "ignorarTildes": false
           },
-          "mostrarSolucionAlFallar": true
+          "mostrarSolucionAlFallar": true,
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s10-p6",
@@ -5108,7 +5406,7 @@
           "dificultad": 2,
           "enunciado": "I was ___ (chat) with my friend.",
           "pistas": [
-            "Revisa la explicación de Escribe el verbo con -ing ✏️ y piensa en el contexto antes de responder.",
+            "Mira cómo termina el verbo base. Revisa si conserva todas sus letras antes de añadir -ing.",
             "Duplica la t: chatt + ing"
           ],
           "explicacion": "Duplica la t: chatt + ing",
@@ -5123,7 +5421,10 @@
             ],
             "ignorarTildes": false
           },
-          "mostrarSolucionAlFallar": true
+          "mostrarSolucionAlFallar": true,
+          "pistasReveladoras": [
+            2
+          ]
         }
       ]
     },
@@ -5148,7 +5449,7 @@
           "dificultad": 1,
           "enunciado": "📞 I ___ video games when my mom called.",
           "pistas": [
-            "Revisa la explicación de Past simple o past continuous? (when / while) ⚡ y piensa en el contexto antes de responder.",
+            "Dibuja dos momentos: lo que ya estaba ocurriendo y lo que sucedió después en un instante.",
             "Acción larga interrumpida → was playing"
           ],
           "explicacion": "Acción larga interrumpida → was playing",
@@ -5169,7 +5470,10 @@
           ],
           "respuesta": {
             "opcionId": "o1"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s11-p2",
@@ -5177,7 +5481,7 @@
           "dificultad": 1,
           "enunciado": "🔌 We were watching TV when the lights ___ off.",
           "pistas": [
-            "Revisa la explicación de Past simple o past continuous? (when / while) ⚡ y piensa en el contexto antes de responder.",
+            "Dibuja dos momentos: lo que ya estaba ocurriendo y lo que sucedió después en un instante.",
             "Acción corta después de WHEN → went"
           ],
           "explicacion": "Acción corta después de WHEN → went",
@@ -5198,7 +5502,10 @@
           ],
           "respuesta": {
             "opcionId": "o1"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s11-p3",
@@ -5206,7 +5513,7 @@
           "dificultad": 1,
           "enunciado": "🎧 While she ___ to music, her dog ate her sandwich.",
           "pistas": [
-            "Revisa la explicación de Past simple o past continuous? (when / while) ⚡ y piensa en el contexto antes de responder.",
+            "Dibuja dos momentos: lo que ya estaba ocurriendo y lo que sucedió después en un instante.",
             "Después de WHILE → was listening"
           ],
           "explicacion": "Después de WHILE → was listening",
@@ -5227,7 +5534,10 @@
           ],
           "respuesta": {
             "opcionId": "o1"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s11-p4",
@@ -5235,7 +5545,7 @@
           "dificultad": 1,
           "enunciado": "🌧️ It was raining when we ___ the house.",
           "pistas": [
-            "Revisa la explicación de Past simple o past continuous? (when / while) ⚡ y piensa en el contexto antes de responder.",
+            "Dibuja dos momentos: lo que ya estaba ocurriendo y lo que sucedió después en un instante.",
             "Acción corta con WHEN → simple past"
           ],
           "explicacion": "Acción corta con WHEN → simple past",
@@ -5256,7 +5566,10 @@
           ],
           "respuesta": {
             "opcionId": "o1"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s11-p5",
@@ -5264,7 +5577,7 @@
           "dificultad": 1,
           "enunciado": "📱 My phone ___ while I was taking photos.",
           "pistas": [
-            "Revisa la explicación de Past simple o past continuous? (when / while) ⚡ y piensa en el contexto antes de responder.",
+            "Dibuja dos momentos: lo que ya estaba ocurriendo y lo que sucedió después en un instante.",
             "El teléfono se cayó: acción corta → fell"
           ],
           "explicacion": "El teléfono se cayó: acción corta → fell",
@@ -5285,7 +5598,10 @@
           ],
           "respuesta": {
             "opcionId": "o1"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s11-p6",
@@ -5293,7 +5609,7 @@
           "dificultad": 1,
           "enunciado": "🚀 The astronauts ___ when the rocket started.",
           "pistas": [
-            "Revisa la explicación de Past simple o past continuous? (when / while) ⚡ y piensa en el contexto antes de responder.",
+            "Dibuja dos momentos: lo que ya estaba ocurriendo y lo que sucedió después en un instante.",
             "Acción larga que estaba pasando → were sleeping"
           ],
           "explicacion": "Acción larga que estaba pasando → were sleeping",
@@ -5314,7 +5630,10 @@
           ],
           "respuesta": {
             "opcionId": "o1"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         }
       ]
     },
@@ -5339,7 +5658,7 @@
           "dificultad": 1,
           "enunciado": "She ___ like video games. (presente)",
           "pistas": [
-            "Revisa la explicación de Elige la forma negativa correcta 🚫 y piensa en el contexto antes de responder.",
+            "Primero distingue presente de pasado. En presente, mira también si el sujeto es he, she o it.",
             "She → doesn't"
           ],
           "explicacion": "She → doesn't",
@@ -5364,7 +5683,10 @@
           ],
           "respuesta": {
             "opcionId": "o2"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s12-p2",
@@ -5372,7 +5694,7 @@
           "dificultad": 1,
           "enunciado": "I ___ go to school yesterday.",
           "pistas": [
-            "Revisa la explicación de Elige la forma negativa correcta 🚫 y piensa en el contexto antes de responder.",
+            "Primero distingue presente de pasado. En presente, mira también si el sujeto es he, she o it.",
             "YESTERDAY es pasado → didn't"
           ],
           "explicacion": "YESTERDAY es pasado → didn't",
@@ -5397,7 +5719,10 @@
           ],
           "respuesta": {
             "opcionId": "o3"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s12-p3",
@@ -5405,7 +5730,7 @@
           "dificultad": 1,
           "enunciado": "They ___ have a computer. (presente)",
           "pistas": [
-            "Revisa la explicación de Elige la forma negativa correcta 🚫 y piensa en el contexto antes de responder.",
+            "Primero distingue presente de pasado. En presente, mira también si el sujeto es he, she o it.",
             "They → don't"
           ],
           "explicacion": "They → don't",
@@ -5430,7 +5755,10 @@
           ],
           "respuesta": {
             "opcionId": "o1"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s12-p4",
@@ -5438,7 +5766,7 @@
           "dificultad": 1,
           "enunciado": "We ___ sleeping at 10 o'clock.",
           "pistas": [
-            "Revisa la explicación de Elige la forma negativa correcta 🚫 y piensa en el contexto antes de responder.",
+            "Primero distingue presente de pasado. En presente, mira también si el sujeto es he, she o it.",
             "We + -ing en pasado → weren't"
           ],
           "explicacion": "We + -ing en pasado → weren't",
@@ -5463,7 +5791,10 @@
           ],
           "respuesta": {
             "opcionId": "o2"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s12-p5",
@@ -5471,7 +5802,7 @@
           "dificultad": 1,
           "enunciado": "He ___ watching TV.",
           "pistas": [
-            "Revisa la explicación de Elige la forma negativa correcta 🚫 y piensa en el contexto antes de responder.",
+            "Primero distingue presente de pasado. En presente, mira también si el sujeto es he, she o it.",
             "He + -ing en pasado → wasn't"
           ],
           "explicacion": "He + -ing en pasado → wasn't",
@@ -5496,7 +5827,10 @@
           ],
           "respuesta": {
             "opcionId": "o1"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s12-p6",
@@ -5504,7 +5838,7 @@
           "dificultad": 1,
           "enunciado": "Robots ___ work on the sun.",
           "pistas": [
-            "Revisa la explicación de Elige la forma negativa correcta 🚫 y piensa en el contexto antes de responder.",
+            "Primero distingue presente de pasado. En presente, mira también si el sujeto es he, she o it.",
             "Futuro (will) → won't"
           ],
           "explicacion": "Futuro (will) → won't",
@@ -5529,7 +5863,10 @@
           ],
           "respuesta": {
             "opcionId": "o1"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s12-p7",
@@ -5537,7 +5874,7 @@
           "dificultad": 1,
           "enunciado": "I ___ going to play today.",
           "pistas": [
-            "Revisa la explicación de Elige la forma negativa correcta 🚫 y piensa en el contexto antes de responder.",
+            "Primero distingue presente de pasado. En presente, mira también si el sujeto es he, she o it.",
             "I → am not"
           ],
           "explicacion": "I → am not",
@@ -5562,7 +5899,10 @@
           ],
           "respuesta": {
             "opcionId": "o1"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s12-p8",
@@ -5570,7 +5910,7 @@
           "dificultad": 1,
           "enunciado": "The dragon ___ going to attack.",
           "pistas": [
-            "Revisa la explicación de Elige la forma negativa correcta 🚫 y piensa en el contexto antes de responder.",
+            "Primero distingue presente de pasado. En presente, mira también si el sujeto es he, she o it.",
             "The dragon = it → isn't"
           ],
           "explicacion": "The dragon = it → isn't",
@@ -5595,7 +5935,10 @@
           ],
           "respuesta": {
             "opcionId": "o2"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s12-p9",
@@ -5603,7 +5946,7 @@
           "dificultad": 1,
           "enunciado": "Penguins ___ fly.",
           "pistas": [
-            "Revisa la explicación de Elige la forma negativa correcta 🚫 y piensa en el contexto antes de responder.",
+            "Primero distingue presente de pasado. En presente, mira también si el sujeto es he, she o it.",
             "Habilidad → can't"
           ],
           "explicacion": "Habilidad → can't",
@@ -5628,7 +5971,10 @@
           ],
           "respuesta": {
             "opcionId": "o1"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s12-p10",
@@ -5636,7 +5982,7 @@
           "dificultad": 1,
           "enunciado": "The headphones ___ new. (presente)",
           "pistas": [
-            "Revisa la explicación de Elige la forma negativa correcta 🚫 y piensa en el contexto antes de responder.",
+            "Primero distingue presente de pasado. En presente, mira también si el sujeto es he, she o it.",
             "The headphones = they → aren't"
           ],
           "explicacion": "The headphones = they → aren't",
@@ -5661,7 +6007,10 @@
           ],
           "respuesta": {
             "opcionId": "o2"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         }
       ]
     },
@@ -5686,7 +6035,7 @@
           "dificultad": 1,
           "enunciado": " Elige la palabra que corresponde al dibujo.",
           "pistas": [
-            "Revisa la explicación de ¿Cuál está bien escrita? ✅❌ y piensa en el contexto antes de responder.",
+            "Identifica el objeto o personaje. Después compara las letras de las opciones con la palabra que recuerdas.",
             "Después de didn't, el verbo va normal: play."
           ],
           "explicacion": "Después de didn't, el verbo va normal: play.",
@@ -5707,7 +6056,10 @@
           ],
           "respuesta": {
             "opcionId": "o2"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s13-p2",
@@ -5715,7 +6067,7 @@
           "dificultad": 1,
           "enunciado": " Elige la palabra que corresponde al dibujo.",
           "pistas": [
-            "Revisa la explicación de ¿Cuál está bien escrita? ✅❌ y piensa en el contexto antes de responder.",
+            "Identifica el objeto o personaje. Después compara las letras de las opciones con la palabra que recuerdas.",
             "Después de doesn't: like (sin s)."
           ],
           "explicacion": "Después de doesn't: like (sin s).",
@@ -5736,7 +6088,10 @@
           ],
           "respuesta": {
             "opcionId": "o2"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s13-p3",
@@ -5744,7 +6099,7 @@
           "dificultad": 1,
           "enunciado": " Elige la palabra que corresponde al dibujo.",
           "pistas": [
-            "Revisa la explicación de ¿Cuál está bien escrita? ✅❌ y piensa en el contexto antes de responder.",
+            "Identifica el objeto o personaje. Después compara las letras de las opciones con la palabra que recuerdas.",
             "Después de didn't: go (no went)."
           ],
           "explicacion": "Después de didn't: go (no went).",
@@ -5765,7 +6120,10 @@
           ],
           "respuesta": {
             "opcionId": "o2"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s13-p4",
@@ -5773,7 +6131,7 @@
           "dificultad": 1,
           "enunciado": " Elige la palabra que corresponde al dibujo.",
           "pistas": [
-            "Revisa la explicación de ¿Cuál está bien escrita? ✅❌ y piensa en el contexto antes de responder.",
+            "Identifica el objeto o personaje. Después compara las letras de las opciones con la palabra que recuerdas.",
             "Después de can't: swim (sin s)."
           ],
           "explicacion": "Después de can't: swim (sin s).",
@@ -5794,7 +6152,10 @@
           ],
           "respuesta": {
             "opcionId": "o2"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s13-p5",
@@ -5802,7 +6163,7 @@
           "dificultad": 1,
           "enunciado": " Elige la palabra que corresponde al dibujo.",
           "pistas": [
-            "Revisa la explicación de ¿Cuál está bien escrita? ✅❌ y piensa en el contexto antes de responder.",
+            "Identifica el objeto o personaje. Después compara las letras de las opciones con la palabra que recuerdas.",
             "They → weren't."
           ],
           "explicacion": "They → weren't.",
@@ -5823,7 +6184,10 @@
           ],
           "respuesta": {
             "opcionId": "o2"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s13-p6",
@@ -5831,7 +6195,7 @@
           "dificultad": 1,
           "enunciado": " Elige la palabra que corresponde al dibujo.",
           "pistas": [
-            "Revisa la explicación de ¿Cuál está bien escrita? ✅❌ y piensa en el contexto antes de responder.",
+            "Identifica el objeto o personaje. Después compara las letras de las opciones con la palabra que recuerdas.",
             "Después de won't: rain (sin s)."
           ],
           "explicacion": "Después de won't: rain (sin s).",
@@ -5852,7 +6216,10 @@
           ],
           "respuesta": {
             "opcionId": "o2"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         }
       ]
     },
@@ -5877,7 +6244,7 @@
           "dificultad": 2,
           "enunciado": "I played video games. → ___",
           "pistas": [
-            "Revisa la explicación de Escribe la oración en negativo ✍️ y piensa en el contexto antes de responder.",
+            "Conserva el sujeto y el resto de la oración. Cambia el auxiliar y revisa qué forma del verbo va después.",
             "Pasado → didn't + play"
           ],
           "explicacion": "Pasado → didn't + play",
@@ -5893,7 +6260,10 @@
             ],
             "ignorarTildes": false
           },
-          "mostrarSolucionAlFallar": true
+          "mostrarSolucionAlFallar": true,
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s14-p2",
@@ -5901,7 +6271,7 @@
           "dificultad": 2,
           "enunciado": "She is happy. → ___",
           "pistas": [
-            "Revisa la explicación de Escribe la oración en negativo ✍️ y piensa en el contexto antes de responder.",
+            "Conserva el sujeto y el resto de la oración. Cambia el auxiliar y revisa qué forma del verbo va después.",
             "is → isn't"
           ],
           "explicacion": "is → isn't",
@@ -5917,7 +6287,10 @@
             ],
             "ignorarTildes": false
           },
-          "mostrarSolucionAlFallar": true
+          "mostrarSolucionAlFallar": true,
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s14-p3",
@@ -5925,7 +6298,7 @@
           "dificultad": 2,
           "enunciado": "We were sleeping. → ___",
           "pistas": [
-            "Revisa la explicación de Escribe la oración en negativo ✍️ y piensa en el contexto antes de responder.",
+            "Conserva el sujeto y el resto de la oración. Cambia el auxiliar y revisa qué forma del verbo va después.",
             "were → weren't"
           ],
           "explicacion": "were → weren't",
@@ -5941,7 +6314,10 @@
             ],
             "ignorarTildes": false
           },
-          "mostrarSolucionAlFallar": true
+          "mostrarSolucionAlFallar": true,
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s14-p4",
@@ -5949,7 +6325,7 @@
           "dificultad": 2,
           "enunciado": "He can sing. → ___",
           "pistas": [
-            "Revisa la explicación de Escribe la oración en negativo ✍️ y piensa en el contexto antes de responder.",
+            "Conserva el sujeto y el resto de la oración. Cambia el auxiliar y revisa qué forma del verbo va después.",
             "can → can't"
           ],
           "explicacion": "can → can't",
@@ -5966,7 +6342,10 @@
             ],
             "ignorarTildes": false
           },
-          "mostrarSolucionAlFallar": true
+          "mostrarSolucionAlFallar": true,
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s14-p5",
@@ -5974,7 +6353,7 @@
           "dificultad": 2,
           "enunciado": "They will travel to Mars. → ___",
           "pistas": [
-            "Revisa la explicación de Escribe la oración en negativo ✍️ y piensa en el contexto antes de responder.",
+            "Conserva el sujeto y el resto de la oración. Cambia el auxiliar y revisa qué forma del verbo va después.",
             "will → won't"
           ],
           "explicacion": "will → won't",
@@ -5990,7 +6369,10 @@
             ],
             "ignorarTildes": false
           },
-          "mostrarSolucionAlFallar": true
+          "mostrarSolucionAlFallar": true,
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s14-p6",
@@ -5998,7 +6380,7 @@
           "dificultad": 2,
           "enunciado": "She sent an email. → ___",
           "pistas": [
-            "Revisa la explicación de Escribe la oración en negativo ✍️ y piensa en el contexto antes de responder.",
+            "Conserva el sujeto y el resto de la oración. Cambia el auxiliar y revisa qué forma del verbo va después.",
             "Pasado → didn't + send (normal)"
           ],
           "explicacion": "Pasado → didn't + send (normal)",
@@ -6014,7 +6396,10 @@
             ],
             "ignorarTildes": false
           },
-          "mostrarSolucionAlFallar": true
+          "mostrarSolucionAlFallar": true,
+          "pistasReveladoras": [
+            2
+          ]
         }
       ]
     },
@@ -6039,7 +6424,7 @@
           "dificultad": 1,
           "enunciado": "🐟✅ Fish ___ swim.",
           "pistas": [
-            "Revisa la explicación de can o can't? 💪 y piensa en el contexto antes de responder.",
+            "Lee la habilidad y decide si el sujeto puede realizarla en la situación indicada por la oración o el dibujo.",
             "✅ → can"
           ],
           "explicacion": "✅ → can",
@@ -6060,7 +6445,10 @@
           ],
           "respuesta": {
             "opcionId": "o1"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s15-p2",
@@ -6068,7 +6456,7 @@
           "dificultad": 1,
           "enunciado": "🐧❌ Penguins ___ fly.",
           "pistas": [
-            "Revisa la explicación de can o can't? 💪 y piensa en el contexto antes de responder.",
+            "Lee la habilidad y decide si el sujeto puede realizarla en la situación indicada por la oración o el dibujo.",
             "❌ → can't"
           ],
           "explicacion": "❌ → can't",
@@ -6089,7 +6477,10 @@
           ],
           "respuesta": {
             "opcionId": "o2"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s15-p3",
@@ -6097,7 +6488,7 @@
           "dificultad": 1,
           "enunciado": "🐦👩❌🎵 Harpies ___ sing.",
           "pistas": [
-            "Revisa la explicación de can o can't? 💪 y piensa en el contexto antes de responder.",
+            "Lee la habilidad y decide si el sujeto puede realizarla en la situación indicada por la oración o el dibujo.",
             "En el libro: harpies can't sing."
           ],
           "explicacion": "En el libro: harpies can't sing.",
@@ -6118,7 +6509,10 @@
           ],
           "respuesta": {
             "opcionId": "o2"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s15-p4",
@@ -6126,7 +6520,7 @@
           "dificultad": 1,
           "enunciado": "🐦👩✅🪽 Harpies ___ fly.",
           "pistas": [
-            "Revisa la explicación de can o can't? 💪 y piensa en el contexto antes de responder.",
+            "Lee la habilidad y decide si el sujeto puede realizarla en la situación indicada por la oración o el dibujo.",
             "En el libro: they can fly."
           ],
           "explicacion": "En el libro: they can fly.",
@@ -6147,7 +6541,10 @@
           ],
           "respuesta": {
             "opcionId": "o1"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s15-p5",
@@ -6155,7 +6552,7 @@
           "dificultad": 1,
           "enunciado": "🧜‍♀️❌🚶‍♀️ Mermaids ___ walk. They don't have legs.",
           "pistas": [
-            "Revisa la explicación de can o can't? 💪 y piensa en el contexto antes de responder.",
+            "Lee la habilidad y decide si el sujeto puede realizarla en la situación indicada por la oración o el dibujo.",
             "No tienen piernas → can't."
           ],
           "explicacion": "No tienen piernas → can't.",
@@ -6176,7 +6573,10 @@
           ],
           "respuesta": {
             "opcionId": "o2"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s15-p6",
@@ -6184,7 +6584,7 @@
           "dificultad": 1,
           "enunciado": "🔊✅🎵 A smart speaker ___ play music.",
           "pistas": [
-            "Revisa la explicación de can o can't? 💪 y piensa en el contexto antes de responder.",
+            "Lee la habilidad y decide si el sujeto puede realizarla en la situación indicada por la oración o el dibujo.",
             "✅ → can"
           ],
           "explicacion": "✅ → can",
@@ -6205,7 +6605,10 @@
           ],
           "respuesta": {
             "opcionId": "o1"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s15-p7",
@@ -6213,7 +6616,7 @@
           "dificultad": 1,
           "enunciado": "🎧❌🗣️ My headphones ___ talk.",
           "pistas": [
-            "Revisa la explicación de can o can't? 💪 y piensa en el contexto antes de responder.",
+            "Lee la habilidad y decide si el sujeto puede realizarla en la situación indicada por la oración o el dibujo.",
             "Los audífonos no hablan → can't"
           ],
           "explicacion": "Los audífonos no hablan → can't",
@@ -6234,7 +6637,10 @@
           ],
           "respuesta": {
             "opcionId": "o2"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s15-p8",
@@ -6242,7 +6648,7 @@
           "dificultad": 1,
           "enunciado": "🐉✅🔥 Some dragons ___ breathe fire.",
           "pistas": [
-            "Revisa la explicación de can o can't? 💪 y piensa en el contexto antes de responder.",
+            "Lee la habilidad y decide si el sujeto puede realizarla en la situación indicada por la oración o el dibujo.",
             "✅ → can"
           ],
           "explicacion": "✅ → can",
@@ -6263,7 +6669,10 @@
           ],
           "respuesta": {
             "opcionId": "o1"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s15-p9",
@@ -6271,7 +6680,7 @@
           "dificultad": 1,
           "enunciado": "👨‍🚀✅ Astronauts ___ float in space.",
           "pistas": [
-            "Revisa la explicación de can o can't? 💪 y piensa en el contexto antes de responder.",
+            "Lee la habilidad y decide si el sujeto puede realizarla en la situación indicada por la oración o el dibujo.",
             "✅ → can"
           ],
           "explicacion": "✅ → can",
@@ -6292,7 +6701,10 @@
           ],
           "respuesta": {
             "opcionId": "o1"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s15-p10",
@@ -6300,7 +6712,7 @@
           "dificultad": 1,
           "enunciado": "👶❌🚗 Babies ___ drive a car.",
           "pistas": [
-            "Revisa la explicación de can o can't? 💪 y piensa en el contexto antes de responder.",
+            "Lee la habilidad y decide si el sujeto puede realizarla en la situación indicada por la oración o el dibujo.",
             "Los bebés no pueden manejar → can't"
           ],
           "explicacion": "Los bebés no pueden manejar → can't",
@@ -6321,7 +6733,10 @@
           ],
           "respuesta": {
             "opcionId": "o2"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         }
       ]
     },
@@ -6346,7 +6761,7 @@
           "dificultad": 1,
           "enunciado": "Elige la oración correcta: ella puede tocar el piano (she = ella; play = tocar).",
           "pistas": [
-            "Revisa la explicación de ¿Cuál está bien escrita? (can) ✅❌ y piensa en el contexto antes de responder.",
+            "Comprueba qué forma del verbo principal va después del auxiliar de habilidad, aunque cambie el sujeto.",
             "can + verbo normal, sin -s."
           ],
           "explicacion": "can + verbo normal, sin -s.",
@@ -6371,7 +6786,10 @@
           ],
           "respuesta": {
             "opcionId": "o2"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s16-p2",
@@ -6379,7 +6797,7 @@
           "dificultad": 1,
           "enunciado": "Elige la oración correcta: yo no puedo nadar (I = yo; swim = nadar).",
           "pistas": [
-            "Revisa la explicación de ¿Cuál está bien escrita? (can) ✅❌ y piensa en el contexto antes de responder.",
+            "Comprueba qué forma del verbo principal va después del auxiliar de habilidad, aunque cambie el sujeto.",
             "can't + verbo normal (sin to, sin -ing)."
           ],
           "explicacion": "can't + verbo normal (sin to, sin -ing).",
@@ -6404,7 +6822,10 @@
           ],
           "respuesta": {
             "opcionId": "o1"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s16-p3",
@@ -6412,7 +6833,7 @@
           "dificultad": 1,
           "enunciado": "Elige la pregunta correcta: ¿puedes cantar? (you = tú; sing = cantar).",
           "pistas": [
-            "Revisa la explicación de ¿Cuál está bien escrita? (can) ✅❌ y piensa en el contexto antes de responder.",
+            "Comprueba qué forma del verbo principal va después del auxiliar de habilidad, aunque cambie el sujeto.",
             "Pregunta: Can + sujeto + verbo?"
           ],
           "explicacion": "Pregunta: Can + sujeto + verbo?",
@@ -6437,7 +6858,10 @@
           ],
           "respuesta": {
             "opcionId": "o1"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s16-p4",
@@ -6445,7 +6869,7 @@
           "dificultad": 1,
           "enunciado": "Elige la oración correcta: los robots pueden trabajar en Marte (work = trabajar; on Mars = en Marte).",
           "pistas": [
-            "Revisa la explicación de ¿Cuál está bien escrita? (can) ✅❌ y piensa en el contexto antes de responder.",
+            "Comprueba qué forma del verbo principal va después del auxiliar de habilidad, aunque cambie el sujeto.",
             "can + verbo normal."
           ],
           "explicacion": "can + verbo normal.",
@@ -6470,43 +6894,78 @@
           ],
           "respuesta": {
             "opcionId": "o2"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s16-p5",
           "conceptoId": "ingles-parcial1-s16-concepto",
           "dificultad": 1,
           "enunciado": "Elige la oración correcta: ella no puede cantar (she = ella; sing = cantar).",
-          "pistas": ["Busca la forma negativa de can.", "Después de can't usa el verbo sin cambios."],
+          "pistas": [
+            "Busca la forma negativa de can.",
+            "Después de can't usa el verbo sin cambios."
+          ],
           "explicacion": "She can't sing significa «ella no puede cantar». Después de can't se usa el verbo base, sin -s ni to.",
-          "ayudas": ["ingles-parcial1-s16-reglas"],
+          "ayudas": [
+            "ingles-parcial1-s16-reglas"
+          ],
           "fuenteId": "guia-ingles",
           "origen": "Ejercicio nuevo adaptado de la regla can de la guía.",
           "tipo": "opcion-multiple",
           "opciones": [
-            { "id": "o1", "texto": "She can't sings." },
-            { "id": "o2", "texto": "She can't sing." },
-            { "id": "o3", "texto": "She can't to sing." }
+            {
+              "id": "o1",
+              "texto": "She can't sings."
+            },
+            {
+              "id": "o2",
+              "texto": "She can't sing."
+            },
+            {
+              "id": "o3",
+              "texto": "She can't to sing."
+            }
           ],
-          "respuesta": { "opcionId": "o2" }
+          "respuesta": {
+            "opcionId": "o2"
+          }
         },
         {
           "id": "ingles-parcial1-s16-p6",
           "conceptoId": "ingles-parcial1-s16-concepto",
           "dificultad": 2,
           "enunciado": "¿Cómo preguntas «¿ella puede nadar?» (she = ella; swim = nadar)?",
-          "pistas": ["En una pregunta, can va antes de la persona.", "La estructura es Can + persona + verbo base."],
+          "pistas": [
+            "En una pregunta, can va antes de la persona.",
+            "La estructura es Can + persona + verbo base."
+          ],
           "explicacion": "Can she swim? significa «¿ella puede nadar?». La pregunta empieza con can y termina con el verbo base.",
-          "ayudas": ["ingles-parcial1-s16-reglas"],
+          "ayudas": [
+            "ingles-parcial1-s16-reglas"
+          ],
           "fuenteId": "guia-ingles",
           "origen": "Ejercicio nuevo adaptado de la regla can de la guía.",
           "tipo": "opcion-multiple",
           "opciones": [
-            { "id": "o1", "texto": "Can she swim?" },
-            { "id": "o2", "texto": "Can she swims?" },
-            { "id": "o3", "texto": "Does she can swim?" }
+            {
+              "id": "o1",
+              "texto": "Can she swim?"
+            },
+            {
+              "id": "o2",
+              "texto": "Can she swims?"
+            },
+            {
+              "id": "o3",
+              "texto": "Does she can swim?"
+            }
           ],
-          "respuesta": { "opcionId": "o1" }
+          "respuesta": {
+            "opcionId": "o1"
+          }
         }
       ]
     },
@@ -6531,7 +6990,7 @@
           "dificultad": 1,
           "enunciado": "👧📱 Vale has a tablet. It is ___ tablet.",
           "pistas": [
-            "Revisa la explicación de my, your, his, her, its, our, their 👜 y piensa en el contexto antes de responder.",
+            "Busca quién posee el objeto. El posesivo se decide por esa persona o grupo, no por el objeto.",
             "Vale es una niña → her"
           ],
           "explicacion": "Vale es una niña → her",
@@ -6572,7 +7031,10 @@
           ],
           "respuesta": {
             "opcionId": "o4"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s17-p2",
@@ -6580,7 +7042,7 @@
           "dificultad": 1,
           "enunciado": "👦🎮 Tom has video games. They are ___ video games.",
           "pistas": [
-            "Revisa la explicación de my, your, his, her, its, our, their 👜 y piensa en el contexto antes de responder.",
+            "Busca quién posee el objeto. El posesivo se decide por esa persona o grupo, no por el objeto.",
             "Tom es un niño → his"
           ],
           "explicacion": "Tom es un niño → his",
@@ -6621,7 +7083,10 @@
           ],
           "respuesta": {
             "opcionId": "o3"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s17-p3",
@@ -6629,7 +7094,7 @@
           "dificultad": 1,
           "enunciado": "🙋‍♀️🎧 I have headphones. They are ___ headphones.",
           "pistas": [
-            "Revisa la explicación de my, your, his, her, its, our, their 👜 y piensa en el contexto antes de responder.",
+            "Busca quién posee el objeto. El posesivo se decide por esa persona o grupo, no por el objeto.",
             "I → my"
           ],
           "explicacion": "I → my",
@@ -6670,7 +7135,10 @@
           ],
           "respuesta": {
             "opcionId": "o1"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s17-p4",
@@ -6678,7 +7146,7 @@
           "dificultad": 1,
           "enunciado": "👨‍🚀👨‍🚀🚀 The astronauts have a rocket. It is ___ rocket.",
           "pistas": [
-            "Revisa la explicación de my, your, his, her, its, our, their 👜 y piensa en el contexto antes de responder.",
+            "Busca quién posee el objeto. El posesivo se decide por esa persona o grupo, no por el objeto.",
             "Varios astronautas (they) → their"
           ],
           "explicacion": "Varios astronautas (they) → their",
@@ -6719,7 +7187,10 @@
           ],
           "respuesta": {
             "opcionId": "o7"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s17-p5",
@@ -6727,7 +7198,7 @@
           "dificultad": 1,
           "enunciado": "🐉🪽 The dragon opened ___ wings.",
           "pistas": [
-            "Revisa la explicación de my, your, his, her, its, our, their 👜 y piensa en el contexto antes de responder.",
+            "Busca quién posee el objeto. El posesivo se decide por esa persona o grupo, no por el objeto.",
             "Un animal (it) → its"
           ],
           "explicacion": "Un animal (it) → its",
@@ -6768,7 +7239,10 @@
           ],
           "respuesta": {
             "opcionId": "o5"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s17-p6",
@@ -6776,7 +7250,7 @@
           "dificultad": 1,
           "enunciado": "👨‍👩‍👧🏠 We live here. This is ___ house.",
           "pistas": [
-            "Revisa la explicación de my, your, his, her, its, our, their 👜 y piensa en el contexto antes de responder.",
+            "Busca quién posee el objeto. El posesivo se decide por esa persona o grupo, no por el objeto.",
             "We → our"
           ],
           "explicacion": "We → our",
@@ -6817,7 +7291,10 @@
           ],
           "respuesta": {
             "opcionId": "o6"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s17-p7",
@@ -6825,7 +7302,7 @@
           "dificultad": 1,
           "enunciado": "🫵💻 Is this ___ computer, Vale?",
           "pistas": [
-            "Revisa la explicación de my, your, his, her, its, our, their 👜 y piensa en el contexto antes de responder.",
+            "Busca quién posee el objeto. El posesivo se decide por esa persona o grupo, no por el objeto.",
             "Le hablas a Vale (you) → your"
           ],
           "explicacion": "Le hablas a Vale (you) → your",
@@ -6866,7 +7343,10 @@
           ],
           "respuesta": {
             "opcionId": "o2"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s17-p8",
@@ -6874,7 +7354,7 @@
           "dificultad": 1,
           "enunciado": "👩‍🏫📧 The teacher sent ___ email.",
           "pistas": [
-            "Revisa la explicación de my, your, his, her, its, our, their 👜 y piensa en el contexto antes de responder.",
+            "Busca quién posee el objeto. El posesivo se decide por esa persona o grupo, no por el objeto.",
             "La profesora es mujer → her"
           ],
           "explicacion": "La profesora es mujer → her",
@@ -6915,7 +7395,10 @@
           ],
           "respuesta": {
             "opcionId": "o4"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s17-p9",
@@ -6923,7 +7406,7 @@
           "dificultad": 1,
           "enunciado": "👨‍💼📁 The businessman lost ___ file.",
           "pistas": [
-            "Revisa la explicación de my, your, his, her, its, our, their 👜 y piensa en el contexto antes de responder.",
+            "Busca quién posee el objeto. El posesivo se decide por esa persona o grupo, no por el objeto.",
             "Businessman es hombre → his"
           ],
           "explicacion": "Businessman es hombre → his",
@@ -6964,7 +7447,10 @@
           ],
           "respuesta": {
             "opcionId": "o3"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s17-p10",
@@ -6972,7 +7458,7 @@
           "dificultad": 1,
           "enunciado": "🧜‍♀️🧜‍♀️ Mermaids have a fish tail. ___ tail has scales.",
           "pistas": [
-            "Revisa la explicación de my, your, his, her, its, our, their 👜 y piensa en el contexto antes de responder.",
+            "Busca quién posee el objeto. El posesivo se decide por esa persona o grupo, no por el objeto.",
             "Mermaids (varias = they) → Their"
           ],
           "explicacion": "Mermaids (varias = they) → Their",
@@ -7009,7 +7495,10 @@
           ],
           "respuesta": {
             "opcionId": "o6"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s17-p11",
@@ -7017,7 +7506,7 @@
           "dificultad": 1,
           "enunciado": "🦄 The unicorn has one horn on ___ head.",
           "pistas": [
-            "Revisa la explicación de my, your, his, her, its, our, their 👜 y piensa en el contexto antes de responder.",
+            "Busca quién posee el objeto. El posesivo se decide por esa persona o grupo, no por el objeto.",
             "Un animal (it) → its"
           ],
           "explicacion": "Un animal (it) → its",
@@ -7058,7 +7547,10 @@
           ],
           "respuesta": {
             "opcionId": "o5"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s17-p12",
@@ -7066,7 +7558,7 @@
           "dificultad": 1,
           "enunciado": "👧👦 My brother and I have a dog. It's ___ dog.",
           "pistas": [
-            "Revisa la explicación de my, your, his, her, its, our, their 👜 y piensa en el contexto antes de responder.",
+            "Busca quién posee el objeto. El posesivo se decide por esa persona o grupo, no por el objeto.",
             "My brother and I = we → our"
           ],
           "explicacion": "My brother and I = we → our",
@@ -7107,7 +7599,10 @@
           ],
           "respuesta": {
             "opcionId": "o6"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         }
       ]
     },
@@ -7132,7 +7627,7 @@
           "dificultad": 1,
           "enunciado": "Yesterday I ___ an email to my teacher.",
           "pistas": [
-            "Revisa la explicación de Mezcla final: ¡demuestra lo que sabes! 🌟 y piensa en el contexto antes de responder.",
+            "Localiza la señal de tiempo, el sujeto y si la oración afirma o niega algo. Usa esas tres pistas para decidir.",
             "Yesterday → pasado → sent"
           ],
           "explicacion": "Yesterday → pasado → sent",
@@ -7157,7 +7652,10 @@
           ],
           "respuesta": {
             "opcionId": "o2"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s18-p2",
@@ -7165,7 +7663,7 @@
           "dificultad": 1,
           "enunciado": "Look! The rocket ___ going to fly.",
           "pistas": [
-            "Revisa la explicación de Mezcla final: ¡demuestra lo que sabes! 🌟 y piensa en el contexto antes de responder.",
+            "Localiza la señal de tiempo, el sujeto y si la oración afirma o niega algo. Usa esas tres pistas para decidir.",
             "The rocket = it → is"
           ],
           "explicacion": "The rocket = it → is",
@@ -7190,7 +7688,10 @@
           ],
           "respuesta": {
             "opcionId": "o2"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s18-p3",
@@ -7198,7 +7699,7 @@
           "dificultad": 1,
           "enunciado": "I think people ___ live on Mars one day.",
           "pistas": [
-            "Revisa la explicación de Mezcla final: ¡demuestra lo que sabes! 🌟 y piensa en el contexto antes de responder.",
+            "Localiza la señal de tiempo, el sujeto y si la oración afirma o niega algo. Usa esas tres pistas para decidir.",
             "I think + futuro → will"
           ],
           "explicacion": "I think + futuro → will",
@@ -7223,7 +7724,10 @@
           ],
           "respuesta": {
             "opcionId": "o1"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s18-p4",
@@ -7231,7 +7735,7 @@
           "dificultad": 1,
           "enunciado": "She ___ playing video games when I called her.",
           "pistas": [
-            "Revisa la explicación de Mezcla final: ¡demuestra lo que sabes! 🌟 y piensa en el contexto antes de responder.",
+            "Localiza la señal de tiempo, el sujeto y si la oración afirma o niega algo. Usa esas tres pistas para decidir.",
             "She en pasado continuo → was"
           ],
           "explicacion": "She en pasado continuo → was",
@@ -7256,7 +7760,10 @@
           ],
           "respuesta": {
             "opcionId": "o1"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s18-p5",
@@ -7264,7 +7771,7 @@
           "dificultad": 1,
           "enunciado": "We ___ go to school last Saturday.",
           "pistas": [
-            "Revisa la explicación de Mezcla final: ¡demuestra lo que sabes! 🌟 y piensa en el contexto antes de responder.",
+            "Localiza la señal de tiempo, el sujeto y si la oración afirma o niega algo. Usa esas tres pistas para decidir.",
             "Last Saturday → pasado → didn't"
           ],
           "explicacion": "Last Saturday → pasado → didn't",
@@ -7289,7 +7796,10 @@
           ],
           "respuesta": {
             "opcionId": "o2"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s18-p6",
@@ -7297,7 +7807,7 @@
           "dificultad": 1,
           "enunciado": "My cat ___ swim. It hates water!",
           "pistas": [
-            "Revisa la explicación de Mezcla final: ¡demuestra lo que sabes! 🌟 y piensa en el contexto antes de responder.",
+            "Localiza la señal de tiempo, el sujeto y si la oración afirma o niega algo. Usa esas tres pistas para decidir.",
             "Odia el agua → no sabe nadar → can't"
           ],
           "explicacion": "Odia el agua → no sabe nadar → can't",
@@ -7322,7 +7832,10 @@
           ],
           "respuesta": {
             "opcionId": "o2"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s18-p7",
@@ -7330,7 +7843,7 @@
           "dificultad": 1,
           "enunciado": "Vale and Sofi uploaded ___ photos.",
           "pistas": [
-            "Revisa la explicación de Mezcla final: ¡demuestra lo que sabes! 🌟 y piensa en el contexto antes de responder.",
+            "Localiza la señal de tiempo, el sujeto y si la oración afirma o niega algo. Usa esas tres pistas para decidir.",
             "Dos niñas (they) → their"
           ],
           "explicacion": "Dos niñas (they) → their",
@@ -7355,7 +7868,10 @@
           ],
           "respuesta": {
             "opcionId": "o3"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s18-p8",
@@ -7363,7 +7879,7 @@
           "dificultad": 1,
           "enunciado": "The astronauts ___ floating in space at 9 o'clock.",
           "pistas": [
-            "Revisa la explicación de Mezcla final: ¡demuestra lo que sabes! 🌟 y piensa en el contexto antes de responder.",
+            "Localiza la señal de tiempo, el sujeto y si la oración afirma o niega algo. Usa esas tres pistas para decidir.",
             "They en pasado → were"
           ],
           "explicacion": "They en pasado → were",
@@ -7388,7 +7904,10 @@
           ],
           "respuesta": {
             "opcionId": "o2"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s18-p9",
@@ -7396,7 +7915,7 @@
           "dificultad": 1,
           "enunciado": "Please ___ your headphones. It's time to sleep.",
           "pistas": [
-            "Revisa la explicación de Mezcla final: ¡demuestra lo que sabes! 🌟 y piensa en el contexto antes de responder.",
+            "Localiza la señal de tiempo, el sujeto y si la oración afirma o niega algo. Usa esas tres pistas para decidir.",
             "Hora de dormir → apagar → turn off"
           ],
           "explicacion": "Hora de dormir → apagar → turn off",
@@ -7421,7 +7940,10 @@
           ],
           "respuesta": {
             "opcionId": "o2"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         },
         {
           "id": "ingles-parcial1-s18-p10",
@@ -7429,7 +7951,7 @@
           "dificultad": 1,
           "enunciado": "He ___ going to win the competition. He is very good!",
           "pistas": [
-            "Revisa la explicación de Mezcla final: ¡demuestra lo que sabes! 🌟 y piensa en el contexto antes de responder.",
+            "Localiza la señal de tiempo, el sujeto y si la oración afirma o niega algo. Usa esas tres pistas para decidir.",
             "He → is"
           ],
           "explicacion": "He → is",
@@ -7454,7 +7976,10 @@
           ],
           "respuesta": {
             "opcionId": "o2"
-          }
+          },
+          "pistasReveladoras": [
+            2
+          ]
         }
       ]
     }

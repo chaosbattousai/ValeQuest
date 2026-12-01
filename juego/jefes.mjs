@@ -1,8 +1,18 @@
 export const configuracionJefe = {
-  minimoPorTema: 3, maximoRefuerzos: 6, victoria: 0.8,
-  estrellas: [0.8, 0.95], minimoTema: 0.8,
+  minimoPorTema: 3, maximoPreguntas: 60, maximoRefuerzos: 6, victoria: 0.8,
+  dosEstrellas: 0.9, tresEstrellas: 0.95, minimoTema: 0.8,
   fases: ["Romper la armadura", "Encontrar sus debilidades", "Destruir el núcleo"]
 };
+
+// Cada tema aporta una pregunta antes de pasar a la siguiente ronda.
+export function repartirPreguntas(grupos, limite) {
+  const preguntas = [];
+  const rondas = Math.max(0, ...grupos.map(grupo => grupo.length));
+  for (let ronda = 0; ronda < rondas && preguntas.length < limite; ronda++) {
+    preguntas.push(...grupos.flatMap(grupo => grupo[ronda] ? [grupo[ronda]] : []).slice(0, limite - preguntas.length));
+  }
+  return preguntas;
+}
 
 export function elegirPreguntasTema(banco, anteriores, tipoBuscado, minimo = configuracionJefe.minimoPorTema) {
   return [...new Map(banco.filter(p => p.aptaParaSimulacro !== false).map(p => [p.id, p])).values()]
@@ -11,7 +21,7 @@ export function elegirPreguntasTema(banco, anteriores, tipoBuscado, minimo = con
 }
 
 export function seleccionarJefe(capitulo, barajar, preparar, config = configuracionJefe) {
-  const preguntas = [], insuficientes = [];
+  const grupos = [], insuficientes = [];
   for (const tema of barajar([...capitulo.temas])) {
     const banco = barajar(tema.preguntas.filter(p => p.aptaParaSimulacro !== false));
     const unicas = [...new Map(banco.map(p => [p.id, p])).values()];
@@ -22,17 +32,22 @@ export function seleccionarJefe(capitulo, barajar, preparar, config = configurac
       if (p) seleccion.push(p);
     }
     for (const p of unicas) if (seleccion.length < config.minimoPorTema && !seleccion.includes(p)) seleccion.push(p);
-    for (const p of seleccion.slice(0, config.minimoPorTema)) preguntas.push(preparar(p, tema));
+    grupos.push(seleccion.slice(0, config.minimoPorTema).map(p => preparar(p, tema)));
   }
+  const maximo = config.maximoPreguntas ?? configuracionJefe.maximoPreguntas;
+  const limite = Math.max(maximo - config.maximoRefuerzos, Math.min(grupos.length, maximo));
+  const preguntas = repartirPreguntas(grupos, limite);
+  const coberturaReducida = preguntas.length < grupos.reduce((total, grupo) => total + grupo.length, 0);
   const mezcla = barajar(preguntas);
   const nivel = new Map(capitulo.temas.flatMap(t => t.preguntas.map(p => [p.id, p.nivelPedagogico])));
   const orden = { comprension: 0, aplicacion: 1, dominio: 2 };
   mezcla.sort((a, b) => (orden[nivel.get(a.id)] ?? 1) - (orden[nivel.get(b.id)] ?? 1));
-  return { preguntas: mezcla, insuficientes };
+  return { preguntas: mezcla, insuficientes, coberturaReducida };
 }
 
 export function programarRefuerzo(intento, tema, preparar, barajar, config = configuracionJefe) {
-  if (intento.preguntas.filter(p => p.refuerzo).length >= config.maximoRefuerzos) return false;
+  if (intento.preguntas.length >= (config.maximoPreguntas ?? configuracionJefe.maximoPreguntas)
+    || intento.preguntas.filter(p => p.refuerzo).length >= config.maximoRefuerzos) return false;
   const usados = new Set(intento.preguntas.map(p => p.id));
   const candidata = barajar(tema.preguntas.filter(p => p.aptaParaSimulacro !== false && !usados.has(p.id)))[0];
   if (!candidata) return false;
@@ -58,9 +73,10 @@ export function resultadoJefe(intento, config = configuracionJefe) {
     return { id, total: fichas.length, correctas: fichas.filter(p => p.correcta).length };
   });
   const victoria = proporcion >= config.victoria && intento.indice === intento.preguntas.length;
-  const completo = !(intento.insuficientes?.length);
-  const estrellas = !victoria ? 0 : proporcion < config.estrellas[0] ? 1
-    : proporcion >= config.estrellas[1] && completo && porTema.every(t => t.correctas / t.total >= config.minimoTema) ? 3 : 2;
+  const completo = !(intento.insuficientes?.length || intento.coberturaReducida);
+  const dosEstrellas = intento.reglasEstrellas === 2 ? config.dosEstrellas : config.victoria;
+  const estrellas = !victoria ? 0 : proporcion < dosEstrellas ? 1
+    : proporcion >= config.tresEstrellas && completo && porTema.every(t => t.correctas / t.total >= config.minimoTema) ? 3 : 2;
   return { correctas, total: originales.length, proporcion, porTema, victoria, estrellas,
     refuerzosCorrectos: intento.preguntas.filter(p => p.refuerzo && p.correcta).length };
 }

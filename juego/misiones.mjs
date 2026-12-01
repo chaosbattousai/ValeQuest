@@ -4,6 +4,8 @@ const formatos = ["opcion-multiple", "seleccion-multiple", "verdadero-falso", "u
 const etapas = ["leccion", "practica", "reto", "resumen", "refuerzo"];
 const esperaParaRepetir = 24 * 60 * 60 * 1000;
 export const registro = valor => valor !== null && typeof valor === "object" && !Array.isArray(valor);
+export const idIntento = () => Array.from(globalThis.crypto.getRandomValues(new Uint32Array(4)),
+  numero => numero.toString(16).padStart(8, "0")).join("");
 
 function crearFicha(pregunta, azar) {
   return { orden: secuenciaDeOpciones(pregunta, azar), borrador: null, revision: null,
@@ -46,6 +48,8 @@ export function crearMision(tema, anteriores = [], azar = Math.random, prioridad
   const porDificultad = (a, b) => a.dificultad - b.dificultad || formatos.indexOf(a.tipo) - formatos.indexOf(b.tipo);
 
   return {
+    id: idIntento(),
+    repaso: false,
     fases: { practica: practica.sort(porDificultad).map(p => p.id), reto: reto.sort(porDificultad).map(p => p.id) },
     indices: { practica: 0, reto: 0 },
     etapa: "leccion",
@@ -65,6 +69,9 @@ export function anotarAyuda(destino, ayuda, ahora = Date.now()) {
 export function registrarRevision(mision, pregunta, ficha, acierto, baseId, ahora = Date.now()) {
   const respuesta = ficha.borrador;
   const ayudas = [...ficha.ayudas];
+  if (pregunta.pistasReveladoras?.some(numero => ayudas.includes(`pista-${numero}`)) && !ayudas.includes("solucion")) {
+    ayudas.push("solucion");
+  }
   const anterior = ficha.revisiones.at(-1);
   ficha.revision = { ...acierto, respuesta };
   if (acierto.estado === "correcta") {
@@ -86,19 +93,26 @@ export function pendientesDe(mision) {
   return [...mision.fases.practica, ...mision.fases.reto].filter(id => !mision.preguntas[id].acertada);
 }
 
+export function contarRespondidas(mision, ids = [...mision.fases.practica, ...mision.fases.reto]) {
+  return ids.filter(id => {
+    const ficha = mision.preguntas[id];
+    return ficha.acertada || ficha.revisiones.length > 0;
+  }).length;
+}
+
 export function resultadoMision(mision) {
   const total = mision.fases.practica.length + mision.fases.reto.length;
   const aciertos = total - pendientesDe(mision).length;
   const meta = Math.ceil(total * 0.8);
-  return { total, aciertos, meta, superada: total > 0 && aciertos >= meta };
+  return { total, respondidas: contarRespondidas(mision), aciertos, meta, superada: total > 0 && aciertos >= meta };
 }
 
 // Un repaso breve no sustituye a la misión completa. Los guardados antes de marcarse
 // como repaso se reconocen por ser más cortos y de un solo concepto.
 export function cuentaParaCampana(mision, tema) {
-  if (mision.repaso) return false;
+  if (typeof mision.repaso === "boolean") return !mision.repaso;
   const ids = [...mision.fases.practica, ...mision.fases.reto];
-  const esperado = Math.min(tema.cantidadPreguntasMision ?? 8, tema.preguntas.length);
+  const esperado = tema.cantidadPreguntasMisionLegada ?? Math.min(tema.cantidadPreguntasMision ?? 8, tema.preguntas.length);
   return ids.length >= esperado
     || new Set(ids.map(id => tema.preguntas.find(p => p.id === id)?.conceptoId)).size > 1;
 }
@@ -108,6 +122,13 @@ export const temaSuperado = (tema, intentos) =>
 
 export function prepararRefuerzo(mision, banco, ahora = Date.now(), azar = Math.random, soloIds = null) {
   if (mision.refuerzo && !mision.refuerzo.finalizado) return mision.refuerzo;
+  const pendiente = soloIds ? -1 : mision.refuerzosAnteriores.findIndex(ronda => !ronda.finalizado);
+  if (pendiente >= 0) {
+    const [ronda] = mision.refuerzosAnteriores.splice(pendiente, 1);
+    if (mision.refuerzo) mision.refuerzosAnteriores.push(mision.refuerzo);
+    mision.refuerzo = ronda;
+    return ronda;
+  }
   const vistos = new Map();
   const seguir = (id, ficha) => {
     const momento = Math.max(ficha.ayudaEn, ficha.revisiones.at(-1)?.momento ?? 0);
@@ -145,7 +166,7 @@ export function prepararRefuerzo(mision, banco, ahora = Date.now(), azar = Math.
   }
   if (ejercicios.length === 0) return null;
   if (mision.refuerzo) mision.refuerzosAnteriores.push(mision.refuerzo);
-  mision.refuerzo = { ejercicios, indice: 0, finalizado: false };
+  mision.refuerzo = { id: idIntento(), ejercicios, indice: 0, finalizado: false };
   return mision.refuerzo;
 }
 
@@ -182,6 +203,7 @@ function validarFicha(pregunta, ficha) {
     && validarIds(ficha.orden.elementos, (pregunta.elementos ?? []).map(p => p.id))
     && Number.isInteger(ficha.pistasVistas) && ficha.pistasVistas >= 0 && ficha.pistasVistas <= pregunta.pistas.length
     && typeof ficha.acertada === "boolean" && validarBorrador(pregunta, ficha.borrador)
+    && (ficha.editadoEn === undefined || momentoValido(ficha.editadoEn))
     && (ficha.revision === null || validarRevision(pregunta, ficha.revision))
     && ayudasValidas(ficha.ayudas) && momentoValido(ficha.ayudaEn)
     && Array.isArray(ficha.revisiones) && ficha.revisiones.every(r => validarRevision(pregunta, r)
@@ -197,6 +219,8 @@ export function restaurarMision(tema, mision) {
   if (new Set(ids).size !== ids.length || ids.some(id => !banco.has(id))) return null;
   if (!etapas.includes(mision.etapa) || (mision.etapa === "reto" && !reto.length)
     || typeof mision.pausada !== "boolean" || !ayudasValidas(mision.ayudas)
+    || (mision.id !== undefined && typeof mision.id !== "string")
+    || (mision.repaso !== undefined && typeof mision.repaso !== "boolean")
     || (mision.etapa === "refuerzo" && !mision.refuerzo)) return null;
   if (!["practica", "reto"].every(etapa => {
     const indice = mision.indices?.[etapa];

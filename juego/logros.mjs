@@ -1,0 +1,101 @@
+import { resultadoJefe } from "./jefes.mjs";
+import { bonificaciones } from "./premios.mjs";
+
+export function registrarHito(datos, id) {
+  const hitos = datos.hitosLogros ??= [];
+  if (hitos.includes(id)) return false;
+  hitos.push(id);
+  return true;
+}
+
+export function registrarEncuentro(datos, intento, materiaId) {
+  if (intento.tipo === "jefe" && intento.seleccion[0]) {
+    registrarHito(datos, `enfrentar-jefe:${intento.seleccion[0]}`);
+  } else if (intento.tipo === "dragon" && materiaId) {
+    registrarHito(datos, `enfrentar-dragon:${materiaId}`);
+  }
+}
+
+function avanceCapitulo(capitulo, superado) {
+  const total = capitulo.temas.length;
+  const completadas = capitulo.temas.filter(tema => superado(tema.id)).length;
+  return { completadas, total, superado: total > 0 && completadas === total };
+}
+
+export function mundoSuperado(materia, capitulos, superado) {
+  return materia.capitulos.length > 0 && materia.capitulos.every(({ id }) => avanceCapitulo(capitulos[id], superado).superado);
+}
+
+export function registrarAvanceLogros(datos, materia, capitulos, superado) {
+  let cambio = false;
+  for (const { id } of materia.capitulos) {
+    if (avanceCapitulo(capitulos[id], superado).superado && registrarHito(datos, `parcial:${id}`)) cambio = true;
+  }
+  if (mundoSuperado(materia, capitulos, superado) && registrarHito(datos, `mundo:${materia.id}`)) cambio = true;
+  return cambio;
+}
+
+const logro = (id, icono, nombre, requisito, obtenido) => ({ id, icono, nombre, requisito, obtenido });
+
+export function galeriaDeLogros({ catalogo, capitulos, datos, superado, materiaDeIntento }) {
+  const xp = datos.xpIds?.length ?? 0;
+  const terminados = datos.simulacros ?? [];
+  const intentos = [...terminados, datos.simulacroActivo, ...Object.values(datos.simulacrosMateria ?? {}),
+    ...(datos.simulacrosAlternativos ?? [])].filter(Boolean);
+  const hitos = new Set(datos.hitosLogros);
+  const generales = [
+    logro("primer-acierto", "estrella", "Primera respuesta acertada", "Resuelve tu primera pregunta.", xp > 0),
+    logro("diez-aciertos", "laurel", "Diez preguntas distintas resueltas", "Acierta diez preguntas diferentes.", xp >= 10),
+    logro("primer-simulacro", "trofeo", "Primer simulacro terminado", "Completa un simulacro de principio a fin.", terminados.length > 0),
+    logro("cien-aciertos", "estrella", "Cien preguntas distintas resueltas", "Acierta cien preguntas diferentes.", xp >= 100),
+    logro("primer-repaso", "libro", "Memoria de aventurera", "Supera un repaso espaciado.", (datos.premios ?? []).some(p => p.id.startsWith("repaso:"))),
+    logro("primera-compra", "moneda", "Primera compra en Haru", "Compra un accesorio en la tienda.", (datos.compras?.length ?? 0) > 0)
+  ];
+  const mundos = catalogo.materias.map(materia => {
+    const idMundo = `mundo:${materia.id}`;
+    const dragones = intentos.filter(i => i.tipo === "dragon" && materiaDeIntento(i) === materia.id);
+    const idDragon = `enfrentar-dragon:${materia.id}`;
+    const principales = [
+      logro(idMundo, "castillo", "Mundo superado", "Supera todas las misiones del mundo.", hitos.has(idMundo) || mundoSuperado(materia, capitulos, superado)),
+      logro(idDragon, "dragon", "Cara a cara con el Dragón", "Inicia un desafío contra el Dragón Examen.", hitos.has(idDragon) || dragones.length > 0),
+      logro(`vencer-dragon:${materia.id}`, "trofeo", "Dragón superado", "Termina el desafío con al menos 80 % de aciertos.", dragones.some(i =>
+        i.preguntas.length > 0 && i.indice === i.preguntas.length
+        && i.preguntas.filter(p => p.correcta).length / i.preguntas.length >= bonificaciones.aprobadoDragon))
+    ];
+    const parciales = materia.capitulos.map(({ id }) => {
+      const capitulo = capitulos[id];
+      const avance = avanceCapitulo(capitulo, superado);
+      const jefes = intentos.filter(i => i.tipo === "jefe" && i.seleccion.includes(id));
+      const idJefe = `enfrentar-jefe:${id}`;
+      return {
+        id, nombre: capitulo.nombre,
+        logros: [
+          logro(`parcial:${id}`, "castillo", "Parcial completado", `Supera todas sus misiones. ${avance.completadas} de ${avance.total}.`,
+            hitos.has(`parcial:${id}`) || avance.superado),
+          logro(idJefe, "escudo", "Cara a cara con el jefe", "Inicia el combate del parcial.", hitos.has(idJefe) || jefes.length > 0),
+          logro(`vencer-jefe:${id}`, "trofeo", "Jefe del parcial vencido", "Termina un combate con victoria.", jefes.some(i => i.combate && resultadoJefe(i).victoria))
+        ],
+        misiones: capitulo.temas.map(tema => logro(`mision:${tema.id}`, "bandera", tema.nombre,
+          "Supera la misión con al menos 80 % de aciertos.", superado(tema.id)))
+      };
+    });
+    return { id: materia.id, nombre: materia.nombre, principales, parciales };
+  });
+  return { generales, mundos };
+}
+
+export function logrosObtenidos({ generales, mundos }) {
+  const obtenidos = generales.filter(logro => logro.obtenido);
+  for (const mundo of mundos) {
+    for (const parcial of mundo.parciales) {
+      const contexto = `${mundo.nombre} · ${parcial.nombre}`;
+      for (const logro of [...parcial.misiones, ...parcial.logros]) {
+        if (logro.obtenido) obtenidos.push({ ...logro, contexto });
+      }
+    }
+    for (const logro of mundo.principales) {
+      if (logro.obtenido) obtenidos.push({ ...logro, contexto: mundo.nombre });
+    }
+  }
+  return obtenidos;
+}

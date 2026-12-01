@@ -62,13 +62,16 @@ test('Science guarda el refuerzo y recupera un acierto sin alterar los anteriore
  const tema=cap.temas[0], banco=new Map(tema.preguntas.map(p=>[p.id,p]));
  // Una misión anterior de ocho preguntas sigue siendo recuperable tras ampliar el banco por misión.
  const m=crearMision({...tema,cantidadPreguntasMision:8},[],()=>0.5); const ids=[...m.fases.practica,...m.fases.reto];
- for(const [i,id] of ids.entries()) {
+ const fallada=ids.find(id=>banco.get(id).tipo==='opcion-multiple' && [...banco.values()]
+  .some(p=>p.conceptoId===banco.get(id).conceptoId && !ids.includes(p.id)));
+ assert.ok(fallada);
+ for(const id of ids) {
   const p=banco.get(id),f=m.preguntas[id];
   const correcta=p.tipo==='seleccion-multiple'?p.respuesta.opcionesIds:p.respuesta.opcionId;
-  f.borrador=i===0?(p.tipo==='seleccion-multiple'?[p.opciones.find(o=>!correcta.includes(o.id)).id]:p.opciones.find(o=>o.id!==correcta).id):correcta;
+  f.borrador=id===fallada?p.opciones.find(o=>o.id!==correcta).id:correcta;
   registrarRevision(m,p,f,evaluar(p,f.borrador),null,1000);
  }
- assert.deepEqual(pendientesDe(m),[ids[0]]); const antes=resultadoMision(m).aciertos;
+ assert.deepEqual(pendientesDe(m),[fallada]); const antes=resultadoMision(m).aciertos;
  const refuerzo=prepararRefuerzo(m,banco,2000,()=>0.5); assert.equal(refuerzo.ejercicios.length,1);
  const intento=refuerzo.ejercicios[0], pregunta=banco.get(intento.preguntaId);
  assert.notEqual(intento.preguntaId,intento.baseId);m.etapa='refuerzo';
@@ -76,7 +79,7 @@ test('Science guarda el refuerzo y recupera un acierto sin alterar los anteriore
  const perfil=abrirPerfil({almacenamiento,temas,informar:assert.fail});perfil.datos.misiones[tema.id]=m;perfil.datos.temaActivo=tema.id;assert.equal(perfil.guardar(),true);
  const restaurado=abrirPerfil({almacenamiento,temas,informar:assert.fail}).datos.misiones[tema.id];
  assert.deepEqual(restaurado.refuerzo,refuerzo);
- const recuperada=restaurado.refuerzo.ejercicios[0];recuperada.ficha.borrador=pregunta.respuesta.opcionId;
+ const recuperada=restaurado.refuerzo.ejercicios[0];recuperada.ficha.borrador=pregunta.respuesta.opcionesIds??pregunta.respuesta.opcionId;
  registrarRevision(restaurado,pregunta,recuperada.ficha,evaluar(pregunta,recuperada.ficha.borrador),recuperada.baseId,3000);
  assert.equal(resultadoMision(restaurado).aciertos,antes+1);assert.deepEqual(pendientesDe(restaurado),[]);
 });

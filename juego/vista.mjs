@@ -7,6 +7,15 @@ export const icono = nombre => `<svg class="icon" aria-hidden="true"><use href="
 export const boton = (accion, texto, clase = "secondary", figura = "") =>
   `<button type="button" class="${clase}" data-action="${accion}">${figura ? icono(figura) : ""}${e(texto)}</button>`;
 
+export function bolsaOro(oro) {
+  const nivel = [20, 100, 400].filter(meta => oro >= meta).length;
+  return `<svg class="bolsa-oro" data-nivel="${nivel}" viewBox="0 0 64 56" aria-hidden="true">
+    <g class="bolsa-oro-saco"><use href="#i-bolsa-oro"/></g>
+    ${oro > 0 ? '<use href="#i-moneda" x="42" y="33" width="18" height="18"/>' : ""}
+    ${nivel >= 2 ? '<use href="#i-moneda" x="35" y="41" width="14" height="14"/>' : ""}
+  </svg>`;
+}
+
 export const titulosEtapa = { leccion: "Lección", practica: "Práctica", reto: "Reto", refuerzo: "Refuerzo" };
 const titulosTipo = {
   "opcion-multiple": "Opción múltiple",

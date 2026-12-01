@@ -130,7 +130,9 @@ export function validarCapitulo(modulo, entrada, materiaId) {
     for (const opcion of registro.opciones ?? []) if (opcion.visuales !== undefined) referencias(opcion.visuales, idsVisuales, donde);
   };
   const fuentes = idsDe(modulo.fuentes, "Fuentes");
-  assert.ok(modulo.fuentes.every(fuente => texto(fuente.titulo)), "Faltan títulos de fuentes");
+  assert.ok(modulo.fuentes.every(fuente => texto(fuente.titulo)
+    && Object.keys(fuente).every(campo => ["id", "titulo", "alcance"].includes(campo))),
+  "Las fuentes públicas solo pueden incluir ID, título y alcance");
   const conceptos = idsDe(modulo.conceptos, "Conceptos");
   for (const concepto of modulo.conceptos) { validarTraducciones(concepto, concepto.id, ["nombre", "definicion"]); validarVisuales(concepto, concepto.id); }
   assert.ok(modulo.conceptos.every(concepto => texto(concepto.nombre)), "Faltan nombres de conceptos");
@@ -167,6 +169,10 @@ export function validarCapitulo(modulo, entrada, materiaId) {
       assert.ok(enteroEnRango(tema.cantidadPreguntasMision, 1, tema.preguntas.length),
         `${tema.id}: cantidad de preguntas por misión fuera de rango`);
     }
+    if (tema.cantidadPreguntasMisionLegada !== undefined) {
+      assert.ok(enteroEnRango(tema.cantidadPreguntasMisionLegada, 1, tema.preguntas.length),
+        `${tema.id}: tamaño anterior de misión inválido`);
+    }
     for (const pregunta of tema.preguntas) {
       validarTraducciones(pregunta, pregunta.id, ["enunciado", "explicacion"]);
       validarVisuales(pregunta, pregunta.id);
@@ -175,6 +181,10 @@ export function validarCapitulo(modulo, entrada, materiaId) {
       assert.ok(tipos.has(tipo) && enteroEnRango(dificultad, 1, 4), `${id}: tipo o dificultad inválidos`);
       assert.ok(texto(enunciado) && texto(explicacion), `${id}: falta el enunciado o la explicación`);
       assert.ok(listaDeTextos(pistas) && pistas.length === 2 && unicos(pistas.map(normalizar)), `${id}: se necesitan dos pistas distintas`);
+      if (pregunta.pistasReveladoras !== undefined) {
+        assert.ok(lista(pregunta.pistasReveladoras) && unicos(pregunta.pistasReveladoras)
+          && pregunta.pistasReveladoras.every(n => enteroEnRango(n, 1, pistas.length)), `${id}: índices de soluciones inválidos`);
+      }
       referencias(pregunta.ayudas, ayudas, id);
       validarRespuesta(pregunta);
       if (pregunta.contexto !== undefined) assert.ok(texto(pregunta.contexto), `${id}: contexto vacío`);

@@ -435,7 +435,44 @@
     "science-coast-dominio-1": "Una zona costera es salina y ofrece refugio y lugares de reproducción a peces y crustáceos. ¿Qué hábitat corresponde mejor a ambas observaciones?",
     "science-insular-dominio-1": "Una estudiante observa una especie que se encuentra naturalmente solo en una zona geográfica. ¿Qué conclusión respalda esa información?",
     "science-andes-dominio-1": "Un bosque en una ladera andina tiene vegetación abundante y muchas orquídeas en condiciones húmedas. ¿Qué identificación reúne mejor estas pistas?",
-    "science-amazon-dominio-1": "Un bosque tiene lluvias abundantes, mucha humedad, muchas plantas y animales diferentes. ¿Qué conclusión relaciona mejor estas observaciones?"
+    "science-amazon-dominio-1": "Un bosque tiene lluvias abundantes, mucha humedad, muchas plantas y animales diferentes. ¿Qué conclusión relaciona mejor estas observaciones?",
+    "A small new body grows attached to an animal before separating. Which process made it?": "Un cuerpo pequeño crece unido a un animal antes de separarse. ¿Qué proceso lo formó?",
+    "One detached piece can grow into a complete new animal in some species. Which ability makes this possible?": "En algunas especies, un fragmento separado puede crecer hasta formar otro animal completo. ¿Qué capacidad lo permite?",
+    "A diagram shows an egg developing without joining any other cell. What kind of reproduction does it show?": "Un esquema muestra un óvulo que se desarrolla sin unirse a otra célula. ¿Qué proceso representa?",
+    "A diagram shows one fertilized cell followed by a developing group of many cells. What is the developing stage called?": "Un esquema muestra una célula fecundada y después un grupo de muchas células en desarrollo. ¿Cómo se llama esta etapa?",
+    "The cells that begin development unite before an egg is laid, while both are still in the female. What kind of fertilization occurred?": "Las células que inician el desarrollo se unen antes de la puesta, mientras las dos están dentro de la hembra. ¿Qué tipo de fecundación ocurrió?",
+    "If sperm reach the eggs only after the eggs leave the female, how is fertilization classified?": "Si los espermatozoides llegan a los óvulos solo después de que salen de la hembra, ¿cómo se clasifica la fecundación?",
+    "An animal lays eggs on land. Each growing embryo uses nutrients already inside its egg. Which development type fits?": "Un animal pone huevos en tierra. Cada embrión usa nutrientes que ya están dentro de su huevo. ¿Qué tipo de desarrollo corresponde?",
+    "A newborn is still very undeveloped at birth and continues growing in the pouch. Which group fits this description?": "Una cría nace muy poco desarrollada y continúa creciendo en la bolsa. ¿Qué grupo corresponde a esta descripción?",
+    "One species without a backbone reproduces with gametes and another does so without them. What conclusion does this support?": "Una especie sin columna vertebral se reproduce con gametos y otra lo hace sin ellos. ¿Qué conclusión apoyan estos casos?",
+    "A butterfly life-cycle diagram has a blank between egg and pupa. What goes in the blank?": "En un esquema de la vida de la mariposa falta una etapa entre huevo y pupa. ¿Cuál va en el espacio?",
+    "A butterfly has hatched but has not formed a chrysalis. Which stage is feeding and growing now?": "La mariposa ya salió del huevo pero todavía no forma una crisálida. ¿Qué etapa se alimenta y crece en ese momento?",
+    "A diagram puts a blank immediately before the adult butterfly. Which stage belongs there?": "En un esquema hay un espacio inmediatamente antes de la mariposa adulta. ¿Qué etapa va allí?",
+    "Which observation should go in the notebook under interactions within one species?": "¿Qué observación debería anotarse bajo el título «Interacciones dentro de una misma especie»?",
+    "Two animals of one species try to occupy the only available shelter. Name their interaction.": "Dos animales de la misma especie intentan ocupar el único refugio disponible. ¿Cómo se llama su interacción?",
+    "The water level drops and two animals of the same species try to eat the last available insects. What kind of competition occurs?": "Baja el nivel del agua y dos animales de la misma especie buscan comerse los últimos insectos. ¿Qué tipo de competencia ocurre?",
+    "One animal drives another of its species away from the space it guards around its shelter. What kind of competition occurs?": "Un animal aleja a otro de la misma especie del espacio que defiende alrededor de su refugio. ¿Qué tipo de competencia ocurre?",
+    "Members of one species take turns watching for danger while others feed. What interaction does this illustrate?": "Miembros de una especie se turnan para vigilar mientras otros se alimentan. ¿Qué interacción ilustra?",
+    "Two adults of the same species stay with their young and protect them until they can survive alone. What association fits?": "Dos adultos de la misma especie protegen a sus crías hasta que pueden sobrevivir solas. ¿Qué asociación corresponde?",
+    "Individuals gather into a group for a journey, then split up again after they arrive. What association does this illustrate?": "Unos individuos se agrupan para viajar y se separan al llegar. ¿Qué asociación ilustra este caso?",
+    "Scientists find that the individuals were not merely close together: each animal’s body was attached to others of the same species. Which association is this?": "El equipo descubre que los animales no solo estaban juntos: sus cuerpos estaban unidos a otros de su especie. ¿Qué asociación es?",
+    "Which observation belongs under the category “interactions between different species”?": "¿Qué observación corresponde a la categoría «Interacciones entre especies diferentes»?",
+    "Two different species feed on the same scarce seeds in the same place. What relationship occurs when they vie for that supply?": "Dos especies distintas se alimentan de las mismas semillas escasas en un lugar. ¿Qué relación aparece cuando ambas disputan ese recurso?",
+    "Both species get something useful from interacting. Which label belongs on a diagram marked + and +?": "Ambas especies obtienen algo útil de su interacción. ¿Qué relación corresponde a un diagrama con los signos + y +?",
+    "An interaction chart reads “Species A is harmed; species B is unaffected”. Which term belongs in that row?": "En una tabla se lee «La especie A resulta perjudicada y la especie B no se ve afectada». ¿Qué término corresponde a esa fila?",
+    "One species uses another as shelter. The shelter gains nothing and is not harmed. How is this interaction classified?": "Una especie usa a otra como refugio. La que ofrece refugio no se beneficia ni resulta perjudicada. ¿Cómo se clasifica esta interacción?",
+    "A heron catches a fish and eats it. Which interaction connects the two animals?": "Una garza atrapa un pez y lo come. ¿Qué interacción conecta a los dos animales?",
+    "A spider catches and eats an insect. In this interaction, what role does the spider have?": "Una araña atrapa y se come un insecto. ¿Qué papel tiene la araña en esta interacción?",
+    "A spider catches and eats an insect. In this interaction, what role does the insect have?": "Una araña atrapa y se come un insecto. ¿Qué papel tiene el insecto en esta interacción?",
+    "A parasite feeds on a living animal. What term describes the animal that provides the parasite with food?": "Un parásito se alimenta de un animal vivo. ¿Qué término describe al animal que le proporciona alimento?",
+    "An animal is already dead and starting to decay when scavengers arrive. What is their food called?": "Un animal ya está muerto y empieza a descomponerse cuando llegan los carroñeros. ¿Cómo se llama su alimento?",
+    "How should you label a drawing that links plants and insects to soil, sunlight and water in one place?": "¿Qué título corresponde a un dibujo que conecta plantas e insectos con suelo, luz solar y agua en un mismo lugar?",
+    "A forest area is cleared, so the animals there lose shelter and feeding sites. Which process disrupted their relationships?": "Se elimina una zona del bosque, así que los animales pierden refugios y lugares de alimentación. ¿Qué proceso alteró sus relaciones?",
+    "A community starts producing oysters on farms. What change would show that the farms are reducing pressure on wild populations?": "Una comunidad comienza a producir ostras en granjas. ¿Qué cambio mostraría que estas reducen la presión sobre las poblaciones silvestres?",
+    "The Pacific oyster was not originally found in Ecuador and people brought it for cultivation. How should it be classified there?": "La ostra del Pacífico no se encontraba originalmente en Ecuador y fue traída para el cultivo. ¿Cómo se clasifica allí?",
+    "When the dry season arrives, trees of one group lose their leaves to save water. What name does that group receive?": "Cuando llega la época seca, un grupo de árboles pierde sus hojas para ahorrar agua. ¿Qué nombre recibe ese grupo?",
+    "Two maps taken years apart show a smaller area of mountain ice on the newer one. What process do they illustrate?": "Dos mapas de años distintos muestran menos hielo en la montaña en el mapa reciente. ¿Qué proceso ilustran?",
+    "Which group uses an organ to exchange nutrients and oxygen between mother and young through most of its development before birth?": "¿Qué grupo utiliza un órgano para intercambiar nutrientes y oxígeno entre madre y cría durante la mayor parte de su desarrollo antes de nacer?"
   },
   "opcionesPorTexto": {
     "0": "0",
@@ -3520,6 +3557,524 @@
         "Descarta el reptil de las islas y el mamífero de montaña."
       ],
       "explicacion": "Del bosque tropical muy húmedo son: Jaguares, Tapires, Guacamayos."
+    },
+    "science-asexual-c02-variante-3": {
+      "enunciado": "Un cuerpo pequeño crece unido a un animal antes de separarse. ¿Qué proceso lo formó?",
+      "opciones": {
+        "o1": "Fragmentación",
+        "o2": "Gemación",
+        "o3": "Partenogénesis",
+        "o4": "Fecundación"
+      },
+      "pistas": [
+        "Fíjate dónde crece el nuevo individuo.",
+        "Empieza como un bultito en el cuerpo del progenitor, como en la hidra."
+      ],
+      "explicacion": "En la gemación, un nuevo individuo crece como una yema en el cuerpo del progenitor."
+    },
+    "science-asexual-c03-variante-3": {
+      "enunciado": "En algunas especies, un fragmento separado puede crecer hasta formar otro animal completo. ¿Qué capacidad lo permite?",
+      "opciones": {
+        "o1": "Partenogénesis",
+        "o2": "Fecundación",
+        "o3": "Gemación",
+        "o4": "Regeneración"
+      },
+      "pistas": [
+        "Piensa en animales capaces de reconstruir partes del cuerpo.",
+        "Una parte separada forma todo lo que le falta hasta ser un animal completo."
+      ],
+      "explicacion": "La regeneración permite que una parte separada forme un nuevo individuo en ciertos animales."
+    },
+    "science-asexual-c05-variante-3": {
+      "enunciado": "Un esquema muestra un óvulo que se desarrolla sin unirse a otra célula. ¿Qué proceso representa?",
+      "opciones": {
+        "o1": "Regeneración",
+        "o2": "Gemación",
+        "o3": "Partenogénesis",
+        "o4": "Fecundación"
+      },
+      "pistas": [
+        "Pregúntate si participó un espermatozoide.",
+        "El óvulo se desarrolla solo, como ocurre con los zánganos."
+      ],
+      "explicacion": "La partenogénesis es el desarrollo a partir de un óvulo no fecundado."
+    },
+    "science-sexual-c04-variante-3": {
+      "enunciado": "Un esquema muestra una célula fecundada y después un grupo de muchas células en desarrollo. ¿Cómo se llama esta etapa?",
+      "opciones": {
+        "o1": "Gameto",
+        "o2": "Espermatozoide",
+        "o3": "Embrión",
+        "o4": "Óvulo sin fecundar"
+      },
+      "pistas": [
+        "Piensa en lo que viene cuando la primera célula se divide muchas veces.",
+        "Es el ser vivo en su primera etapa de desarrollo, ya con muchas células."
+      ],
+      "explicacion": "El cigoto se divide muchas veces y se convierte en un embrión."
+    },
+    "science-sexual-c06-variante-3": {
+      "enunciado": "Las células que inician el desarrollo se unen antes de la puesta, mientras las dos están dentro de la hembra. ¿Qué tipo de fecundación ocurrió?",
+      "opciones": {
+        "o1": "Fecundación externa",
+        "o2": "Partenogénesis",
+        "o3": "Fecundación interna",
+        "o4": "Gemación"
+      },
+      "pistas": [
+        "Concéntrate en el lugar donde se encuentran las dos células.",
+        "La unión ocurre dentro del cuerpo de la madre."
+      ],
+      "explicacion": "En la fecundación interna los gametos se unen dentro del cuerpo de la hembra."
+    },
+    "science-sexual-c07-variante-3": {
+      "enunciado": "Si los espermatozoides llegan a los óvulos solo después de que salen de la hembra, ¿cómo se clasifica la fecundación?",
+      "opciones": {
+        "o1": "Fecundación interna",
+        "o2": "Fecundación externa",
+        "o3": "Partenogénesis",
+        "o4": "Gemación"
+      },
+      "pistas": [
+        "Concéntrate en el lugar donde se encuentran las dos células.",
+        "La unión ocurre fuera del cuerpo de la madre, a menudo en el agua."
+      ],
+      "explicacion": "En la fecundación externa los gametos se unen fuera del cuerpo de la hembra."
+    },
+    "science-development-c01-variante-3": {
+      "enunciado": "Un animal pone huevos en tierra. Cada embrión usa nutrientes que ya están dentro de su huevo. ¿Qué tipo de desarrollo corresponde?",
+      "opciones": {
+        "o1": "Ovovivíparo",
+        "o2": "Vivíparo",
+        "o3": "Ovíparo",
+        "o4": "Gemación"
+      },
+      "pistas": [
+        "Pregunta dos cosas: ¿dónde está el huevo y de dónde viene el alimento?",
+        "El huevo es puesto y el embrión crece fuera de la madre."
+      ],
+      "explicacion": "Los embriones ovíparos se desarrollan en huevos fuera de la madre."
+    },
+    "science-development-c04-variante-3": {
+      "enunciado": "¿Qué grupo utiliza un órgano para intercambiar nutrientes y oxígeno entre madre y cría durante la mayor parte de su desarrollo antes de nacer?",
+      "opciones": {
+        "o1": "Mamíferos marsupiales",
+        "o2": "Animales ovíparos",
+        "o3": "Animales ovovivíparos",
+        "o4": "Mamíferos placentarios"
+      },
+      "pistas": [
+        "Piensa en cómo algunos mamíferos alimentan a sus crías antes de nacer.",
+        "Un órgano conecta a la madre con la cría para intercambiar nutrientes, oxígeno y desechos."
+      ],
+      "explicacion": "En los mamíferos placentarios la placenta aporta nutrientes y oxígeno y retira desechos."
+    },
+    "science-development-c05-variante-3": {
+      "enunciado": "Una cría nace muy poco desarrollada y continúa creciendo en la bolsa. ¿Qué grupo corresponde a esta descripción?",
+      "opciones": {
+        "o1": "Mamíferos placentarios",
+        "o2": "Animales ovíparos",
+        "o3": "Mamíferos marsupiales",
+        "o4": "Invertebrados"
+      },
+      "pistas": [
+        "Piensa en los canguros y sus crías diminutas.",
+        "La cría termina de crecer en una bolsa de su madre."
+      ],
+      "explicacion": "Las crías marsupiales nacen pronto y continúan su desarrollo en una bolsa."
+    },
+    "science-development-c07-variante-3": {
+      "enunciado": "Una especie sin columna vertebral se reproduce con gametos y otra lo hace sin ellos. ¿Qué conclusión apoyan estos casos?",
+      "opciones": {
+        "o1": "Solo se reproducen sexualmente",
+        "o2": "Solo se reproducen asexualmente",
+        "o3": "Pueden presentar reproducción sexual o asexual",
+        "o4": "Todos se desarrollan con placenta"
+      },
+      "pistas": [
+        "Estos animales no tienen columna vertebral y son muy diversos.",
+        "La lección dice que presentan más de una forma de reproducción."
+      ],
+      "explicacion": "Los invertebrados presentan diversas formas de reproducción."
+    },
+    "science-development-c08-variante-3": {
+      "enunciado": "En un esquema de la vida de la mariposa falta una etapa entre huevo y pupa. ¿Cuál va en el espacio?",
+      "opciones": {
+        "o1": "Pupa",
+        "o2": "Adulto",
+        "o3": "Cigoto",
+        "o4": "Larva"
+      },
+      "pistas": [
+        "Imagina toda la vida de una mariposa desde el comienzo.",
+        "Al nacer come como oruga y después reposa dentro de una envoltura."
+      ],
+      "explicacion": "El orden es huevo, larva, pupa y adulto."
+    },
+    "science-development-c09-variante-3": {
+      "enunciado": "La mariposa ya salió del huevo pero todavía no forma una crisálida. ¿Qué etapa se alimenta y crece en ese momento?",
+      "opciones": {
+        "o1": "Larva",
+        "o2": "Huevo",
+        "o3": "Pupa",
+        "o4": "Adulto"
+      },
+      "pistas": [
+        "¿Qué etapa de la mariposa pasa el tiempo comiendo?",
+        "Es la etapa que llamamos oruga."
+      ],
+      "explicacion": "La oruga es la etapa larval de la mariposa."
+    },
+    "science-development-c10-variante-3": {
+      "enunciado": "En un esquema hay un espacio inmediatamente antes de la mariposa adulta. ¿Qué etapa va allí?",
+      "opciones": {
+        "o1": "Pupa",
+        "o2": "Huevo",
+        "o3": "Larva",
+        "o4": "Adulto"
+      },
+      "pistas": [
+        "Esta etapa parece quieta por fuera, pero ocurren grandes cambios.",
+        "Es la etapa de crisálida."
+      ],
+      "explicacion": "En la etapa de pupa la oruga se transforma en adulto."
+    },
+    "science-intraspecific-c01-variante-3": {
+      "enunciado": "¿Qué observación debería anotarse bajo el título «Interacciones dentro de una misma especie»?",
+      "opciones": {
+        "o1": "Dos lobos de una manada comparten el cuidado de las crías",
+        "o2": "Una abeja visita una flor",
+        "o3": "Un puma caza un venado",
+        "o4": "Una garrapata se alimenta de un perro"
+      },
+      "pistas": [
+        "Revisa si los individuos son de una sola especie o de dos.",
+        "El prefijo intra- significa dentro."
+      ],
+      "explicacion": "Las relaciones intraespecíficas ocurren entre miembros de la misma especie."
+    },
+    "science-intraspecific-c02-variante-3": {
+      "enunciado": "Dos animales de la misma especie intentan ocupar el único refugio disponible. ¿Cómo se llama su interacción?",
+      "opciones": {
+        "o1": "Cooperación",
+        "o2": "Mutualismo",
+        "o3": "Competencia",
+        "o4": "Comensalismo"
+      },
+      "pistas": [
+        "Ambos quieren algo que solo uno puede obtener.",
+        "Ocurre en una especie cuando disputan comida, espacio o pareja."
+      ],
+      "explicacion": "Los miembros de una especie pueden competir por comida, territorio o pareja."
+    },
+    "science-intraspecific-c03-variante-3": {
+      "enunciado": "Baja el nivel del agua y dos animales de la misma especie buscan comerse los últimos insectos. ¿Qué tipo de competencia ocurre?",
+      "opciones": {
+        "o1": "Competencia por pareja",
+        "o2": "Competencia territorial",
+        "o3": "Cooperación",
+        "o4": "Competencia por alimento"
+      },
+      "pistas": [
+        "Fíjate en qué es exactamente lo que escasea.",
+        "La disputa es por algo que necesitan comer."
+      ],
+      "explicacion": "Los individuos compiten por alimento cuando escasea."
+    },
+    "science-intraspecific-c04-variante-3": {
+      "enunciado": "Un animal aleja a otro de la misma especie del espacio que defiende alrededor de su refugio. ¿Qué tipo de competencia ocurre?",
+      "opciones": {
+        "o1": "Competencia territorial",
+        "o2": "Competencia por alimento",
+        "o3": "Cooperación",
+        "o4": "Mutualismo"
+      },
+      "pistas": [
+        "Fíjate en qué es exactamente lo que se defiende.",
+        "La disputa es por la zona donde vive el animal."
+      ],
+      "explicacion": "Los animales pueden defender una zona frente a otros de su especie."
+    },
+    "science-intraspecific-c05-variante-3": {
+      "enunciado": "Miembros de una especie se turnan para vigilar mientras otros se alimentan. ¿Qué interacción ilustra?",
+      "opciones": {
+        "o1": "Competencia territorial",
+        "o2": "Cooperación",
+        "o3": "Competencia por alimento",
+        "o4": "Depredación"
+      },
+      "pistas": [
+        "¿Pelean o se ayudan?",
+        "Unen esfuerzos para lograr un objetivo común."
+      ],
+      "explicacion": "En la cooperación, los individuos trabajan juntos."
+    },
+    "science-intraspecific-c06-variante-3": {
+      "enunciado": "Dos adultos de la misma especie protegen a sus crías hasta que pueden sobrevivir solas. ¿Qué asociación corresponde?",
+      "opciones": {
+        "o1": "Familiar",
+        "o2": "Gregaria",
+        "o3": "Colonial",
+        "o4": "Estatal"
+      },
+      "pistas": [
+        "Piensa en grupos que se forman para tener crías y cuidarlas.",
+        "Sus miembros suelen ser progenitores y crías."
+      ],
+      "explicacion": "Las asociaciones familiares se reproducen y cuidan a las crías."
+    },
+    "science-intraspecific-c07-variante-3": {
+      "enunciado": "Unos individuos se agrupan para viajar y se separan al llegar. ¿Qué asociación ilustra este caso?",
+      "opciones": {
+        "o1": "Familiar",
+        "o2": "Gregaria",
+        "o3": "Colonial",
+        "o4": "Estatal"
+      },
+      "pistas": [
+        "Fíjate en que este grupo no dura para siempre.",
+        "Piensa en cardúmenes o bandadas que viajan juntos por un tiempo."
+      ],
+      "explicacion": "Los grupos gregarios pueden ser temporales y ayudar a viajar, defenderse o alimentarse."
+    },
+    "science-intraspecific-c09-variante-3": {
+      "enunciado": "El equipo descubre que los animales no solo estaban juntos: sus cuerpos estaban unidos a otros de su especie. ¿Qué asociación es?",
+      "opciones": {
+        "o1": "Familiar",
+        "o2": "Gregaria",
+        "o3": "Estatal",
+        "o4": "Colonial"
+      },
+      "pistas": [
+        "Fíjate si los individuos pueden separarse.",
+        "Sus cuerpos permanecen unidos, como en los corales."
+      ],
+      "explicacion": "En las asociaciones coloniales, los individuos están unidos físicamente."
+    },
+    "science-interspecific-c01-variante-3": {
+      "enunciado": "¿Qué observación corresponde a la categoría «Interacciones entre especies diferentes»?",
+      "opciones": {
+        "o1": "Dos hormigas de una colonia cargan una hoja",
+        "o2": "Una ballena cuida a su cría",
+        "o3": "Dos venados machos compiten",
+        "o4": "Un colibrí se alimenta de una flor"
+      },
+      "pistas": [
+        "Cuenta cuántas especies participan.",
+        "El prefijo inter- significa entre."
+      ],
+      "explicacion": "Las relaciones interespecíficas ocurren entre especies distintas."
+    },
+    "science-interspecific-c02-variante-3": {
+      "enunciado": "Dos especies distintas se alimentan de las mismas semillas escasas en un lugar. ¿Qué relación aparece cuando ambas disputan ese recurso?",
+      "opciones": {
+        "o1": "Mutualismo",
+        "o2": "Competencia",
+        "o3": "Comensalismo",
+        "o4": "Parasitismo"
+      },
+      "pistas": [
+        "Dos especies distintas necesitan lo mismo y es limitado.",
+        "Piensa en cada una: ambas se afectan al disputarlo."
+      ],
+      "explicacion": "Especies distintas compiten por un recurso limitado."
+    },
+    "science-interspecific-c03-variante-3": {
+      "enunciado": "Ambas especies obtienen algo útil de su interacción. ¿Qué relación corresponde a un diagrama con los signos + y +?",
+      "opciones": {
+        "o1": "Comensalismo",
+        "o2": "Amensalismo",
+        "o3": "Parasitismo",
+        "o4": "Mutualismo"
+      },
+      "pistas": [
+        "Escribe + o − para cada especie.",
+        "En este caso los signos son + y +."
+      ],
+      "explicacion": "En el mutualismo ambas especies se benefician."
+    },
+    "science-interspecific-c05-variante-3": {
+      "enunciado": "En una tabla se lee «La especie A resulta perjudicada y la especie B no se ve afectada». ¿Qué término corresponde a esa fila?",
+      "opciones": {
+        "o1": "Competencia",
+        "o2": "Depredación",
+        "o3": "Comensalismo",
+        "o4": "Amensalismo"
+      },
+      "pistas": [
+        "Escribe +, − o 0 para cada organismo.",
+        "En este caso los signos son − y 0."
+      ],
+      "explicacion": "En el amensalismo uno se perjudica y el otro no se afecta."
+    },
+    "science-interspecific-c06-variante-3": {
+      "enunciado": "Una especie usa a otra como refugio. La que ofrece refugio no se beneficia ni resulta perjudicada. ¿Cómo se clasifica esta interacción?",
+      "opciones": {
+        "o1": "Parasitismo",
+        "o2": "Amensalismo",
+        "o3": "Mutualismo",
+        "o4": "Comensalismo"
+      },
+      "pistas": [
+        "Escribe +, − o 0 para cada organismo.",
+        "En este caso los signos son + y 0."
+      ],
+      "explicacion": "En el comensalismo uno se beneficia y el otro no se afecta."
+    },
+    "science-interspecific-c07-variante-3": {
+      "enunciado": "Una garza atrapa un pez y lo come. ¿Qué interacción conecta a los dos animales?",
+      "opciones": {
+        "o1": "Parasitismo",
+        "o2": "Competencia",
+        "o3": "Amensalismo",
+        "o4": "Depredación"
+      },
+      "pistas": [
+        "Un animal atrapa a otro para comérselo.",
+        "Piensa en la relación entre un cazador y lo que caza."
+      ],
+      "explicacion": "En la depredación, un depredador caza y come a su presa."
+    },
+    "science-interspecific-c08-variante-3": {
+      "enunciado": "Una araña atrapa y se come un insecto. ¿Qué papel tiene la araña en esta interacción?",
+      "opciones": {
+        "o1": "Presa",
+        "o2": "Huésped",
+        "o3": "Parásito",
+        "o4": "Depredador"
+      },
+      "pistas": [
+        "Pregunta qué animal persigue.",
+        "Es el que consigue alimento con la caza."
+      ],
+      "explicacion": "El depredador es el organismo que caza."
+    },
+    "science-interspecific-c09-variante-3": {
+      "enunciado": "Una araña atrapa y se come un insecto. ¿Qué papel tiene el insecto en esta interacción?",
+      "opciones": {
+        "o1": "Depredador",
+        "o2": "Huésped",
+        "o3": "Parásito",
+        "o4": "Presa"
+      },
+      "pistas": [
+        "Pregunta qué animal es perseguido.",
+        "Es el que termina siendo alimento."
+      ],
+      "explicacion": "La presa es el organismo cazado."
+    },
+    "science-interspecific-c10-variante-3": {
+      "enunciado": "Un parásito se alimenta de un animal vivo. ¿Qué término describe al animal que le proporciona alimento?",
+      "opciones": {
+        "o1": "Parásito",
+        "o2": "Depredador",
+        "o3": "Presa",
+        "o4": "Huésped"
+      },
+      "pistas": [
+        "En el parasitismo, pregunta quién recibe el daño.",
+        "Es el ser vivo del que se alimenta el parásito."
+      ],
+      "explicacion": "El huésped es el organismo perjudicado por el parásito."
+    },
+    "science-interspecific-c11-variante-3": {
+      "enunciado": "Un animal ya está muerto y empieza a descomponerse cuando llegan los carroñeros. ¿Cómo se llama su alimento?",
+      "opciones": {
+        "o1": "Presa",
+        "o2": "Huésped",
+        "o3": "Polen",
+        "o4": "Carroña"
+      },
+      "pistas": [
+        "Piensa en lo que comen los gallinazos.",
+        "Es carne de animales ya muertos que empieza a descomponerse."
+      ],
+      "explicacion": "La carroña son los restos en descomposición de animales muertos."
+    },
+    "science-ecosystems-c01-variante-3": {
+      "enunciado": "¿Qué título corresponde a un dibujo que conecta plantas e insectos con suelo, luz solar y agua en un mismo lugar?",
+      "opciones": {
+        "o1": "Una sola especie",
+        "o2": "Un ecosistema",
+        "o3": "Una colonia",
+        "o4": "Un ciclo de vida"
+      },
+      "pistas": [
+        "Piensa en las partes vivas y no vivas de un lugar.",
+        "Plantas y animales se relacionan entre sí y también con el agua, la luz y el suelo."
+      ],
+      "explicacion": "Un ecosistema incluye seres vivos que interactúan entre sí y con factores físicos."
+    },
+    "science-ecosystems-c02-variante-3": {
+      "enunciado": "Se elimina una zona del bosque, así que los animales pierden refugios y lugares de alimentación. ¿Qué proceso alteró sus relaciones?",
+      "opciones": {
+        "o1": "Cultivo de ostras",
+        "o2": "Regeneración",
+        "o3": "Mutualismo",
+        "o4": "Destrucción del hábitat"
+      },
+      "pistas": [
+        "Piensa en lo que pasa cuando las personas talan un bosque.",
+        "Los seres vivos pierden su hogar y sus relaciones se alteran."
+      ],
+      "explicacion": "La deforestación daña los hábitats y altera las interacciones."
+    },
+    "science-ecosystems-c03-variante-3": {
+      "enunciado": "Una comunidad comienza a producir ostras en granjas. ¿Qué cambio mostraría que estas reducen la presión sobre las poblaciones silvestres?",
+      "opciones": {
+        "o1": "Aumenta la recolección de ostras silvestres",
+        "o2": "Elimina todas las especies nativas",
+        "o3": "Destruye su hábitat",
+        "o4": "Se necesita recolectar menos ostras silvestres"
+      },
+      "pistas": [
+        "Piensa en una forma de obtener ostras sin sacarlas de la naturaleza.",
+        "Las personas las crían a propósito."
+      ],
+      "explicacion": "El cultivo es una alternativa a la recolección de bivalvos silvestres."
+    },
+    "science-ecosystems-c04-variante-3": {
+      "enunciado": "La ostra del Pacífico no se encontraba originalmente en Ecuador y fue traída para el cultivo. ¿Cómo se clasifica allí?",
+      "opciones": {
+        "o1": "Endémica",
+        "o2": "Nativa",
+        "o3": "Introducida",
+        "o4": "Extinta"
+      },
+      "pistas": [
+        "Fíjate en cómo llegó la ostra al país.",
+        "Las personas la trasladaron deliberadamente para cultivarla."
+      ],
+      "explicacion": "La lección describe la ostra del Pacífico como una especie introducida."
+    },
+    "science-coast-c02-variante-3": {
+      "enunciado": "Cuando llega la época seca, un grupo de árboles pierde sus hojas para ahorrar agua. ¿Qué nombre recibe ese grupo?",
+      "opciones": {
+        "o1": "Árboles perennes",
+        "o2": "Árboles de manglar",
+        "o3": "Plantas acuáticas",
+        "o4": "Árboles caducifolios"
+      },
+      "pistas": [
+        "¿Cómo puede un árbol ahorrar agua?",
+        "Suelta algo por donde pierde mucha agua."
+      ],
+      "explicacion": "Los árboles caducifolios pierden las hojas y así ahorran agua."
+    },
+    "science-ecosystems-c06-variante-3": {
+      "enunciado": "Dos mapas de años distintos muestran menos hielo en la montaña en el mapa reciente. ¿Qué proceso ilustran?",
+      "opciones": {
+        "o1": "Retroceso glaciar",
+        "o2": "Destrucción del hábitat por tala",
+        "o3": "Cultivo de ostras",
+        "o4": "Metamorfosis"
+      },
+      "pistas": [
+        "Piensa en lo que el hielo de las montañas aporta a los ríos y a las personas.",
+        "El cambio climático reduce el hielo y eso afecta al páramo."
+      ],
+      "explicacion": "El retroceso glaciar afecta la disponibilidad de agua y los páramos."
     }
   }
 }

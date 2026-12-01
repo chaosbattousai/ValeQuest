@@ -31,3 +31,4 @@ mkdirSync('contenido/science',{recursive:true});writeFileSync('contenido/science
 const cat=JSON.parse(readFileSync('contenido/catalogo.json'));cat.materias=cat.materias.filter(m=>m.id!=='science');cat.materias.push({id:'science',nombre:'Science',capitulos:[{id:capId,nombre:cap.nombre,archivo:'science/parcial1.json'}]});writeFileSync('contenido/catalogo.json',JSON.stringify(cat,null,2)+'\n');
 await import('./integrar-traducciones-science.mjs');
 await import('./crear-visuales-science.mjs');
+await import('./aplicar-revision-science.mjs');

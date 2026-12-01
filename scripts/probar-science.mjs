@@ -115,3 +115,19 @@ test('El refuerzo de una misión completa usa una variante distinta resuelta sin
  registrarRevision(m,variante,ficha,evaluar(variante,ficha.borrador),baseId,3000);
  assert.equal(resultadoMision(m).aciertos,antes+1);
 });
+
+test('Las pistas orientan sin repetir la respuesta ni la explicación, en los dos idiomas',()=>{
+ const plano=s=>` ${s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()} `;
+ for(const p of cap.temas.flatMap(t=>t.preguntas)){
+  const claves=p.respuesta.opcionesIds??[p.respuesta.opcionId], es=p.traducciones.es;
+  for(const [pistas,explicacion,opcion] of [[p.pistas,p.explicacion,id=>p.opciones.find(o=>o.id===id).texto],[es.pistas,es.explicacion,id=>es.opciones[id]]]){
+   assert.equal(pistas.length,2,p.id);
+   for(const pista of pistas){
+    assert.notEqual(pista,explicacion,p.id);
+    for(const id of claves) assert.ok(!plano(pista).includes(plano(opcion(id))),`${p.id}: la pista contiene «${opcion(id)}»`);
+   }
+  }
+  assert.doesNotMatch(p.enunciado,/___|best matches/u,p.id);
+  assert.equal(new Set(p.opciones.map(o=>o.texto)).size,p.opciones.length,p.id);
+ }
+});

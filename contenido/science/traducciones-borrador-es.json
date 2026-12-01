@@ -835,24 +835,24 @@
         "o4": "Reproducción asexual"
       },
       "pistas": [
-        "Repasa la sección de la lección: Reproducción asexual.",
-        "Reproducción sin unión de gametos. Por lo general, las crías son genéticamente muy parecidas al progenitor."
+        "Cuenta los progenitores y revisa si deben unirse células.",
+        "No hay unión de células sexuales; por eso la cría se parece mucho a su único progenitor."
       ],
       "explicacion": "Reproducción sin unión de gametos. Por lo general, las crías son genéticamente muy parecidas al progenitor."
     },
     "science-asexual-c01-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? Reproducción sin unión de gametos. Por lo general, las crías son genéticamente muy parecidas al progenitor.",
+      "enunciado": "Un jardinero nota que cada cría vino de un solo progenitor y no se unieron células sexuales. ¿Cómo se reprodujeron?",
       "opciones": {
-        "o1": "Reproducción asexual",
-        "o2": "Regeneración",
-        "o3": "Fragmentación",
-        "o4": "Gemación"
+        "o1": "De forma asexual",
+        "o2": "De forma sexual",
+        "o3": "Por fecundación interna",
+        "o4": "Por fecundación externa"
       },
       "pistas": [
-        "Repasa la sección de la lección: Reproducción asexual.",
-        "Reproducción sin unión de gametos. Por lo general, las crías son genéticamente muy parecidas al progenitor."
+        "Cuenta los progenitores y revisa si deben unirse células.",
+        "No hay unión de células sexuales; por eso la cría se parece mucho a su único progenitor."
       ],
-      "explicacion": "Reproducción sin unión de gametos. Por lo general, las crías son genéticamente muy parecidas al progenitor."
+      "explicacion": "La reproducción asexual necesita un progenitor y no hay unión de gametos."
     },
     "science-asexual-c02-q1": {
       "enunciado": "Una hidra desarrolla una pequeña yema que se convierte en un nuevo individuo. ¿Qué proceso se muestra?",
@@ -863,24 +863,24 @@
         "o4": "Gemación"
       },
       "pistas": [
-        "Repasa la sección de la lección: Reproducción asexual.",
-        "Un nuevo individuo crece como una yema en el cuerpo del progenitor."
+        "Fíjate dónde crece el nuevo individuo.",
+        "Empieza como un bultito en el cuerpo del progenitor, como en la hidra."
       ],
       "explicacion": "Un nuevo individuo crece como una yema en el cuerpo del progenitor."
     },
     "science-asexual-c02-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? Un nuevo individuo crece como una yema en el cuerpo del progenitor.",
+      "enunciado": "En el costado de un animal crece un bultito que luego se separa como un nuevo individuo. ¿Cómo se llama?",
       "opciones": {
         "o1": "Fragmentación",
         "o2": "Gemación",
-        "o3": "Regeneración",
-        "o4": "Reproducción asexual"
+        "o3": "Partenogénesis",
+        "o4": "Fecundación"
       },
       "pistas": [
-        "Repasa la sección de la lección: Reproducción asexual.",
-        "Un nuevo individuo crece como una yema en el cuerpo del progenitor."
+        "Fíjate dónde crece el nuevo individuo.",
+        "Empieza como un bultito en el cuerpo del progenitor, como en la hidra."
       ],
-      "explicacion": "Un nuevo individuo crece como una yema en el cuerpo del progenitor."
+      "explicacion": "En la gemación, un nuevo individuo crece como una yema en el cuerpo del progenitor."
     },
     "science-asexual-c03-q1": {
       "enunciado": "Una parte separada de un animal se desarrolla hasta formar un nuevo individuo. ¿Qué proceso describe el libro?",
@@ -891,24 +891,24 @@
         "o4": "Gemación"
       },
       "pistas": [
-        "Repasa la sección de la lección: Reproducción asexual.",
-        "En ciertos animales, un nuevo individuo puede desarrollarse a partir de una parte separada del progenitor."
+        "Piensa en animales capaces de reconstruir partes del cuerpo.",
+        "Una parte separada forma todo lo que le falta hasta ser un animal completo."
       ],
       "explicacion": "En ciertos animales, un nuevo individuo puede desarrollarse a partir de una parte separada del progenitor."
     },
     "science-asexual-c03-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? En ciertos animales, un nuevo individuo puede desarrollarse a partir de una parte separada del progenitor.",
+      "enunciado": "Ciertos animales pueden reconstruir un cuerpo nuevo completo a partir de una parte separada. ¿Cómo se llama esta capacidad?",
       "opciones": {
-        "o1": "Reproducción asexual",
-        "o2": "Fragmentación",
+        "o1": "Partenogénesis",
+        "o2": "Fecundación",
         "o3": "Gemación",
         "o4": "Regeneración"
       },
       "pistas": [
-        "Repasa la sección de la lección: Reproducción asexual.",
-        "En ciertos animales, un nuevo individuo puede desarrollarse a partir de una parte separada del progenitor."
+        "Piensa en animales capaces de reconstruir partes del cuerpo.",
+        "Una parte separada forma todo lo que le falta hasta ser un animal completo."
       ],
-      "explicacion": "En ciertos animales, un nuevo individuo puede desarrollarse a partir de una parte separada del progenitor."
+      "explicacion": "La regeneración permite que una parte separada forme un nuevo individuo en ciertos animales."
     },
     "science-asexual-c04-q1": {
       "enunciado": "¿Qué término usa la ficha para la reproducción a partir de un fragmento separado del cuerpo?",
@@ -919,24 +919,24 @@
         "o4": "Fragmentación"
       },
       "pistas": [
-        "Repasa la sección de la lección: Reproducción asexual.",
-        "Un fragmento del progenitor se separa y puede formar otro organismo, como en el ejemplo de la estrella de mar del material."
+        "Recuerda el ejemplo de la estrella de mar de la hoja de trabajo.",
+        "El nombre viene de la palabra que significa pedazo roto."
       ],
       "explicacion": "Un fragmento del progenitor se separa y puede formar otro organismo, como en el ejemplo de la estrella de mar del material."
     },
     "science-asexual-c04-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? Un fragmento del progenitor se separa y puede formar otro organismo, como en el ejemplo de la estrella de mar del material.",
+      "enunciado": "Una estrella de mar se parte y un pedazo forma una estrella nueva. ¿Cómo llama la hoja de trabajo a esta forma de reproducción?",
       "opciones": {
-        "o1": "Regeneración",
+        "o1": "Gemación",
         "o2": "Fragmentación",
-        "o3": "Reproducción asexual",
-        "o4": "Gemación"
+        "o3": "Partenogénesis",
+        "o4": "Fecundación"
       },
       "pistas": [
-        "Repasa la sección de la lección: Reproducción asexual.",
-        "Un fragmento del progenitor se separa y puede formar otro organismo, como en el ejemplo de la estrella de mar del material."
+        "Recuerda el ejemplo de la estrella de mar de la hoja de trabajo.",
+        "El nombre viene de la palabra que significa pedazo roto."
       ],
-      "explicacion": "Un fragmento del progenitor se separa y puede formar otro organismo, como en el ejemplo de la estrella de mar del material."
+      "explicacion": "En la fragmentación, un pedazo del progenitor se desprende y puede formar un nuevo organismo."
     },
     "science-asexual-c05-q1": {
       "enunciado": "Una abeja macho se desarrolla a partir de un óvulo no fecundado. ¿Qué proceso es?",
@@ -947,24 +947,24 @@
         "o4": "Regeneración"
       },
       "pistas": [
-        "Repasa la sección de la lección: Reproducción asexual.",
-        "Desarrollo de un individuo a partir de un óvulo que no ha sido fecundado."
+        "Pregúntate si participó un espermatozoide.",
+        "El óvulo se desarrolla solo, como ocurre con los zánganos."
       ],
       "explicacion": "Desarrollo de un individuo a partir de un óvulo que no ha sido fecundado."
     },
     "science-asexual-c05-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? Desarrollo de un individuo a partir de un óvulo que no ha sido fecundado.",
+      "enunciado": "Un óvulo nunca fue fecundado, pero se desarrolla en un nuevo individuo. ¿Qué proceso es?",
       "opciones": {
         "o1": "Regeneración",
-        "o2": "Reproducción asexual",
+        "o2": "Gemación",
         "o3": "Partenogénesis",
-        "o4": "Gemación"
+        "o4": "Fecundación"
       },
       "pistas": [
-        "Repasa la sección de la lección: Reproducción asexual.",
-        "Desarrollo de un individuo a partir de un óvulo que no ha sido fecundado."
+        "Pregúntate si participó un espermatozoide.",
+        "El óvulo se desarrolla solo, como ocurre con los zánganos."
       ],
-      "explicacion": "Desarrollo de un individuo a partir de un óvulo que no ha sido fecundado."
+      "explicacion": "La partenogénesis es el desarrollo a partir de un óvulo no fecundado."
     },
     "science-asexual-c06-q1": {
       "enunciado": "¿Cuál es una ventaja de la reproducción asexual?",
@@ -975,24 +975,24 @@
         "o4": "Los gametos deben unirse"
       },
       "pistas": [
-        "Repasa la sección de la lección: Reproducción asexual.",
-        "La reproducción asexual necesita un solo progenitor, puede producir muchos individuos rápidamente y suele requerir menos energía; las crías pueden estar adaptadas al ambiente."
+        "Piensa en lo que ahorra un organismo que no necesita pareja.",
+        "Prueba cada idea: ¿un organismo sin pareja podría tener de verdad esa ventaja?"
       ],
       "explicacion": "La reproducción asexual necesita un solo progenitor, puede producir muchos individuos rápidamente y suele requerir menos energía; las crías pueden estar adaptadas al ambiente."
     },
     "science-asexual-c06-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? La reproducción asexual necesita un solo progenitor, puede producir muchos individuos rápidamente y suele requerir menos energía; las crías pueden estar adaptadas al ambiente.",
+      "enunciado": "¿Por qué la reproducción asexual puede ayudar a que una población crezca rápido?",
       "opciones": {
-        "o1": "Ventajas de la reproducción asexual",
-        "o2": "Gemación",
-        "o3": "Reproducción asexual",
-        "o4": "Regeneración"
+        "o1": "Un solo progenitor puede tener muchas crías sin buscar pareja",
+        "o2": "Dos progenitores combinan sus genes",
+        "o3": "Cada cría es genéticamente muy distinta",
+        "o4": "Primero deben unirse muchos gametos"
       },
       "pistas": [
-        "Repasa la sección de la lección: Reproducción asexual.",
-        "La reproducción asexual necesita un solo progenitor, puede producir muchos individuos rápidamente y suele requerir menos energía; las crías pueden estar adaptadas al ambiente."
+        "Piensa en lo que ahorra un organismo que no necesita pareja.",
+        "Prueba cada idea: ¿un organismo sin pareja podría tener de verdad esa ventaja?"
       ],
-      "explicacion": "La reproducción asexual necesita un solo progenitor, puede producir muchos individuos rápidamente y suele requerir menos energía; las crías pueden estar adaptadas al ambiente."
+      "explicacion": "Necesita un solo progenitor, es rápida y por lo general gasta menos energía."
     },
     "science-worksheet-q04": {
       "enunciado": "Selecciona las tres ventajas de la reproducción asexual.",
@@ -1003,8 +1003,8 @@
         "o4": "Requiere menos energía que la reproducción sexual"
       },
       "pistas": [
-        "Piensa en Ventajas de la reproducción asexual.",
-        "La reproducción asexual necesita un solo progenitor, puede producir muchos individuos rápidamente y suele requerir menos energía; las crías pueden estar adaptadas al ambiente."
+        "Piensa en lo que ahorra un organismo que no necesita pareja.",
+        "Prueba cada idea: ¿un organismo sin pareja podría tener de verdad esa ventaja?"
       ],
       "explicacion": "La reproducción asexual necesita un solo progenitor, puede producir muchos individuos rápidamente y suele requerir menos energía; las crías pueden estar adaptadas al ambiente."
     },
@@ -1017,10 +1017,10 @@
         "o4": "Genéticamente idénticas al progenitor"
       },
       "pistas": [
-        "Piensa en Reproducción asexual.",
-        "Reproducción sin unión de gametos. Por lo general, las crías son genéticamente muy parecidas al progenitor."
+        "Cuenta los progenitores y revisa si deben unirse células.",
+        "No hay unión de células sexuales; por eso la cría se parece mucho a su único progenitor."
       ],
-      "explicacion": "Reproducción sin unión de gametos. Por lo general, las crías son genéticamente muy parecidas al progenitor."
+      "explicacion": "Con un solo progenitor y sin unión de gametos, las crías heredan sus genes. La lección dice «muy parecidas» y la hoja de trabajo, «idénticas»."
     },
     "science-worksheet-q05": {
       "enunciado": "¿Qué proceso forma un nuevo organismo a partir de un fragmento separado de un progenitor?",
@@ -1031,8 +1031,8 @@
         "o4": "Gemación"
       },
       "pistas": [
-        "Piensa en Fragmentación.",
-        "Un fragmento del progenitor se separa y puede formar otro organismo, como en el ejemplo de la estrella de mar del material."
+        "Recuerda el ejemplo de la estrella de mar de la hoja de trabajo.",
+        "El nombre viene de la palabra que significa pedazo roto."
       ],
       "explicacion": "Un fragmento del progenitor se separa y puede formar otro organismo, como en el ejemplo de la estrella de mar del material."
     },
@@ -1040,13 +1040,13 @@
       "enunciado": "Una población necesita reproducirse rápidamente cuando solo hay un progenitor disponible. ¿Qué explicación respalda mejor la reproducción asexual?",
       "opciones": {
         "o1": "Necesita un solo progenitor y puede producir muchas crías rápidamente.",
-        "o2": "Siempre requiere gametos masculinos y femeninos.",
-        "o3": "Siempre produce gran variedad genética.",
-        "o4": "Requiere fecundación dentro de la hembra."
+        "o2": "Necesita un progenitor, pero siempre crea crías muy distintas.",
+        "o3": "Es rápida porque dos progenitores comparten el trabajo.",
+        "o4": "Necesita un progenitor cuyo óvulo debe ser fecundado por un espermatozoide."
       },
       "pistas": [
-        "Repasa la lección sobre Reproducción asexual.",
-        "Compara todas las pistas de la pregunta con la lección."
+        "La población tiene dos condiciones: un progenitor y rapidez.",
+        "Elige la explicación que cumpla las dos condiciones."
       ],
       "explicacion": "La reproducción asexual necesita un progenitor y puede producir muchas crías rápidamente."
     },
@@ -1059,24 +1059,24 @@
         "o4": "Esporas"
       },
       "pistas": [
-        "Repasa la sección de la lección: Reproducción sexual.",
-        "Las células reproductoras masculinas y femeninas reciben el nombre de gametos."
+        "Piensa en una palabra que incluya a espermatozoides y óvulos.",
+        "Es el nombre general de las células reproductoras masculinas y femeninas."
       ],
       "explicacion": "Las células reproductoras masculinas y femeninas reciben el nombre de gametos."
     },
     "science-sexual-c01-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? Las células reproductoras masculinas y femeninas se conocen en conjunto como ___.",
+      "enunciado": "En una flor o un animal, ¿qué células deben venir del macho y la hembra en la reproducción sexual?",
       "opciones": {
-        "o1": "Embrión",
-        "o2": "Fecundación",
-        "o3": "Cigoto",
+        "o1": "Embriones",
+        "o2": "Yemas",
+        "o3": "Cigotos",
         "o4": "Gametos"
       },
       "pistas": [
-        "Repasa la sección de la lección: Reproducción sexual.",
-        "Las células reproductoras masculinas y femeninas reciben el nombre de gametos."
+        "Piensa en una palabra que incluya a espermatozoides y óvulos.",
+        "Es el nombre general de las células reproductoras masculinas y femeninas."
       ],
-      "explicacion": "Las células reproductoras masculinas y femeninas reciben el nombre de gametos."
+      "explicacion": "Las células reproductoras masculinas y femeninas se llaman gametos."
     },
     "science-sexual-c02-q1": {
       "enunciado": "Un espermatozoide se une a un óvulo. ¿Cómo se llama este proceso?",
@@ -1087,22 +1087,22 @@
         "o4": "Fisión"
       },
       "pistas": [
-        "Repasa la sección de la lección: Reproducción sexual.",
-        "La fecundación es la unión de los gametos masculino y femenino."
+        "Es el momento en que dos células se vuelven una.",
+        "Ocurre cuando un espermatozoide se une con un óvulo."
       ],
       "explicacion": "La fecundación es la unión de los gametos masculino y femenino."
     },
     "science-sexual-c02-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? La ___ es la unión de los gametos masculino y femenino.",
+      "enunciado": "¿Qué debe ocurrir para que un óvulo y un espermatozoide formen una célula nueva?",
       "opciones": {
-        "o1": "Gametos",
+        "o1": "Gemación",
         "o2": "Fecundación",
-        "o3": "Cigoto",
-        "o4": "Embrión"
+        "o3": "Fragmentación",
+        "o4": "Partenogénesis"
       },
       "pistas": [
-        "Repasa la sección de la lección: Reproducción sexual.",
-        "La fecundación es la unión de los gametos masculino y femenino."
+        "Es el momento en que dos células se vuelven una.",
+        "Ocurre cuando un espermatozoide se une con un óvulo."
       ],
       "explicacion": "La fecundación es la unión de los gametos masculino y femenino."
     },
@@ -1115,24 +1115,24 @@
         "o4": "Espermatozoide"
       },
       "pistas": [
-        "Repasa la sección de la lección: Reproducción sexual.",
-        "La célula formada por la fecundación se llama cigoto; se divide cuando comienza el desarrollo."
+        "Ordena las etapas: primero se unen las células y luego se forma algo.",
+        "Es una sola célula, antes de que empiece a dividirse."
       ],
       "explicacion": "La célula formada por la fecundación se llama cigoto; se divide cuando comienza el desarrollo."
     },
     "science-sexual-c03-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? La célula formada por la fecundación se llama ___; se divide cuando comienza el desarrollo.",
+      "enunciado": "Justo después de la fecundación hay una sola célula nueva que empezará a dividirse. ¿Cómo se llama?",
       "opciones": {
         "o1": "Cigoto",
-        "o2": "Gametos",
-        "o3": "Fecundación",
-        "o4": "Embrión"
+        "o2": "Gameto",
+        "o3": "Embrión",
+        "o4": "Larva"
       },
       "pistas": [
-        "Repasa la sección de la lección: Reproducción sexual.",
-        "La célula formada por la fecundación se llama cigoto; se divide cuando comienza el desarrollo."
+        "Ordena las etapas: primero se unen las células y luego se forma algo.",
+        "Es una sola célula, antes de que empiece a dividirse."
       ],
-      "explicacion": "La célula formada por la fecundación se llama cigoto; se divide cuando comienza el desarrollo."
+      "explicacion": "El cigoto es la célula formada en la fecundación."
     },
     "science-sexual-c04-q1": {
       "enunciado": "¿Qué se desarrolla mediante divisiones repetidas del cigoto?",
@@ -1143,24 +1143,24 @@
         "o4": "Polen"
       },
       "pistas": [
-        "Repasa la sección de la lección: Reproducción sexual.",
-        "El cigoto se divide repetidamente y se desarrolla hasta formar un embrión."
+        "Piensa en lo que viene cuando la primera célula se divide muchas veces.",
+        "Es el ser vivo en su primera etapa de desarrollo, ya con muchas células."
       ],
       "explicacion": "El cigoto se divide repetidamente y se desarrolla hasta formar un embrión."
     },
     "science-sexual-c04-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? El cigoto se divide repetidamente y se desarrolla hasta formar un ___.",
+      "enunciado": "Un cigoto se ha dividido muchas veces y el desarrollo continúa. ¿Cómo se llama ahora?",
       "opciones": {
-        "o1": "Cigoto",
-        "o2": "Gametos",
+        "o1": "Gameto",
+        "o2": "Espermatozoide",
         "o3": "Embrión",
-        "o4": "Fecundación"
+        "o4": "Óvulo sin fecundar"
       },
       "pistas": [
-        "Repasa la sección de la lección: Reproducción sexual.",
-        "El cigoto se divide repetidamente y se desarrolla hasta formar un embrión."
+        "Piensa en lo que viene cuando la primera célula se divide muchas veces.",
+        "Es el ser vivo en su primera etapa de desarrollo, ya con muchas células."
       ],
-      "explicacion": "El cigoto se divide repetidamente y se desarrolla hasta formar un embrión."
+      "explicacion": "El cigoto se divide muchas veces y se convierte en un embrión."
     },
     "science-sexual-c05-q1": {
       "enunciado": "¿Qué tipo de reproducción produce crías con combinaciones de características de ambos progenitores?",
@@ -1171,24 +1171,24 @@
         "o4": "Reproducción sexual"
       },
       "pistas": [
-        "Repasa la sección de la lección: Reproducción sexual.",
-        "En la reproducción sexual intervienen gametos masculinos y femeninos. Las crías heredan características de ambos progenitores y se favorece la variación genética."
+        "Cuenta cuántos progenitores heredan sus características.",
+        "Necesita células masculinas y femeninas, y produce variedad."
       ],
       "explicacion": "En la reproducción sexual intervienen gametos masculinos y femeninos. Las crías heredan características de ambos progenitores y se favorece la variación genética."
     },
     "science-sexual-c05-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? La ___ involucra gametos masculinos y femeninos; las crías heredan características de ambos progenitores y se favorece la variación genética.",
+      "enunciado": "Dos cachorros de los mismos padres son distintos entre sí. ¿Qué tipo de reproducción favorece esta variedad?",
       "opciones": {
-        "o1": "Gametos",
-        "o2": "Cigoto",
-        "o3": "Fecundación",
+        "o1": "Gemación",
+        "o2": "Fragmentación",
+        "o3": "Reproducción asexual",
         "o4": "Reproducción sexual"
       },
       "pistas": [
-        "Repasa la sección de la lección: Reproducción sexual.",
-        "En la reproducción sexual intervienen gametos masculinos y femeninos. Las crías heredan características de ambos progenitores y se favorece la variación genética."
+        "Cuenta cuántos progenitores heredan sus características.",
+        "Necesita células masculinas y femeninas, y produce variedad."
       ],
-      "explicacion": "En la reproducción sexual intervienen gametos masculinos y femeninos. Las crías heredan características de ambos progenitores y se favorece la variación genética."
+      "explicacion": "La reproducción sexual combina características de ambos progenitores y favorece la variación."
     },
     "science-sexual-c06-q1": {
       "enunciado": "Un espermatozoide y un óvulo se unen dentro del cuerpo de la hembra. ¿Qué tipo de fecundación es?",
@@ -1199,24 +1199,24 @@
         "o4": "Fecundación externa"
       },
       "pistas": [
-        "Repasa la sección de la lección: Reproducción sexual.",
-        "Los gametos se unen dentro del cuerpo de la hembra."
+        "Concéntrate en el lugar donde se encuentran las dos células.",
+        "La unión ocurre dentro del cuerpo de la madre."
       ],
       "explicacion": "Los gametos se unen dentro del cuerpo de la hembra."
     },
     "science-sexual-c06-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? Los gametos se unen dentro del cuerpo de la hembra.",
+      "enunciado": "En un mamífero, el espermatozoide encuentra al óvulo dentro del cuerpo de la hembra. ¿Cómo se llama?",
       "opciones": {
-        "o1": "Cigoto",
-        "o2": "Gametos",
+        "o1": "Fecundación externa",
+        "o2": "Partenogénesis",
         "o3": "Fecundación interna",
-        "o4": "Fecundación"
+        "o4": "Gemación"
       },
       "pistas": [
-        "Repasa la sección de la lección: Reproducción sexual.",
-        "Los gametos se unen dentro del cuerpo de la hembra."
+        "Concéntrate en el lugar donde se encuentran las dos células.",
+        "La unión ocurre dentro del cuerpo de la madre."
       ],
-      "explicacion": "Los gametos se unen dentro del cuerpo de la hembra."
+      "explicacion": "En la fecundación interna los gametos se unen dentro del cuerpo de la hembra."
     },
     "science-sexual-c07-q1": {
       "enunciado": "Los óvulos y espermatozoides se liberan en el agua y all? se unen. ¿Qué tipo de fecundación es?",
@@ -1227,24 +1227,24 @@
         "o4": "Fecundación externa"
       },
       "pistas": [
-        "Repasa la sección de la lección: Reproducción sexual.",
-        "Los gametos se unen fuera del cuerpo de la hembra, a menudo en el agua."
+        "Concéntrate en el lugar donde se encuentran las dos células.",
+        "La unión ocurre fuera del cuerpo de la madre, a menudo en el agua."
       ],
       "explicacion": "Los gametos se unen fuera del cuerpo de la hembra, a menudo en el agua."
     },
     "science-sexual-c07-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? Los gametos se unen fuera del cuerpo de la hembra, a menudo en el agua.",
+      "enunciado": "Una hembra de pez suelta huevos en un río y el macho libera espermatozoides sobre ellos. ¿Qué fecundación es?",
       "opciones": {
-        "o1": "Fecundación",
+        "o1": "Fecundación interna",
         "o2": "Fecundación externa",
-        "o3": "Cigoto",
-        "o4": "Gametos"
+        "o3": "Partenogénesis",
+        "o4": "Gemación"
       },
       "pistas": [
-        "Repasa la sección de la lección: Reproducción sexual.",
-        "Los gametos se unen fuera del cuerpo de la hembra, a menudo en el agua."
+        "Concéntrate en el lugar donde se encuentran las dos células.",
+        "La unión ocurre fuera del cuerpo de la madre, a menudo en el agua."
       ],
-      "explicacion": "Los gametos se unen fuera del cuerpo de la hembra, a menudo en el agua."
+      "explicacion": "En la fecundación externa los gametos se unen fuera del cuerpo de la hembra."
     },
     "science-worksheet-q02": {
       "enunciado": "Las células reproductoras masculinas y femeninas se conocen en conjunto como:",
@@ -1255,8 +1255,8 @@
         "o4": "Gametos"
       },
       "pistas": [
-        "Piensa en Gametos.",
-        "Las células reproductoras masculinas y femeninas reciben el nombre de gametos."
+        "Piensa en una palabra que incluya a espermatozoides y óvulos.",
+        "Es el nombre general de las células reproductoras masculinas y femeninas."
       ],
       "explicacion": "Las células reproductoras masculinas y femeninas reciben el nombre de gametos."
     },
@@ -1269,8 +1269,8 @@
         "o4": "Esporulación"
       },
       "pistas": [
-        "Piensa en Fecundación.",
-        "La fecundación es la unión de los gametos masculino y femenino."
+        "Es el momento en que dos células se vuelven una.",
+        "Ocurre cuando un espermatozoide se une con un óvulo."
       ],
       "explicacion": "La fecundación es la unión de los gametos masculino y femenino."
     },
@@ -1281,8 +1281,8 @@
         "o2": "Asexual"
       },
       "pistas": [
-        "Piensa en Reproducción sexual.",
-        "En la reproducción sexual intervienen gametos masculinos y femeninos. Las crías heredan características de ambos progenitores y se favorece la variación genética."
+        "Cuenta cuántos progenitores heredan sus características.",
+        "Necesita células masculinas y femeninas, y produce variedad."
       ],
       "explicacion": "En la reproducción sexual intervienen gametos masculinos y femeninos. Las crías heredan características de ambos progenitores y se favorece la variación genética."
     },
@@ -1295,8 +1295,8 @@
         "o4": "0"
       },
       "pistas": [
-        "Piensa en Reproducción sexual.",
-        "En la reproducción sexual intervienen gametos masculinos y femeninos. Las crías heredan características de ambos progenitores y se favorece la variación genética."
+        "Cuenta cuántos progenitores heredan sus características.",
+        "Necesita células masculinas y femeninas, y produce variedad."
       ],
       "explicacion": "En la reproducción sexual intervienen gametos masculinos y femeninos. Las crías heredan características de ambos progenitores y se favorece la variación genética."
     },
@@ -1309,8 +1309,8 @@
         "o4": "Los gametos se desarrollan hasta formar un embrión sin unirse."
       },
       "pistas": [
-        "Repasa la lección sobre Reproducción sexual.",
-        "Compara todas las pistas de la pregunta con la lección."
+        "Ordena las etapas empezando por las células sexuales.",
+        "Debe formarse una sola célula antes de que haya muchas."
       ],
       "explicacion": "La fecundación forma un cigoto; este se divide y se desarrolla hasta formar un embrión."
     },
@@ -1323,24 +1323,24 @@
         "o4": "Vivíparo"
       },
       "pistas": [
-        "Repasa la sección de la lección: Desarrollo de los animales.",
-        "El embrión se desarrolla en un huevo fuera del cuerpo de la madre y utiliza los nutrientes almacenados en el huevo."
+        "Pregunta dos cosas: ¿dónde está el huevo y de dónde viene el alimento?",
+        "El huevo es puesto y el embrión crece fuera de la madre."
       ],
       "explicacion": "El embrión se desarrolla en un huevo fuera del cuerpo de la madre y utiliza los nutrientes almacenados en el huevo."
     },
     "science-development-c01-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? El embrión se desarrolla en un huevo fuera del cuerpo de la madre y utiliza los nutrientes almacenados en el huevo.",
+      "enunciado": "Una tortuga entierra sus huevos en la arena, donde los embriones crecen con el alimento del huevo. ¿Qué desarrollo es?",
       "opciones": {
-        "o1": "Desarrollo ovovivíparo",
-        "o2": "Desarrollo vivíparo",
-        "o3": "Desarrollo ovíparo",
-        "o4": "Mamíferos placentarios"
+        "o1": "Ovovivíparo",
+        "o2": "Vivíparo",
+        "o3": "Ovíparo",
+        "o4": "Gemación"
       },
       "pistas": [
-        "Repasa la sección de la lección: Desarrollo de los animales.",
-        "El embrión se desarrolla en un huevo fuera del cuerpo de la madre y utiliza los nutrientes almacenados en el huevo."
+        "Pregunta dos cosas: ¿dónde está el huevo y de dónde viene el alimento?",
+        "El huevo es puesto y el embrión crece fuera de la madre."
       ],
-      "explicacion": "El embrión se desarrolla en un huevo fuera del cuerpo de la madre y utiliza los nutrientes almacenados en el huevo."
+      "explicacion": "Los embriones ovíparos se desarrollan en huevos fuera de la madre."
     },
     "science-development-c02-q1": {
       "enunciado": "Un huevo permanece dentro del cuerpo de la madre hasta la eclosión. ¿Qué tipo de desarrollo es?",
@@ -1351,24 +1351,24 @@
         "o4": "Fragmentación"
       },
       "pistas": [
-        "Repasa la sección de la lección: Desarrollo de los animales.",
-        "El embrión se desarrolla dentro de un huevo que permanece en el cuerpo de la madre y obtiene sus nutrientes del huevo."
+        "Hay un huevo, pero fíjate dónde permanece.",
+        "El huevo se queda dentro de la madre y el embrión se alimenta del huevo."
       ],
       "explicacion": "El embrión se desarrolla dentro de un huevo que permanece en el cuerpo de la madre y obtiene sus nutrientes del huevo."
     },
     "science-development-c02-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? El embrión se desarrolla dentro de un huevo que permanece en el cuerpo de la madre y obtiene sus nutrientes del huevo.",
+      "enunciado": "Algunos tiburones guardan los huevos dentro hasta que las crías eclosionan; estas se alimentan del huevo. ¿Qué desarrollo es?",
       "opciones": {
-        "o1": "Desarrollo ovíparo",
-        "o2": "Desarrollo vivíparo",
-        "o3": "Desarrollo ovovivíparo",
-        "o4": "Mamíferos placentarios"
+        "o1": "Ovíparo",
+        "o2": "Vivíparo",
+        "o3": "Ovovivíparo",
+        "o4": "Gemación"
       },
       "pistas": [
-        "Repasa la sección de la lección: Desarrollo de los animales.",
-        "El embrión se desarrolla dentro de un huevo que permanece en el cuerpo de la madre y obtiene sus nutrientes del huevo."
+        "Hay un huevo, pero fíjate dónde permanece.",
+        "El huevo se queda dentro de la madre y el embrión se alimenta del huevo."
       ],
-      "explicacion": "El embrión se desarrolla dentro de un huevo que permanece en el cuerpo de la madre y obtiene sus nutrientes del huevo."
+      "explicacion": "En el desarrollo ovovivíparo el huevo permanece dentro de la madre y alimenta al embrión."
     },
     "science-development-c03-q1": {
       "enunciado": "Un embrión se desarrolla dentro de la madre y recibe alimento de ella. ¿Qué tipo de desarrollo es?",
@@ -1379,24 +1379,24 @@
         "o4": "Ovíparo"
       },
       "pistas": [
-        "Repasa la sección de la lección: Desarrollo de los animales.",
-        "El embrión se desarrolla dentro de la madre y depende de ella para alimentarse."
+        "Pregunta quién alimenta al embrión.",
+        "Crece dentro de la madre y recibe alimento de ella."
       ],
       "explicacion": "El embrión se desarrolla dentro de la madre y depende de ella para alimentarse."
     },
     "science-development-c03-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? El embrión se desarrolla dentro de la madre y depende de ella para alimentarse.",
+      "enunciado": "Un potrillo crece dentro de su madre y recibe alimento del cuerpo de ella. ¿Qué desarrollo es?",
       "opciones": {
-        "o1": "Mamíferos placentarios",
-        "o2": "Desarrollo ovíparo",
-        "o3": "Desarrollo ovovivíparo",
-        "o4": "Desarrollo vivíparo"
+        "o1": "Gemación",
+        "o2": "Ovíparo",
+        "o3": "Ovovivíparo",
+        "o4": "Vivíparo"
       },
       "pistas": [
-        "Repasa la sección de la lección: Desarrollo de los animales.",
-        "El embrión se desarrolla dentro de la madre y depende de ella para alimentarse."
+        "Pregunta quién alimenta al embrión.",
+        "Crece dentro de la madre y recibe alimento de ella."
       ],
-      "explicacion": "El embrión se desarrolla dentro de la madre y depende de ella para alimentarse."
+      "explicacion": "El embrión vivíparo crece dentro de la madre y depende de ella para alimentarse."
     },
     "science-development-c04-q1": {
       "enunciado": "¿Qué estructura permite el intercambio entre la madre y el embrión en desarrollo en los mamíferos placentarios?",
@@ -1407,24 +1407,24 @@
         "o4": "Yema del huevo"
       },
       "pistas": [
-        "Repasa la sección de la lección: Desarrollo de los animales.",
-        "Durante el desarrollo, la placenta aporta nutrientes y oxígeno y ayuda a eliminar desechos."
+        "Piensa en cómo algunos mamíferos alimentan a sus crías antes de nacer.",
+        "Un órgano conecta a la madre con la cría para intercambiar nutrientes, oxígeno y desechos."
       ],
       "explicacion": "Durante el desarrollo, la placenta aporta nutrientes y oxígeno y ayuda a eliminar desechos."
     },
     "science-development-c04-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? Durante el desarrollo, la placenta aporta nutrientes y oxígeno y ayuda a eliminar desechos.",
+      "enunciado": "La cría de un mamífero recibe nutrientes y oxígeno por una placenta antes de nacer. ¿A qué grupo pertenece?",
       "opciones": {
-        "o1": "Desarrollo ovíparo",
-        "o2": "Desarrollo ovovivíparo",
-        "o3": "Desarrollo vivíparo",
+        "o1": "Mamíferos marsupiales",
+        "o2": "Animales ovíparos",
+        "o3": "Animales ovovivíparos",
         "o4": "Mamíferos placentarios"
       },
       "pistas": [
-        "Repasa la sección de la lección: Desarrollo de los animales.",
-        "Durante el desarrollo, la placenta aporta nutrientes y oxígeno y ayuda a eliminar desechos."
+        "Piensa en cómo algunos mamíferos alimentan a sus crías antes de nacer.",
+        "Un órgano conecta a la madre con la cría para intercambiar nutrientes, oxígeno y desechos."
       ],
-      "explicacion": "Durante el desarrollo, la placenta aporta nutrientes y oxígeno y ayuda a eliminar desechos."
+      "explicacion": "En los mamíferos placentarios la placenta aporta nutrientes y oxígeno y retira desechos."
     },
     "science-development-c05-q1": {
       "enunciado": "¿Dónde continúa su desarrollo una cría de marsupial?",
@@ -1435,24 +1435,24 @@
         "o4": "Pupa"
       },
       "pistas": [
-        "Repasa la sección de la lección: Desarrollo de los animales.",
-        "Las crías nacen en una etapa temprana y continúan su desarrollo en una bolsa llamada marsupio."
+        "Piensa en los canguros y sus crías diminutas.",
+        "La cría termina de crecer en una bolsa de su madre."
       ],
       "explicacion": "Las crías nacen en una etapa temprana y continúan su desarrollo en una bolsa llamada marsupio."
     },
     "science-development-c05-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? Las crías nacen en una etapa temprana y continúan su desarrollo en una bolsa llamada marsupio.",
+      "enunciado": "La diminuta cría de un canguro sigue creciendo en la bolsa de su madre. ¿A qué grupo pertenece?",
       "opciones": {
-        "o1": "Desarrollo ovovivíparo",
-        "o2": "Desarrollo vivíparo",
+        "o1": "Mamíferos placentarios",
+        "o2": "Animales ovíparos",
         "o3": "Mamíferos marsupiales",
-        "o4": "Desarrollo ovíparo"
+        "o4": "Invertebrados"
       },
       "pistas": [
-        "Repasa la sección de la lección: Desarrollo de los animales.",
-        "Las crías nacen en una etapa temprana y continúan su desarrollo en una bolsa llamada marsupio."
+        "Piensa en los canguros y sus crías diminutas.",
+        "La cría termina de crecer en una bolsa de su madre."
       ],
-      "explicacion": "Las crías nacen en una etapa temprana y continúan su desarrollo en una bolsa llamada marsupio."
+      "explicacion": "Las crías marsupiales nacen pronto y continúan su desarrollo en una bolsa."
     },
     "science-development-c06-q1": {
       "enunciado": "¿Cuál es la principal forma de reproducción de los vertebrados?",
@@ -1463,22 +1463,22 @@
         "o4": "Clonación"
       },
       "pistas": [
-        "Repasa la sección de la lección: Desarrollo de los animales.",
-        "Los vertebrados se reproducen principalmente de forma sexual."
+        "Piensa en cómo se reproducen casi todos los animales con columna vertebral.",
+        "En la mayoría deben unirse células masculinas y femeninas."
       ],
       "explicacion": "Los vertebrados se reproducen principalmente de forma sexual."
     },
     "science-development-c06-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? Los ___ se reproducen principalmente de forma sexual.",
+      "enunciado": "Las ranas, las aves y los caballos tienen columna vertebral. ¿Cómo se reproducen principalmente?",
       "opciones": {
-        "o1": "Desarrollo vivíparo",
-        "o2": "Desarrollo ovovivíparo",
-        "o3": "Desarrollo ovíparo",
-        "o4": "Vertebrados"
+        "o1": "Por gemación",
+        "o2": "Por fragmentación",
+        "o3": "De forma asexual",
+        "o4": "De forma sexual"
       },
       "pistas": [
-        "Repasa la sección de la lección: Desarrollo de los animales.",
-        "Los vertebrados se reproducen principalmente de forma sexual."
+        "Piensa en cómo se reproducen casi todos los animales con columna vertebral.",
+        "En la mayoría deben unirse células masculinas y femeninas."
       ],
       "explicacion": "Los vertebrados se reproducen principalmente de forma sexual."
     },
@@ -1491,24 +1491,24 @@
         "o4": "No"
       },
       "pistas": [
-        "Repasa la sección de la lección: Desarrollo de los animales.",
-        "Los invertebrados presentan distintas formas de reproducción, entre ellas la sexual y la asexual."
+        "Estos animales no tienen columna vertebral y son muy diversos.",
+        "La lección dice que presentan más de una forma de reproducción."
       ],
       "explicacion": "Los invertebrados presentan distintas formas de reproducción, entre ellas la sexual y la asexual."
     },
     "science-development-c07-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? Los ___ presentan distintas formas de reproducción, incluidas la sexual y la asexual.",
+      "enunciado": "¿Qué afirmación sobre la reproducción de los invertebrados es correcta?",
       "opciones": {
-        "o1": "Desarrollo ovovivíparo",
-        "o2": "Desarrollo ovíparo",
-        "o3": "Invertebrados",
-        "o4": "Desarrollo vivíparo"
+        "o1": "Solo se reproducen sexualmente",
+        "o2": "Solo se reproducen asexualmente",
+        "o3": "Pueden presentar reproducción sexual o asexual",
+        "o4": "Todos se desarrollan con placenta"
       },
       "pistas": [
-        "Repasa la sección de la lección: Desarrollo de los animales.",
-        "Los invertebrados presentan distintas formas de reproducción, entre ellas la sexual y la asexual."
+        "Estos animales no tienen columna vertebral y son muy diversos.",
+        "La lección dice que presentan más de una forma de reproducción."
       ],
-      "explicacion": "Los invertebrados presentan distintas formas de reproducción, entre ellas la sexual y la asexual."
+      "explicacion": "Los invertebrados presentan diversas formas de reproducción."
     },
     "science-development-c08-q1": {
       "enunciado": "¿Cuál es el orden correcto del desarrollo de una mariposa?",
@@ -1519,24 +1519,24 @@
         "o4": "Huevo → larva → pupa → adulto"
       },
       "pistas": [
-        "Repasa la sección de la lección: Desarrollo de los animales.",
-        "El ciclo de vida de la mariposa pasa por las etapas de huevo, larva (oruga), pupa (crisálida) y adulto."
+        "Imagina toda la vida de una mariposa desde el comienzo.",
+        "Al nacer come como oruga y después reposa dentro de una envoltura."
       ],
       "explicacion": "El ciclo de vida de la mariposa pasa por las etapas de huevo, larva (oruga), pupa (crisálida) y adulto."
     },
     "science-development-c08-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? El ciclo de vida de la mariposa pasa por las etapas de huevo, larva (oruga), pupa (crisálida) y adulto.",
+      "enunciado": "Una mariposa acaba de salir de la crisálida como adulta. ¿Qué etapa vivió justo después de salir del huevo?",
       "opciones": {
-        "o1": "Desarrollo ovíparo",
-        "o2": "Desarrollo vivíparo",
-        "o3": "Desarrollo ovovivíparo",
-        "o4": "Metamorfosis de la mariposa"
+        "o1": "Pupa",
+        "o2": "Adulto",
+        "o3": "Cigoto",
+        "o4": "Larva"
       },
       "pistas": [
-        "Repasa la sección de la lección: Desarrollo de los animales.",
-        "El ciclo de vida de la mariposa pasa por las etapas de huevo, larva (oruga), pupa (crisálida) y adulto."
+        "Imagina toda la vida de una mariposa desde el comienzo.",
+        "Al nacer come como oruga y después reposa dentro de una envoltura."
       ],
-      "explicacion": "El ciclo de vida de la mariposa pasa por las etapas de huevo, larva (oruga), pupa (crisálida) y adulto."
+      "explicacion": "El orden es huevo, larva, pupa y adulto."
     },
     "science-development-c09-q1": {
       "enunciado": "¿Qué etapa se alimenta y crece antes de convertirse en pupa?",
@@ -1547,24 +1547,24 @@
         "o4": "Cigoto"
       },
       "pistas": [
-        "Repasa la sección de la lección: Desarrollo de los animales.",
-        "La oruga es la etapa larvaria de la mariposa."
+        "¿Qué etapa de la mariposa pasa el tiempo comiendo?",
+        "Es la etapa que llamamos oruga."
       ],
       "explicacion": "La oruga es la etapa larvaria de la mariposa."
     },
     "science-development-c09-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? La oruga es la etapa ___ de una mariposa.",
+      "enunciado": "Una oruga come muchas hojas y crece. ¿Qué etapa de la mariposa es?",
       "opciones": {
         "o1": "Larva",
-        "o2": "Desarrollo ovíparo",
-        "o3": "Desarrollo ovovivíparo",
-        "o4": "Desarrollo vivíparo"
+        "o2": "Huevo",
+        "o3": "Pupa",
+        "o4": "Adulto"
       },
       "pistas": [
-        "Repasa la sección de la lección: Desarrollo de los animales.",
-        "La oruga es la etapa larvaria de la mariposa."
+        "¿Qué etapa de la mariposa pasa el tiempo comiendo?",
+        "Es la etapa que llamamos oruga."
       ],
-      "explicacion": "La oruga es la etapa larvaria de la mariposa."
+      "explicacion": "La oruga es la etapa larval de la mariposa."
     },
     "science-development-c10-q1": {
       "enunciado": "¿Qué etapa se encuentra entre la oruga y la mariposa adulta?",
@@ -1575,24 +1575,24 @@
         "o4": "Yema"
       },
       "pistas": [
-        "Repasa la sección de la lección: Desarrollo de los animales.",
-        "Durante la etapa de pupa, la oruga se transforma hasta convertirse en mariposa adulta."
+        "Esta etapa parece quieta por fuera, pero ocurren grandes cambios.",
+        "Es la etapa de crisálida."
       ],
       "explicacion": "Durante la etapa de pupa, la oruga se transforma hasta convertirse en mariposa adulta."
     },
     "science-development-c10-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? Durante la etapa ___, la oruga se transforma hasta convertirse en mariposa adulta.",
+      "enunciado": "Dentro de una crisálida, una oruga se transforma en mariposa. ¿Cómo se llama esta etapa?",
       "opciones": {
         "o1": "Pupa",
-        "o2": "Desarrollo vivíparo",
-        "o3": "Desarrollo ovíparo",
-        "o4": "Desarrollo ovovivíparo"
+        "o2": "Huevo",
+        "o3": "Larva",
+        "o4": "Adulto"
       },
       "pistas": [
-        "Repasa la sección de la lección: Desarrollo de los animales.",
-        "Durante la etapa de pupa, la oruga se transforma hasta convertirse en mariposa adulta."
+        "Esta etapa parece quieta por fuera, pero ocurren grandes cambios.",
+        "Es la etapa de crisálida."
       ],
-      "explicacion": "Durante la etapa de pupa, la oruga se transforma hasta convertirse en mariposa adulta."
+      "explicacion": "En la etapa de pupa la oruga se transforma en adulto."
     },
     "science-worksheet-q08": {
       "enunciado": "Los vertebrados se reproducen principalmente:",
@@ -1603,8 +1603,8 @@
         "o4": "Asexualmente"
       },
       "pistas": [
-        "Piensa en Vertebrados.",
-        "Los vertebrados se reproducen principalmente de forma sexual."
+        "Piensa en cómo se reproducen casi todos los animales con columna vertebral.",
+        "En la mayoría deben unirse células masculinas y femeninas."
       ],
       "explicacion": "Los vertebrados se reproducen principalmente de forma sexual."
     },
@@ -1615,8 +1615,8 @@
         "o2": "Verdadero"
       },
       "pistas": [
-        "Piensa en Desarrollo vivíparo.",
-        "El embrión se desarrolla dentro de la madre y depende de ella para alimentarse."
+        "Pregunta quién alimenta al embrión.",
+        "Crece dentro de la madre y recibe alimento de ella."
       ],
       "explicacion": "El embrión se desarrolla dentro de la madre y depende de ella para alimentarse."
     },
@@ -1629,8 +1629,8 @@
         "o4": "Ovoviviparidad"
       },
       "pistas": [
-        "Piensa en Desarrollo ovovivíparo.",
-        "El embrión se desarrolla dentro de un huevo que permanece en el cuerpo de la madre y obtiene sus nutrientes del huevo."
+        "Hay un huevo, pero fíjate dónde permanece.",
+        "El huevo se queda dentro de la madre y el embrión se alimenta del huevo."
       ],
       "explicacion": "El embrión se desarrolla dentro de un huevo que permanece en el cuerpo de la madre y obtiene sus nutrientes del huevo."
     },
@@ -1643,8 +1643,8 @@
         "o4": "Se desarrolla en un marsupio después de nacer."
       },
       "pistas": [
-        "Repasa la lección sobre Desarrollo de los animales.",
-        "Compara todas las pistas de la pregunta con la lección."
+        "Usa las dos pistas: dónde está el huevo y de dónde viene el alimento.",
+        "Descarta las respuestas con el huevo afuera o alimento por placenta."
       ],
       "explicacion": "En el desarrollo ovovivíparo, el huevo permanece dentro de la madre y aporta nutrientes al embrión."
     },
@@ -1657,24 +1657,24 @@
         "o4": "Abiótica"
       },
       "pistas": [
-        "Repasa la sección de la lección: Relaciones intraespecíficas.",
-        "Son interacciones entre organismos que pertenecen a la misma especie."
+        "Revisa si los individuos son de una sola especie o de dos.",
+        "El prefijo intra- significa dentro."
       ],
       "explicacion": "Son interacciones entre organismos que pertenecen a la misma especie."
     },
     "science-intraspecific-c01-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? Son interacciones entre organismos que pertenecen a la misma especie.",
+      "enunciado": "¿Qué ejemplo muestra una relación intraespecífica?",
       "opciones": {
-        "o1": "Relaciones intraespecíficas",
-        "o2": "Competencia por alimento",
-        "o3": "Competencia territorial",
-        "o4": "Competencia"
+        "o1": "Dos lobos de una manada comparten el cuidado de las crías",
+        "o2": "Una abeja visita una flor",
+        "o3": "Un puma caza un venado",
+        "o4": "Una garrapata se alimenta de un perro"
       },
       "pistas": [
-        "Repasa la sección de la lección: Relaciones intraespecíficas.",
-        "Son interacciones entre organismos que pertenecen a la misma especie."
+        "Revisa si los individuos son de una sola especie o de dos.",
+        "El prefijo intra- significa dentro."
       ],
-      "explicacion": "Son interacciones entre organismos que pertenecen a la misma especie."
+      "explicacion": "Las relaciones intraespecíficas ocurren entre miembros de la misma especie."
     },
     "science-intraspecific-c02-q1": {
       "enunciado": "Dos machos de la misma especie compiten por una pareja. ¿Qué interacción ocurre?",
@@ -1685,27 +1685,27 @@
         "o4": "Mutualismo"
       },
       "pistas": [
-        "Repasa la sección de la lección: Relaciones intraespecíficas.",
-        "Los individuos de una misma especie pueden competir por alimento, territorio o pareja."
+        "Ambos quieren algo que solo uno puede obtener.",
+        "Ocurre en una especie cuando disputan comida, espacio o pareja."
       ],
       "explicacion": "Los individuos de una misma especie pueden competir por alimento, territorio o pareja."
     },
     "science-intraspecific-c02-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? Los individuos de una misma especie pueden competir por alimento, territorio o pareja.",
+      "enunciado": "Dos venados machos se empujan para ganar la oportunidad de aparearse. ¿Qué muestran?",
       "opciones": {
-        "o1": "Competencia por alimento",
-        "o2": "Competencia territorial",
+        "o1": "Cooperación",
+        "o2": "Mutualismo",
         "o3": "Competencia",
-        "o4": "Relaciones intraespecíficas"
+        "o4": "Comensalismo"
       },
       "pistas": [
-        "Repasa la sección de la lección: Relaciones intraespecíficas.",
-        "Los individuos de una misma especie pueden competir por alimento, territorio o pareja."
+        "Ambos quieren algo que solo uno puede obtener.",
+        "Ocurre en una especie cuando disputan comida, espacio o pareja."
       ],
-      "explicacion": "Los individuos de una misma especie pueden competir por alimento, territorio o pareja."
+      "explicacion": "Los miembros de una especie pueden competir por comida, territorio o pareja."
     },
     "science-intraspecific-c03-q1": {
-      "enunciado": "Dos animales de la misma especie luchan por comida escasa. ¿Por qu? recurso compiten?",
+      "enunciado": "Dos monos de la misma especie pelean por la última fruta de un árbol. ¿Por qué compiten?",
       "opciones": {
         "o1": "Solo refugio",
         "o2": "Parejas",
@@ -1713,24 +1713,24 @@
         "o4": "Territorio"
       },
       "pistas": [
-        "Repasa la sección de la lección: Relaciones intraespecíficas.",
-        "Los individuos compiten cuando el alimento es escaso."
+        "Fíjate en qué es exactamente lo que escasea.",
+        "La disputa es por algo que necesitan comer."
       ],
       "explicacion": "Los individuos compiten cuando el alimento es escaso."
     },
     "science-intraspecific-c03-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? Los individuos compiten cuando el alimento es escaso.",
+      "enunciado": "En la época seca hay pocas semillas y aves de una especie pelean para comerlas. ¿Qué competencia es?",
       "opciones": {
-        "o1": "Relaciones intraespecíficas",
+        "o1": "Competencia por pareja",
         "o2": "Competencia territorial",
-        "o3": "Competencia",
+        "o3": "Cooperación",
         "o4": "Competencia por alimento"
       },
       "pistas": [
-        "Repasa la sección de la lección: Relaciones intraespecíficas.",
-        "Los individuos compiten cuando el alimento es escaso."
+        "Fíjate en qué es exactamente lo que escasea.",
+        "La disputa es por algo que necesitan comer."
       ],
-      "explicacion": "Los individuos compiten cuando el alimento es escaso."
+      "explicacion": "Los individuos compiten por alimento cuando escasea."
     },
     "science-intraspecific-c04-q1": {
       "enunciado": "Un animal defiende su espacio frente a otro de su especie. ¿Qué recurso se disputa?",
@@ -1741,24 +1741,24 @@
         "o4": "Territorio"
       },
       "pistas": [
-        "Repasa la sección de la lección: Relaciones intraespecíficas.",
-        "Los animales pueden defender un área frente a otros de su misma especie."
+        "Fíjate en qué es exactamente lo que se defiende.",
+        "La disputa es por la zona donde vive el animal."
       ],
       "explicacion": "Los animales pueden defender un área frente a otros de su misma especie."
     },
     "science-intraspecific-c04-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? Los animales pueden defender un área frente a otros de su misma especie.",
+      "enunciado": "Una iguana macho expulsa a otros machos de la zona donde vive. ¿Qué competencia es?",
       "opciones": {
         "o1": "Competencia territorial",
         "o2": "Competencia por alimento",
-        "o3": "Competencia",
-        "o4": "Relaciones intraespecíficas"
+        "o3": "Cooperación",
+        "o4": "Mutualismo"
       },
       "pistas": [
-        "Repasa la sección de la lección: Relaciones intraespecíficas.",
-        "Los animales pueden defender un área frente a otros de su misma especie."
+        "Fíjate en qué es exactamente lo que se defiende.",
+        "La disputa es por la zona donde vive el animal."
       ],
-      "explicacion": "Los animales pueden defender un área frente a otros de su misma especie."
+      "explicacion": "Los animales pueden defender una zona frente a otros de su especie."
     },
     "science-intraspecific-c05-q1": {
       "enunciado": "Los miembros de una misma especie trabajan juntos para sobrevivir. ¿Qué tipo general de interacción es?",
@@ -1769,24 +1769,24 @@
         "o4": "Parasitismo"
       },
       "pistas": [
-        "Repasa la sección de la lección: Relaciones intraespecíficas.",
-        "Los individuos de una misma población trabajan juntos."
+        "¿Pelean o se ayudan?",
+        "Unen esfuerzos para lograr un objetivo común."
       ],
       "explicacion": "Los individuos de una misma población trabajan juntos."
     },
     "science-intraspecific-c05-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? Los individuos de una misma población trabajan juntos.",
+      "enunciado": "Varios pingüinos se juntan y se turnan en el lado exterior, donde hace más frío. ¿Qué muestran?",
       "opciones": {
-        "o1": "Relaciones intraespecíficas",
+        "o1": "Competencia territorial",
         "o2": "Cooperación",
         "o3": "Competencia por alimento",
-        "o4": "Competencia"
+        "o4": "Depredación"
       },
       "pistas": [
-        "Repasa la sección de la lección: Relaciones intraespecíficas.",
-        "Los individuos de una misma población trabajan juntos."
+        "¿Pelean o se ayudan?",
+        "Unen esfuerzos para lograr un objetivo común."
       ],
-      "explicacion": "Los individuos de una misma población trabajan juntos."
+      "explicacion": "En la cooperación, los individuos trabajan juntos."
     },
     "science-intraspecific-c06-q1": {
       "enunciado": "Los elefantes viven en grupos que protegen a sus crías. ¿Qué asociación es?",
@@ -1797,24 +1797,24 @@
         "o4": "Asociación gregaria"
       },
       "pistas": [
-        "Repasa la sección de la lección: Relaciones intraespecíficas.",
-        "Las asociaciones familiares se reproducen y cuidan a sus crías."
+        "Piensa en grupos que se forman para tener crías y cuidarlas.",
+        "Sus miembros suelen ser progenitores y crías."
       ],
       "explicacion": "Las asociaciones familiares se reproducen y cuidan a sus crías."
     },
     "science-intraspecific-c06-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? Las asociaciones ___ se reproducen y cuidan a sus crías.",
+      "enunciado": "Una pareja de aves cría junta a sus polluelos en un nido. ¿Qué asociación es?",
       "opciones": {
-        "o1": "Familia",
-        "o2": "Relaciones intraespecíficas",
-        "o3": "Competencia",
-        "o4": "Competencia por alimento"
+        "o1": "Familiar",
+        "o2": "Gregaria",
+        "o3": "Colonial",
+        "o4": "Estatal"
       },
       "pistas": [
-        "Repasa la sección de la lección: Relaciones intraespecíficas.",
-        "Las asociaciones familiares se reproducen y cuidan a sus crías."
+        "Piensa en grupos que se forman para tener crías y cuidarlas.",
+        "Sus miembros suelen ser progenitores y crías."
       ],
-      "explicacion": "Las asociaciones familiares se reproducen y cuidan a sus crías."
+      "explicacion": "Las asociaciones familiares se reproducen y cuidan a las crías."
     },
     "science-intraspecific-c07-q1": {
       "enunciado": "Los peces forman un cardumen para desplazarse juntos. ¿Qué asociación es?",
@@ -1825,24 +1825,24 @@
         "o4": "Sociedad estatal"
       },
       "pistas": [
-        "Repasa la sección de la lección: Relaciones intraespecíficas.",
-        "Las agrupaciones temporales pueden ayudar a desplazarse, defenderse o encontrar alimento."
+        "Fíjate en que este grupo no dura para siempre.",
+        "Piensa en cardúmenes o bandadas que viajan juntos por un tiempo."
       ],
       "explicacion": "Las agrupaciones temporales pueden ayudar a desplazarse, defenderse o encontrar alimento."
     },
     "science-intraspecific-c07-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? Las agrupaciones temporales pueden ayudar a desplazarse, defenderse o encontrar alimento.",
+      "enunciado": "Muchas aves se unen para migrar y se separan al terminar el viaje. ¿Qué asociación es?",
       "opciones": {
-        "o1": "Competencia por alimento",
-        "o2": "Asociación gregaria",
-        "o3": "Competencia",
-        "o4": "Relaciones intraespecíficas"
+        "o1": "Familiar",
+        "o2": "Gregaria",
+        "o3": "Colonial",
+        "o4": "Estatal"
       },
       "pistas": [
-        "Repasa la sección de la lección: Relaciones intraespecíficas.",
-        "Las agrupaciones temporales pueden ayudar a desplazarse, defenderse o encontrar alimento."
+        "Fíjate en que este grupo no dura para siempre.",
+        "Piensa en cardúmenes o bandadas que viajan juntos por un tiempo."
       ],
-      "explicacion": "Las agrupaciones temporales pueden ayudar a desplazarse, defenderse o encontrar alimento."
+      "explicacion": "Los grupos gregarios pueden ser temporales y ayudar a viajar, defenderse o alimentarse."
     },
     "science-intraspecific-c08-q1": {
       "enunciado": "Las termitas tienen obreras y soldados con funciones diferentes. ¿Qué asociación es?",
@@ -1853,24 +1853,24 @@
         "o4": "Colonia"
       },
       "pistas": [
-        "Repasa la sección de la lección: Relaciones intraespecíficas.",
-        "En grupos sociales como los de hormigas o termitas, los individuos tienen funciones especializadas."
+        "Busca grupos donde cada miembro tiene un trabajo.",
+        "Las hormigas y las termitas reparten el trabajo en castas."
       ],
       "explicacion": "En grupos sociales como los de hormigas o termitas, los individuos tienen funciones especializadas."
     },
     "science-intraspecific-c08-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? En grupos sociales como los de hormigas o termitas, los individuos tienen funciones especializadas.",
+      "enunciado": "En una colmena hay una reina y las obreras hacen distintas tareas. ¿Qué asociación es?",
       "opciones": {
-        "o1": "Relaciones intraespecíficas",
-        "o2": "Competencia",
-        "o3": "Sociedad estatal",
-        "o4": "Competencia por alimento"
+        "o1": "Familiar",
+        "o2": "Gregaria",
+        "o3": "Estatal",
+        "o4": "Colonial"
       },
       "pistas": [
-        "Repasa la sección de la lección: Relaciones intraespecíficas.",
-        "En grupos sociales como los de hormigas o termitas, los individuos tienen funciones especializadas."
+        "Busca grupos donde cada miembro tiene un trabajo.",
+        "Las hormigas y las termitas reparten el trabajo en castas."
       ],
-      "explicacion": "En grupos sociales como los de hormigas o termitas, los individuos tienen funciones especializadas."
+      "explicacion": "Las asociaciones estatales tienen miembros con funciones especializadas."
     },
     "science-intraspecific-c09-q1": {
       "enunciado": "Los individuos de un coral están unidos físicamente. ¿Qué asociación es?",
@@ -1881,24 +1881,24 @@
         "o4": "Colonia"
       },
       "pistas": [
-        "Repasa la sección de la lección: Relaciones intraespecíficas.",
-        "Los individuos viven unidos físicamente, como ocurre en los corales."
+        "Fíjate si los individuos pueden separarse.",
+        "Sus cuerpos permanecen unidos, como en los corales."
       ],
       "explicacion": "Los individuos viven unidos físicamente, como ocurre en los corales."
     },
     "science-intraspecific-c09-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? Los individuos viven unidos físicamente, como ocurre en los corales.",
+      "enunciado": "Miles de animales diminutos de una especie viven con sus cuerpos unidos en un arrecife. ¿Qué asociación es?",
       "opciones": {
-        "o1": "Relaciones intraespecíficas",
-        "o2": "Competencia por alimento",
-        "o3": "Competencia",
-        "o4": "Colonia"
+        "o1": "Familiar",
+        "o2": "Gregaria",
+        "o3": "Estatal",
+        "o4": "Colonial"
       },
       "pistas": [
-        "Repasa la sección de la lección: Relaciones intraespecíficas.",
-        "Los individuos viven unidos físicamente, como ocurre en los corales."
+        "Fíjate si los individuos pueden separarse.",
+        "Sus cuerpos permanecen unidos, como en los corales."
       ],
-      "explicacion": "Los individuos viven unidos físicamente, como ocurre en los corales."
+      "explicacion": "En las asociaciones coloniales, los individuos están unidos físicamente."
     },
     "science-intraspecific-dominio-1": {
       "enunciado": "Dos grupos contienen individuos de la misma especie. Uno tiene funciones especializadas; el otro se desplaza junto temporalmente. ¿Cómo se deben clasificar los grupos?",
@@ -1909,8 +1909,8 @@
         "o4": "Ambas son ejemplos de competencia entre especies diferentes."
       },
       "pistas": [
-        "Repasa la lección sobre Relaciones intraespecíficas.",
-        "Compara todas las pistas de la pregunta con la lección."
+        "Clasifica un grupo a la vez.",
+        "Una pista es el reparto de trabajos; la otra, un viaje temporal en grupo."
       ],
       "explicacion": "Una sociedad estatal tiene funciones especializadas; una asociación gregaria puede ser temporal y ayudar a desplazarse."
     },
@@ -1923,24 +1923,24 @@
         "o4": "Abiótica"
       },
       "pistas": [
-        "Repasa la sección de la lección: Relaciones interespecíficas.",
-        "Son interacciones entre organismos de diferentes especies."
+        "Cuenta cuántas especies participan.",
+        "El prefijo inter- significa entre."
       ],
       "explicacion": "Son interacciones entre organismos de diferentes especies."
     },
     "science-interspecific-c01-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? Son interacciones entre organismos de diferentes especies.",
+      "enunciado": "¿Qué ejemplo muestra una relación interespecífica?",
       "opciones": {
-        "o1": "Parasitismo",
-        "o2": "Mutualismo",
-        "o3": "Competencia interespecífica",
-        "o4": "Relaciones interespecíficas"
+        "o1": "Dos hormigas de una colonia cargan una hoja",
+        "o2": "Una ballena cuida a su cría",
+        "o3": "Dos venados machos compiten",
+        "o4": "Un colibrí se alimenta de una flor"
       },
       "pistas": [
-        "Repasa la sección de la lección: Relaciones interespecíficas.",
-        "Son interacciones entre organismos de diferentes especies."
+        "Cuenta cuántas especies participan.",
+        "El prefijo inter- significa entre."
       ],
-      "explicacion": "Son interacciones entre organismos de diferentes especies."
+      "explicacion": "Las relaciones interespecíficas ocurren entre especies distintas."
     },
     "science-interspecific-c02-q1": {
       "enunciado": "Las hienas y los buitres buscan el mismo alimento. ¿Qué relación es?",
@@ -1951,24 +1951,24 @@
         "o4": "Competencia"
       },
       "pistas": [
-        "Repasa la sección de la lección: Relaciones interespecíficas.",
-        "Diferentes especies compiten por un recurso limitado que comparten."
+        "Dos especies distintas necesitan lo mismo y es limitado.",
+        "Piensa en cada una: ambas se afectan al disputarlo."
       ],
       "explicacion": "Diferentes especies compiten por un recurso limitado que comparten."
     },
     "science-interspecific-c02-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? Diferentes especies compiten por un recurso limitado que comparten.",
+      "enunciado": "Leones y hienas disputan la misma presa. ¿Qué relación tienen?",
       "opciones": {
-        "o1": "Relaciones interespecíficas",
-        "o2": "Competencia interespecífica",
-        "o3": "Parasitismo",
-        "o4": "Mutualismo"
+        "o1": "Mutualismo",
+        "o2": "Competencia",
+        "o3": "Comensalismo",
+        "o4": "Parasitismo"
       },
       "pistas": [
-        "Repasa la sección de la lección: Relaciones interespecíficas.",
-        "Diferentes especies compiten por un recurso limitado que comparten."
+        "Dos especies distintas necesitan lo mismo y es limitado.",
+        "Piensa en cada una: ambas se afectan al disputarlo."
       ],
-      "explicacion": "Diferentes especies compiten por un recurso limitado que comparten."
+      "explicacion": "Especies distintas compiten por un recurso limitado."
     },
     "science-interspecific-c03-q1": {
       "enunciado": "Una abeja obtiene alimento de una flor y ayuda a polinizarla. ¿Qué relación es?",
@@ -1979,24 +1979,24 @@
         "o4": "Parasitismo"
       },
       "pistas": [
-        "Repasa la sección de la lección: Relaciones interespecíficas.",
-        "Ambas especies que participan se benefician."
+        "Escribe + o − para cada especie.",
+        "En este caso los signos son + y +."
       ],
       "explicacion": "Ambas especies que participan se benefician."
     },
     "science-interspecific-c03-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? Ambas especies que participan se benefician.",
+      "enunciado": "Un ave come insectos sobre una vaca: el ave se alimenta y la vaca se libra de plagas. ¿Qué relación es?",
       "opciones": {
-        "o1": "Relaciones interespecíficas",
-        "o2": "Competencia interespecífica",
+        "o1": "Comensalismo",
+        "o2": "Amensalismo",
         "o3": "Parasitismo",
         "o4": "Mutualismo"
       },
       "pistas": [
-        "Repasa la sección de la lección: Relaciones interespecíficas.",
-        "Ambas especies que participan se benefician."
+        "Escribe + o − para cada especie.",
+        "En este caso los signos son + y +."
       ],
-      "explicacion": "Ambas especies que participan se benefician."
+      "explicacion": "En el mutualismo ambas especies se benefician."
     },
     "science-interspecific-c04-q1": {
       "enunciado": "Los piojos se alimentan de una persona que les sirve de huésped. ¿Qué relación es?",
@@ -2007,24 +2007,24 @@
         "o4": "Competencia"
       },
       "pistas": [
-        "Repasa la sección de la lección: Relaciones interespecíficas.",
-        "El parásito se beneficia mientras el huésped resulta perjudicado."
+        "Escribe + o − para cada organismo y piensa dónde vive uno de ellos.",
+        "Uno vive sobre o dentro del otro, gana y le causa daño."
       ],
       "explicacion": "El parásito se beneficia mientras el huésped resulta perjudicado."
     },
     "science-interspecific-c04-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? El parásito se beneficia mientras el huésped resulta perjudicado.",
+      "enunciado": "Una tenia vive dentro de un perro, toma sus nutrientes y lo debilita. ¿Qué relación es?",
       "opciones": {
-        "o1": "Relaciones interespecíficas",
+        "o1": "Depredación",
         "o2": "Mutualismo",
         "o3": "Parasitismo",
-        "o4": "Competencia interespecífica"
+        "o4": "Comensalismo"
       },
       "pistas": [
-        "Repasa la sección de la lección: Relaciones interespecíficas.",
-        "El parásito se beneficia mientras el huésped resulta perjudicado."
+        "Escribe + o − para cada organismo y piensa dónde vive uno de ellos.",
+        "Uno vive sobre o dentro del otro, gana y le causa daño."
       ],
-      "explicacion": "El parásito se beneficia mientras el huésped resulta perjudicado."
+      "explicacion": "El parásito se beneficia y el huésped se perjudica."
     },
     "science-interspecific-c05-q1": {
       "enunciado": "Un hongo libera una sustancia que inhibe a las bacterias sin verse afectado. ¿Qué interacción es?",
@@ -2035,24 +2035,24 @@
         "o4": "Mutualismo"
       },
       "pistas": [
-        "Repasa la sección de la lección: Relaciones interespecíficas.",
-        "Un organismo resulta perjudicado mientras el otro no se ve afectado."
+        "Escribe +, − o 0 para cada organismo.",
+        "En este caso los signos son − y 0."
       ],
       "explicacion": "Un organismo resulta perjudicado mientras el otro no se ve afectado."
     },
     "science-interspecific-c05-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? Un organismo resulta perjudicado mientras el otro no se ve afectado.",
+      "enunciado": "Un animal grande pisa plantas pequeñas al caminar. Las plantas se dañan y el animal no gana ni pierde nada. ¿Qué es?",
       "opciones": {
-        "o1": "Competencia interespecífica",
-        "o2": "Relaciones interespecíficas",
-        "o3": "Mutualismo",
+        "o1": "Competencia",
+        "o2": "Depredación",
+        "o3": "Comensalismo",
         "o4": "Amensalismo"
       },
       "pistas": [
-        "Repasa la sección de la lección: Relaciones interespecíficas.",
-        "Un organismo resulta perjudicado mientras el otro no se ve afectado."
+        "Escribe +, − o 0 para cada organismo.",
+        "En este caso los signos son − y 0."
       ],
-      "explicacion": "Un organismo resulta perjudicado mientras el otro no se ve afectado."
+      "explicacion": "En el amensalismo uno se perjudica y el otro no se afecta."
     },
     "science-interspecific-c06-q1": {
       "enunciado": "Un organismo obtiene alimento mientras el otro no se ve afectado. ¿Qué relación es?",
@@ -2063,24 +2063,24 @@
         "o4": "Comensalismo"
       },
       "pistas": [
-        "Repasa la sección de la lección: Relaciones interespecíficas.",
-        "Una especie se beneficia mientras la otra no resulta beneficiada ni perjudicada."
+        "Escribe +, − o 0 para cada organismo.",
+        "En este caso los signos son + y 0."
       ],
       "explicacion": "Una especie se beneficia mientras la otra no resulta beneficiada ni perjudicada."
     },
     "science-interspecific-c06-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? Una especie se beneficia mientras la otra no resulta beneficiada ni perjudicada.",
+      "enunciado": "Un ave construye su nido en un árbol. El ave obtiene refugio y el árbol no gana ni pierde. ¿Qué es?",
       "opciones": {
-        "o1": "Relaciones interespecíficas",
-        "o2": "Competencia interespecífica",
+        "o1": "Parasitismo",
+        "o2": "Amensalismo",
         "o3": "Mutualismo",
         "o4": "Comensalismo"
       },
       "pistas": [
-        "Repasa la sección de la lección: Relaciones interespecíficas.",
-        "Una especie se beneficia mientras la otra no resulta beneficiada ni perjudicada."
+        "Escribe +, − o 0 para cada organismo.",
+        "En este caso los signos son + y 0."
       ],
-      "explicacion": "Una especie se beneficia mientras la otra no resulta beneficiada ni perjudicada."
+      "explicacion": "En el comensalismo uno se beneficia y el otro no se afecta."
     },
     "science-interspecific-c07-q1": {
       "enunciado": "Un puma caza un venado. ¿Qué relación se muestra?",
@@ -2091,24 +2091,24 @@
         "o4": "Amensalismo"
       },
       "pistas": [
-        "Repasa la sección de la lección: Relaciones interespecíficas.",
-        "Un depredador caza y se alimenta de una presa."
+        "Un animal atrapa a otro para comérselo.",
+        "Piensa en la relación entre un cazador y lo que caza."
       ],
       "explicacion": "Un depredador caza y se alimenta de una presa."
     },
     "science-interspecific-c07-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? Un depredador caza y se alimenta de una presa.",
+      "enunciado": "Un búho atrapa y se come un ratón. ¿Qué relación se muestra?",
       "opciones": {
-        "o1": "Mutualismo",
-        "o2": "Competencia interespecífica",
-        "o3": "Relaciones interespecíficas",
+        "o1": "Parasitismo",
+        "o2": "Competencia",
+        "o3": "Amensalismo",
         "o4": "Depredación"
       },
       "pistas": [
-        "Repasa la sección de la lección: Relaciones interespecíficas.",
-        "Un depredador caza y se alimenta de una presa."
+        "Un animal atrapa a otro para comérselo.",
+        "Piensa en la relación entre un cazador y lo que caza."
       ],
-      "explicacion": "Un depredador caza y se alimenta de una presa."
+      "explicacion": "En la depredación, un depredador caza y come a su presa."
     },
     "science-interspecific-c08-q1": {
       "enunciado": "En una interacción de caza entre un águila y una serpiente, ¿cuál es el depredador?",
@@ -2119,24 +2119,24 @@
         "o4": "Ninguno"
       },
       "pistas": [
-        "Repasa la sección de la lección: Relaciones interespecíficas.",
-        "Organismo que caza a una presa."
+        "Pregunta qué animal persigue.",
+        "Es el que consigue alimento con la caza."
       ],
       "explicacion": "Organismo que caza a una presa."
     },
     "science-interspecific-c08-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? Organismo que caza a una presa.",
+      "enunciado": "Una rana atrapa una mosca con la lengua. ¿Qué es la rana en esta relación?",
       "opciones": {
-        "o1": "Relaciones interespecíficas",
-        "o2": "Competencia interespecífica",
-        "o3": "Mutualismo",
+        "o1": "Presa",
+        "o2": "Huésped",
+        "o3": "Parásito",
         "o4": "Depredador"
       },
       "pistas": [
-        "Repasa la sección de la lección: Relaciones interespecíficas.",
-        "Organismo que caza a una presa."
+        "Pregunta qué animal persigue.",
+        "Es el que consigue alimento con la caza."
       ],
-      "explicacion": "Organismo que caza a una presa."
+      "explicacion": "El depredador es el organismo que caza."
     },
     "science-interspecific-c09-q1": {
       "enunciado": "En una interacción de caza entre un puma y un venado, ¿cuál es la presa?",
@@ -2147,24 +2147,24 @@
         "o4": "Puma"
       },
       "pistas": [
-        "Repasa la sección de la lección: Relaciones interespecíficas.",
-        "Organismo que es cazado por un depredador."
+        "Pregunta qué animal es perseguido.",
+        "Es el que termina siendo alimento."
       ],
       "explicacion": "Organismo que es cazado por un depredador."
     },
     "science-interspecific-c09-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? Organismo que es cazado por un depredador.",
+      "enunciado": "Una rana atrapa una mosca con la lengua. ¿Qué es la mosca en esta relación?",
       "opciones": {
-        "o1": "Competencia interespecífica",
-        "o2": "Mutualismo",
-        "o3": "Relaciones interespecíficas",
+        "o1": "Depredador",
+        "o2": "Huésped",
+        "o3": "Parásito",
         "o4": "Presa"
       },
       "pistas": [
-        "Repasa la sección de la lección: Relaciones interespecíficas.",
-        "Organismo que es cazado por un depredador."
+        "Pregunta qué animal es perseguido.",
+        "Es el que termina siendo alimento."
       ],
-      "explicacion": "Organismo que es cazado por un depredador."
+      "explicacion": "La presa es el organismo cazado."
     },
     "science-interspecific-c10-q1": {
       "enunciado": "Una garrapata se alimenta de un animal. ¿Cómo se llama ese animal en esta relación?",
@@ -2175,24 +2175,24 @@
         "o4": "Pupa"
       },
       "pistas": [
-        "Repasa la sección de la lección: Relaciones interespecíficas.",
-        "Organismo perjudicado por un parásito."
+        "En el parasitismo, pregunta quién recibe el daño.",
+        "Es el ser vivo del que se alimenta el parásito."
       ],
       "explicacion": "Organismo perjudicado por un parásito."
     },
     "science-interspecific-c10-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? Organismo perjudicado por un parásito.",
+      "enunciado": "Unas pulgas viven sobre un gato y se alimentan de su sangre. ¿Qué es el gato en esta relación?",
       "opciones": {
-        "o1": "Relaciones interespecíficas",
-        "o2": "Mutualismo",
-        "o3": "Competencia interespecífica",
+        "o1": "Parásito",
+        "o2": "Depredador",
+        "o3": "Presa",
         "o4": "Huésped"
       },
       "pistas": [
-        "Repasa la sección de la lección: Relaciones interespecíficas.",
-        "Organismo perjudicado por un parásito."
+        "En el parasitismo, pregunta quién recibe el daño.",
+        "Es el ser vivo del que se alimenta el parásito."
       ],
-      "explicacion": "Organismo perjudicado por un parásito."
+      "explicacion": "El huésped es el organismo perjudicado por el parásito."
     },
     "science-interspecific-c11-q1": {
       "enunciado": "¿Qué término se refiere a los restos de animales muertos que sirven de alimento a los carroñeros?",
@@ -2203,36 +2203,36 @@
         "o4": "Gametos"
       },
       "pistas": [
-        "Repasa la sección de la lección: Relaciones interespecíficas.",
-        "Restos de animales muertos que han comenzado a descomponerse."
+        "Piensa en lo que comen los gallinazos.",
+        "Es carne de animales ya muertos que empieza a descomponerse."
       ],
       "explicacion": "Restos de animales muertos que han comenzado a descomponerse."
     },
     "science-interspecific-c11-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? Restos de animales muertos que han comenzado a descomponerse.",
+      "enunciado": "Unos gallinazos encuentran un animal muerto que empieza a descomponerse y lo comen. ¿Cómo se llama este alimento?",
       "opciones": {
-        "o1": "Competencia interespecífica",
-        "o2": "Mutualismo",
-        "o3": "Relaciones interespecíficas",
+        "o1": "Presa",
+        "o2": "Huésped",
+        "o3": "Polen",
         "o4": "Carroña"
       },
       "pistas": [
-        "Repasa la sección de la lección: Relaciones interespecíficas.",
-        "Restos de animales muertos que han comenzado a descomponerse."
+        "Piensa en lo que comen los gallinazos.",
+        "Es carne de animales ya muertos que empieza a descomponerse."
       ],
-      "explicacion": "Restos de animales muertos que han comenzado a descomponerse."
+      "explicacion": "La carroña son los restos en descomposición de animales muertos."
     },
     "science-interspecific-dominio-1": {
       "enunciado": "En una interacción entre diferentes especies, un organismo se beneficia y el otro resulta perjudicado. ¿Qué dato adicional respaldaría llamar parasitismo a esta relación?",
       "opciones": {
-        "o1": "El organismo perjudicado es el huésped del organismo que se beneficia.",
-        "o2": "Ambos organismos se benefician de la interacción.",
-        "o3": "Ningún organismo resulta afectado.",
-        "o4": "Los organismos pertenecen a la misma especie."
+        "o1": "El perjudicado es el huésped sobre el que el otro vive y del que se alimenta.",
+        "o2": "El perjudicado es cazado, muerto y comido de inmediato.",
+        "o3": "Ambos organismos disputan el mismo alimento.",
+        "o4": "Un organismo se perjudica mientras el otro no gana nada."
       },
       "pistas": [
-        "Repasa la lección sobre Relaciones interespecíficas.",
-        "Compara todas las pistas de la pregunta con la lección."
+        "Varias relaciones causan daño. ¿Qué distingue a esta?",
+        "Piensa en el papel del organismo que se perjudica mientras el otro se alimenta de él."
       ],
       "explicacion": "En el parasitismo, el parásito se beneficia y el huésped resulta perjudicado."
     },
@@ -2245,24 +2245,24 @@
         "o4": "Solo animales"
       },
       "pistas": [
-        "Repasa la sección de la lección: Equilibrio de los ecosistemas y cultivo de ostras.",
-        "Los seres vivos interactúan entre s? y con los factores físicos de su hábitat."
+        "Piensa en las partes vivas y no vivas de un lugar.",
+        "Plantas y animales se relacionan entre sí y también con el agua, la luz y el suelo."
       ],
       "explicacion": "Los seres vivos interactúan entre s? y con los factores físicos de su hábitat."
     },
     "science-ecosystems-c01-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? Los seres vivos interactúan entre s? y con los factores físicos de su hábitat.",
+      "enunciado": "Una laguna tiene peces, plantas, agua y luz solar que interactúan. ¿Qué forman en conjunto?",
       "opciones": {
-        "o1": "Destrucción del hábitat",
-        "o2": "Ecosistema",
-        "o3": "Ostra del Pacífico",
-        "o4": "Cultivo de ostras"
+        "o1": "Una sola especie",
+        "o2": "Un ecosistema",
+        "o3": "Una colonia",
+        "o4": "Un ciclo de vida"
       },
       "pistas": [
-        "Repasa la sección de la lección: Equilibrio de los ecosistemas y cultivo de ostras.",
-        "Los seres vivos interactúan entre s? y con los factores físicos de su hábitat."
+        "Piensa en las partes vivas y no vivas de un lugar.",
+        "Plantas y animales se relacionan entre sí y también con el agua, la luz y el suelo."
       ],
-      "explicacion": "Los seres vivos interactúan entre s? y con los factores físicos de su hábitat."
+      "explicacion": "Un ecosistema incluye seres vivos que interactúan entre sí y con factores físicos."
     },
     "science-ecosystems-c02-q1": {
       "enunciado": "¿Qué puede ocurrir con las relaciones de un ecosistema cuando se destruyen los hábitats?",
@@ -2273,24 +2273,24 @@
         "o4": "Nunca cambian"
       },
       "pistas": [
-        "Repasa la sección de la lección: Equilibrio de los ecosistemas y cultivo de ostras.",
-        "Las actividades humanas, como la deforestación, pueden dañar los hábitats y alterar las interacciones."
+        "Piensa en lo que pasa cuando las personas talan un bosque.",
+        "Los seres vivos pierden su hogar y sus relaciones se alteran."
       ],
       "explicacion": "Las actividades humanas, como la deforestación, pueden dañar los hábitats y alterar las interacciones."
     },
     "science-ecosystems-c02-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? Las actividades humanas, como la deforestación, pueden dañar los hábitats y alterar las interacciones.",
+      "enunciado": "Se talan muchos árboles y los animales pierden su hogar. ¿Qué problema es?",
       "opciones": {
         "o1": "Cultivo de ostras",
-        "o2": "Ecosistema",
-        "o3": "Ostra del Pacífico",
+        "o2": "Regeneración",
+        "o3": "Mutualismo",
         "o4": "Destrucción del hábitat"
       },
       "pistas": [
-        "Repasa la sección de la lección: Equilibrio de los ecosistemas y cultivo de ostras.",
-        "Las actividades humanas, como la deforestación, pueden dañar los hábitats y alterar las interacciones."
+        "Piensa en lo que pasa cuando las personas talan un bosque.",
+        "Los seres vivos pierden su hogar y sus relaciones se alteran."
       ],
-      "explicacion": "Las actividades humanas, como la deforestación, pueden dañar los hábitats y alterar las interacciones."
+      "explicacion": "La deforestación daña los hábitats y altera las interacciones."
     },
     "science-ecosystems-c03-q1": {
       "enunciado": "¿Qué actividad puede disminuir la presión de extracción sobre las poblaciones silvestres de ostras?",
@@ -2301,52 +2301,52 @@
         "o4": "Cultivo de ostras"
       },
       "pistas": [
-        "Repasa la sección de la lección: Equilibrio de los ecosistemas y cultivo de ostras.",
-        "El cultivo de ostras se presenta como una alternativa a la extracción de bivalvos silvestres."
+        "Piensa en una forma de obtener ostras sin sacarlas de la naturaleza.",
+        "Las personas las crían a propósito."
       ],
       "explicacion": "El cultivo de ostras se presenta como una alternativa a la extracción de bivalvos silvestres."
     },
     "science-ecosystems-c03-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? El cultivo de ostras se presenta como una alternativa a la extracción de bivalvos silvestres.",
+      "enunciado": "¿Cómo puede ayudar el cultivo de ostras a las poblaciones silvestres?",
       "opciones": {
-        "o1": "Ecosistema",
-        "o2": "Ostra del Pacífico",
-        "o3": "Destrucción del hábitat",
-        "o4": "Cultivo de ostras"
+        "o1": "Aumenta la recolección de ostras silvestres",
+        "o2": "Elimina todas las especies nativas",
+        "o3": "Destruye su hábitat",
+        "o4": "Se necesita recolectar menos ostras silvestres"
       },
       "pistas": [
-        "Repasa la sección de la lección: Equilibrio de los ecosistemas y cultivo de ostras.",
-        "El cultivo de ostras se presenta como una alternativa a la extracción de bivalvos silvestres."
+        "Piensa en una forma de obtener ostras sin sacarlas de la naturaleza.",
+        "Las personas las crían a propósito."
       ],
-      "explicacion": "El cultivo de ostras se presenta como una alternativa a la extracción de bivalvos silvestres."
+      "explicacion": "El cultivo es una alternativa a la recolección de bivalvos silvestres."
     },
     "science-ecosystems-c04-q1": {
-      "enunciado": "¿Qué ostra introducida se menciona en la lectura?",
+      "enunciado": "Según la lección, ¿qué ostra introducida se usa en la acuicultura ecuatoriana?",
       "opciones": {
-        "o1": "Ceibo",
+        "o1": "Ostra de Galápagos",
         "o2": "Ostra del Pacífico",
-        "o3": "Coral",
-        "o4": "árbol de mangle"
+        "o3": "Ostra de manglar",
+        "o4": "Ostra amazónica"
       },
       "pistas": [
-        "Repasa la sección de la lección: Equilibrio de los ecosistemas y cultivo de ostras.",
-        "El libro describe la ostra del Pacífico como una especie introducida que se utiliza en la acuicultura ecuatoriana."
+        "La lectura trata de un molusco cultivado en Ecuador que vino de otro lugar.",
+        "Su nombre se refiere a un gran océano."
       ],
       "explicacion": "El libro describe la ostra del Pacífico como una especie introducida que se utiliza en la acuicultura ecuatoriana."
     },
     "science-ecosystems-c04-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? El libro describe la ___ como una especie introducida que se utiliza en la acuicultura ecuatoriana.",
+      "enunciado": "La ostra del Pacífico fue traída a Ecuador para cultivarla. ¿Qué clase de especie es allí?",
       "opciones": {
-        "o1": "Ecosistema",
-        "o2": "Destrucción del hábitat",
-        "o3": "Ostra del Pacífico",
-        "o4": "Cultivo de ostras"
+        "o1": "Endémica",
+        "o2": "Nativa",
+        "o3": "Introducida",
+        "o4": "Extinta"
       },
       "pistas": [
-        "Repasa la sección de la lección: Equilibrio de los ecosistemas y cultivo de ostras.",
-        "El libro describe la ostra del Pacífico como una especie introducida que se utiliza en la acuicultura ecuatoriana."
+        "La lectura trata de un molusco cultivado en Ecuador que vino de otro lugar.",
+        "Su nombre se refiere a un gran océano."
       ],
-      "explicacion": "El libro describe la ostra del Pacífico como una especie introducida que se utiliza en la acuicultura ecuatoriana."
+      "explicacion": "La lección describe la ostra del Pacífico como una especie introducida."
     },
     "science-ecosystems-c05-q1": {
       "enunciado": "¿Cuál es una posible desventaja de cultivar una ostra introducida?",
@@ -2357,24 +2357,24 @@
         "o4": "Competencia con especies nativas"
       },
       "pistas": [
-        "Repasa la sección de la lección: Equilibrio de los ecosistemas y cultivo de ostras.",
-        "Las especies introducidas pueden competir con las especies nativas y afectar el equilibrio del ecosistema."
+        "Piensa en un recién llegado que necesita lo mismo que los seres del lugar.",
+        "Puede disputar recursos con las especies locales y alterar el equilibrio."
       ],
       "explicacion": "Las especies introducidas pueden competir con las especies nativas y afectar el equilibrio del ecosistema."
     },
     "science-ecosystems-c05-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? Las ___ pueden competir con especies nativas y afectar el equilibrio del ecosistema.",
+      "enunciado": "Llega una especie nueva y usa el alimento y el espacio de las especies locales. ¿Qué puede pasar?",
       "opciones": {
-        "o1": "Destrucción del hábitat",
-        "o2": "Cultivo de ostras",
-        "o3": "Ecosistema",
-        "o4": "Especie introducida"
+        "o1": "Todas las especies nativas se beneficiarán siempre",
+        "o2": "Nada en el ecosistema puede cambiar",
+        "o3": "Los factores físicos desaparecerán",
+        "o4": "Puede competir con las nativas y alterar el equilibrio"
       },
       "pistas": [
-        "Repasa la sección de la lección: Equilibrio de los ecosistemas y cultivo de ostras.",
-        "Las especies introducidas pueden competir con las especies nativas y afectar el equilibrio del ecosistema."
+        "Piensa en un recién llegado que necesita lo mismo que los seres del lugar.",
+        "Puede disputar recursos con las especies locales y alterar el equilibrio."
       ],
-      "explicacion": "Las especies introducidas pueden competir con las especies nativas y afectar el equilibrio del ecosistema."
+      "explicacion": "Las especies introducidas pueden competir con las nativas."
     },
     "science-ecosystems-dominio-1": {
       "enunciado": "Un proyecto de cultivo introduce una especie en un ecosistema. Según la lección, ¿qué aspecto debe preocupar al evaluar su posible efecto?",
@@ -2385,8 +2385,8 @@
         "o4": "El cultivo garantiza que todas las poblaciones nativas aumenten."
       },
       "pistas": [
-        "Repasa la lección sobre Equilibrio de los ecosistemas y cultivo de ostras.",
-        "Compara todas las pistas de la pregunta con la lección."
+        "Piensa en lo que necesita la especie nueva para sobrevivir.",
+        "Elige un efecto posible, no algo seguro ni imposible."
       ],
       "explicacion": "Las especies introducidas pueden competir con especies nativas y afectar el equilibrio de un ecosistema."
     },
@@ -2399,24 +2399,24 @@
         "o4": "Bosque nublado"
       },
       "pistas": [
-        "Repasa la sección de la lección: Bosques de la región Costa.",
-        "Los bosques secos de la Costa reciben poca lluvia y tienen árboles adaptados a condiciones secas."
+        "Piensa en la cantidad de lluvia.",
+        "Llueve poco y hay una larga temporada sin lluvia."
       ],
       "explicacion": "Los bosques secos de la Costa reciben poca lluvia y tienen árboles adaptados a condiciones secas."
     },
     "science-coast-c01-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? Los ___ de la Costa reciben poca lluvia y tienen árboles adaptados a condiciones secas.",
+      "enunciado": "Un bosque de la costa recibe poca lluvia y sus árboles resisten una larga época seca. ¿Qué bosque es?",
       "opciones": {
-        "o1": "Ceibo",
+        "o1": "Bosque nublado",
         "o2": "Manglar",
-        "o3": "árboles caducifolios",
+        "o3": "Bosque húmedo tropical muy húmedo",
         "o4": "Bosque seco"
       },
       "pistas": [
-        "Repasa la sección de la lección: Bosques de la región Costa.",
-        "Los bosques secos de la Costa reciben poca lluvia y tienen árboles adaptados a condiciones secas."
+        "Piensa en la cantidad de lluvia.",
+        "Llueve poco y hay una larga temporada sin lluvia."
       ],
-      "explicacion": "Los bosques secos de la Costa reciben poca lluvia y tienen árboles adaptados a condiciones secas."
+      "explicacion": "Los bosques secos de la costa tienen poca lluvia y árboles adaptados a la sequedad."
     },
     "science-coast-c02-q1": {
       "enunciado": "¿Qué adaptación caracteriza a muchos árboles del bosque seco?",
@@ -2427,27 +2427,27 @@
         "o4": "Crecer solo bajo el agua"
       },
       "pistas": [
-        "Repasa la sección de la lección: Bosques de la región Costa.",
-        "Muchos árboles del bosque seco pierden sus hojas durante la estación seca."
+        "¿Cómo puede un árbol ahorrar agua?",
+        "Suelta algo por donde pierde mucha agua."
       ],
       "explicacion": "Muchos árboles del bosque seco pierden sus hojas durante la estación seca."
     },
     "science-coast-c02-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? Muchos árboles del bosque seco pierden sus hojas durante la estación seca.",
+      "enunciado": "¿Cómo se llaman los árboles que pierden sus hojas en la época seca?",
       "opciones": {
-        "o1": "Ceibo",
-        "o2": "Manglar",
-        "o3": "Bosque seco",
-        "o4": "árboles caducifolios"
+        "o1": "Árboles perennes",
+        "o2": "Árboles de manglar",
+        "o3": "Plantas acuáticas",
+        "o4": "Árboles caducifolios"
       },
       "pistas": [
-        "Repasa la sección de la lección: Bosques de la región Costa.",
-        "Muchos árboles del bosque seco pierden sus hojas durante la estación seca."
+        "¿Cómo puede un árbol ahorrar agua?",
+        "Suelta algo por donde pierde mucha agua."
       ],
-      "explicacion": "Muchos árboles del bosque seco pierden sus hojas durante la estación seca."
+      "explicacion": "Los árboles caducifolios pierden las hojas y así ahorran agua."
     },
     "science-coast-c03-q1": {
-      "enunciado": "¿Qué árbol se ilustra como ejemplo de la vegetación del bosque seco de la Costa?",
+      "enunciado": "¿Qué árbol es un ejemplo de la vegetación del bosque seco de la costa?",
       "opciones": {
         "o1": "Orquídea",
         "o2": "Mangle",
@@ -2455,24 +2455,24 @@
         "o4": "Musgo"
       },
       "pistas": [
-        "Repasa la sección de la lección: Bosques de la región Costa.",
-        "El ceibo es un ejemplo de árbol del bosque seco de la Costa ecuatoriana."
+        "Piensa en un árbol grande y famoso de la costa seca.",
+        "Tiene un tronco grueso y su nombre empieza con C."
       ],
       "explicacion": "El ceibo es un ejemplo de árbol del bosque seco de la Costa ecuatoriana."
     },
     "science-coast-c03-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? El ___ es un ejemplo de árbol del bosque seco de la Costa ecuatoriana.",
+      "enunciado": "Según la lección, ¿de qué bosque es típico el ceibo?",
       "opciones": {
-        "o1": "árboles caducifolios",
-        "o2": "Bosque seco",
-        "o3": "Manglar",
-        "o4": "Ceibo"
+        "o1": "Bosque nublado",
+        "o2": "Bosque arbustivo de páramo",
+        "o3": "Selva amazónica",
+        "o4": "Bosque seco de la costa"
       },
       "pistas": [
-        "Repasa la sección de la lección: Bosques de la región Costa.",
-        "El ceibo es un ejemplo de árbol del bosque seco de la Costa ecuatoriana."
+        "Piensa en un árbol grande y famoso de la costa seca.",
+        "Tiene un tronco grueso y su nombre empieza con C."
       ],
-      "explicacion": "El ceibo es un ejemplo de árbol del bosque seco de la Costa ecuatoriana."
+      "explicacion": "El ceibo es un ejemplo de árbol del bosque seco de la costa ecuatoriana."
     },
     "science-coast-c04-q1": {
       "enunciado": "¿Qué bosque crece donde se encuentran la tierra y el mar?",
@@ -2483,24 +2483,24 @@
         "o4": "Bosque nublado"
       },
       "pistas": [
-        "Repasa la sección de la lección: Bosques de la región Costa.",
-        "Los manglares crecen en el límite entre la tierra y el mar y toleran condiciones salinas."
+        "Busca el lugar donde la tierra se encuentra con el agua salada.",
+        "Sus árboles toleran la sal y suelen tener raíces enredadas."
       ],
       "explicacion": "Los manglares crecen en el límite entre la tierra y el mar y toleran condiciones salinas."
     },
     "science-coast-c04-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? Los manglares crecen en el límite entre la tierra y el mar y toleran condiciones salinas.",
+      "enunciado": "Unos árboles crecen en agua salada donde un río llega al mar. ¿Qué bosque es?",
       "opciones": {
-        "o1": "Ceibo",
+        "o1": "Bosque seco",
         "o2": "Manglar",
-        "o3": "árboles caducifolios",
-        "o4": "Bosque seco"
+        "o3": "Bosque nublado",
+        "o4": "Bosque arbustivo de páramo"
       },
       "pistas": [
-        "Repasa la sección de la lección: Bosques de la región Costa.",
-        "Los manglares crecen en el límite entre la tierra y el mar y toleran condiciones salinas."
+        "Busca el lugar donde la tierra se encuentra con el agua salada.",
+        "Sus árboles toleran la sal y suelen tener raíces enredadas."
       ],
-      "explicacion": "Los manglares crecen en el límite entre la tierra y el mar y toleran condiciones salinas."
+      "explicacion": "Los manglares crecen entre la tierra y el mar y toleran la sal."
     },
     "science-coast-c05-q1": {
       "enunciado": "¿Por qu? son importantes los manglares para los animales acuáticos?",
@@ -2511,24 +2511,24 @@
         "o4": "Ofrecen refugio y zonas de reproducción"
       },
       "pistas": [
-        "Repasa la sección de la lección: Bosques de la región Costa.",
-        "Los manglares ofrecen refugio y zonas de reproducción a peces, crustáceos y otros animales."
+        "Piensa en lo que necesitan peces pequeños y cangrejos entre las raíces.",
+        "Allí encuentran protección y un lugar para reproducirse."
       ],
       "explicacion": "Los manglares ofrecen refugio y zonas de reproducción a peces, crustáceos y otros animales."
     },
     "science-coast-c05-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? Los manglares ofrecen refugio y zonas de reproducción a peces, crustáceos y otros animales.",
+      "enunciado": "¿Qué podría pasar con los peces pequeños y cangrejos si se eliminara un manglar?",
       "opciones": {
-        "o1": "Ceibo",
-        "o2": "árboles caducifolios",
-        "o3": "Hábitat del manglar",
-        "o4": "Bosque seco"
+        "o1": "Tendrían más lugares para reproducirse",
+        "o2": "Nada cambiaría para ellos",
+        "o3": "Perderían refugio y zonas de reproducción",
+        "o4": "Se mudarían al páramo"
       },
       "pistas": [
-        "Repasa la sección de la lección: Bosques de la región Costa.",
-        "Los manglares ofrecen refugio y zonas de reproducción a peces, crustáceos y otros animales."
+        "Piensa en lo que necesitan peces pequeños y cangrejos entre las raíces.",
+        "Allí encuentran protección y un lugar para reproducirse."
       ],
-      "explicacion": "Los manglares ofrecen refugio y zonas de reproducción a peces, crustáceos y otros animales."
+      "explicacion": "Los manglares ofrecen refugio y zonas de reproducción."
     },
     "science-coast-dominio-1": {
       "enunciado": "Una zona costera es salina y ofrece refugio y lugares de reproducción a peces y crustáceos. ¿Qué hábitat corresponde mejor a ambas observaciones?",
@@ -2539,8 +2539,8 @@
         "o4": "Una zona descrita solo como una isla oceánica volcánica."
       },
       "pistas": [
-        "Repasa la lección sobre Bosques de la región Costa.",
-        "Compara todas las pistas de la pregunta con la lección."
+        "Usa las dos pistas: sal y refugio para animales marinos.",
+        "Busca el hábitat donde la tierra se encuentra con el mar."
       ],
       "explicacion": "Los manglares toleran condiciones salinas y ofrecen refugio y zonas de reproducción a muchos animales."
     },
@@ -2553,24 +2553,24 @@
         "o4": "Región Interandina"
       },
       "pistas": [
-        "Repasa la sección de la lección: Región Insular.",
-        "Las islas Galápagos son islas oceánicas volcánicas que reciben la influencia de las corrientes y del aislamiento."
+        "Piensa en la parte de Ecuador rodeada por el océano.",
+        "Está lejos del continente y formada por islas volcánicas."
       ],
       "explicacion": "Las islas Galápagos son islas oceánicas volcánicas que reciben la influencia de las corrientes y del aislamiento."
     },
     "science-insular-c01-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? Las islas Galápagos son islas oceánicas volcánicas que reciben la influencia de las corrientes y del aislamiento.",
+      "enunciado": "¿Qué descripción corresponde a las islas Galápagos?",
       "opciones": {
-        "o1": "Iguana marina",
-        "o2": "Reproducción asexual",
-        "o3": "Endemismo",
-        "o4": "Galápagos"
+        "o1": "Montañas cubiertas de páramo",
+        "o2": "Selva baja junto a grandes ríos",
+        "o3": "Un manglar del continente",
+        "o4": "Islas volcánicas oceánicas influidas por corrientes y aislamiento"
       },
       "pistas": [
-        "Repasa la sección de la lección: Región Insular.",
-        "Las islas Galápagos son islas oceánicas volcánicas que reciben la influencia de las corrientes y del aislamiento."
+        "Piensa en la parte de Ecuador rodeada por el océano.",
+        "Está lejos del continente y formada por islas volcánicas."
       ],
-      "explicacion": "Las islas Galápagos son islas oceánicas volcánicas que reciben la influencia de las corrientes y del aislamiento."
+      "explicacion": "Las Galápagos son islas volcánicas oceánicas influidas por corrientes y aislamiento."
     },
     "science-insular-c02-q1": {
       "enunciado": "¿Qué término describe a las especies que se encuentran naturalmente solo en una zona determinada?",
@@ -2581,27 +2581,27 @@
         "o4": "Migratoria"
       },
       "pistas": [
-        "Repasa la sección de la lección: Región Insular.",
-        "Las especies endémicas se encuentran de manera natural en una zona geográfica determinada."
+        "Piensa en un ser vivo que se encuentra naturalmente en un solo lugar.",
+        "La palabra se usa para especies propias únicamente de una zona."
       ],
       "explicacion": "Las especies endémicas se encuentran de manera natural en una zona geográfica determinada."
     },
     "science-insular-c02-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? Las especies endémicas se encuentran de manera natural en una zona geográfica determinada.",
+      "enunciado": "Una especie de tortuga vive naturalmente solo en una isla. ¿De qué es un ejemplo?",
       "opciones": {
-        "o1": "Reproducción asexual",
-        "o2": "Iguana marina",
-        "o3": "Galápagos",
+        "o1": "Migración",
+        "o2": "Especie introducida",
+        "o3": "Metamorfosis",
         "o4": "Endemismo"
       },
       "pistas": [
-        "Repasa la sección de la lección: Región Insular.",
-        "Las especies endémicas se encuentran de manera natural en una zona geográfica determinada."
+        "Piensa en un ser vivo que se encuentra naturalmente en un solo lugar.",
+        "La palabra se usa para especies propias únicamente de una zona."
       ],
-      "explicacion": "Las especies endémicas se encuentran de manera natural en una zona geográfica determinada."
+      "explicacion": "Las especies endémicas se encuentran naturalmente solo en una zona determinada."
     },
     "science-insular-c03-q1": {
-      "enunciado": "¿Qué animal se ilustra en la sección de la región Insular?",
+      "enunciado": "¿Qué animal es un ejemplo de la fauna de Galápagos?",
       "opciones": {
         "o1": "Iguana marina",
         "o2": "Puma",
@@ -2609,24 +2609,24 @@
         "o4": "Ceibo"
       },
       "pistas": [
-        "Repasa la sección de la lección: Región Insular.",
-        "La iguana marina es un ejemplo de la fauna de Galápagos que aparece en el libro."
+        "Piensa en un reptil de Galápagos que entra al mar.",
+        "Parece una lagartija grande y come algas."
       ],
       "explicacion": "La iguana marina es un ejemplo de la fauna de Galápagos que aparece en el libro."
     },
     "science-insular-c03-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? La ___ es un ejemplo de la fauna de Galápagos que aparece en el libro.",
+      "enunciado": "Un reptil de Galápagos nada en el mar para buscar algas. ¿Qué animal es?",
       "opciones": {
-        "o1": "Galápagos",
-        "o2": "Endemismo",
-        "o3": "Reproducción asexual",
+        "o1": "Cóndor andino",
+        "o2": "Jaguar",
+        "o3": "Oso andino",
         "o4": "Iguana marina"
       },
       "pistas": [
-        "Repasa la sección de la lección: Región Insular.",
-        "La iguana marina es un ejemplo de la fauna de Galápagos que aparece en el libro."
+        "Piensa en un reptil de Galápagos que entra al mar.",
+        "Parece una lagartija grande y come algas."
       ],
-      "explicacion": "La iguana marina es un ejemplo de la fauna de Galápagos que aparece en el libro."
+      "explicacion": "La iguana marina es un ejemplo de la fauna de Galápagos."
     },
     "science-insular-dominio-1": {
       "enunciado": "Una estudiante observa una especie que se encuentra naturalmente solo en una zona geográfica. ¿Qué conclusión respalda esa información?",
@@ -2637,10 +2637,10 @@
         "o4": "La especie se define como una especie que vive solo en agua dulce."
       },
       "pistas": [
-        "Repasa la lección sobre Región Insular.",
-        "Compara todas las pistas de la pregunta con la lección."
+        "La palabra clave de la observación es únicamente.",
+        "Elige la idea de pertenecer por naturaleza a un solo lugar."
       ],
-      "explicacion": "Una especie endémica se encuentra de manera natural en una zona geográfica determinada."
+      "explicacion": "Una especie endémica se encuentra de manera natural únicamente en una zona geográfica determinada."
     },
     "science-andes-c01-q1": {
       "enunciado": "¿Qué bosque crece en laderas húmedas de los Andes, aproximadamente entre 1600 y 3000 metros?",
@@ -2651,24 +2651,24 @@
         "o4": "Manglar"
       },
       "pistas": [
-        "Repasa la sección de la lección: Bosques de la región Interandina.",
-        "Los bosques nublados crecen en las laderas andinas aproximadamente entre los 1600 y 3000 metros y tienen vegetación abundante."
+        "Usa la altura y la humedad.",
+        "La neblina suele cubrir estas laderas entre unos 1600 y 3000 metros."
       ],
       "explicacion": "Los bosques nublados crecen en las laderas andinas aproximadamente entre los 1600 y 3000 metros y tienen vegetación abundante."
     },
     "science-andes-c01-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? Los ___ crecen en las laderas andinas aproximadamente entre los 1600 y 3000 metros y tienen vegetación abundante.",
+      "enunciado": "Unos excursionistas están a 2200 metros, en una ladera andina con neblina y plantas abundantes. ¿En qué bosque están?",
       "opciones": {
-        "o1": "Fauna del páramo",
-        "o2": "Plantas del bosque nublado",
+        "o1": "Bosque seco de la costa",
+        "o2": "Manglar",
         "o3": "Bosque nublado",
-        "o4": "Bosque de páramo arbustivo"
+        "o4": "Bosque arbustivo de páramo"
       },
       "pistas": [
-        "Repasa la sección de la lección: Bosques de la región Interandina.",
-        "Los bosques nublados crecen en las laderas andinas aproximadamente entre los 1600 y 3000 metros y tienen vegetación abundante."
+        "Usa la altura y la humedad.",
+        "La neblina suele cubrir estas laderas entre unos 1600 y 3000 metros."
       ],
-      "explicacion": "Los bosques nublados crecen en las laderas andinas aproximadamente entre los 1600 y 3000 metros y tienen vegetación abundante."
+      "explicacion": "Los bosques nublados crecen entre unos 1600 y 3000 metros."
     },
     "science-andes-c02-q1": {
       "enunciado": "¿Qué grupo de plantas se menciona en la sección del bosque nublado?",
@@ -2679,24 +2679,24 @@
         "o4": "Manglares"
       },
       "pistas": [
-        "Repasa la sección de la lección: Bosques de la región Interandina.",
-        "Las orquídeas y otras plantas prosperan en el húmedo bosque nublado."
+        "Piensa en plantas que prefieren los bosques húmedos.",
+        "Muchas crecen sobre troncos y tienen flores coloridas."
       ],
       "explicacion": "Las orquídeas y otras plantas prosperan en el húmedo bosque nublado."
     },
     "science-andes-c02-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? Las orquídeas y otras plantas prosperan en el húmedo bosque nublado.",
+      "enunciado": "¿Qué grupo de plantas prospera con la humedad del bosque nublado?",
       "opciones": {
-        "o1": "Bosque de páramo arbustivo",
-        "o2": "Plantas del bosque nublado",
-        "o3": "Bosque nublado",
-        "o4": "Fauna del páramo"
+        "o1": "Cactus de zonas secas",
+        "o2": "Orquídeas",
+        "o3": "Mangles",
+        "o4": "Algas marinas"
       },
       "pistas": [
-        "Repasa la sección de la lección: Bosques de la región Interandina.",
-        "Las orquídeas y otras plantas prosperan en el húmedo bosque nublado."
+        "Piensa en plantas que prefieren los bosques húmedos.",
+        "Muchas crecen sobre troncos y tienen flores coloridas."
       ],
-      "explicacion": "Las orquídeas y otras plantas prosperan en el húmedo bosque nublado."
+      "explicacion": "Las orquídeas y otras plantas prosperan en el bosque nublado."
     },
     "science-andes-c03-q1": {
       "enunciado": "¿Qué ecosistema se encuentra aproximadamente entre los 3200 y 4000 metros en los Andes?",
@@ -2707,27 +2707,27 @@
         "o4": "Bosque amazónico de tierras bajas"
       },
       "pistas": [
-        "Repasa la sección de la lección: Bosques de la región Interandina.",
-        "El bosque de páramo arbustivo se encuentra a gran altitud, aproximadamente entre los 3200 y 4000 metros, y tiene arbustos y hierbas."
+        "Usa la altura y el tipo de plantas.",
+        "Está más arriba que las laderas con neblina y tiene arbustos y pajonales."
       ],
       "explicacion": "El bosque de páramo arbustivo se encuentra a gran altitud, aproximadamente entre los 3200 y 4000 metros, y tiene arbustos y hierbas."
     },
     "science-andes-c03-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? El ___ se encuentra a gran altitud, aproximadamente entre los 3200 y 4000 metros, y tiene arbustos y hierbas.",
+      "enunciado": "A 3600 metros hay arbustos y pajonales. ¿Qué ecosistema es?",
       "opciones": {
         "o1": "Bosque nublado",
-        "o2": "Plantas del bosque nublado",
-        "o3": "Bosque de páramo arbustivo",
-        "o4": "Fauna del páramo"
+        "o2": "Bosque seco de la costa",
+        "o3": "Bosque arbustivo de páramo",
+        "o4": "Manglar"
       },
       "pistas": [
-        "Repasa la sección de la lección: Bosques de la región Interandina.",
-        "El bosque de páramo arbustivo se encuentra a gran altitud, aproximadamente entre los 3200 y 4000 metros, y tiene arbustos y hierbas."
+        "Usa la altura y el tipo de plantas.",
+        "Está más arriba que las laderas con neblina y tiene arbustos y pajonales."
       ],
-      "explicacion": "El bosque de páramo arbustivo se encuentra a gran altitud, aproximadamente entre los 3200 y 4000 metros, y tiene arbustos y hierbas."
+      "explicacion": "El páramo arbustivo se encuentra entre unos 3200 y 4000 metros."
     },
     "science-andes-c04-q1": {
-      "enunciado": "¿Qué animal se menciona entre la fauna del páramo?",
+      "enunciado": "¿Qué animal pertenece a la fauna del páramo?",
       "opciones": {
         "o1": "Ostra del Pacífico",
         "o2": "Coral",
@@ -2735,24 +2735,24 @@
         "o4": "Oso andino"
       },
       "pistas": [
-        "Repasa la sección de la lección: Bosques de la región Interandina.",
-        "El libro menciona animales como el oso andino, los lobos de páramo y aves como los cóndores."
+        "Piensa en animales de las montañas altas y frías.",
+        "La lista incluye un oso, lobos y aves grandes."
       ],
       "explicacion": "El libro menciona animales como el oso andino, los lobos de páramo y aves como los cóndores."
     },
     "science-andes-c04-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? El libro menciona animales como el oso andino, los lobos de páramo y aves como los cóndores.",
+      "enunciado": "¿Qué grupo de animales pertenece al páramo?",
       "opciones": {
-        "o1": "Plantas del bosque nublado",
-        "o2": "Fauna del páramo",
-        "o3": "Bosque de páramo arbustivo",
-        "o4": "Bosque nublado"
+        "o1": "Jaguares, tapires y guacamayos",
+        "o2": "Osos andinos, lobos de páramo y cóndores",
+        "o3": "Iguanas marinas y corales",
+        "o4": "Ostras, cangrejos y peces de manglar"
       },
       "pistas": [
-        "Repasa la sección de la lección: Bosques de la región Interandina.",
-        "El libro menciona animales como el oso andino, los lobos de páramo y aves como los cóndores."
+        "Piensa en animales de las montañas altas y frías.",
+        "La lista incluye un oso, lobos y aves grandes."
       ],
-      "explicacion": "El libro menciona animales como el oso andino, los lobos de páramo y aves como los cóndores."
+      "explicacion": "La lección menciona el oso andino, los lobos de páramo y los cóndores."
     },
     "science-ecosystems-c06-q1": {
       "enunciado": "¿Qué recurso ambiental puede verse afectado cuando los glaciares se reducen?",
@@ -2763,24 +2763,24 @@
         "o4": "Gametos"
       },
       "pistas": [
-        "Repasa la sección de la lección: Equilibrio de los ecosistemas y cultivo de ostras.",
-        "La introducción de la unidad relaciona el cambio climático y el retroceso de los glaciares con la disponibilidad de agua y los ecosistemas de páramo."
+        "Piensa en lo que el hielo de las montañas aporta a los ríos y a las personas.",
+        "El cambio climático reduce el hielo y eso afecta al páramo."
       ],
       "explicacion": "La introducción de la unidad relaciona el cambio climático y el retroceso de los glaciares con la disponibilidad de agua y los ecosistemas de páramo."
     },
     "science-ecosystems-c06-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? La introducción de la unidad relaciona el cambio climático y el ___ con la disponibilidad de agua y los ecosistemas de páramo.",
+      "enunciado": "El hielo de una montaña se reduce año tras año por el cambio climático. ¿Cómo se llama?",
       "opciones": {
-        "o1": "Retroceso de los glaciares",
-        "o2": "Destrucción del hábitat",
+        "o1": "Retroceso glaciar",
+        "o2": "Destrucción del hábitat por tala",
         "o3": "Cultivo de ostras",
-        "o4": "Ecosistema"
+        "o4": "Metamorfosis"
       },
       "pistas": [
-        "Repasa la sección de la lección: Equilibrio de los ecosistemas y cultivo de ostras.",
-        "La introducción de la unidad relaciona el cambio climático y el retroceso de los glaciares con la disponibilidad de agua y los ecosistemas de páramo."
+        "Piensa en lo que el hielo de las montañas aporta a los ríos y a las personas.",
+        "El cambio climático reduce el hielo y eso afecta al páramo."
       ],
-      "explicacion": "La introducción de la unidad relaciona el cambio climático y el retroceso de los glaciares con la disponibilidad de agua y los ecosistemas de páramo."
+      "explicacion": "El retroceso glaciar afecta la disponibilidad de agua y los páramos."
     },
     "science-andes-dominio-1": {
       "enunciado": "Un bosque en una ladera andina tiene vegetación abundante y muchas orquídeas en condiciones húmedas. ¿Qué identificación reúne mejor estas pistas?",
@@ -2791,8 +2791,8 @@
         "o4": "Bosque de páramo arbustivo, identificado por arbustos y hierbas a mayor altitud."
       },
       "pistas": [
-        "Repasa la lección sobre Bosques de la región Interandina.",
-        "Compara todas las pistas de la pregunta con la lección."
+        "Combina la ladera, la humedad y las orquídeas.",
+        "Descarta las zonas secas, saladas y los arbustales muy altos."
       ],
       "explicacion": "Los bosques nublados crecen en laderas andinas, tienen vegetación abundante y albergan plantas como las orquídeas."
     },
@@ -2805,52 +2805,52 @@
         "o4": "Bosque seco de la Costa"
       },
       "pistas": [
-        "Repasa la sección de la lección: Bosques de la región Amazónica.",
-        "El bosque amazónico presenta lluvias abundantes, mucha humedad y gran biodiversidad."
+        "Piensa en la lluvia de la Amazonía.",
+        "El nombre describe un bosque cálido con muchísima humedad."
       ],
       "explicacion": "El bosque amazónico presenta lluvias abundantes, mucha humedad y gran biodiversidad."
     },
     "science-amazon-c01-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? El bosque amazónico presenta lluvias abundantes, mucha humedad y gran biodiversidad.",
+      "enunciado": "Un bosque cálido del oriente ecuatoriano tiene lluvia abundante todo el año, mucha humedad y muchas especies. ¿Qué tipo de bosque es?",
       "opciones": {
-        "o1": "Fauna amazónica",
-        "o2": "Vegetación amazónica",
-        "o3": "Clima amazónico",
-        "o4": "Bosque tropical muy húmedo"
+        "o1": "Bosque seco de la costa",
+        "o2": "Bosque arbustivo de páramo",
+        "o3": "Manglar",
+        "o4": "Bosque húmedo tropical muy húmedo"
       },
       "pistas": [
-        "Repasa la sección de la lección: Bosques de la región Amazónica.",
-        "El bosque amazónico presenta lluvias abundantes, mucha humedad y gran biodiversidad."
+        "Piensa en la lluvia de la Amazonía.",
+        "El nombre describe un bosque cálido con muchísima humedad."
       ],
-      "explicacion": "El bosque amazónico presenta lluvias abundantes, mucha humedad y gran biodiversidad."
+      "explicacion": "La Amazonía tiene un bosque tropical muy húmedo."
     },
     "science-amazon-c02-q1": {
       "enunciado": "¿Qué rango de lluvias anuales se indica para el bosque tropical muy húmedo?",
       "opciones": {
-        "o1": "200–400 mm",
-        "o2": "0–100 mm",
-        "o3": "Menos de 200 mm",
+        "o1": "1000–1500 mm",
+        "o2": "500–800 mm",
+        "o3": "2000–2500 mm",
         "o4": "4000–8000 mm"
       },
       "pistas": [
-        "Repasa la sección de la lección: Bosques de la región Amazónica.",
-        "El libro describe temperaturas medias anuales de 24 a 26 ¿C y lluvias de 4000 a 8000 mm al año."
+        "Recuerda que es el bosque más lluvioso de las lecciones.",
+        "La lluvia anual se mide en miles de milímetros."
       ],
       "explicacion": "El libro describe temperaturas medias anuales de 24 a 26 ¿C y lluvias de 4000 a 8000 mm al año."
     },
     "science-amazon-c02-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? El libro describe temperaturas medias anuales de 24 a 26 ¿C y lluvias de 4000 a 8000 mm al año.",
+      "enunciado": "¿Qué temperatura media anual indica la lección para el bosque tropical muy húmedo?",
       "opciones": {
-        "o1": "Vegetación amazónica",
-        "o2": "Fauna amazónica",
-        "o3": "Bosque tropical muy húmedo",
-        "o4": "Clima amazónico"
+        "o1": "0–5 °C",
+        "o2": "8–12 °C",
+        "o3": "40–45 °C",
+        "o4": "24–26 °C"
       },
       "pistas": [
-        "Repasa la sección de la lección: Bosques de la región Amazónica.",
-        "El libro describe temperaturas medias anuales de 24 a 26 ¿C y lluvias de 4000 a 8000 mm al año."
+        "Recuerda que es el bosque más lluvioso de las lecciones.",
+        "La lluvia anual se mide en miles de milímetros."
       ],
-      "explicacion": "El libro describe temperaturas medias anuales de 24 a 26 ¿C y lluvias de 4000 a 8000 mm al año."
+      "explicacion": "La lección indica temperaturas medias de 24–26 °C."
     },
     "science-amazon-c03-q1": {
       "enunciado": "¿Qué planta se menciona para el bosque amazónico?",
@@ -2861,22 +2861,22 @@
         "o4": "Solo ceibo"
       },
       "pistas": [
-        "Repasa la sección de la lección: Bosques de la región Amazónica.",
-        "El bosque amazónico incluye palmas, arbustos, cacao, lianas y epífitas."
+        "Separa las plantas de los animales.",
+        "Allí crecen palmas, lianas, epífitas y la planta del chocolate."
       ],
       "explicacion": "El bosque amazónico incluye palmas, arbustos, cacao, lianas y epífitas."
     },
     "science-amazon-c03-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? El bosque amazónico incluye palmas, arbustos, cacao, lianas y epífitas.",
+      "enunciado": "¿Qué lista contiene plantas del bosque amazónico?",
       "opciones": {
-        "o1": "Fauna amazónica",
-        "o2": "Vegetación amazónica",
-        "o3": "Clima amazónico",
-        "o4": "Bosque tropical muy húmedo"
+        "o1": "Jaguar, tapir y guacamayo",
+        "o2": "Palmas, lianas y epífitas",
+        "o3": "Corales, ostras y cangrejos",
+        "o4": "Solo pajonales de páramo"
       },
       "pistas": [
-        "Repasa la sección de la lección: Bosques de la región Amazónica.",
-        "El bosque amazónico incluye palmas, arbustos, cacao, lianas y epífitas."
+        "Separa las plantas de los animales.",
+        "Allí crecen palmas, lianas, epífitas y la planta del chocolate."
       ],
       "explicacion": "El bosque amazónico incluye palmas, arbustos, cacao, lianas y epífitas."
     },
@@ -2889,24 +2889,24 @@
         "o4": "Jaguar"
       },
       "pistas": [
-        "Repasa la sección de la lección: Bosques de la región Amazónica.",
-        "El bosque amazónico alberga jaguares, pumas, ocelotes, tapires, guacamayos, loros y muchos otros animales."
+        "Separa los animales de las plantas.",
+        "Piensa en un gran felino con manchas, tapires y guacamayos."
       ],
       "explicacion": "El bosque amazónico alberga jaguares, pumas, ocelotes, tapires, guacamayos, loros y muchos otros animales."
     },
     "science-amazon-c04-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? El bosque amazónico alberga jaguares, pumas, ocelotes, tapires, guacamayos, loros y muchos otros animales.",
+      "enunciado": "¿Qué lista contiene animales del bosque amazónico?",
       "opciones": {
-        "o1": "Bosque tropical muy húmedo",
-        "o2": "Fauna amazónica",
-        "o3": "Clima amazónico",
-        "o4": "Vegetación amazónica"
+        "o1": "Palmas, cacao y lianas",
+        "o2": "Jaguares, tapires y guacamayos",
+        "o3": "Iguanas marinas y ostras",
+        "o4": "Lobos de páramo y osos andinos"
       },
       "pistas": [
-        "Repasa la sección de la lección: Bosques de la región Amazónica.",
-        "El bosque amazónico alberga jaguares, pumas, ocelotes, tapires, guacamayos, loros y muchos otros animales."
+        "Separa los animales de las plantas.",
+        "Piensa en un gran felino con manchas, tapires y guacamayos."
       ],
-      "explicacion": "El bosque amazónico alberga jaguares, pumas, ocelotes, tapires, guacamayos, loros y muchos otros animales."
+      "explicacion": "La Amazonía alberga jaguares, pumas, tapires, guacamayos y más."
     },
     "science-amazon-c05-q1": {
       "enunciado": "¿Qué característica describe la variedad de seres vivos del bosque amazónico?",
@@ -2917,36 +2917,36 @@
         "o4": "Una sola especie"
       },
       "pistas": [
-        "Repasa la sección de la lección: Bosques de la región Amazónica.",
-        "La variedad de seres vivos es especialmente rica en el bosque amazónico muy húmedo."
+        "Piensa en cuántas clases de seres vivos hay.",
+        "El bosque reúne una enorme variedad de especies."
       ],
       "explicacion": "La variedad de seres vivos es especialmente rica en el bosque amazónico muy húmedo."
     },
     "science-amazon-c05-q2": {
-      "enunciado": "¿Qué término corresponde mejor a esta descripción? La variedad de seres vivos es especialmente rica en el bosque amazónico muy húmedo.",
+      "enunciado": "Una científica cuenta una enorme variedad de especies en una parte de la Amazonía. ¿Qué palabra describe esa variedad?",
       "opciones": {
-        "o1": "Clima amazónico",
+        "o1": "Clima",
         "o2": "Biodiversidad",
-        "o3": "Bosque tropical muy húmedo",
-        "o4": "Vegetación amazónica"
+        "o3": "Metamorfosis",
+        "o4": "Deforestación"
       },
       "pistas": [
-        "Repasa la sección de la lección: Bosques de la región Amazónica.",
-        "La variedad de seres vivos es especialmente rica en el bosque amazónico muy húmedo."
+        "Piensa en cuántas clases de seres vivos hay.",
+        "El bosque reúne una enorme variedad de especies."
       ],
-      "explicacion": "La variedad de seres vivos es especialmente rica en el bosque amazónico muy húmedo."
+      "explicacion": "La biodiversidad es la variedad de seres vivos."
     },
     "science-amazon-dominio-1": {
       "enunciado": "Un bosque tiene lluvias abundantes, mucha humedad, muchas plantas y animales diferentes. ¿Qué conclusión relaciona mejor estas observaciones?",
       "opciones": {
-        "o1": "Corresponde a un bosque amazónico muy húmedo con gran biodiversidad.",
-        "o2": "Debe ser un bosque seco de la Costa con pocas lluvias.",
-        "o3": "Se caracteriza por agua salina en el borde del mar.",
-        "o4": "Contiene un solo tipo de ser vivo."
+        "o1": "Corresponde a un bosque amazónico muy húmedo y con gran biodiversidad.",
+        "o2": "Corresponde a un bosque nublado de una ladera andina alta.",
+        "o3": "Corresponde a un bosque seco de la costa con una larga época seca.",
+        "o4": "Corresponde a un manglar donde la tierra se encuentra con agua salada."
       },
       "pistas": [
-        "Repasa la lección sobre Bosques de la región Amazónica.",
-        "Compara todas las pistas de la pregunta con la lección."
+        "Observa el agua y la variedad de vida.",
+        "Elige la conclusión que explique las cuatro observaciones."
       ],
       "explicacion": "El bosque amazónico muy húmedo presenta lluvias abundantes, mucha humedad y una gran biodiversidad."
     }

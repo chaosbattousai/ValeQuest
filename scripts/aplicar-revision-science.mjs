@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pistas, hoja, preguntas, textos } from './science-revision.mjs';
+import { lecciones, nuevas } from './science-libro.mjs';
 
 const leer = ruta => readFileSync(ruta, 'utf8').replace(/^﻿/, '');
 const rutaCap = 'contenido/science/parcial1.json', rutaEs = 'contenido/science/traducciones-borrador-es.json';
@@ -11,7 +12,7 @@ const corregir = valor => typeof valor === 'string' ? textos.reduce((s, [a, b]) 
 const cap = corregir(JSON.parse(leer(rutaCap))), es = corregir(JSON.parse(leer(rutaEs)));
 const pendientes = new Set(Object.keys(preguntas));
 
-for (const q of cap.temas.flatMap(t => t.preguntas)) {
+for (const q of cap.temas.flatMap(t => t.preguntas).filter(q => !q.id.includes('-libro-'))) {
   const id = q.id.replace(/^science-/, '');
   const clave = id.startsWith('worksheet-') ? hoja[id.slice(10)] : id.replace(/-q\d$/, '');
   const p = pistas[clave];
@@ -42,6 +43,34 @@ for (const q of cap.temas.flatMap(t => t.preguntas)) {
   q.traducciones = { es: structuredClone(t) };
 }
 assert.equal(pendientes.size, 0, `Revisiones sin pregunta: ${[...pendientes]}`);
+// Contenido del libro: se vuelve a generar completo en cada ejecución.
+const marca = ['From your book', 'De tu libro'];
+const conLibro = (html, parrafos, i) => html.split(`<p><b>${marca[i]}</b></p>`)[0]
+  + `<p><b>${marca[i]}</b></p>` + parrafos.map(p => `<p>${p[i]}</p>`).join('');
+for (const tema of cap.temas.filter(t => lecciones[t.id])) {
+  const parrafos = lecciones[tema.id], traducido = es.temasCompletos[tema.id];
+  tema.explicacionHtml = conLibro(tema.explicacionHtml, parrafos, 0);
+  traducido.explicacionHtml = conLibro(traducido.explicacionHtml, parrafos, 1);
+  tema.traducciones.es = structuredClone(traducido);
+  for (const id of tema.ayudas) {
+    const ayuda = cap.ayudas[id];
+    ayuda.html = conLibro(ayuda.html, parrafos, 0);
+    ayuda.traducciones.es.html = traducido.explicacionHtml;
+  }
+  tema.preguntas = tema.preguntas.filter(q => !q.id.includes('-libro-'));
+  nuevas.filter(n => n.tema === tema.id).forEach((n, k) => {
+    const id = `${tema.id}-libro-${k + 1}`;
+    const partes = n.opciones.map((texto, i) => ({ id: `o${i + 1}`, clave: texto.startsWith('*'), textos: texto.replace(/^[*]/, '').split('|') }));
+    const traduccion = { enunciado: n.enunciado[1], opciones: Object.fromEntries(partes.map(o => [o.id, o.textos[1]])),
+      pistas: n.pistas.map(p => p[1]), explicacion: n.explicacion[1] };
+    es.preguntas[id] = traduccion;
+    tema.preguntas.push({ id, conceptoId: n.concepto, tipo: 'opcion-multiple', dificultad: n.nivel === 'comprension' ? 1 : 2,
+      nivelPedagogico: n.nivel, enunciado: n.enunciado[0], opciones: partes.map(o => ({ id: o.id, texto: o.textos[0] })),
+      respuesta: { opcionId: partes.find(o => o.clave).id }, pistas: n.pistas.map(p => p[0]), explicacion: n.explicacion[0],
+      ayudas: tema.ayudas, fuenteId: 'science-material', traducciones: { es: structuredClone(traduccion) } });
+  });
+  tema.cantidadPreguntasMision = tema.preguntas.length;
+}
 writeFileSync(rutaCap, JSON.stringify(cap, null, 2) + '\n');
 writeFileSync(rutaEs, JSON.stringify(es, null, 2) + '\n');
 console.log('Revisión de Science aplicada.');

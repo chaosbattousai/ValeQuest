@@ -236,7 +236,7 @@
     },
     "science-insular-c01": {
       "termino": "Galápagos",
-      "definicion": "Las islas Galápagos son islas oceánicas volcánicas que reciben la influencia de las corrientes y del aislamiento."
+      "definicion": "Las islas Galápagos son islas volcánicas influidas por corrientes marinas, donde convergen las placas de Nazca y Cocos."
     },
     "science-insular-c02": {
       "termino": "Endemismo",
@@ -256,7 +256,7 @@
     },
     "science-andes-c03": {
       "termino": "Bosque de páramo arbustivo",
-      "definicion": "El bosque de páramo arbustivo se encuentra a gran altitud, aproximadamente entre los 3200 y 4000 metros, y tiene arbustos y hierbas."
+      "definicion": "El bosque de páramo arbustivo se encuentra a gran altitud, aproximadamente entre los 3200 y 4500 metros, y tiene arbustos y hierbas."
     },
     "science-andes-c04": {
       "termino": "Fauna del páramo",
@@ -342,7 +342,7 @@
     "science-insular-c03-q1": "¿Qué animal se ilustra en la sección de la región Insular?",
     "science-andes-c01-q1": "¿Qué bosque crece en laderas húmedas de los Andes, aproximadamente entre 1600 y 3000 metros?",
     "science-andes-c02-q1": "¿Qué grupo de plantas se menciona en la sección del bosque nublado?",
-    "science-andes-c03-q1": "¿Qué ecosistema se encuentra aproximadamente entre los 3200 y 4000 metros en los Andes?",
+    "science-andes-c03-q1": "¿Qué ecosistema se encuentra aproximadamente entre los 3200 y 4500 metros en los Andes?",
     "science-andes-c04-q1": "¿Qué animal se menciona entre la fauna del páramo?",
     "science-ecosystems-c06-q1": "¿Qué recurso ambiental puede verse afectado cuando los glaciares se reducen?",
     "science-amazon-c01-q1": "Según el libro, ¿qué bosque es característico de la región Amazónica?",
@@ -403,12 +403,12 @@
     "science-coast-c03-q2": "¿Qué término corresponde mejor a esta descripción? El ___ es un ejemplo de árbol del bosque seco de la Costa ecuatoriana.",
     "science-coast-c04-q2": "¿Qué término corresponde mejor a esta descripción? Los manglares crecen en el límite entre la tierra y el mar y toleran condiciones salinas.",
     "science-coast-c05-q2": "¿Qué término corresponde mejor a esta descripción? Los manglares ofrecen refugio y zonas de reproducción a peces, crustáceos y otros animales.",
-    "science-insular-c01-q2": "¿Qué término corresponde mejor a esta descripción? Las islas Galápagos son islas oceánicas volcánicas que reciben la influencia de las corrientes y del aislamiento.",
+    "science-insular-c01-q2": "¿Qué término corresponde mejor a esta descripción? Las islas Galápagos son islas volcánicas influidas por corrientes marinas, donde convergen las placas de Nazca y Cocos.",
     "science-insular-c02-q2": "¿Qué término corresponde mejor a esta descripción? Las especies endémicas se encuentran de manera natural en una zona geográfica determinada.",
     "science-insular-c03-q2": "¿Qué término corresponde mejor a esta descripción? La ___ es un ejemplo de la fauna de Galápagos que aparece en el libro.",
     "science-andes-c01-q2": "¿Qué término corresponde mejor a esta descripción? Los ___ crecen en las laderas andinas aproximadamente entre los 1600 y 3000 metros y tienen vegetación abundante.",
     "science-andes-c02-q2": "¿Qué término corresponde mejor a esta descripción? Las orquídeas y otras plantas prosperan en el húmedo bosque nublado.",
-    "science-andes-c03-q2": "¿Qué término corresponde mejor a esta descripción? El ___ se encuentra a gran altitud, aproximadamente entre los 3200 y 4000 metros, y tiene arbustos y hierbas.",
+    "science-andes-c03-q2": "¿Qué término corresponde mejor a esta descripción? El ___ se encuentra a gran altitud, aproximadamente entre los 3200 y 4500 metros, y tiene arbustos y hierbas.",
     "science-andes-c04-q2": "¿Qué término corresponde mejor a esta descripción? El libro menciona animales como el oso andino, los lobos de páramo y aves como los cóndores.",
     "science-ecosystems-c06-q2": "¿Qué término corresponde mejor a esta descripción? La introducción de la unidad relaciona el cambio climático y el ___ con la disponibilidad de agua y los ecosistemas de páramo.",
     "science-amazon-c01-q2": "¿Qué término corresponde mejor a esta descripción? El bosque amazónico presenta lluvias abundantes, mucha humedad y gran biodiversidad.",
@@ -784,7 +784,7 @@
         "Comprender y aplicar: Manglar",
         "Comprender y aplicar: Hábitat del manglar"
       ],
-      "explicacionHtml": "<p><b>Bosques de la región Costa</b></p><p><b>Bosque seco</b></p><p>Los bosques secos de la Costa reciben poca lluvia y tienen árboles adaptados a condiciones secas.</p><p><b>árboles caducifolios</b></p><p>Muchos árboles del bosque seco pierden sus hojas durante la estación seca.</p><p><b>Ceibo</b></p><p>El ceibo es un ejemplo de árbol del bosque seco de la Costa ecuatoriana.</p><p><b>Manglar</b></p><p>Los manglares crecen en el límite entre la tierra y el mar y toleran condiciones salinas.</p><p><b>Hábitat del manglar</b></p><p>Los manglares ofrecen refugio y zonas de reproducción a peces, crustáceos y otros animales.</p>",
+      "explicacionHtml": "<p><b>Bosques de la región Costa</b></p><p><b>Bosque seco</b></p><p>Los bosques secos de la Costa reciben poca lluvia y tienen árboles adaptados a condiciones secas.</p><p><b>árboles caducifolios</b></p><p>Muchos árboles del bosque seco pierden sus hojas durante la estación seca.</p><p><b>Ceibo</b></p><p>El ceibo es un ejemplo de árbol del bosque seco de la Costa ecuatoriana.</p><p><b>Manglar</b></p><p>Los manglares crecen en el límite entre la tierra y el mar y toleran condiciones salinas.</p><p><b>Hábitat del manglar</b></p><p>Los manglares ofrecen refugio y zonas de reproducción a peces, crustáceos y otros animales.</p><p><b>De tu libro</b></p><p>Ecuador tiene unos catorce tipos de bosques en sus cuatro regiones naturales.</p><p>Bosques secos: en la costa del Pacífico y, al sur, en la zona Tumbes-Piura. Reciben la influencia de la corriente cálida de El Niño y la fría de Humboldt, menos de 2000 mm de lluvia al año y tienen relieve casi plano. Una de cada cinco de sus especies de plantas y árboles es endémica. Plantas: ceibo, faique, guarango, agave, porotillo, guayacán, cabuya, palo santo y cactus. Sostienen a más de 65 000 personas.</p><p>Manglares: humedales importantes entre la tierra, los estuarios y el mar, muy vulnerables a la destrucción. Bromelias, orquídeas y helechos crecen sobre sus árboles como epífitas, sin parasitarlos. Allí viven o se alimentan pelícanos, cormoranes, el cocodrilo de la costa, peces, cangrejos, camarones y conchas.</p>",
       "ejemploHtml": "<p>Los bosques secos de la Costa reciben poca lluvia y tienen árboles adaptados a condiciones secas.</p>"
     },
     "science-insular": {
@@ -795,8 +795,8 @@
         "Comprender y aplicar: Endemismo",
         "Comprender y aplicar: Iguana marina"
       ],
-      "explicacionHtml": "<p><b>Región Insular</b></p><p><b>Galápagos</b></p><p>Las islas Galápagos son islas oceánicas volcánicas que reciben la influencia de las corrientes y del aislamiento.</p><p><b>Endemismo</b></p><p>Las especies endémicas se encuentran de manera natural en una zona geográfica determinada.</p><p><b>Iguana marina</b></p><p>La iguana marina es un ejemplo de la fauna de Galápagos que aparece en el libro.</p>",
-      "ejemploHtml": "<p>Las islas Galápagos son islas oceánicas volcánicas que reciben la influencia de las corrientes y del aislamiento.</p>"
+      "explicacionHtml": "<p><b>Región Insular</b></p><p><b>Galápagos</b></p><p>Las islas Galápagos son islas volcánicas influidas por corrientes marinas, donde convergen las placas de Nazca y Cocos.</p><p><b>Endemismo</b></p><p>Las especies endémicas se encuentran de manera natural en una zona geográfica determinada.</p><p><b>Iguana marina</b></p><p>La iguana marina es un ejemplo de la fauna de Galápagos que aparece en el libro.</p><p><b>De tu libro</b></p><p>Las Galápagos son de origen volcánico, reciben la influencia de corrientes marinas y están donde convergen las placas de Nazca y Cocos; por eso hay mucha actividad sísmica y volcánica.</p><p>Sus bosques van desde los xerófilos (dominados por cactus) hasta bosques nublados con miconia, helechos, orquídeas y musgos. El endemismo es alto.</p><p>Animales típicos: tortugas gigantes, iguanas terrestres y marinas, pinzones, cuclillos, mantarrayas gigantes, tiburones martillo y muchos moluscos.</p>",
+      "ejemploHtml": "<p>Las islas Galápagos son islas volcánicas influidas por corrientes marinas, donde convergen las placas de Nazca y Cocos.</p>"
     },
     "science-andes": {
       "nombre": "Bosques de la región Interandina",
@@ -808,7 +808,7 @@
         "Comprender y aplicar: Fauna del páramo",
         "Comprender y aplicar: Retroceso de los glaciares"
       ],
-      "explicacionHtml": "<p><b>Bosques de la región Interandina</b></p><p><b>Bosque nublado</b></p><p>Los bosques nublados crecen en las laderas andinas aproximadamente entre los 1600 y 3000 metros y tienen vegetación abundante.</p><p><b>Plantas del bosque nublado</b></p><p>Las orquídeas y otras plantas prosperan en el húmedo bosque nublado.</p><p><b>Bosque de páramo arbustivo</b></p><p>El bosque de páramo arbustivo se encuentra a gran altitud, aproximadamente entre los 3200 y 4000 metros, y tiene arbustos y hierbas.</p><p><b>Fauna del páramo</b></p><p>El libro menciona animales como el oso andino, los lobos de páramo y aves como los cóndores.</p><p><b>Retroceso de los glaciares</b></p><p>La introducción de la unidad relaciona el cambio climático y el retroceso de los glaciares con la disponibilidad de agua y los ecosistemas de páramo.</p>",
+      "explicacionHtml": "<p><b>Bosques de la región Interandina</b></p><p><b>Bosque nublado</b></p><p>Los bosques nublados crecen en las laderas andinas aproximadamente entre los 1600 y 3000 metros y tienen vegetación abundante.</p><p><b>Plantas del bosque nublado</b></p><p>Las orquídeas y otras plantas prosperan en el húmedo bosque nublado.</p><p><b>Bosque de páramo arbustivo</b></p><p>El bosque de páramo arbustivo se encuentra a gran altitud, aproximadamente entre los 3200 y 4500 metros, y tiene arbustos y hierbas.</p><p><b>Fauna del páramo</b></p><p>El libro menciona animales como el oso andino, los lobos de páramo y aves como los cóndores.</p><p><b>Retroceso de los glaciares</b></p><p>La introducción de la unidad relaciona el cambio climático y el retroceso de los glaciares con la disponibilidad de agua y los ecosistemas de páramo.</p><p><b>De tu libro</b></p><p>Bosque nublado: de 1600 a 3000 m en las laderas orientales y occidentales de los Andes. También se llama «ceja» andina y es de los ecosistemas más diversos. Se parece a la selva tropical, pero la pendiente deja entrar más luz al interior.</p><p>Vida del bosque nublado: orquídeas, árboles de papel (polylepis), ortigas y hierba mora; colibríes, colibrí pico espada y pavas andinas; pumas, zarigüeyas, venados y ranas de cristal.</p><p>Bosque arbustivo de páramo (selva subandina): de 3200 a 4500 m en las estribaciones del valle interandino. Es muy húmedo y lluvioso, y quedan parches vírgenes porque es difícil llegar. El suelo franco tiene mucho limo. Plantas: chuquiragua, musgos, helechos, polylepis y pajonales. Animales: truchas, lobos de páramo, pumas, conejos, osos andinos, cóndores, águilas, búhos, ranas y lagartijas.</p>",
       "ejemploHtml": "<p>Los bosques nublados crecen en las laderas andinas aproximadamente entre los 1600 y 3000 metros y tienen vegetación abundante.</p>"
     },
     "science-amazon": {
@@ -821,7 +821,7 @@
         "Comprender y aplicar: Fauna amazónica",
         "Comprender y aplicar: Biodiversidad"
       ],
-      "explicacionHtml": "<p><b>Bosques de la región Amazónica</b></p><p><b>Bosque tropical muy húmedo</b></p><p>El bosque amazónico presenta lluvias abundantes, mucha humedad y gran biodiversidad.</p><p><b>Clima amazónico</b></p><p>El libro describe temperaturas medias anuales de 24 a 26 ¿C y lluvias de 4000 a 8000 mm al año.</p><p><b>Vegetación amazónica</b></p><p>El bosque amazónico incluye palmas, arbustos, cacao, lianas y epífitas.</p><p><b>Fauna amazónica</b></p><p>El bosque amazónico alberga jaguares, pumas, ocelotes, tapires, guacamayos, loros y muchos otros animales.</p><p><b>Biodiversidad</b></p><p>La variedad de seres vivos es especialmente rica en el bosque amazónico muy húmedo.</p>",
+      "explicacionHtml": "<p><b>Bosques de la región Amazónica</b></p><p><b>Bosque tropical muy húmedo</b></p><p>El bosque amazónico presenta lluvias abundantes, mucha humedad y gran biodiversidad.</p><p><b>Clima amazónico</b></p><p>El libro describe temperaturas medias anuales de 24 a 26 ¿C y lluvias de 4000 a 8000 mm al año.</p><p><b>Vegetación amazónica</b></p><p>El bosque amazónico incluye palmas, arbustos, cacao, lianas y epífitas.</p><p><b>Fauna amazónica</b></p><p>El bosque amazónico alberga jaguares, pumas, ocelotes, tapires, guacamayos, loros y muchos otros animales.</p><p><b>Biodiversidad</b></p><p>La variedad de seres vivos es especialmente rica en el bosque amazónico muy húmedo.</p><p><b>De tu libro</b></p><p>Se extiende desde las estribaciones de los Andes orientales hasta unos 600 m. Temperatura: 24–26 °C. Lluvia: 4000–8000 mm al año.</p><p>La humedad se debe a las lluvias y al relieve, que frena el aire húmedo. El resultado es alta humedad relativa, muchas nubes y menos radiación solar.</p><p>Plantas: palmas, arbustos, achiote, aguacatillo, morete, sangre de drago, cacao, balsa, lianas y epífitas. Animales: jaguares, pumas, ocelotes, tapires, pecaríes, guacamayos, loros, caimanes, ranas, lagartijas, bagres, tucunarés, pacos e insectos.</p>",
       "ejemploHtml": "<p>El bosque amazónico presenta lluvias abundantes, mucha humedad y gran biodiversidad.</p>"
     }
   },
@@ -2556,7 +2556,7 @@
         "Piensa en la parte de Ecuador rodeada por el océano.",
         "Está lejos del continente y formada por islas volcánicas."
       ],
-      "explicacion": "Las islas Galápagos son islas oceánicas volcánicas que reciben la influencia de las corrientes y del aislamiento."
+      "explicacion": "Las islas Galápagos son islas volcánicas influidas por corrientes marinas, donde convergen las placas de Nazca y Cocos."
     },
     "science-insular-c01-q2": {
       "enunciado": "¿Qué descripción corresponde a las islas Galápagos?",
@@ -2564,13 +2564,13 @@
         "o1": "Montañas cubiertas de páramo",
         "o2": "Selva baja junto a grandes ríos",
         "o3": "Un manglar del continente",
-        "o4": "Islas volcánicas oceánicas influidas por corrientes y aislamiento"
+        "o4": "Islas volcánicas influidas por corrientes marinas"
       },
       "pistas": [
         "Piensa en la parte de Ecuador rodeada por el océano.",
         "Está lejos del continente y formada por islas volcánicas."
       ],
-      "explicacion": "Las Galápagos son islas volcánicas oceánicas influidas por corrientes y aislamiento."
+      "explicacion": "Las Galápagos son islas volcánicas influidas por corrientes marinas."
     },
     "science-insular-c02-q1": {
       "enunciado": "¿Qué término describe a las especies que se encuentran naturalmente solo en una zona determinada?",
@@ -2699,7 +2699,7 @@
       "explicacion": "Las orquídeas y otras plantas prosperan en el bosque nublado."
     },
     "science-andes-c03-q1": {
-      "enunciado": "¿Qué ecosistema se encuentra aproximadamente entre los 3200 y 4000 metros en los Andes?",
+      "enunciado": "¿Qué ecosistema se encuentra aproximadamente entre los 3200 y 4500 metros en los Andes?",
       "opciones": {
         "o1": "Manglar",
         "o2": "Bosque seco",
@@ -2710,7 +2710,7 @@
         "Usa la altura y el tipo de plantas.",
         "Está más arriba que las laderas con neblina y tiene arbustos y pajonales."
       ],
-      "explicacion": "El bosque de páramo arbustivo se encuentra a gran altitud, aproximadamente entre los 3200 y 4000 metros, y tiene arbustos y hierbas."
+      "explicacion": "El bosque de páramo arbustivo se encuentra a gran altitud, aproximadamente entre los 3200 y 4500 metros, y tiene arbustos y hierbas."
     },
     "science-andes-c03-q2": {
       "enunciado": "A 3600 metros hay arbustos y pajonales. ¿Qué ecosistema es?",
@@ -2724,7 +2724,7 @@
         "Usa la altura y el tipo de plantas.",
         "Está más arriba que las laderas con neblina y tiene arbustos y pajonales."
       ],
-      "explicacion": "El páramo arbustivo se encuentra entre unos 3200 y 4000 metros."
+      "explicacion": "El páramo arbustivo se encuentra entre unos 3200 y 4500 metros."
     },
     "science-andes-c04-q1": {
       "enunciado": "¿Qué animal pertenece a la fauna del páramo?",
@@ -2949,6 +2949,412 @@
         "Elige la conclusión que explique las cuatro observaciones."
       ],
       "explicacion": "El bosque amazónico muy húmedo presenta lluvias abundantes, mucha humedad y una gran biodiversidad."
+    },
+    "science-coast-libro-1": {
+      "enunciado": "¿Aproximadamente cuántos tipos de bosques tiene Ecuador?",
+      "opciones": {
+        "o1": "Cuatro",
+        "o2": "Siete",
+        "o3": "Catorce",
+        "o4": "Cuarenta"
+      },
+      "pistas": [
+        "No confundas bosques con regiones naturales.",
+        "El número es mayor que diez y menor que veinte."
+      ],
+      "explicacion": "Ecuador tiene unos catorce tipos de bosques en cuatro regiones."
+    },
+    "science-coast-libro-2": {
+      "enunciado": "¿Qué dos corrientes marinas influyen en el clima de los bosques secos de la costa?",
+      "opciones": {
+        "o1": "El Niño cálida y Humboldt fría",
+        "o2": "El Niño fría y Humboldt cálida",
+        "o3": "Nazca y Cocos",
+        "o4": "Corriente del Golfo y Humboldt"
+      },
+      "pistas": [
+        "Una corriente es cálida y la otra fría.",
+        "Una se llama como «el niño» y la otra como un científico."
+      ],
+      "explicacion": "La corriente cálida de El Niño y la fría de Humboldt influyen en este clima."
+    },
+    "science-coast-libro-3": {
+      "enunciado": "¿Cuánta lluvia reciben al año los bosques secos de la costa?",
+      "opciones": {
+        "o1": "Más de 8000 mm",
+        "o2": "4000–8000 mm",
+        "o3": "Cerca de 6000 mm",
+        "o4": "Menos de 2000 mm"
+      },
+      "pistas": [
+        "Piensa por qué se llaman secos.",
+        "Es mucho menos que en la Amazonía."
+      ],
+      "explicacion": "La lluvia anual es menor de 2000 mm."
+    },
+    "science-coast-libro-4": {
+      "enunciado": "¿Por qué los bosques secos de la costa son una prioridad mundial de conservación?",
+      "opciones": {
+        "o1": "Una de cada cinco especies de plantas y árboles es endémica",
+        "o2": "Tienen la mayor lluvia del mundo",
+        "o3": "Todos sus árboles siguen verdes todo el año",
+        "o4": "Están cubiertos de glaciares"
+      },
+      "pistas": [
+        "Piensa en las especies que solo se encuentran allí.",
+        "La lección indica una fracción de sus plantas y árboles."
+      ],
+      "explicacion": "Su alto endemismo los convierte en prioridad."
+    },
+    "science-coast-libro-5": {
+      "enunciado": "¿Qué lista contiene plantas del bosque seco de la costa?",
+      "opciones": {
+        "o1": "Cacao, achiote y morete",
+        "o2": "Faique, palo santo y guayacán",
+        "o3": "Chuquiragua, musgos y pajonal",
+        "o4": "Miconia, musgos y helechos"
+      },
+      "pistas": [
+        "Elige plantas que crecen con poca lluvia.",
+        "Este grupo crece junto al ceibo."
+      ],
+      "explicacion": "El faique, el palo santo y el guayacán crecen en el bosque seco."
+    },
+    "science-coast-libro-6": {
+      "enunciado": "Orquídeas y helechos crecen sobre los mangles sin parasitarlos. ¿Cómo se llaman estas plantas?",
+      "opciones": {
+        "o1": "Parásitos",
+        "o2": "Árboles caducifolios",
+        "o3": "Epífitas",
+        "o4": "Cactus"
+      },
+      "pistas": [
+        "Usan otra planta solo como apoyo.",
+        "El nombre empieza con «epi-», que significa encima."
+      ],
+      "explicacion": "Las epífitas crecen sobre otras plantas sin parasitarlas."
+    },
+    "science-coast-libro-7": {
+      "enunciado": "¿Qué aves anidan y se alimentan en los manglares?",
+      "opciones": {
+        "o1": "Cóndores y búhos",
+        "o2": "Pavas andinas y colibríes",
+        "o3": "Guacamayos y loros",
+        "o4": "Pelícanos y cormoranes"
+      },
+      "pistas": [
+        "Piensa en aves que viven junto al mar.",
+        "Pescan; una tiene una gran bolsa bajo el pico."
+      ],
+      "explicacion": "Los pelícanos y cormoranes usan los manglares."
+    },
+    "science-coast-libro-8": {
+      "enunciado": "¿Qué reptil menciona la lección en los manglares?",
+      "opciones": {
+        "o1": "Cocodrilo de la costa",
+        "o2": "Iguana marina",
+        "o3": "Tortuga gigante",
+        "o4": "Rana de cristal"
+      },
+      "pistas": [
+        "Recuerda que este hábitat está en la costa continental.",
+        "Es grande, de hocico largo y mandíbulas fuertes."
+      ],
+      "explicacion": "El cocodrilo de la costa vive en los manglares."
+    },
+    "science-coast-libro-9": {
+      "enunciado": "¿Qué dos tipos de bosque pertenecen a la región Costa en tu lección?",
+      "opciones": {
+        "o1": "Bosque nublado y bosque arbustivo de páramo",
+        "o2": "Bosque seco y manglar",
+        "o3": "Bosque tropical muy húmedo y bosque nublado",
+        "o4": "Bosque arbustivo de páramo y manglar"
+      },
+      "pistas": [
+        "Piensa en las tierras bajas junto al océano Pacífico.",
+        "Uno recibe poca lluvia y el otro crece en agua salada."
+      ],
+      "explicacion": "La Costa tiene bosques secos y manglares."
+    },
+    "science-insular-libro-1": {
+      "enunciado": "¿Dónde convergen las dos placas sobre las que están las Galápagos?",
+      "opciones": {
+        "o1": "Africana y del Pacífico",
+        "o2": "Nazca y Cocos",
+        "o3": "Antártica y Euroasiática",
+        "o4": "Del Caribe y Arábiga"
+      },
+      "pistas": [
+        "Una placa se llama igual que unas famosas líneas dibujadas en un desierto.",
+        "La otra tiene el nombre en plural de un fruto de palmera."
+      ],
+      "explicacion": "Las islas están donde convergen las placas de Nazca y Cocos."
+    },
+    "science-insular-libro-2": {
+      "enunciado": "¿Qué provocan el origen volcánico y la ubicación entre placas en las Galápagos?",
+      "opciones": {
+        "o1": "Nieve permanente",
+        "o2": "Ríos muy largos",
+        "o3": "Mucha actividad sísmica y volcánica",
+        "o4": "Ausencia total de sismos"
+      },
+      "pistas": [
+        "Piensa en lo que ocurre donde se juntan las placas.",
+        "El suelo puede temblar y puede salir roca fundida."
+      ],
+      "explicacion": "La zona tiene mucha actividad sísmica y volcánica."
+    },
+    "science-insular-libro-3": {
+      "enunciado": "¿Qué domina en un bosque xerófilo de Galápagos?",
+      "opciones": {
+        "o1": "Cactus",
+        "o2": "Mangles",
+        "o3": "Árboles de cacao",
+        "o4": "Nenúfares"
+      },
+      "pistas": [
+        "Estos bosques están adaptados a la sequedad.",
+        "Estas plantas tienen espinas y guardan agua."
+      ],
+      "explicacion": "En los bosques xerófilos dominan los cactus."
+    },
+    "science-insular-libro-4": {
+      "enunciado": "¿Qué plantas hay en los bosques nublados de Galápagos?",
+      "opciones": {
+        "o1": "Ceibo, faique y guarango",
+        "o2": "Chuquiragua y pajonal",
+        "o3": "Achiote, morete y cacao",
+        "o4": "Miconia, helechos, orquídeas y musgos"
+      },
+      "pistas": [
+        "Estas plantas necesitan humedad.",
+        "La lista incluye un arbusto que empieza con M."
+      ],
+      "explicacion": "Allí crecen miconia, helechos, orquídeas y musgos."
+    },
+    "science-insular-libro-5": {
+      "enunciado": "¿Qué grupo pertenece a la fauna típica de Galápagos?",
+      "opciones": {
+        "o1": "Jaguares, tapires y guacamayos",
+        "o2": "Tortugas gigantes, pinzones y tiburones martillo",
+        "o3": "Osos andinos, cóndores y truchas",
+        "o4": "Pumas, venados y ranas de cristal"
+      },
+      "pistas": [
+        "Elige animales de islas y del océano.",
+        "Uno de ellos lleva un caparazón muy grande."
+      ],
+      "explicacion": "Las tortugas gigantes, los pinzones y los tiburones martillo son típicos."
+    },
+    "science-insular-libro-6": {
+      "enunciado": "¿Por qué las Galápagos tienen un ecosistema único?",
+      "opciones": {
+        "o1": "Porque todas sus especies viven en todos los continentes",
+        "o2": "Porque no tienen bosques",
+        "o3": "Porque tienen un alto nivel de endemismo",
+        "o4": "Porque nunca cambia en nada"
+      },
+      "pistas": [
+        "Piensa en especies que no se encuentran naturalmente en otro sitio.",
+        "La respuesta usa la palabra para las especies propias de un lugar."
+      ],
+      "explicacion": "Muchas de sus especies son endémicas."
+    },
+    "science-andes-libro-1": {
+      "enunciado": "¿Qué otro nombre tiene el bosque nublado?",
+      "opciones": {
+        "o1": "«Ceja» andina",
+        "o2": "Selva subandina",
+        "o3": "Bosque xerófilo",
+        "o4": "Bosque seco"
+      },
+      "pistas": [
+        "El nombre lo compara con una parte de la cara.",
+        "Esa parte de la cara está justo encima de los ojos."
+      ],
+      "explicacion": "También se conoce como «ceja» andina."
+    },
+    "science-andes-libro-2": {
+      "enunciado": "El bosque nublado se parece a la selva tropical. ¿Por qué entra más luz a su interior?",
+      "opciones": {
+        "o1": "No tiene árboles",
+        "o2": "Nunca tiene nubes",
+        "o3": "Está en una llanura",
+        "o4": "Crece en una pendiente y no en una llanura"
+      },
+      "pistas": [
+        "Piensa en la forma del terreno.",
+        "Los árboles a distintas alturas se tapan menos entre sí."
+      ],
+      "explicacion": "La pendiente permite que la luz penetre más."
+    },
+    "science-andes-libro-3": {
+      "enunciado": "¿Qué lista contiene plantas destacadas del bosque nublado?",
+      "opciones": {
+        "o1": "Cactus, ceibo y palo santo",
+        "o2": "Orquídeas, árboles de papel (polylepis) y ortigas",
+        "o3": "Mangles y algas",
+        "o4": "Cacao, achiote y morete"
+      },
+      "pistas": [
+        "Elige plantas de laderas húmedas de montaña.",
+        "Una tiene una corteza delgada que se desprende como hojas."
+      ],
+      "explicacion": "Allí crecen orquídeas, polylepis y ortigas."
+    },
+    "science-andes-libro-4": {
+      "enunciado": "¿Qué animales se pueden encontrar en el bosque nublado?",
+      "opciones": {
+        "o1": "Tiburones martillo y mantarrayas",
+        "o2": "Caimanes y pacos",
+        "o3": "Pavas andinas, zarigüeyas y ranas de cristal",
+        "o4": "Iguanas marinas y tortugas gigantes"
+      },
+      "pistas": [
+        "Descarta animales del mar, de islas y de grandes ríos.",
+        "El grupo incluye un anfibio casi transparente."
+      ],
+      "explicacion": "Allí viven pavas andinas, zarigüeyas y ranas de cristal."
+    },
+    "science-andes-libro-5": {
+      "enunciado": "¿Qué otro nombre tiene el bosque arbustivo de páramo?",
+      "opciones": {
+        "o1": "«Ceja» andina",
+        "o2": "Bosque seco",
+        "o3": "Manglar",
+        "o4": "Selva subandina"
+      },
+      "pistas": [
+        "No lo confundas con el nombre del bosque nublado.",
+        "El nombre incluye el prefijo «sub-»."
+      ],
+      "explicacion": "También se llama selva subandina."
+    },
+    "science-andes-libro-6": {
+      "enunciado": "¿Por qué quedan parches de bosque virgen en el páramo arbustivo?",
+      "opciones": {
+        "o1": "Porque es difícil llegar",
+        "o2": "Porque nunca llueve",
+        "o3": "Porque allí no crecen plantas",
+        "o4": "Porque está bajo el mar"
+      },
+      "pistas": [
+        "Piensa en los lugares a donde la gente va con facilidad.",
+        "Su ubicación mantiene alejadas a muchas personas."
+      ],
+      "explicacion": "Su difícil acceso ha protegido partes del bosque."
+    },
+    "science-andes-libro-7": {
+      "enunciado": "¿Qué describe el clima y el suelo del bosque arbustivo de páramo?",
+      "opciones": {
+        "o1": "Muy seco y solo con arena",
+        "o2": "Muy húmedo y lluvioso, con suelo franco rico en limo",
+        "o3": "Cálido y con suelo salado",
+        "o4": "Sin lluvia y con roca desnuda"
+      },
+      "pistas": [
+        "Recuerda que allí las lluvias son abundantes.",
+        "El suelo contiene muchas partículas muy finas que arrastra el agua."
+      ],
+      "explicacion": "Es muy húmedo, con lluvias abundantes y suelo franco con mucho limo."
+    },
+    "science-andes-libro-8": {
+      "enunciado": "¿Qué lista contiene plantas del bosque arbustivo de páramo?",
+      "opciones": {
+        "o1": "Ceibo y cactus",
+        "o2": "Cacao y morete",
+        "o3": "Chuquiragua, musgos y pajonales",
+        "o4": "Mangles y algas"
+      },
+      "pistas": [
+        "Elige plantas pequeñas de las tierras altas y frías.",
+        "Una es una flor andina famosa usada como símbolo."
+      ],
+      "explicacion": "En el páramo crecen chuquiragua, musgos y pajonales."
+    },
+    "science-andes-libro-9": {
+      "enunciado": "¿Qué dos tipos de bosque pertenecen a la región Interandina?",
+      "opciones": {
+        "o1": "Bosque seco y manglar",
+        "o2": "Bosque tropical muy húmedo y bosque seco",
+        "o3": "Bosque nublado y bosque arbustivo de páramo",
+        "o4": "Manglar y bosque nublado"
+      },
+      "pistas": [
+        "Piensa en los bosques altos de las montañas.",
+        "Uno suele estar cubierto de neblina y el otro está todavía más alto."
+      ],
+      "explicacion": "La región Interandina tiene bosques nublados y bosques arbustivos de páramo."
+    },
+    "science-amazon-libro-1": {
+      "enunciado": "¿Hasta dónde se extiende la región amazónica según la lección?",
+      "opciones": {
+        "o1": "Desde la costa del Pacífico hasta 3200 m",
+        "o2": "Solo sobre los 4000 m",
+        "o3": "Desde Galápagos hasta la costa",
+        "o4": "Desde las estribaciones de los Andes orientales hasta unos 600 m"
+      },
+      "pistas": [
+        "Piensa en el oriente del Ecuador.",
+        "Empieza donde terminan las montañas y llega a tierras bajas."
+      ],
+      "explicacion": "Se extiende desde las estribaciones orientales hasta unos 600 m."
+    },
+    "science-amazon-libro-2": {
+      "enunciado": "Además de las lluvias, ¿qué ayuda a explicar la gran humedad del bosque amazónico?",
+      "opciones": {
+        "o1": "El relieve frena el movimiento del aire húmedo",
+        "o2": "Los glaciares cubren el bosque",
+        "o3": "Una corriente marina fría la atraviesa",
+        "o4": "El suelo está lleno de sal"
+      },
+      "pistas": [
+        "Piensa en lo que las montañas pueden hacer con el aire.",
+        "El aire cargado de agua no puede avanzar libremente."
+      ],
+      "explicacion": "El efecto orográfico frena el aire cargado de humedad."
+    },
+    "science-amazon-libro-3": {
+      "enunciado": "¿Qué resulta de la gran humedad del bosque amazónico?",
+      "opciones": {
+        "o1": "Cielo despejado y sol intenso",
+        "o2": "Muchas nubes y menos radiación solar",
+        "o3": "Nieve y heladas",
+        "o4": "Una larga época seca sin nubes"
+      },
+      "pistas": [
+        "Piensa en lo que forma el agua que hay en el aire.",
+        "Llega menos luz del sol al suelo."
+      ],
+      "explicacion": "Hay alta humedad, nubosidad y menos radiación solar."
+    },
+    "science-amazon-libro-4": {
+      "enunciado": "¿Qué lista contiene árboles y plantas del bosque amazónico?",
+      "opciones": {
+        "o1": "Chuquiragua y polylepis",
+        "o2": "Faique y palo santo",
+        "o3": "Miconia y cactus",
+        "o4": "Achiote, palma de morete y sangre de drago"
+      },
+      "pistas": [
+        "Elige plantas de un bosque cálido y lluvioso.",
+        "Una tiene semillas rojas para dar color a la comida; otra, una savia roja."
+      ],
+      "explicacion": "El achiote, el morete y la sangre de drago crecen en la Amazonía."
+    },
+    "science-amazon-libro-5": {
+      "enunciado": "¿Qué grupo tiene un reptil y peces del bosque amazónico?",
+      "opciones": {
+        "o1": "Iguana marina y tiburón martillo",
+        "o2": "Solo lagartija y trucha del páramo",
+        "o3": "Caimán, bagre y paco",
+        "o4": "Cóndor, conejo y búho"
+      },
+      "pistas": [
+        "Piensa en animales de ríos cálidos.",
+        "El reptil parece un cocodrilo pequeño."
+      ],
+      "explicacion": "Los caimanes, bagres y pacos viven en la Amazonía."
     }
   }
 }

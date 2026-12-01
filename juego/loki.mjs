@@ -11,7 +11,7 @@ const frases = {
   sleep: "Aquí estaré cuando regreses."
 };
 
-export function crearLoki({ raiz, imagen, frase, recursos, movimientoReducido }) {
+export function crearLoki({ raiz, imagen, frase, recursos, movimientoReducido, alCambiarPose }) {
   recursos = normalizarSprites(recursos);
   for (const { src } of Object.values(recursos.states)) {
     const precarga = new Image();
@@ -40,6 +40,7 @@ export function crearLoki({ raiz, imagen, frase, recursos, movimientoReducido })
       pose = estado;
       raiz.dataset.pose = estado;
       imagen.src = recursos.states[estado].src;
+      alCambiarPose?.(estado);
     }
     const texto = estado === "idle" || estado === "blink" ? reposo : frases[estado];
     if (frase.textContent !== texto) frase.textContent = texto;

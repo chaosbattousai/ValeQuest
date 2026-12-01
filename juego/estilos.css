@@ -40,6 +40,11 @@ button[disabled] { cursor: default; }
 .icon-library { width: 0; height: 0; position: absolute; overflow: hidden; }
 .icon { width: 1.16em; height: 1.16em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .sr-only { clip-path: inset(50%); height: 1px; width: 1px; overflow: hidden; position: absolute; white-space: nowrap; }
+.retrato-mascota { display: block; }
+.capas-mascota, .capas-loki { stroke: #593d42; stroke-width: 1.5; stroke-linejoin: round; pointer-events: none; }
+.loki-con-capas { display: block; position: relative; flex: none; aspect-ratio: 1; }
+.loki-con-capas img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.capas-loki { position: absolute; inset: 0; width: 100%; height: 100%; }
 
 .game { height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); }
 .game-scroll { overflow: auto; overscroll-behavior: contain; background: radial-gradient(ellipse at 78% 40%, #eee4fb, transparent 48%), linear-gradient(#f5edfa, #faf5ee 70%); }
@@ -63,10 +68,10 @@ button[disabled] { cursor: default; }
 .inicio-companeros { display: flex; justify-content: center; align-items: end; gap: clamp(0px,2.2vw,30px); height: 256px; padding-top: 6px; padding-right: 4%; }
 .inicio-personaje { position: relative; display: grid; justify-items: center; align-content: end; width: 175px; height: 238px; margin: 0; }
 .inicio-personaje::before { content: ""; position: absolute; bottom: 20px; z-index: -1; width: 130px; height: 28px; border: 1px solid #f4deae77; border-radius: 50%; background: linear-gradient(#fff8e5,#d8c9e9); box-shadow: 0 7px 18px #18112955; }
-.inicio-personaje img { display: block; width: 100%; height: 205px; object-fit: contain; filter: drop-shadow(0 8px 9px #130d2277); }
+.inicio-personaje :is(img, .retrato-mascota) { display: block; width: 100%; height: 205px; object-fit: contain; filter: drop-shadow(0 8px 9px #130d2277); }
 .inicio-personaje figcaption { position: absolute; bottom: 0; z-index: 1; padding: 2px 11px; border: 1px solid #e5c875a6; border-radius: 20px; background: #271b40e8; color: #fff0c2; font-size: .73rem; font-weight: bold; letter-spacing: .035em; }
 .inicio-loki { width: 182px; height: 212px; }
-.inicio-loki img { height: 182px; }
+.inicio-loki .retrato-mascota { height: 182px; }
 .inicio-contenido { padding-block: 21px 52px; }
 .inicio-contenido h2 { color: #412a5e; font: bold 1.65rem/1.2 Georgia,serif; margin: 0; }
 .inicio-tablero { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(300px,.85fr); gap: 24px; align-items: stretch; }
@@ -129,9 +134,9 @@ button[disabled] { cursor: default; }
   .inicio-hero-copy > p:not(.chapter) { margin-bottom: 12px; }
   .inicio-companeros { height: 222px; }
   .inicio-personaje { height: 206px; }
-  .inicio-personaje img { height: 181px; }
+  .inicio-personaje :is(img, .retrato-mascota) { height: 181px; }
   .inicio-loki { height: 190px; }
-  .inicio-loki img { height: 166px; }
+  .inicio-loki .retrato-mascota { height: 166px; }
   .inicio-contenido { padding-top: 15px; }
   .inicio-aventuras { padding: 12px 14px; }
   .inicio-seccion-titulo { margin-bottom: 7px; }
@@ -159,10 +164,10 @@ button[disabled] { cursor: default; }
   .inicio-companeros { position: absolute; right: 10px; bottom: 4px; display: flex; justify-content: end; align-items: end; width: 174px; height: 145px; gap: 0; }
   .inicio-personaje { width: 105px; height: 141px; }
   .inicio-personaje::before { bottom: 17px; width: 86px; height: 18px; }
-  .inicio-personaje img { height: 125px; }
+  .inicio-personaje :is(img, .retrato-mascota) { height: 125px; }
   .inicio-personaje figcaption { bottom: 0; padding: 1px 7px; font-size: .61rem; }
   .inicio-loki { width: 110px; height: 128px; margin-left: -30px; }
-  .inicio-loki img { height: 110px; }
+  .inicio-loki .retrato-mascota { height: 110px; }
   .inicio-contenido { padding-block: 20px 42px; }
   .inicio-tablero { grid-template-columns: 1fr; gap: 13px; }
   .inicio-aventuras { padding: 16px; }
@@ -271,8 +276,8 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
 .mapa-jefe b { display: block; font: bold .8rem/1.15 Georgia,serif; }
 .mapa-jefe small { display: block; color: #efdfbc; font-size: .64rem; }
 .mapa-companeros { position: absolute; z-index: 4; left: var(--nodo-x); top: var(--nodo-y); display: flex; align-items: end; gap: 0; transform: translate(-100%,-82%); pointer-events: none; }
-.mapa-companeros img { width: 39px; height: 51px; object-fit: contain; filter: drop-shadow(0 2px 3px #2d1c366e); }
-.mapa-companeros img + img { width: 44px; height: 46px; margin-left: -8px; }
+.mapa-companeros > :is(img, .retrato-mascota) { width: 39px; height: 51px; object-fit: contain; filter: drop-shadow(0 2px 3px #2d1c366e); }
+.mapa-companeros .retrato-mascota { width: 44px; height: 46px; margin-left: -8px; }
 .mapa-leyenda { display: flex; flex-wrap: wrap; gap: 7px 15px; padding: 10px 4px 1px; color: #564866; font-size: .7rem; }
 .mapa-leyenda > span { display: inline-flex; align-items: center; gap: 4px; }
 .mapa-leyenda i { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; color: white; background: #674298; font-size: .66rem; font-style: normal; font-weight: bold; }
@@ -383,7 +388,7 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
 .loki { grid-column: 2; grid-row: 3; align-self: start; position: sticky; top: 16px; z-index: 3; }
 .loki-portrait { display: flex; justify-content: center; position: relative; width: 100%; height: 180px; margin-bottom: -10px; pointer-events: none; z-index: 1; }
 .loki-portrait::before { content: ""; position: absolute; z-index: 0; bottom: 6px; left: 50%; width: 142px; height: 24px; transform: translateX(-50%); border: 1px solid #e5dce9; border-radius: 50%; background: linear-gradient(#fff,#f1edf4); box-shadow: 0 5px 8px #39205026; }
-.loki-portrait img { width: 205px; height: 205px; object-fit: contain; transform-origin: center 92%; filter: drop-shadow(0 7px 7px #39205033); }
+.loki-portrait .loki-con-capas { width: 205px; height: 205px; object-fit: contain; transform-origin: center 92%; filter: drop-shadow(0 7px 7px #39205033); }
 .loki[data-accesorio="estrella"] .loki-portrait::after, .loki[data-accesorio="laurel"] .loki-portrait::after { position: absolute; bottom: 6px; right: 18%; padding: 3px 7px; border-radius: 50%; background: #fff2c6; border: 1px solid #c99c42; }
 .loki[data-accesorio="estrella"] .loki-portrait::after { content: "⭐"; }
 .loki[data-accesorio="laurel"] .loki-portrait::after { content: "🌿"; }
@@ -410,7 +415,7 @@ dialog:has(.dialog-loki:not([hidden])) { width: min(888px, calc(100% - 24px)); }
 .dialog-loki { grid-column: 1; grid-row: 1; }
 .dialog-layout:has(.dialog-loki:not([hidden])) .dialog-card { grid-column: 2; grid-row: 1; }
 .dialog-card { max-height: min(84dvh, 800px); overflow: auto; border: 1px solid #b99b72; border-radius: 16px; box-shadow: 0 15px 55px #1c10265e; background: var(--paper); }
-.dialog-loki img { display: block; width: 100%; height: auto; filter: drop-shadow(0 8px 10px #190e2990); }
+.dialog-loki .loki-con-capas { display: block; width: 100%; height: auto; filter: drop-shadow(0 8px 10px #190e2990); }
 body:has(#consulta[open] .dialog-loki:not([hidden])) #loki { visibility: hidden; }
 .dialog-head { position: sticky; top: 0; z-index: 2; display: flex; gap: 10px; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); padding: 9px 14px 9px 21px; background: #f9efdc; }
 .dialog-head h2 { margin: 0; font: bold 1.3rem/1.24 Georgia, serif; color: #3f2855; }
@@ -472,7 +477,7 @@ body:has(#consulta[open] .dialog-loki:not([hidden])) #loki { visibility: hidden;
   .loki { grid-area: auto; position: fixed; inset: auto 0 0; display: grid; grid-template-columns: 65px minmax(0, 1fr); padding: 7px max(14px, env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); background: #f8f0fd; border-top: 1px solid #c5addc; box-shadow: 0 -6px 18px #3d245626; }
   .loki-portrait { height: 61px; justify-content: flex-start; align-self: start; margin: 0; }
   .loki-portrait::before { display: none; }
-  .loki-portrait img { width: 62px; height: 62px; }
+  .loki-portrait .loki-con-capas { width: 62px; height: 62px; }
   .loki-panel { border: 0; padding: 3px 0; background: none; box-shadow: none; min-width: 0; }
   .loki-heading { align-items: center; }
   .loki-speech { margin-top: 1px; }
@@ -488,7 +493,7 @@ body:has(#consulta[open] .dialog-loki:not([hidden])) #loki { visibility: hidden;
   .mapa-detalle { position: static; }
 }
 
-@media (max-width: 650px) {
+@media (max-width: 850px) {
   .campana { width: calc(100% - 24px); padding-top: 14px; }
   .campana-cabecera { display: grid; gap: 12px; }
   .campana-progreso { grid-template-columns: 1fr auto; width: 100%; }
@@ -507,8 +512,8 @@ body:has(#consulta[open] .dialog-loki:not([hidden])) #loki { visibility: hidden;
   .mapa-jefe-arte svg { width: 28px; height: 28px; }
   .mapa-jefe b { font-size: .59rem; }
   .mapa-jefe small { font-size: .5rem; }
-  .mapa-companeros img { width: 30px; height: 39px; }
-  .mapa-companeros img + img { width: 34px; height: 35px; }
+  .mapa-companeros > :is(img, .retrato-mascota) { width: 30px; height: 39px; }
+  .mapa-companeros .retrato-mascota { width: 34px; height: 35px; }
   .mapa-leyenda { gap: 6px 9px; font-size: .63rem; }
 }
 

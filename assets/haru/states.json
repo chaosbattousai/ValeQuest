@@ -15,5 +15,15 @@
     "celebrate": "celebrate.png"
   },
   "fallback": "idle",
-  "anchorsCalibrated": false
+  "anchorsCalibrated": true,
+  "anclajes": {
+    "idle": { "cabeza": [207, 96, 1.12, -10], "cuello": [228, 218, 0.55, 3] },
+    "happy": { "cabeza": [204, 93, 1.08, -11], "cuello": [229, 218, 0.55, 2] },
+    "welcome": { "cabeza": [166, 96, 1.06, -14], "cuello": [204, 214, 0.55, -5] },
+    "selling": { "cabeza": [173, 93, 1.1, -12], "cuello": [201, 215, 0.55, 0] },
+    "proud": { "cabeza": [202, 83, 1.08, -14], "cuello": [229, 198, 0.55, 4] },
+    "thinking": { "cabeza": [181, 89, 1.08, -13], "cuello": [199, 211, 0.5, 3] },
+    "sleep": { "cabeza": [133, 201, 0.95, -21], "cuello": null },
+    "celebrate": { "cabeza": [186, 78, 1.12, -7], "cuello": [226, 202, 0.55, 0] }
+  }
 }

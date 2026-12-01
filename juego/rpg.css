@@ -19,10 +19,148 @@
 .ficha-cuerpo { display: grid; grid-template-columns: minmax(285px, .47fr) minmax(0, 1fr); gap: 24px; padding-block: 25px 42px; align-items: start; }
 .ficha-identidad { min-width: 0; background: #2e2145; color: #fff5e1; border: 1px solid #b99261; border-radius: 15px; box-shadow: 0 12px 28px #36224c20; }
 .ficha-retratos { position: relative; isolation: isolate; display: flex; align-items: end; justify-content: center; height: 230px; overflow: hidden; border-radius: 14px 14px 0 0; border-bottom: 1px solid #d5ae6d80; background: radial-gradient(ellipse at 46% 65%,#9e6aa963,transparent 70%),linear-gradient(135deg,#3c2a55,#251938); }
-.ficha-retratos::before { content: ""; position: absolute; z-index: -1; width: 196px; height: 196px; bottom: -14px; left: 12%; border-radius: 56% 56% 5% 5%; border: 1px solid #d9b77580; box-shadow: 0 0 0 6px #e2bd731a; }
-.retrato-vale-rpg { width: min(68%, 225px); height: 99%; object-fit: contain; object-position: bottom; filter: drop-shadow(0 5px 9px #150f1faa); }
+.marco-vale-rpg { position: relative; width: min(68%, 225px); min-width: 0; height: 100%; }
+.marco-vale-rpg::before { content: ""; position: absolute; width: min(88%, 196px); height: 86%; bottom: -14px; left: 50%; transform: translateX(-50%); border-radius: 56% 56% 5% 5%; border: 1px solid #d9b77580; box-shadow: 0 0 0 6px #e2bd731a; }
+.retrato-vale-rpg { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 5px 9px #150f1faa); }
 .retrato-loki-rpg { width: min(46%, 143px); height: 66%; object-fit: contain; object-position: bottom; margin: 0 0 1px -36px; filter: drop-shadow(0 5px 7px #150f1faa); }
 .ficha-identidad-texto { padding: 18px; }
+.ficha-oro { display: flex; align-items: center; gap: .45em; margin: 0 0 12px; color: #ffe5aa; }
+.bolsa-oro { display: block; flex: none; width: 56px; height: 49px; filter: drop-shadow(0 2px 3px #150f1f88); }
+.bolsa-oro-saco { transform-origin: 29px 52px; transform: scale(.62, .8); }
+.bolsa-oro[data-nivel="1"] .bolsa-oro-saco { transform: scale(.77, .88); }
+.bolsa-oro[data-nivel="2"] .bolsa-oro-saco { transform: scale(.9, .95); }
+.bolsa-oro[data-nivel="3"] .bolsa-oro-saco { transform: none; }
+.tienda-portada {
+  overflow: hidden;
+  background: radial-gradient(ellipse at 74% 65%, #6c496f, transparent 55%), linear-gradient(125deg, #271937, #3d294c);
+}
+.tienda-portada-interior, .tienda-catalogo { max-width: 1120px; }
+.tienda-portada-interior {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(230px, .8fr);
+  gap: 26px;
+  align-items: end;
+  min-height: 300px;
+}
+.tienda-intro { align-self: center; padding-block: 24px 28px; }
+.tienda-intro h1 { margin: 15px 0 6px; color: #fff3d9; font-size: clamp(2.15rem, 5vw, 3.65rem); }
+.tienda-intro > p { margin: 0 0 14px; color: #f3dfed; }
+.tienda-saldo {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 14px 3px 7px;
+  border: 1px solid #c49b66;
+  border-radius: 10px;
+  background: #281a35;
+  color: #ffe5aa;
+  font-size: .9rem;
+}
+.tienda-saldo strong { margin-inline-start: .25em; font-size: 1.27em; }
+.tienda-mostrador { position: relative; isolation: isolate; display: grid; place-items: end center; min-width: 0; }
+.tienda-mostrador::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 11% 14% 0;
+  border: 1px solid #ebbf7a85;
+  border-radius: 50% 50% 0 0 / 49% 49% 0 0;
+  background: radial-gradient(ellipse at 50% 72%, #c08a6b, #6b4567 65%, #472e55);
+  box-shadow: 0 0 0 6px #edc27d1c, inset 0 0 0 6px #50324c90;
+}
+.tienda-mostrador::after {
+  content: "";
+  width: 100%;
+  height: 17px;
+  border-radius: 5px 5px 0 0;
+  border: 1px solid #d0a170;
+  background: linear-gradient(#d0a474 0 18%, #9e6449 20% 42%, #734339 45% 78%, #593446 81%);
+}
+.tienda-mostrador .retrato-mascota { display: block; width: min(75%, 270px); height: auto; margin-bottom: -5px; filter: drop-shadow(0 5px 10px #2a162eaa); }
+.tienda-catalogo { padding-block: 22px 32px; }
+.tienda-catalogo-cabecera { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-bottom: 12px; }
+#pantalla-rpg .tienda-catalogo-cabecera h2 { margin: 0; font-size: 1.65rem; }
+.tienda-catalogo-cabecera p { margin: 0; color: #63516d; font-size: .85rem; }
+.tienda-vitrina { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; padding: 0; margin: 0; list-style: none; }
+.tienda-accesorio {
+  display: grid;
+  grid-template-columns: minmax(75px, 1fr) minmax(0, 1.6fr);
+  gap: 13px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid #d8bd95;
+  border-radius: 12px;
+  background: #fff9ed;
+  box-shadow: 0 5px 13px #52344910;
+}
+.tienda-exhibidor {
+  display: grid;
+  place-items: center;
+  min-height: 106px;
+  border: 1px solid #e5d3b8;
+  border-radius: 8px;
+  background: radial-gradient(ellipse at 50% 40%, #f8f0e0, #ecdfd2 85%);
+}
+.tienda-exhibidor svg { width: min(100%, 102px); height: auto; stroke: #593d42; stroke-width: 1.5; stroke-linejoin: round; filter: drop-shadow(0 4px 3px #5d3c4732); }
+.tienda-ranura { margin: 0 0 4px; color: #69536f; font-size: .78rem; }
+#pantalla-rpg .tienda-accesorio h3 { font-size: 1.17rem; overflow-wrap: anywhere; }
+.tienda-precio { display: flex; align-items: center; gap: .28em; margin: 8px 0 0; color: #73451e; font-size: .87rem; }
+.tienda-precio .icon { width: 1.25em; height: 1.25em; stroke-width: 1.25; }
+.tienda-probar { min-height: 44px; margin-top: 2px; padding-inline: 0; }
+.tienda-acciones { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 10px; margin-top: 4px; }
+.tienda-estado-objeto { color: #62476c; font-size: .81rem; font-weight: bold; }
+.tienda-aviso { margin: 8px 0 12px; color: #4e365c; }
+.tienda-aviso:empty { display: none; }
+.probador { min-width: 0; margin: 0; padding: 0; border: 0; }
+.probador legend { margin-bottom: 8px; font-weight: bold; }
+.probador-opciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.probador-opciones label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid #cab4d4;
+  border-radius: 8px;
+  background: #faf1fc;
+  cursor: pointer;
+}
+.probador-opciones label:has(:checked), .probador-opciones button[aria-pressed="true"] { background: #ead8f3; border-color: #8560a0; color: #3f245b; }
+.probador-opciones input { accent-color: #674298; }
+.probador-retratos, .equipo-prueba-retrato {
+  display: grid;
+  place-items: center;
+  border: 1px solid #decbb6;
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 50% 60%, #fff8eb, #ece0ed);
+}
+.probador-retratos { margin-top: 12px; }
+.probador-retrato { display: none; width: min(100%, 250px); }
+.probador:has([value="haru"]:checked) [data-probador="haru"],
+.probador:has([value="loki"]:checked) [data-probador="loki"] { display: block; }
+.probador-retrato svg, .equipo-prueba-retrato svg { width: 100%; height: auto; }
+.equipo-prueba-cuerpo { display: grid; grid-template-columns: minmax(88px, 150px) minmax(0, 1fr); align-items: center; gap: 12px; margin-top: 12px; }
+.equipo-prueba-accesorios { display: grid; gap: 8px; padding: 0; margin: 0; list-style: none; }
+.equipo-prueba-objeto { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; }
+.equipo-prueba-objeto[aria-pressed="true"] { border-color: #8560a0; background: #f1e7f6; }
+.equipo-prueba-objeto > svg { width: 37px; height: 37px; flex: none; stroke: #593d42; stroke-width: 1.4; stroke-linejoin: round; }
+.equipo-prueba-objeto small { display: block; }
+@media (max-width: 900px) {
+  .tienda-vitrina { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 580px) {
+  .tienda-portada-interior { grid-template-columns: minmax(0, 1fr) minmax(96px, .52fr); gap: 6px; min-height: 0; }
+  .tienda-intro { padding-block: 12px 16px; }
+  .tienda-intro h1 { margin-top: 10px; }
+  .tienda-intro > p { font-size: .84rem; }
+  .tienda-saldo { padding: 1px 8px 1px 2px; font-size: .8rem; }
+  .tienda-saldo .bolsa-oro { width: 38px; height: 34px; }
+  .tienda-mostrador .retrato-mascota { width: 95%; }
+  .tienda-mostrador::before { inset-inline: 9%; }
+  .tienda-accesorio { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 9px; }
+  .tienda-exhibidor { min-height: 76px; }
+  .tienda-exhibidor svg { width: min(100%, 78px); }
+}
 .ficha-nivel { display: flex; align-items: center; gap: 14px; margin-bottom: 15px; }
 .ficha-nivel h2 { margin: 0 0 4px !important; font-size: 1.8rem; }
 .ficha-nivel small { color: #e7d5f4; }
@@ -72,8 +210,63 @@
 .galeria-logros article { display: flex; align-items: center; gap: 8px; padding: 10px; font-size: .79rem; line-height: 1.3; }
 .galeria-logros small { display: block; margin-top: 4px; color: #655573; }
 .galeria-logros [data-obtenido="false"] .insignia-rpg { filter: saturate(.26); }
+.cabecera-logros { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; justify-content: space-between; }
+.cabecera-logros > span, .grupo-logros summary small { color: #695275; font-size: .81rem; }
+.grupo-logros { margin-top: 8px; padding: 0 12px; border: 1px solid #d7bed8; border-radius: 10px; background: #f8eff9; }
+.grupo-logros summary { padding-block: 10px; color: #4b2e5f; font-weight: bold; cursor: pointer; }
+.grupo-logros summary small { margin-inline-start: 6px; font-weight: normal; }
+.grupo-logros > .galeria-logros, .logros-parcial .galeria-logros { margin-bottom: 11px; }
+.logros-parcial { padding-top: 10px; border-top: 1px solid #e6d4e8; }
+#pantalla-rpg .logros-parcial h3 { margin-bottom: 8px; font-size: 1.06rem; }
+.logros-parcial > details { margin-bottom: 7px; }
+.galeria-logros [data-obtenido="true"] { border-color: #c69d58; }
+.galeria-logros [data-obtenido="true"] small { color: #35654e; font-weight: bold; }
+.galeria-logros article b { overflow-wrap: anywhere; }
+.aviso-logro {
+  position: fixed;
+  z-index: 12;
+  inset-inline-end: max(24px, env(safe-area-inset-right));
+  inset-block-end: max(24px, env(safe-area-inset-bottom));
+  width: min(390px, calc(100% - 48px));
+  pointer-events: none;
+}
+.aviso-logro-tarjeta {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 16px 13px 12px;
+  border: 1px solid #d6ad64;
+  border-radius: 13px;
+  background: linear-gradient(115deg, #503169, #2d1d41 66%);
+  box-shadow: inset 0 0 0 3px #f7d78a22, 0 8px 26px #23152d66;
+  color: #fff5e5;
+  animation: aviso-logro-entrada var(--duracion-aviso) both;
+}
+.aviso-logro-tarjeta .insignia-rpg {
+  width: 54px;
+  height: 54px;
+  border-color: #f0c676;
+  background: radial-gradient(ellipse at 40% 20%, #977046, #553454 75%);
+}
+.aviso-logro-texto { display: grid; gap: 2px; min-width: 0; line-height: 1.3; }
+.aviso-logro-texto span { color: #f0c879; font-size: .71rem; font-weight: bold; text-transform: uppercase; letter-spacing: .06em; }
+.aviso-logro-texto strong { font: bold 1.12rem/1.22 Georgia, serif; overflow-wrap: anywhere; }
+.aviso-logro-texto small { color: #efddf7; font-size: .75rem; }
+@keyframes aviso-logro-entrada {
+  0% { opacity: 0; transform: translateY(16px) scale(.97); }
+  7%, 92% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(10px) scale(.98); }
+}
+@media (max-width: 600px) {
+  .aviso-logro {
+    inset-inline: 12px;
+    inset-block: max(10px, env(safe-area-inset-top)) auto;
+    width: min(390px, calc(100% - 24px));
+    margin-inline: auto;
+  }
+}
 .ficha-repaso { display: flex; align-items: center; gap: 13px; padding: 10px 15px 8px 8px; background: #f5edf9; border-color: #d6c3df; }
-.ficha-repaso img { width: 87px; height: 87px; object-fit: contain; }
+.ficha-repaso .retrato-mascota { width: 87px; height: 87px; object-fit: contain; }
 #pantalla-rpg .ficha-repaso h2 { margin-bottom: 5px; font-size: 1.2rem; }
 .ficha-repaso p { margin: 0; font-size: .87rem; }
 .ficha-repaso .backup-actions:empty { display: none; }
@@ -99,7 +292,7 @@
 .desafio-reanudar p { margin: 0; }
 .sala-pie { margin-top: 15px; }
 .sala-pie > span { display: flex; align-items: center; gap: 8px; font-size: .86rem; }
-.sala-pie img { width: 68px; height: 68px; object-fit: contain; }
+.sala-pie .retrato-mascota { width: 68px; height: 68px; object-fit: contain; }
 .encuentro-portada .encabezado-rpg { min-height: 158px; padding-block: 15px; }
 .encuentro-portada .medidor-rpg { margin-top: 10px; max-width: 310px; }
 .encuentro-arte { display: grid; place-items: center; width: clamp(86px,16vw,185px); height: 125px; }
@@ -111,7 +304,7 @@
 #aviso-examen:empty, #aviso-seleccion:empty, #aviso-guardado-examen:empty { display: none; }
 #aviso-examen { color: #753639; font-size: .87rem; }
 .loki-desafio { display: grid; justify-items: center; }
-.loki-desafio img { width: 146px; height: 135px; object-fit: contain; filter: drop-shadow(0 6px 7px #35204f30); }
+.loki-desafio .retrato-mascota { width: 146px; height: 135px; object-fit: contain; filter: drop-shadow(0 6px 7px #35204f30); }
 .loki-desafio div { padding: 12px; border: 1px solid #cdb8dd; border-radius: 12px; background: #f8f0fc; }
 .loki-desafio p { font-size: .85rem; margin: 0; }
 .resultado-cuerpo { display: grid; gap: 14px; }
@@ -122,7 +315,7 @@
 .resultado-nota strong { font: bold 2.4rem Georgia,serif; color: #4d3467; }
 .loki-resultado { width: 100%; height: 130px; object-fit: contain; }
 .loki-festejo { animation: festejo-rpg .7s ease-out; }
-.loki-resultado, .sala-pie img { clip-path: inset(4.25% 0 0); }
+.loki-resultado, .sala-pie .retrato-mascota { clip-path: inset(4.25% 0 0); }
 @keyframes festejo-rpg { 45% { transform: translateY(-7px) scale(1.035); } }
 .resultado-repaso, .resultado-soluciones { padding: 15px 18px; }
 .resultado-soluciones ol { padding-left: 22px; margin: 5px 0; }
@@ -203,7 +396,7 @@
   .desafio-carta { grid-template-columns: minmax(70px,.38fr) minmax(0,1fr); padding: 15px; gap: 10px; }
   .biblioteca-cuerpo { grid-template-columns: minmax(185px,225px) minmax(0,1fr); }
   .biblioteca-loki { grid-column: 1/-1; position: static; display: flex; align-items: center; gap: 8px; }
-  .biblioteca-loki img { width: 84px; height: 75px; }
+  .biblioteca-loki .retrato-mascota { width: 84px; height: 75px; }
 }
 @media (max-width: 750px) {
   .ficha-cuerpo, .desafios-grid, .encuentro-cuerpo, .seguimiento-cuerpo { grid-template-columns: minmax(0,1fr); gap: 12px; }
@@ -215,7 +408,7 @@
   .encuentro-arte { height: 90px; }
   .desafio-carta { min-height: 0; }
   .loki-desafio { grid-template-columns: 62px minmax(0,1fr); gap: 5px; align-items: center; justify-items: start; }
-  .loki-desafio img { width: 62px; height: 62px; }
+  .loki-desafio .retrato-mascota { width: 62px; height: 62px; }
   .resultado-resumen { grid-template-columns: minmax(0,1fr) minmax(60px,90px); }
   .resultado-nota { grid-column: 1/-1; }
   .loki-resultado { height: 85px; }
@@ -228,7 +421,7 @@
   .galeria-logros, .atributo-medidores { grid-template-columns: minmax(0,1fr); gap: 7px; }
   .galeria-logros article { flex-direction: row; align-items: center; }
   .sala-pie, .desafio-reanudar { align-items: flex-start; flex-direction: column; }
-  .ficha-repaso img { width: 65px; height: 65px; }
+  .ficha-repaso .retrato-mascota { width: 65px; height: 65px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .loki-festejo, .insignia-equipada { animation: none; }

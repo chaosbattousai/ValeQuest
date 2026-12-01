@@ -1,3 +1,5 @@
+import { fusionarCompras, fusionarEquipo } from "./compras.mjs";
+
 // Combina la partida de este dispositivo con la de la nube cuando ambas avanzaron.
 // Lo ganado y los historiales se unen; en lo que no se puede sumar gana la actividad más reciente.
 const estable = valor => JSON.stringify(valor, (_, v) => v && typeof v === "object" && !Array.isArray(v)
@@ -33,6 +35,8 @@ export function fusionarPartidas(local, remota) {
   const unida = { ...remota, ...local, misiones: {}, historial: {} };
   unida.xpIds = [...new Set([...(remota.xpIds ?? []), ...(local.xpIds ?? [])])];
   unida.premios = unir(p => p.id, remota.premios, local.premios);
+  if (local.compras || remota.compras) unida.compras = fusionarCompras(unida, local.compras, remota.compras);
+  if (local.hitosLogros || remota.hitosLogros) unida.hitosLogros = [...new Set([...(remota.hitosLogros ?? []), ...(local.hitosLogros ?? [])])];
   // Las notas escolares de la nube prevalecen: la jugadora no puede modificarlas.
   unida.notasReales = unir(n => n.id, remota.notasReales, local.notasReales);
   unida.simulacros = unir(i => `${i.fecha}|${claveIntento(i)}`, remota.simulacros, local.simulacros)
@@ -77,6 +81,7 @@ export function fusionarPartidas(local, remota) {
   const repasos = { ...a.repasos };
   for (const [id, momento] of Object.entries(b.repasos ?? {})) repasos[id] = Math.max(momento, repasos[id] ?? 0);
   unida.preferencias = { ...a, ...b, sesionesMateria: sesiones, repasos };
+  if (a.equipoTienda || b.equipoTienda) unida.preferencias.equipoTienda = fusionarEquipo(unida, b.equipoTienda, a.equipoTienda);
   unida.temaActivo = [local.temaActivo, remota.temaActivo].find(id => id && unida.misiones[id]) ?? null;
   return unida;
 }

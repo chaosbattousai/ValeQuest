@@ -4,6 +4,8 @@ const formatos = ["opcion-multiple", "seleccion-multiple", "verdadero-falso", "u
 const etapas = ["leccion", "practica", "reto", "resumen", "refuerzo"];
 const esperaParaRepetir = 24 * 60 * 60 * 1000;
 export const registro = valor => valor !== null && typeof valor === "object" && !Array.isArray(valor);
+export const idIntento = () => Array.from(globalThis.crypto.getRandomValues(new Uint32Array(4)),
+  numero => numero.toString(16).padStart(8, "0")).join("");
 
 function crearFicha(pregunta, azar) {
   return { orden: secuenciaDeOpciones(pregunta, azar), borrador: null, revision: null,

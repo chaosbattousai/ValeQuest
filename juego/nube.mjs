@@ -12,6 +12,7 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
       ? Object.fromEntries(Object.keys(valor).sort().map(k => [k, ordenar(valor[k])])) : valor;
     return JSON.stringify(ordenar(a)) === JSON.stringify(ordenar(b));
   };
+  const idsCompras = datos => (datos.compras ?? []).map(compra => compra.id);
   function programar() {
     if (temporizador || !sesion || !conexion) return;
     temporizador = setTimeout(() => { temporizador = null; void reanudar(importarActual, obtenerDatosActual); }, demora);
@@ -103,9 +104,10 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
             if (!fusionar || !importarActual || fusiones++ >= 2) throw error;
             const unida = fusionar(JSON.parse(JSON.stringify(obtenerDatos())), remota.datos);
             pausa = true;
-            try { importarActual(unida); } finally { pausa = false; }
+            try { importarActual(unida, conexion.perfil, { fusion: true }); } finally { pausa = false; }
             delete conexion.envio;
             conexion.revision = remota.revision;
+            conexion.comprasConfirmadas = idsCompras(remota.datos);
             escribir(estadoClave, conexion);
             pendiente = combinada = true;
             continue;
@@ -115,6 +117,7 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
         }
         delete conexion.envio;
         conexion.revision = revision;
+        conexion.comprasConfirmadas = idsCompras(datos);
         conexion.pendiente = pendiente;
         escribir(estadoClave, conexion);
       }
@@ -134,6 +137,7 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
     pausa = true;
     try { importar(partida.datos); } finally { pausa = false; }
     conexion = { perfil: partida.perfil_id, revision: partida.revision, pendiente: false };
+    conexion.comprasConfirmadas = idsCompras(partida.datos);
     escribir(estadoClave, conexion);
     avisar("Progreso cargado de Supabase.");
   }
@@ -153,6 +157,7 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
         try { importarActual(partida.datos); } finally { pausa = false; }
       }
       conexion.revision = partida.revision;
+      conexion.comprasConfirmadas = idsCompras(partida.datos);
       escribir(estadoClave, conexion);
       cancelar(); demora = 2000;
       avisar("Progreso cargado de Supabase.");
@@ -188,7 +193,13 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
     try {
       const partida = await obtener();
       if (partida.perfil_id !== conexion.perfil) throw new Error("La cuenta no corresponde a la partida guardada.");
+      const local = obtenerDatos();
+      if (fusionar && importarActual && (local.compras?.length || partida.datos.compras?.length)) {
+        pausa = true;
+        try { importarActual(fusionar(local, partida.datos), conexion.perfil, { fusion: true }); } finally { pausa = false; }
+      }
       conexion.revision = partida.revision;
+      conexion.comprasConfirmadas = idsCompras(partida.datos);
       delete conexion.envio;
       conexion.pendiente = true;
       pendiente = true;
@@ -199,5 +210,8 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
     } finally { ocupado = false; }
     await enviar(obtenerDatos);
   }
-  return { conectar, reanudar, marcar, subirLocal, reintentar: datos => { cancelar(); void reanudar(importarActual, datos); }, salir, conectado: () => Boolean(sesion && conexion) };
+  return { conectar, reanudar, marcar, subirLocal, salir,
+    compraPendiente: id => Boolean(conexion?.pendiente && !conexion.comprasConfirmadas?.includes(id)),
+    reintentar: datos => { cancelar(); void reanudar(importarActual, datos); },
+    conectado: () => Boolean(sesion && conexion) };
 }

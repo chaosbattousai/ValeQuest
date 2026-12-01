@@ -7,6 +7,8 @@ import { oroTotal, premiarDragon, premiarRepaso, premiosValidos } from "../juego
 import { fusionarPartidas } from "../juego/fusion.mjs";
 import { abrirPerfil } from "../juego/perfil.mjs";
 import { crearNube } from "../juego/nube.mjs";
+import { compraPara, saldoTienda } from "../juego/compras.mjs";
+import { galeriaDeLogros, registrarAvanceLogros, registrarEncuentro } from "../juego/logros.mjs";
 
 const capitulo = JSON.parse(readFileSync(new URL("../contenido/sociales/parcial1.json", import.meta.url), "utf8").replace(/^﻿/, ""));
 const tema = capitulo.temas[0];
@@ -112,6 +114,69 @@ await new Promise(r => setTimeout(r, 20));
 assert.equal(remoto.xpIds.length, 2);
 assert.equal(actual.xpIds.length, 2);
 assert.match(estado, /combinó/);
+
+// Dos dispositivos pueden intentar gastar el mismo oro antes de sincronizar.
+const chapita = { id: "chapita-lunar", precio: 20 };
+const panuelo = { id: "panuelo-azul", precio: 20 };
+const carteraTienda = { ...base(), premios: Array.from({ length: 4 }, (_, i) => ({ id: `repaso:${i}`, cantidad: 5, momento: i })) };
+const localCompra = compraPara(carteraTienda, chapita, "compra-local", 1);
+const remotaCompra = compraPara(carteraTienda, panuelo, "compra-remota", 2);
+assert.equal(compraPara(base(), chapita, "sin-saldo", 1), null);
+const equipoChapita = { "loki-cuello": { id: chapita.id, momento: 3 } };
+actual = { ...carteraTienda, compras: [localCompra], preferencias: { equipoTienda: equipoChapita } };
+assert.equal(saldoTienda(actual), 0);
+assert.equal(perfil.leerCopia(JSON.stringify(base())).compras, undefined);
+assert.deepEqual(perfil.leerCopia(JSON.stringify({ formato: "valequest-progreso", perfil: actual })), actual);
+assert.throws(() => perfil.leerCopia(JSON.stringify({ ...actual, compras: [localCompra, remotaCompra] })), /incompatible/);
+assert.equal(compraPara(actual, chapita, "repetida", 4), null);
+const otraChapita = compraPara(carteraTienda, chapita, "otra-chapita", 2);
+const repetida = fusionarPartidas(actual, { ...carteraTienda, compras: [otraChapita] });
+assert.deepEqual(repetida.compras, [otraChapita]);
+assert.deepEqual(repetida.preferencias.equipoTienda, equipoChapita);
+remoto = { ...carteraTienda, compras: [remotaCompra] };
+revision++;
+nube.marcar(() => actual);
+assert.equal(nube.compraPendiente(localCompra.id), true);
+await new Promise(r => setTimeout(r, 20));
+assert.deepEqual(remoto.compras, [remotaCompra]);
+assert.deepEqual(actual.compras, [remotaCompra]);
+assert.equal(saldoTienda(actual), 0);
+assert.equal(actual.preferencias.equipoTienda["loki-cuello"].id, null);
+assert.equal(nube.compraPendiente(remotaCompra.id), false);
 nube.salir();
 
-console.log("Reglas de campaña, gólem, oro, fusión y conflictos verificadas.");
+const mundoLogros = { id: "sociales", nombre: "Sociales", capitulos: [{ id: "parcial-1" }, { id: "parcial-2" }] };
+const capitulosLogros = {
+  "parcial-1": { nombre: "Primer parcial", temas: [{ id: "primera", nombre: "Primera misión" }] },
+  "parcial-2": { nombre: "Segundo parcial", temas: [{ id: "segunda", nombre: "Segunda misión" }] }
+};
+const datosLogros = base();
+const completadasLogros = new Set(["primera"]);
+const superaLogro = id => completadasLogros.has(id);
+const logrosDePrueba = () => galeriaDeLogros({
+  catalogo: { materias: [mundoLogros] }, capitulos: capitulosLogros, datos: datosLogros,
+  superado: superaLogro, materiaDeIntento: intento => intento.materiaId
+}).mundos[0];
+assert.equal(registrarAvanceLogros(datosLogros, mundoLogros, capitulosLogros, superaLogro), true);
+assert.equal(registrarAvanceLogros(datosLogros, mundoLogros, capitulosLogros, superaLogro), false);
+assert.equal(logrosDePrueba().principales[0].obtenido, false);
+assert.equal(logrosDePrueba().parciales[0].misiones[0].obtenido, true);
+assert.equal(logrosDePrueba().parciales[1].misiones[0].obtenido, false);
+registrarEncuentro(datosLogros, { tipo: "jefe", seleccion: ["parcial-1"] }, "sociales");
+assert.equal(logrosDePrueba().parciales[0].logros[1].obtenido, true);
+assert.equal(logrosDePrueba().parciales[0].logros[2].obtenido, false);
+datosLogros.simulacros = [{ tipo: "dragon", materiaId: "sociales", indice: 5,
+  preguntas: Array.from({ length: 5 }, (_, i) => ({ correcta: i < 4 })) }];
+assert.equal(logrosDePrueba().principales[1].obtenido, true);
+assert.equal(logrosDePrueba().principales[2].obtenido, true);
+completadasLogros.add("segunda");
+registrarAvanceLogros(datosLogros, mundoLogros, capitulosLogros, superaLogro);
+capitulosLogros["parcial-2"].temas.push({ id: "nueva", nombre: "Misión nueva" });
+assert.equal(logrosDePrueba().principales[0].obtenido, true, "El logro del mundo se conserva al publicar una misión nueva.");
+assert.equal(logrosDePrueba().parciales[1].logros[0].obtenido, true);
+assert.equal(logrosDePrueba().parciales[1].misiones.at(-1).obtenido, false);
+assert.deepEqual(perfil.leerCopia(JSON.stringify({ ...base(), hitosLogros: datosLogros.hitosLogros })).hitosLogros, datosLogros.hitosLogros);
+assert.deepEqual(fusionarPartidas(datosLogros, { ...base(), hitosLogros: ["enfrentar-dragon:sociales"] }).hitosLogros,
+  ["enfrentar-dragon:sociales", ...datosLogros.hitosLogros]);
+
+console.log("Reglas de campaña, gólem, oro, compras, logros y conflictos verificadas.");

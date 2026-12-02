@@ -1,11 +1,15 @@
 import { escapar as e } from "./ayudas.mjs";
 import { bolsaOro, boton, icono } from "./vista.mjs";
-import { arteAccesorio, nombresMascotas, retratoMascota } from "./accesorios.mjs";
+import { accesorioEquipable, miniaturaAccesorio, nombresMascotas, retratoMascota } from "./accesorios.mjs";
 import { saldoTienda, tieneAccesorio } from "./compras.mjs";
 
 export const indicadorTienda = oro => `${bolsaOro(oro)} <span>Oro disponible <strong>${oro}</strong></span>`;
+const categorias = {
+  cabeza: "Sombreros", cuello: "Pañuelos", mochila: "Mochilas",
+  medalla: "Medallas", escudo: "Escudos", alas: "Alas", aura: "Auras"
+};
 
-export function pantallaTienda({ accesorios, datos, haru, equipo, pendiente, aviso }) {
+export function pantallaTienda({ accesorios, datos, haru, equipo, pendiente, aviso, categoria, estado }) {
   return `<header class="rpg-hero tienda-portada">
     <div class="shell tienda-portada-interior">
       <div class="tienda-intro">
@@ -22,26 +26,39 @@ export function pantallaTienda({ accesorios, datos, haru, equipo, pendiente, avi
   <section class="shell tienda-catalogo" aria-labelledby="titulo-catalogo-tienda">
     <div class="tienda-catalogo-cabecera">
       <h2 id="titulo-catalogo-tienda">Catálogo</h2>
+      <label>Categoría
+        <select id="categoria-tienda">
+          <option value="">Todas</option>
+          ${Object.entries(categorias).map(([id, nombre]) =>
+            `<option value="${id}"${id === categoria ? " selected" : ""}>${nombre}</option>`).join("")}
+        </select>
+      </label>
       ${boton("mochila-desde-tienda", "Ver mochila", "secondary")}
     </div>
     <p id="aviso-compra-tienda" class="tienda-aviso" role="status">${e(aviso)}</p>
-    <ul class="tienda-vitrina">${listaTienda(datos, accesorios, pendiente)}</ul>
+    <div class="tienda-vitrina">${listaTienda(datos, accesorios, pendiente, categoria, estado)}</div>
   </section>`;
 }
 
-export function listaTienda(datos, accesorios, pendiente) {
+export function listaTienda(datos, accesorios, pendiente, categoria, estado) {
+  const enVenta = accesorios.filter(objeto => objeto.en_venta);
+  if (!enVenta.length) {
+    const mensaje = estado === "cargando" ? "Cargando accesorios…"
+      : estado === "sin-conexion" ? "Conéctate para cargar el catálogo." : "Todavía no hay accesorios a la venta.";
+    return `<p role="status">${mensaje}</p>`;
+  }
   const oro = saldoTienda(datos);
   const compras = new Map((datos.compras ?? []).map(compra => [compra.accesorio, compra]));
-  return accesorios.map(({ id, nombre, ranura, arte, precio, agarre }) => {
+  const tarjeta = accesorio => {
+    const { id, nombre, precio } = accesorio;
     const compra = compras.get(id);
     return `
         <li class="tienda-accesorio" data-accesorio="${e(id)}">
           <div class="tienda-exhibidor">
-            <svg viewBox="0 0 96 96" aria-hidden="true">${arteAccesorio(arte)}</svg>
+            ${miniaturaAccesorio(accesorio)}
           </div>
           <div class="tienda-accesorio-texto">
-            <p class="tienda-ranura">${e(ranura === "cuello" ? "Cuello" : "Cabeza")}</p>
-            <h3>${e(nombre)}</h3>
+            <h4>${e(nombre)}</h4>
             <p class="tienda-precio">${icono("moneda")} <strong>${precio}</strong> <span>oro</span></p>
             <div class="tienda-acciones">
               ${compra
@@ -49,12 +66,21 @@ export function listaTienda(datos, accesorios, pendiente) {
                 : oro >= precio
                   ? `<button type="button" class="primary" data-action="comprar-accesorio" data-id="${e(id)}" aria-label="Comprar ${e(nombre)}">Comprar</button>`
                   : `<span class="tienda-estado-objeto">Te falta${precio - oro === 1 ? " 1 moneda" : `n ${precio - oro} monedas`}</span>`}
-              ${agarre ? `<button type="button" class="plain tienda-probar" data-action="probar-accesorio" data-id="${e(id)}"
+              ${accesorioEquipable(accesorio) ? `<button type="button" class="plain tienda-probar" data-action="probar-accesorio" data-id="${e(id)}"
                 aria-label="Probar ${e(nombre)}">Probar</button>` : ""}
             </div>
           </div>
         </li>`;
+  };
+  const secciones = Object.entries(categorias).filter(([ranura]) => !categoria || categoria === ranura).map(([ranura, nombre]) => {
+    const articulos = enVenta.filter(objeto => objeto.ranura === ranura);
+    if (!articulos.length) return "";
+    return `<section class="tienda-categoria" aria-labelledby="categoria-tienda-${ranura}">
+      <h3 id="categoria-tienda-${ranura}">${nombre}</h3>
+      <ul class="tienda-articulos">${articulos.map(tarjeta).join("")}</ul>
+    </section>`;
   }).join("");
+  return secciones || '<p role="status">No hay accesorios a la venta en esta categoría.</p>';
 }
 
 export function confirmarAccesorio(accesorio, oro) {
@@ -80,7 +106,7 @@ export function probadorAccesorio(accesorio, mascotas, equipo, catalogo) {
 }
 
 export function mochilaTienda(animal, mascotas, equipo, catalogo, datos) {
-  const adquiridos = catalogo.filter(accesorio => accesorio.agarre && tieneAccesorio(datos, accesorio.id));
+  const adquiridos = catalogo.filter(accesorio => accesorioEquipable(accesorio) && tieneAccesorio(datos, accesorio.id));
   if (!adquiridos.length) return `<p>Los accesorios que compres aparecerán aquí.</p>${boton("tienda", "Ir a la tienda", "secondary", "tienda")}`;
   return `<div class="probador-opciones" role="group" aria-label="Mascota para equipar">
     ${Object.entries(nombresMascotas).map(([id, nombre]) => `<button type="button" class="secondary"
@@ -88,11 +114,12 @@ export function mochilaTienda(animal, mascotas, equipo, catalogo, datos) {
   </div>
   <div class="equipo-prueba-cuerpo">
     <div class="equipo-prueba-retrato">${retratoMascota(mascotas[animal], "idle", equipo[animal], catalogo, { alt: nombresMascotas[animal] })}</div>
-    <ul class="equipo-prueba-accesorios">${adquiridos.map(({ id, nombre, ranura, arte }) => {
+    <ul class="equipo-prueba-accesorios">${adquiridos.map(accesorio => {
+      const { id, nombre, ranura } = accesorio;
       const puesto = equipo[animal][ranura] === id;
       return `<li><button type="button" class="secondary equipo-prueba-objeto" data-action="alternar-accesorio-tienda" data-id="${e(id)}"
         aria-pressed="${puesto}">
-        <svg viewBox="0 0 96 96" aria-hidden="true">${arteAccesorio(arte)}</svg>
+        ${miniaturaAccesorio(accesorio)}
         <span><b>${e(nombre)}</b><small>${puesto ? "Quitar" : "Equipar"}</small></span>
       </button></li>`;
     }).join("")}</ul>

@@ -16,7 +16,8 @@ import { traduccion, permiteTraduccion } from "./idiomas.mjs";
 import { mostrarVisuales } from "./visuales.mjs";
 import { fichaAventurera, arteColeccion, crearAvisosLogros, mochilaLoki, puedeEquipar, tituloDesafio } from "./pantallas-rpg.mjs";
 import { confirmarAccesorio, indicadorTienda, listaTienda, mochilaTienda, pantallaTienda, probadorAccesorio } from "./tienda.mjs";
-import { capasMascota, equipoMascota, retratoMascota } from "./accesorios.mjs";
+import { accesorioEquipable, capasMascota, equipoMascota, retratoMascota } from "./accesorios.mjs";
+import { crearCatalogoTienda } from "./catalogo-tienda.mjs";
 import { galeriaDeLogros, logrosObtenidos, registrarAvanceLogros, registrarEncuentro } from "./logros.mjs";
 import { compraPara, comprasValidas, saldoTienda, tieneAccesorio } from "./compras.mjs";
 import {
@@ -25,7 +26,9 @@ import {
 
 const $ = selector => document.querySelector(selector);
 const avisarLogros = crearAvisosLogros($("#aviso-logro"), $("#anuncio-logro"));
-const { catalogo, capitulos, sprites, avatar, dragon, golem, accesorios, haru } = JSON.parse($("#datos-valequest").textContent);
+const { catalogo, capitulos, sprites, avatar, dragon, golem, accesorios: accesoriosAnteriores, haru, supabase } =
+  JSON.parse($("#datos-valequest").textContent);
+const accesorios = [...accesoriosAnteriores];
 const mascotas = { haru, loki: sprites };
 const equipoActual = animal => equipoMascota(guardado.datos, animal);
 const equiposTienda = () => ({ haru: equipoActual("haru"), loki: equipoActual("loki") });
@@ -33,6 +36,9 @@ const compraPendiente = id => nube.compraPendiente(id);
 let avisoCompra = "";
 let compraEnCurso;
 let mascotaMochila = "loki";
+let categoriaTienda = "";
+let versionCatalogo = 0;
+let articulosVigentes;
 const retratoLokiEquipado = (pose, opciones) => retratoMascota(sprites, pose, equipoActual("loki"), accesorios, opciones);
 const temas = new Map();
 for (const materia of catalogo.materias) {
@@ -55,6 +61,7 @@ const spriteLoki = $("#loki-sprite");
 const lokiConCapas = spriteLoki.parentElement;
 const retratoLoki = lokiConCapas.parentElement;
 const capasLoki = lokiConCapas.querySelector(".capas-loki");
+const fondoLoki = lokiConCapas.querySelector(".capas-loki-fondo");
 const retratoConsulta = $("#loki-consulta");
 const dialogo = $("#consulta");
 const glosario = crearGlosario(() => guardarAyuda("glosario"));
@@ -1110,16 +1117,17 @@ function abrirTienda(origen) {
     };
   }
   mostrarPantallaRpg("tienda", pantallaTienda({ accesorios, datos: guardado.datos, haru, equipo: equipoActual("haru"),
-    pendiente: compraPendiente, aviso: avisoCompra }), origen);
+    pendiente: compraPendiente, aviso: avisoCompra, categoria: categoriaTienda, estado: catalogoTienda.estado() }), origen);
   poseHaru("welcome", 2400);
+  void catalogoTienda.actualizar();
 }
 
 function poseHaru(pose, duracion = 0) {
   const retrato = $("#haru-tienda");
   if (!retrato) return;
-  retrato.querySelector("image").setAttribute("href", haru.states[pose].src);
+  retrato.querySelector(".sprite-mascota").setAttribute("href", haru.states[pose].src);
   retrato.dataset.poseMascota = pose;
-  retrato.querySelector(".capas-mascota").innerHTML = capasMascota(haru, pose, equipoActual("haru"), accesorios);
+  pintarCapasRetrato(retrato);
   if (duracion) setTimeout(() => {
     if (retrato.isConnected && retrato.dataset.poseMascota === pose) poseHaru("idle");
   }, duracion);
@@ -1133,17 +1141,18 @@ function actualizarTienda() {
   const oro = saldoTienda(guardado.datos);
   if (Number(saldo.querySelector("strong").textContent) !== oro) saldo.innerHTML = indicadorTienda(oro);
   if (aviso.textContent !== avisoCompra) aviso.textContent = avisoCompra;
-  const estado = JSON.stringify([oro, (guardado.datos.compras ?? []).map(c => [c.accesorio, compraPendiente(c.id)])]);
+  const estado = JSON.stringify([oro, categoriaTienda, versionCatalogo, catalogoTienda.estado(),
+    (guardado.datos.compras ?? []).map(c => [c.accesorio, compraPendiente(c.id)])]);
   if (vitrina.dataset.estado === estado) return;
   const foco = vitrina.contains(document.activeElement) ? document.activeElement : null;
   vitrina.dataset.estado = estado;
-  vitrina.innerHTML = listaTienda(guardado.datos, accesorios, compraPendiente);
+  vitrina.innerHTML = listaTienda(guardado.datos, accesorios, compraPendiente, categoriaTienda, catalogoTienda.estado());
   if (foco?.dataset.action) vitrina.querySelector(`[data-action="${CSS.escape(foco.dataset.action)}"][data-id="${CSS.escape(foco.dataset.id)}"]`)
     ?.focus({ preventScroll: true });
 }
 
 function abrirCompra(origen) {
-  const accesorio = accesorios.find(objeto => objeto.id === origen.dataset.id);
+  const accesorio = accesorios.find(objeto => objeto.id === origen.dataset.id && objeto.en_venta);
   if (!accesorio || tieneAccesorio(guardado.datos, accesorio.id) || saldoTienda(guardado.datos) < accesorio.precio) return;
   compraEnCurso = accesorio.id;
   poseHaru("selling");
@@ -1154,7 +1163,7 @@ function abrirCompra(origen) {
 
 function completarCompra(origen) {
   if (!dialogo.open || !$("#haru-tienda") || compraEnCurso !== origen.dataset.id) return;
-  const accesorio = accesorios.find(objeto => objeto.id === compraEnCurso);
+  const accesorio = accesorios.find(objeto => objeto.id === compraEnCurso && objeto.en_venta);
   compraEnCurso = null;
   const datos = guardado.datos;
   const compra = compraPara(datos, accesorio, idIntento(), Date.now());
@@ -1713,7 +1722,7 @@ const acciones = {
     $("#titulo-equipo-tienda").focus();
   },
   "probar-accesorio": origen => {
-    const accesorio = accesorios.find(objeto => objeto.id === origen.dataset.id && objeto.agarre);
+    const accesorio = accesorios.find(objeto => objeto.id === origen.dataset.id && accesorioEquipable(objeto));
     if (accesorio) ventana.mostrar(accesorio.nombre, probadorAccesorio(accesorio, mascotas, equiposTienda(), accesorios), origen);
   },
   "elegir-mascota-equipo": origen => {
@@ -1723,7 +1732,7 @@ const acciones = {
   },
   "alternar-accesorio-tienda": origen => {
     const accesorio = accesorios.find(objeto => objeto.id === origen.dataset.id);
-    if (!accesorio?.agarre || !tieneAccesorio(guardado.datos, accesorio.id)) return;
+    if (!accesorioEquipable(accesorio) || !tieneAccesorio(guardado.datos, accesorio.id)) return;
     const clave = mascotaMochila + "-" + accesorio.ranura;
     const preferencias = (guardado.datos.preferencias.equipoTienda ??= {});
     const id = preferencias[clave]?.id === accesorio.id ? null : accesorio.id;
@@ -1733,7 +1742,7 @@ const acciones = {
     if (mascotaMochila === "loki") {
       pintarCapasLoki(panelLoki.dataset.pose);
       for (const retrato of juego.querySelectorAll('[data-mascota="loki"]')) {
-        retrato.querySelector(".capas-mascota").innerHTML = capasMascota(sprites, retrato.dataset.poseMascota, equipoActual("loki"), accesorios);
+        pintarCapasRetrato(retrato);
       }
     }
   },
@@ -1819,7 +1828,15 @@ const acciones = {
 };
 
 function pintarCapasLoki(pose) {
+  fondoLoki.innerHTML = capasMascota(sprites, pose, equipoActual("loki"), accesorios, true);
   capasLoki.innerHTML = capasMascota(sprites, pose, equipoActual("loki"), accesorios);
+}
+
+function pintarCapasRetrato(retrato) {
+  const { mascota, poseMascota } = retrato.dataset;
+  const equipo = equipoActual(mascota);
+  retrato.querySelector(".capas-mascota-fondo").innerHTML = capasMascota(mascotas[mascota], poseMascota, equipo, accesorios, true);
+  retrato.querySelector(".capas-mascota").innerHTML = capasMascota(mascotas[mascota], poseMascota, equipo, accesorios);
 }
 
 function refrescarMochilaTienda(origen) {
@@ -1862,6 +1879,11 @@ document.addEventListener("click", evento => {
 });
 
 document.addEventListener("change", evento => {
+  if (evento.target.id === "categoria-tienda") {
+    categoriaTienda = evento.target.value;
+    actualizarTienda();
+    return;
+  }
   if (evento.target.id === "filtro-entrenamientos") {
     const filas = [...vistaMapa.querySelectorAll(".tablon-lista-completa [data-parcial-entrenamiento]")];
     for (const fila of filas) fila.hidden = Boolean(evento.target.value && fila.dataset.parcialEntrenamiento !== evento.target.value);
@@ -1902,6 +1924,25 @@ const preguntasNube = new Map([...temas.values()].flatMap(({ materia, tema }) =>
 const nube = crearNube({ almacenamiento: espacioNube, preguntas: preguntasNube,
   fusionar: (local, remota) => fusionarPartidas(local, remota, materiaDeSimulacro),
   estado: texto => { $("#estado-nube").textContent = texto; actualizarTienda(); } });
+const catalogoTienda = crearCatalogoTienda({
+  nube, almacenamiento: espacioNube, espacio: `${supabase.entorno}:${nube.usuarioSesion()}:${perfilActual}`,
+  url: supabase.url, raiz: document.body, actualizarVista: aplicarCatalogoTienda
+});
+function aplicarCatalogoTienda() {
+  const articulos = catalogoTienda.articulos();
+  const vigentes = JSON.stringify(articulos);
+  if (vigentes !== articulosVigentes) {
+    articulosVigentes = vigentes;
+    accesorios.splice(accesoriosAnteriores.length, Infinity, ...articulos);
+    versionCatalogo++;
+    pintarCapasLoki(panelLoki.dataset.pose ?? "idle");
+    for (const retrato of juego.querySelectorAll(".retrato-mascota")) pintarCapasRetrato(retrato);
+    const mochila = $("#mochila-tienda");
+    if (mochila) mochila.innerHTML = mochilaTienda(mascotaMochila, mascotas, equiposTienda(), accesorios, guardado.datos);
+  }
+  actualizarTienda();
+}
+aplicarCatalogoTienda();
 const guardarLocal = guardado.guardar;
 // Navegar guarda en local; a la nube solo va lo que realmente cambió.
 const estadoJuego = ({ notasLocales, notasReales, ajustesOro, ...datos }) => JSON.stringify(datos);
@@ -1955,7 +1996,11 @@ try {
     if (guardado.datos.simulacroActivo) mostrarSimulacro();
   }
 } finally { juego.inert = false; }
-window.addEventListener("online", () => nube.reintentar(() => guardado.datos));
+if (document.body.dataset.sinConexion !== "true") void catalogoTienda.actualizar();
+window.addEventListener("online", () => {
+  nube.reintentar(() => guardado.datos);
+  void catalogoTienda.actualizar();
+});
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible") nube.reintentar(() => guardado.datos);
 });

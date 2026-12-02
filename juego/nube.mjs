@@ -29,7 +29,7 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
   sesion = leer(sesionClave);
   conexion = leer(estadoClave);
   const avisar = texto => estado(texto);
-  async function peticion(ruta, opciones = {}, autenticar = true) {
+  async function peticion(ruta, opciones = {}, autenticar = true, comoImagen = false) {
     const headers = { apikey: clave, "Content-Type": "application/json", ...opciones.headers };
     if (autenticar) headers.Authorization = `Bearer ${sesion.access_token}`;
     const controlador = new AbortController();
@@ -37,10 +37,11 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
     let respuesta;
     try { respuesta = await solicitar(`${url}${ruta}`, { ...opciones, headers, signal: controlador.signal }); }
     finally { clearTimeout(limite); }
+    if (respuesta.ok && comoImagen) return respuesta.blob();
     const resultado = await respuesta.json().catch(() => null);
     if (!respuesta.ok) {
       const error = new Error(resultado?.message || resultado?.msg || "No se pudo conectar con Supabase.");
-      error.status = respuesta.status;
+      error.status = (comoImagen && Number(resultado?.statusCode)) || respuesta.status;
       error.codigo = resultado?.code;
       throw error;
     }
@@ -65,17 +66,17 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
     sesion = nueva;
     escribir(sesionClave, sesion);
   }
-  async function api(ruta, opciones) {
+  async function api(ruta, opciones, comoImagen = false) {
     if (!sesion) throw new Error("Inicia sesión para sincronizar.");
     const token = sesion.access_token;
-    try { return await peticion(ruta, opciones); }
+    try { return await peticion(ruta, opciones, true, comoImagen); }
     catch (error) {
       if (error.status !== 401) throw error;
       if (sesion.access_token === token) {
         renovacion ??= renovar().finally(() => { renovacion = null; });
         await renovacion;
       }
-      return peticion(ruta, opciones);
+      return peticion(ruta, opciones, true, comoImagen);
     }
   }
   async function obtener() {
@@ -298,6 +299,10 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
   }
   return { conectar, reanudar, marcar, subirLocal, guardarNota, salir,
     iniciarSesion, acceso, abrirPartida, leerPartida: obtener, operarPerfil,
+    leerTienda: () => api("/rest/v1/valequest_catalogo_tienda?select=id,nombre,ranura,precio,imagen,capa,en_venta&order=nombre,id"),
+    descargarImagenTienda: ruta => api(
+      "/storage/v1/object/authenticated/valequest-tienda/" + ruta.split("/").map(encodeURIComponent).join("/"),
+      { cache: "no-store" }, true),
     tieneSesion: () => Boolean(sesion),
     usuarioSesion: () => sesion?.user?.id,
     nombreSesion: () => typeof sesion?.user?.user_metadata?.name === "string" ? sesion.user.user_metadata.name.trim().slice(0, 40) || "Vale" : "Vale",

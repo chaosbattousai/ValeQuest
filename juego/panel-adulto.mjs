@@ -60,7 +60,7 @@ function resultados(datos, modulos, puedeEditar) {
 }
 
 export async function abrirPanelAdulto(raiz, nube, acceso, salir) {
-  const { catalogo, capitulos, supabase, sprites, haru } = JSON.parse(document.querySelector("#datos-valequest").textContent);
+  const { catalogo, capitulos, supabase, sprites, haru, avatar } = JSON.parse(document.querySelector("#datos-valequest").textContent);
   const modulos = new Map();
   const temas = new Map();
   for (const materia of catalogo.materias) for (const cap of materia.capitulos) {
@@ -77,39 +77,55 @@ export async function abrirPanelAdulto(raiz, nube, acceso, salir) {
   await actualizar();
   const puedeEditar = acceso.editar_notas;
   const opciones = [...modulos].map(([id, cap]) => `<option value="${e(id)}">${e(cap.etiqueta)}</option>`).join("");
-  raiz.innerHTML = `<header class="panel-cabecera"><div><p>ValeQuest</p><h1 tabindex="-1">Seguimiento de Vale</h1></div>
-    <div><button type="button" data-panel="actualizar">Actualizar</button> <button type="button" data-panel="salir">Cerrar sesión</button></div></header>
-    <p class="panel-estado" role="status"></p>
-    <div class="pv-pestanas" role="tablist" aria-label="Secciones del panel">
-      ${[["resumen", "Resumen"], ["avance", "Avance del año"], ["notas", "Notas reales"], ["juego", "Juego"]].map(([id, nombre], i) =>
-        `<button type="button" role="tab" id="pestana-${id}" aria-controls="vista-${id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-pestana="${id}">${nombre}</button>`).join("")}
-    </div>
-    <div id="vista-resumen" role="tabpanel" aria-labelledby="pestana-resumen" class="panel-resumen"></div>
-    <div id="vista-avance" role="tabpanel" aria-labelledby="pestana-avance" class="panel-avance" hidden></div>
-    <div id="vista-notas" role="tabpanel" aria-labelledby="pestana-notas" hidden><section><h2>Notas reales</h2><div class="panel-resultados"></div>
-    ${puedeEditar ? `<details id="panel-editar-nota"><summary>Registrar o editar una nota</summary>
-    <form id="panel-nota" class="adult-form"><label>Parcial <select name="parcial">${opciones}</select></label>
-      <label>Fecha <input name="fecha" type="date" required></label>
-      <label>Tipo de evaluación <input name="formato" required maxlength="80" placeholder="Examen, parcial o prueba"></label>
-      <div class="panel-notas-escala"><label>Nota obtenida <input name="nota" type="number" min="0" step="any" required></label>
-      <label>Nota máxima <input name="maximo" type="number" min="0.01" step="any" value="10" required></label></div>
-      <label>Conceptos por reforzar <select name="conceptos" multiple></select></label>
-      <label>Observaciones <textarea name="observaciones" maxlength="1000" rows="3"></textarea></label>
-      <div><button type="submit" class="primary">Guardar nota</button> <button type="button" data-panel="nota-nueva">Nueva nota</button></div>
-    </form></details>` : ""}</section></div>
-    <div id="vista-juego" role="tabpanel" aria-labelledby="pestana-juego" hidden>
-      <div class="panel-juego"></div>
-      <section><details id="panel-editor-equipo"><summary><h2>Editor de equipamiento</h2></summary>
-        <p>Ajusta cómo se ven los accesorios sobre Loki y Haru. Los cambios se guardan en Supabase y se reflejan en todas las pantallas.</p>
-        <div class="eq-raiz"></div></details></section>
-      <section><h2>Cuenta de Vale</h2><p>Usuario del juego <strong>Vale</strong></p>
-      <div class="panel-gestion"><form id="panel-oro" class="adult-form"><h3>Reponer oro</h3>
-        <label>Monedas <input name="cantidad" type="number" min="1" max="10000" required></label>
-        <label>Motivo del ajuste <input name="motivo" required maxlength="200"></label><button class="primary" type="submit">Añadir oro</button></form>
-      <form id="panel-clave" class="adult-form"><h3>Contraseña de Vale</h3>
-        <label>Nueva contraseña <input name="clave" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>
-        <label>Repetir contraseña <input name="repetir" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>
-        <button class="primary" type="submit">Establecer contraseña</button></form></div></section>
+  const secciones = [["resumen", "Resumen", "🏠"], ["avance", "Avance del año", "📈"], ["notas", "Notas reales", "📝"], ["juego", "Juego", "🎮"]];
+  raiz.innerHTML = `<aside class="pa-lateral">
+      <div class="pa-marca"><span class="pa-logo" aria-hidden="true">⚔️</span><div><strong>ValeQuest</strong><small>Panel de seguimiento</small></div></div>
+      <nav class="pv-pestanas" role="tablist" aria-orientation="vertical" aria-label="Secciones del panel">
+        ${secciones.map(([id, nombre, icono], i) =>
+          `<button type="button" role="tab" id="pestana-${id}" aria-controls="vista-${id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-pestana="${id}"><span aria-hidden="true">${icono}</span> ${nombre}</button>`).join("")}
+      </nav>
+      <div class="pa-lateral-pie">
+        <button type="button" data-panel="actualizar">🔄 Actualizar</button>
+        <button type="button" data-panel="salir">🚪 Cerrar sesión</button>
+      </div>
+    </aside>
+    <div class="pa-principal">
+      <header class="pa-superior">
+        <div><h1 tabindex="-1">Seguimiento de Vale</h1><p class="pa-migas">Panel <span aria-hidden="true">/</span> <span id="pa-seccion">Resumen</span></p></div>
+        <div class="pa-perfil">${avatar ? `<img src="${e(avatar)}" alt="">` : '<span class="pa-perfil-inicial" aria-hidden="true">V</span>'}<span><strong>Vale</strong><small class="pa-perfil-estado"></small></span></div>
+      </header>
+      <p class="panel-estado" role="status"></p>
+      <div class="pa-contenido">
+        <div id="vista-resumen" role="tabpanel" aria-labelledby="pestana-resumen" class="panel-resumen"></div>
+        <div id="vista-avance" role="tabpanel" aria-labelledby="pestana-avance" class="panel-avance" hidden></div>
+        <div id="vista-notas" role="tabpanel" aria-labelledby="pestana-notas" hidden>
+          <section class="pa-tarjeta"><header class="pa-tarjeta-cab"><div><h2>Notas reales</h2><p>Resultados del colegio, separados de la nota del juego</p></div></header>
+          <div class="panel-resultados"></div>
+          ${puedeEditar ? `<details id="panel-editar-nota"><summary>Registrar o editar una nota</summary>
+          <form id="panel-nota" class="adult-form"><label>Parcial <select name="parcial">${opciones}</select></label>
+            <label>Fecha <input name="fecha" type="date" required></label>
+            <label>Tipo de evaluación <input name="formato" required maxlength="80" placeholder="Examen, parcial o prueba"></label>
+            <div class="panel-notas-escala"><label>Nota obtenida <input name="nota" type="number" min="0" step="any" required></label>
+            <label>Nota máxima <input name="maximo" type="number" min="0.01" step="any" value="10" required></label></div>
+            <label>Conceptos por reforzar <select name="conceptos" multiple></select></label>
+            <label>Observaciones <textarea name="observaciones" maxlength="1000" rows="3"></textarea></label>
+            <div><button type="submit" class="primary">Guardar nota</button> <button type="button" data-panel="nota-nueva">Nueva nota</button></div>
+          </form></details>` : ""}</section>
+        </div>
+        <div id="vista-juego" role="tabpanel" aria-labelledby="pestana-juego" hidden>
+          <div class="panel-juego"></div>
+          <section class="pa-tarjeta"><details id="panel-editor-equipo"><summary><span><h2>Editor de equipamiento</h2><p>Ajusta cómo se ven los accesorios sobre Loki y Haru. Se guarda en Supabase y se refleja en todas las pantallas.</p></span></summary>
+            <div class="eq-raiz"></div></details></section>
+          <section class="pa-tarjeta"><header class="pa-tarjeta-cab"><div><h2>Cuenta de Vale</h2><p>Usuario del juego <strong>Vale</strong></p></div></header>
+          <div class="panel-gestion"><form id="panel-oro" class="adult-form"><h3>Reponer oro</h3>
+            <label>Monedas <input name="cantidad" type="number" min="1" max="10000" required></label>
+            <label>Motivo del ajuste <input name="motivo" required maxlength="200"></label><button class="primary" type="submit">Añadir oro</button></form>
+          <form id="panel-clave" class="adult-form"><h3>Contraseña de Vale</h3>
+            <label>Nueva contraseña <input name="clave" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>
+            <label>Repetir contraseña <input name="repetir" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>
+            <button class="primary" type="submit">Establecer contraseña</button></form></div></section>
+        </div>
+      </div>
     </div>`;
   const $ = selector => raiz.querySelector(selector);
   const estado = $(".panel-estado");
@@ -135,6 +151,8 @@ export async function abrirPanelAdulto(raiz, nube, acceso, salir) {
     $(".panel-resumen").innerHTML = vistaResumen(analisis, refuerzos);
     $(".panel-avance").innerHTML = vistaAvance(analisis);
     $(".panel-resultados").innerHTML = resultados(datos, modulos, puedeEditar);
+    const { diasDesdeUltima } = analisis.actividad;
+    $(".pa-perfil-estado").textContent = diasDesdeUltima === null ? "Aún no practica" : diasDesdeUltima === 0 ? "Practicó hoy" : diasDesdeUltima === 1 ? "Practicó ayer" : `Última práctica hace ${diasDesdeUltima} días`;
     pintarJuego();
   }
   function elegirPestana(id, enfocar = false) {
@@ -143,6 +161,7 @@ export async function abrirPanelAdulto(raiz, nube, acceso, salir) {
       boton.setAttribute("aria-selected", String(activa));
       boton.tabIndex = activa ? 0 : -1;
       raiz.querySelector(`#vista-${boton.dataset.pestana}`).hidden = !activa;
+      if (activa) $("#pa-seccion").textContent = boton.textContent.trim().replace(/^\S+\s/u, "");
       if (activa && enfocar) boton.focus();
     }
     try { sessionStorage.setItem("valequest.panel-pestana", id); } catch {}
@@ -154,7 +173,7 @@ export async function abrirPanelAdulto(raiz, nube, acceso, salir) {
   raiz.querySelector(".pv-pestanas").addEventListener("keydown", evento => {
     const botones = [...raiz.querySelectorAll("[data-pestana]")];
     const actual = botones.findIndex(boton => boton.getAttribute("aria-selected") === "true");
-    const siguiente = { ArrowRight: actual + 1, ArrowLeft: actual - 1, Home: 0, End: botones.length - 1 }[evento.key];
+    const siguiente = { ArrowRight: actual + 1, ArrowDown: actual + 1, ArrowLeft: actual - 1, ArrowUp: actual - 1, Home: 0, End: botones.length - 1 }[evento.key];
     if (siguiente === undefined) return;
     evento.preventDefault();
     elegirPestana(botones[(siguiente + botones.length) % botones.length].dataset.pestana, true);

@@ -24,33 +24,80 @@ const nombres = {
   charizard_cap: "de Charizard", haunter_hood: "de Haunter", hylian_hood: "hyliano"
 };
 
-async function pngEn(directorio, prefijo = "") {
-  const entradas = await readdir(directorio, { withFileTypes: true });
-  const rutas = await Promise.all(entradas.map(entrada => {
-    const ruta = prefijo + entrada.name;
-    if (entrada.isDirectory()) return pngEn(new URL(ruta + "/", raiz), ruta + "/");
-    if (entrada.isFile() && /^[a-z0-9_/-]+\.png$/u.test(ruta)) return ruta;
-    return [];
+const colorBolso = {
+  charizard: ["#9a5a2a", "#4a2a12", "#d9b45a"], haunter: ["#7a4cb0", "#3a1d63", "#cfc3e6"],
+  kirby: ["#d97aa0", "#8a3a60", "#f4d36b"], link: ["#3b5fa8", "#1f3566", "#d9b45a"],
+  luigi: ["#4aa043", "#215a1f", "#d8d8d8"], pokeball: ["#c8353a", "#5a1215", "#e8e8e8"]
+};
+const rutaPng = /^[a-z0-9_/-]+\.png$/u;
+
+async function listar(directorio) {
+  return (await readdir(new URL(directorio, raiz), { withFileTypes: true })).map(entrada => ({
+    nombre: entrada.name, directorio: entrada.isDirectory()
   }));
-  return rutas.flat().sort();
 }
 
-const archivos = [];
+// Cada accesorio es una carpeta con icon.png y sus capas, o un PNG suelto que sirve de icono y de capa frontal.
+async function entradasDe(carpeta) {
+  const todas = await listar(carpeta + "/");
+  const entradas = [];
+  for (const entrada of todas) {
+    if (entrada.directorio) {
+      if (carpeta === "medals") {
+        for (const medalla of await listar(`${carpeta}/${entrada.nombre}/`)) {
+          if (!medalla.directorio) entradas.push({ nombre: medalla.nombre.slice(0, -4), imagen: `${carpeta}/${entrada.nombre}/${medalla.nombre}`, capas: [] });
+        }
+        continue;
+      }
+      const archivos = (await listar(`${carpeta}/${entrada.nombre}/`)).map(archivo => archivo.nombre);
+      if (!archivos.includes("icon.png")) throw new Error(`Falta icon.png en ${carpeta}/${entrada.nombre}.`);
+      entradas.push({ nombre: entrada.nombre, imagen: `${carpeta}/${entrada.nombre}/icon.png`,
+        capas: archivos.filter(archivo => archivo !== "icon.png").sort().map(archivo => `${carpeta}/${entrada.nombre}/${archivo}`),
+        carpeta: `${carpeta}/${entrada.nombre}` });
+    } else if (entrada.nombre.endsWith(".png") && !todas.some(otra => otra.directorio && otra.nombre === entrada.nombre.slice(0, -4))) {
+      // Un PNG con carpeta homónima es el icono original duplicado: se omite (icon.png lo sustituye).
+      entradas.push({ nombre: entrada.nombre.slice(0, -4), imagen: `${carpeta}/${entrada.nombre}`, capas: [] });
+    }
+  }
+  return entradas.sort((a, b) => a.imagen.localeCompare(b.imagen));
+}
+
+function definirRender(carpeta, ranura, entrada, tema) {
+  const capaDe = nombre => entrada.capas.find(ruta => ruta.endsWith(`/${nombre}.png`));
+  if (ranura === "aura") {
+    const particulas = entrada.capas.filter(ruta => /\/particle_\d+\.png$/u.test(ruta));
+    return { tipo: "aura", capas: { base: capaDe("base"), particulas }, config: {} };
+  }
+  if (ranura === "alas" && entrada.carpeta) return { tipo: "alas", capas: { left: capaDe("left"), right: capaDe("right") }, config: {} };
+  if (ranura === "mochila" && entrada.carpeta) {
+    const [color, borde, hebilla] = colorBolso[tema] ?? colorBolso.charizard;
+    return { tipo: "bolso", capas: { body: capaDe("body") }, config: { bolso: { color, borde, hebilla: { color: hebilla } } } };
+  }
+  if (entrada.carpeta && capaDe("front")) {
+    return { tipo: "capas", capas: { back: capaDe("back"), front: capaDe("front") }, config: {} };
+  }
+  return { tipo: "simple", capas: { front: entrada.imagen }, config: {} };
+}
+
+const archivos = new Set();
 const catalogo = [];
+const render = [];
 for (const [carpeta, [ranura, precio, etiqueta]] of Object.entries(categorias)) {
-  const rutas = await pngEn(new URL(carpeta + "/", raiz), carpeta + "/");
-  archivos.push(...rutas);
-  for (const imagen of rutas) {
-    if (carpeta === "aura" && !imagen.endsWith("/icon.png")) continue;
-    const tema = carpeta === "aura" ? imagen.split("/")[1]
-      : imagen.split("/").at(-1).slice(0, -4).replace(/^(bag|medal|bandana|shield|wings)_|_(hat|cap)$/gu, "");
-    const capa = carpeta === "aura" ? `aura/${tema}/base.png` : imagen;
-    if (!rutas.includes(capa)) throw new Error(`Falta la capa de ${imagen}.`);
+  for (const entrada of await entradasDe(carpeta)) {
+    const tema = carpeta === "aura" ? entrada.nombre
+      : entrada.nombre.replace(/^(bag|medal|bandana|shield|wings)_|_(hat|cap)$/gu, "");
+    const definicion = definirRender(carpeta, ranura, entrada, tema);
+    for (const ruta of [entrada.imagen, ...Object.values(definicion.capas).flat().filter(Boolean)]) {
+      if (!rutaPng.test(ruta)) throw new Error(`Ruta de imagen no válida: ${ruta}`);
+      archivos.add(ruta);
+    }
+    if (definicion.tipo === "capas" && !definicion.capas.back) delete definicion.capas.back;
     const detalle = nombres[tema] ?? "de " + tema[0].toUpperCase() + tema.slice(1).replaceAll("_", " ");
-    catalogo.push({
-      id: `${carpeta}-${tema.replaceAll("_", "-")}`,
-      nombre: `${etiqueta} ${detalle}`, ranura, precio, imagen, capa, en_venta: true
-    });
+    // `capa` conserva la imagen única de respaldo para clientes sin definición de render.
+    const capa = ranura === "aura" ? definicion.capas.base : entrada.imagen;
+    const id = `${carpeta}-${tema.replaceAll("_", "-")}`;
+    catalogo.push({ id, nombre: `${etiqueta} ${detalle}`, ranura, precio, imagen: entrada.imagen, capa, en_venta: true });
+    render.push({ id, ...definicion });
   }
 }
 if (new Set(catalogo.map(objeto => objeto.id)).size !== catalogo.length) {
@@ -59,25 +106,26 @@ if (new Set(catalogo.map(objeto => objeto.id)).size !== catalogo.length) {
 for (const ranura of Object.values(categorias).map(([ranura]) => ranura)) {
   if (!catalogo.some(objeto => objeto.ranura === ranura)) throw new Error(`No hay accesorios en ${ranura}.`);
 }
+const listaArchivos = [...archivos].sort();
 
 if (process.argv.includes("--inventario")) {
-  console.log(JSON.stringify({ archivos, catalogo }));
+  console.log(JSON.stringify({ archivos: listaArchivos, catalogo, render }));
 } else {
   const nombreEntorno = process.argv.find(arg => arg.startsWith("--entorno="))?.split("=")[1] ?? "dev";
   const entornos = JSON.parse(await readFile(new URL("../juego/entornos.json", import.meta.url), "utf8"));
   const entorno = Object.hasOwn(entornos, nombreEntorno) ? entornos[nombreEntorno] : null;
   const clave = process.env.SUPABASE_SECRET_KEY;
-  if (!process.argv.includes("--subir") || !entorno || !clave?.startsWith("sb_secret_")) {
-    throw new Error("Usa --inventario o --subir --entorno=dev|prod con SUPABASE_SECRET_KEY del proyecto elegido.");
+  if (!process.argv.includes("--subir") || !entorno || !(clave?.startsWith("sb_secret_") || clave?.startsWith("eyJ"))) {
+    throw new Error("Usa --inventario o --subir --entorno=dev|prod con SUPABASE_SECRET_KEY (sb_secret_ o service_role JWT; el almacenamiento exige el JWT) del proyecto elegido.");
   }
   async function enviar(ruta, headers, body) {
     const respuesta = await fetch(entorno.url + ruta, {
-      method: "POST", headers: { apikey: clave, ...headers }, body, signal: AbortSignal.timeout(15000)
+      method: "POST", headers: { apikey: clave, ...(clave.startsWith("eyJ") ? { Authorization: `Bearer ${clave}` } : {}), ...headers }, body, signal: AbortSignal.timeout(15000)
     });
     if (!respuesta.ok) throw new Error(`${ruta}: Supabase respondió HTTP ${respuesta.status}.`);
   }
-  for (let inicio = 0; inicio < archivos.length; inicio += 6) {
-    await Promise.all(archivos.slice(inicio, inicio + 6).map(async archivo => enviar(
+  for (let inicio = 0; inicio < listaArchivos.length; inicio += 6) {
+    await Promise.all(listaArchivos.slice(inicio, inicio + 6).map(async archivo => enviar(
       `/storage/v1/object/valequest-tienda/${archivo}`, { "Content-Type": "image/png", "x-upsert": "true" },
       await readFile(new URL(archivo, raiz))
     )));
@@ -85,5 +133,8 @@ if (process.argv.includes("--inventario")) {
   await enviar("/rest/v1/valequest_catalogo_tienda?on_conflict=id", {
     "Content-Type": "application/json", Prefer: "resolution=merge-duplicates"
   }, JSON.stringify(catalogo));
-  console.log(`${catalogo.length} accesorios y ${archivos.length} imágenes guardados en ${nombreEntorno}.`);
+  await enviar("/rest/v1/valequest_render_accesorio?on_conflict=id", {
+    "Content-Type": "application/json", Prefer: "resolution=merge-duplicates"
+  }, JSON.stringify(render));
+  console.log(`${catalogo.length} accesorios y ${listaArchivos.length} imágenes guardados en ${nombreEntorno}.`);
 }

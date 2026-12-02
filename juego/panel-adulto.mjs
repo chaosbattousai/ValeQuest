@@ -4,6 +4,8 @@ import { evidenciasDe } from "./evidencias.mjs";
 import { pendientesDe } from "./misiones.mjs";
 import { evaluarTema, compararEntrenamientos, prioridadEntrenamiento } from "./recomendaciones.mjs";
 import { saldoTienda } from "./compras.mjs";
+import { crearCatalogoTienda } from "./catalogo-tienda.mjs";
+import { montarEditorEquipo } from "./editor-equipo.mjs";
 
 const fechaLocal = new Intl.DateTimeFormat("es-EC", { dateStyle: "medium", timeZone: "America/Guayaquil" });
 const porcentaje = (valor, maximo) => Math.round(100 * valor / maximo);
@@ -56,7 +58,7 @@ function resultados(datos, modulos, puedeEditar) {
 }
 
 export async function abrirPanelAdulto(raiz, nube, acceso, salir) {
-  const { catalogo, capitulos } = JSON.parse(document.querySelector("#datos-valequest").textContent);
+  const { catalogo, capitulos, supabase, sprites, haru } = JSON.parse(document.querySelector("#datos-valequest").textContent);
   const modulos = new Map();
   const temas = new Map();
   for (const materia of catalogo.materias) for (const cap of materia.capitulos) {
@@ -87,6 +89,9 @@ export async function abrirPanelAdulto(raiz, nube, acceso, salir) {
       <label>Observaciones <textarea name="observaciones" maxlength="1000" rows="3"></textarea></label>
       <div><button type="submit" class="primary">Guardar nota</button> <button type="button" data-panel="nota-nueva">Nueva nota</button></div>
     </form></details>` : ""}</section>
+    <section><details id="panel-editor-equipo"><summary><h2>Editor de equipamiento</h2></summary>
+      <p>Ajusta cómo se ven los accesorios sobre Loki y Haru. Los cambios se guardan en Supabase y se reflejan en todas las pantallas.</p>
+      <div class="eq-raiz"></div></details></section>
     <section><h2>Cuenta y oro</h2><p>Usuario del juego <strong>Vale</strong></p><div class="panel-ajustes"></div>
     <div class="panel-gestion"><form id="panel-oro" class="adult-form"><h3>Reponer oro</h3>
       <label>Monedas <input name="cantidad" type="number" min="1" max="10000" required></label>
@@ -183,6 +188,18 @@ export async function abrirPanelAdulto(raiz, nube, acceso, salir) {
       catch { estado.textContent = "Cambios guardados. Pulsa Actualizar para ver la partida."; }
     } catch (error) { estado.textContent = error.message; }
     finally { boton.disabled = false; }
+  });
+  let editorEquipo = null;
+  const detallesEditor = $("#panel-editor-equipo");
+  detallesEditor.addEventListener("toggle", () => {
+    if (!detallesEditor.open || editorEquipo) return;
+    const contenedor = detallesEditor.querySelector(".eq-raiz");
+    let almacen;
+    try { almacen = window.localStorage; almacen.getItem("valequest.editor"); } catch { almacen = { getItem: () => null, setItem() {}, removeItem() {} }; }
+    const catalogoTienda = crearCatalogoTienda({ nube, almacenamiento: almacen, espacio: `${supabase.entorno}:${nube.usuarioSesion()}:editor`,
+      url: supabase.url, raiz: contenedor, actualizarVista: () => editorEquipo?.refrescar() });
+    editorEquipo = montarEditorEquipo(contenedor, { mascotas: { loki: sprites, haru }, catalogoTienda, nube, avisar: () => {} });
+    void catalogoTienda.actualizar();
   });
   graficas();
   raiz.hidden = false;

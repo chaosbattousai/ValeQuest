@@ -300,6 +300,11 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
   return { conectar, reanudar, marcar, subirLocal, guardarNota, salir,
     iniciarSesion, acceso, abrirPartida, leerPartida: obtener, operarPerfil,
     leerTienda: () => api("/rest/v1/valequest_catalogo_tienda?select=id,nombre,ranura,precio,imagen,capa,en_venta&order=nombre,id"),
+    leerRender: () => api("/rest/v1/valequest_render_accesorio?select=id,tipo,capas,config&order=id"),
+    leerAjustes: () => api("/rest/v1/valequest_render_ajustes?select=clave,valores&order=clave"),
+    guardarAjustes: filas => api("/rest/v1/valequest_render_ajustes?on_conflict=clave", {
+      method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify(filas) }),
+    borrarAjuste: clave => api(`/rest/v1/valequest_render_ajustes?clave=eq.${encodeURIComponent(clave)}`, { method: "DELETE" }),
     descargarImagenTienda: ruta => api(
       "/storage/v1/object/authenticated/valequest-tienda/" + ruta.split("/").map(encodeURIComponent).join("/"),
       { cache: "no-store" }, true),

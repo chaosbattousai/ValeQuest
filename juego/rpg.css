@@ -137,9 +137,10 @@
   background: radial-gradient(ellipse at 50% 60%, #fff8eb, #ece0ed);
 }
 .probador-retratos { margin-top: 12px; }
-.probador-retrato { display: none; width: min(100%, 250px); }
-.probador:has([value="haru"]:checked) [data-probador="haru"],
-.probador:has([value="loki"]:checked) [data-probador="loki"] { display: block; }
+.probador-retrato { width: min(100%, 250px); }
+.probador-opciones label.probador-pose, .probador-opciones label.probador-pose:has(:checked) { gap: 6px; background: #faf1fc; border-color: #cab4d4; cursor: default; }
+.probador-pose select { min-height: 36px; border-radius: 8px; padding: 2px 6px; }
+.probador-nota:not(:empty) { margin: 8px 0 0; font-size: .9rem; color: #5b3f78; }
 .probador-retrato svg, .equipo-prueba-retrato svg { width: 100%; height: auto; }
 .equipo-prueba-cuerpo { display: grid; grid-template-columns: minmax(88px, 150px) minmax(0, 1fr); align-items: center; gap: 12px; margin-top: 12px; }
 .equipo-prueba-accesorios { display: grid; gap: 8px; padding: 0; margin: 0; list-style: none; }

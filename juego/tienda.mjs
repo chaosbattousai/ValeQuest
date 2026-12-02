@@ -2,6 +2,7 @@ import { escapar as e } from "./ayudas.mjs";
 import { bolsaOro, boton, icono } from "./vista.mjs";
 import { accesorioEquipable, miniaturaAccesorio, nombresMascotas, retratoMascota } from "./accesorios.mjs";
 import { saldoTienda, tieneAccesorio } from "./compras.mjs";
+import { capasDeAccesorio } from "./motor-equipo.mjs";
 
 export const indicadorTienda = oro => `${bolsaOro(oro)} <span>Oro disponible <strong>${oro}</strong></span>`;
 const categorias = {
@@ -92,17 +93,48 @@ export function confirmarAccesorio(accesorio, oro) {
     </div>`;
 }
 
+const nombresPose = { idle: "Reposo", happy: "Contento", welcome: "Saludo", sleep: "Dormido", thinking: "Pensando",
+  celebrate: "Celebra", explaining: "Explica", encourage: "Anima", selling: "Vende", proud: "Orgulloso" };
+const posesDe = mascota => Object.keys(mascota.states).filter(pose => pose !== "blink");
+
 export function probadorAccesorio(accesorio, mascotas, equipo, catalogo) {
-  return `<fieldset class="probador">
+  const inicial = Object.keys(nombresMascotas)[0];
+  const marco = document.createElement("div");
+  marco.innerHTML = `<fieldset class="probador" data-accesorio="${e(accesorio.id)}">
     <legend>¿Quién se lo prueba?</legend>
-    <div class="probador-opciones">${Object.entries(nombresMascotas).map(([id, nombre], indice) =>
-      `<label><input type="radio" name="probador-mascota" value="${id}" ${indice === 0 ? "checked" : ""}>${nombre}</label>`
-    ).join("")}</div>
-    <div class="probador-retratos">${Object.entries(nombresMascotas).map(([id, nombre]) =>
-      `<div class="probador-retrato" data-probador="${id}">${retratoMascota(mascotas[id], "idle",
-        { ...equipo[id], [accesorio.ranura]: accesorio.id }, catalogo, { alt: `${nombre} con ${accesorio.nombre}` })}</div>`
-    ).join("")}</div>
+    <div class="probador-opciones">${Object.entries(nombresMascotas).map(([id, nombre]) =>
+      `<label><input type="radio" name="probador-mascota" value="${id}" ${id === inicial ? "checked" : ""}>${nombre}</label>`).join("")}</div>
+    <div class="probador-opciones">
+      <label class="probador-pose">Pose <select name="probador-pose"></select></label>
+      <label><input type="radio" name="probador-vista" value="conjunto" checked>Con mi equipo</label>
+      <label><input type="radio" name="probador-vista" value="solo">Solo este accesorio</label>
+    </div>
+    <p class="probador-nota" role="status"></p>
+    <div class="probador-retratos"><div class="probador-retrato"></div></div>
   </fieldset>`;
+  const probador = marco.firstElementChild;
+  actualizarProbador(probador, accesorio, mascotas, equipo, catalogo);
+  return marco.innerHTML;
+}
+
+// Redibuja el probador según el personaje, la pose y la vista elegidos. No modifica el equipo real.
+export function actualizarProbador(probador, accesorio, mascotas, equipo, catalogo) {
+  const mascota = probador.querySelector('[name="probador-mascota"]:checked').value;
+  const selector = probador.querySelector('[name="probador-pose"]');
+  const poses = posesDe(mascotas[mascota]);
+  if (selector.dataset.mascota !== mascota) {
+    const anterior = selector.value;
+    selector.dataset.mascota = mascota;
+    selector.innerHTML = poses.map(pose => `<option value="${pose}">${nombresPose[pose] ?? pose}</option>`).join("");
+    selector.value = poses.includes(anterior) ? anterior : "idle";
+  }
+  const pose = selector.value;
+  const solo = probador.querySelector('[name="probador-vista"]:checked').value === "solo";
+  const puesto = solo ? { [accesorio.ranura]: accesorio.id } : { ...equipo[mascota], [accesorio.ranura]: accesorio.id };
+  probador.querySelector(".probador-retrato").innerHTML = retratoMascota(mascotas[mascota], pose, puesto, catalogo,
+    { alt: `${nombresMascotas[mascota]} con ${accesorio.nombre}` });
+  const visible = capasDeAccesorio(accesorio, mascotas[mascota], mascota, pose).length > 0;
+  probador.querySelector(".probador-nota").textContent = visible ? "" : "En esta pose el accesorio se oculta, pero sigue equipado.";
 }
 
 export function mochilaTienda(animal, mascotas, equipo, catalogo, datos) {

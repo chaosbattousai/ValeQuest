@@ -15,7 +15,7 @@ import { puntosDeRuta, svgDeRuta } from "./mapa.mjs";
 import { traduccion, permiteTraduccion } from "./idiomas.mjs";
 import { mostrarVisuales } from "./visuales.mjs";
 import { fichaAventurera, arteColeccion, crearAvisosLogros, mochilaLoki, puedeEquipar, tituloDesafio } from "./pantallas-rpg.mjs";
-import { confirmarAccesorio, indicadorTienda, listaTienda, mochilaTienda, pantallaTienda, probadorAccesorio } from "./tienda.mjs";
+import { confirmarAccesorio, indicadorTienda, listaTienda, mochilaTienda, pantallaTienda, probadorAccesorio, actualizarProbador } from "./tienda.mjs";
 import { accesorioEquipable, capasMascota, equipoMascota, retratoMascota } from "./accesorios.mjs";
 import { crearCatalogoTienda } from "./catalogo-tienda.mjs";
 import { galeriaDeLogros, logrosObtenidos, registrarAvanceLogros, registrarEncuentro } from "./logros.mjs";
@@ -64,6 +64,11 @@ const capasLoki = lokiConCapas.querySelector(".capas-loki");
 const fondoLoki = lokiConCapas.querySelector(".capas-loki-fondo");
 const retratoConsulta = $("#loki-consulta");
 const dialogo = $("#consulta");
+$("#cuerpo-consulta").addEventListener("change", evento => {
+  const probador = evento.target.closest(".probador");
+  const accesorio = probador && accesorios.find(objeto => objeto.id === probador.dataset.accesorio);
+  if (accesorio) actualizarProbador(probador, accesorio, mascotas, equiposTienda(), accesorios);
+});
 const glosario = crearGlosario(() => guardarAyuda("glosario"));
 const ventana = crearDialogo({
   dialogo, titulo: $("#titulo-consulta"), cuerpo: $("#cuerpo-consulta"), glosario
@@ -1930,7 +1935,7 @@ const catalogoTienda = crearCatalogoTienda({
 });
 function aplicarCatalogoTienda() {
   const articulos = catalogoTienda.articulos();
-  const vigentes = JSON.stringify(articulos);
+  const vigentes = JSON.stringify([articulos, [...catalogoTienda.ajustes()]]);
   if (vigentes !== articulosVigentes) {
     articulosVigentes = vigentes;
     accesorios.splice(accesoriosAnteriores.length, Infinity, ...articulos);

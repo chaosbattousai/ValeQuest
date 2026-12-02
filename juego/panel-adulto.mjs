@@ -6,6 +6,8 @@ import { evaluarTema, compararEntrenamientos, prioridadEntrenamiento } from "./r
 import { saldoTienda } from "./compras.mjs";
 import { crearCatalogoTienda } from "./catalogo-tienda.mjs";
 import { montarEditorEquipo } from "./editor-equipo.mjs";
+import { analizarProgreso } from "./analisis-panel.mjs";
+import { vistaResumen, vistaAvance, vistaJuego } from "./panel-vistas.mjs";
 
 const fechaLocal = new Intl.DateTimeFormat("es-EC", { dateStyle: "medium", timeZone: "America/Guayaquil" });
 const porcentaje = (valor, maximo) => Math.round(100 * valor / maximo);
@@ -77,8 +79,14 @@ export async function abrirPanelAdulto(raiz, nube, acceso, salir) {
   const opciones = [...modulos].map(([id, cap]) => `<option value="${e(id)}">${e(cap.etiqueta)}</option>`).join("");
   raiz.innerHTML = `<header class="panel-cabecera"><div><p>ValeQuest</p><h1 tabindex="-1">Seguimiento de Vale</h1></div>
     <div><button type="button" data-panel="actualizar">Actualizar</button> <button type="button" data-panel="salir">Cerrar sesión</button></div></header>
-    <p class="panel-estado" role="status"></p><div class="panel-resumen"></div>
-    <section><h2>Notas reales</h2><div class="panel-resultados"></div>
+    <p class="panel-estado" role="status"></p>
+    <div class="pv-pestanas" role="tablist" aria-label="Secciones del panel">
+      ${[["resumen", "Resumen"], ["avance", "Avance del año"], ["notas", "Notas reales"], ["juego", "Juego"]].map(([id, nombre], i) =>
+        `<button type="button" role="tab" id="pestana-${id}" aria-controls="vista-${id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-pestana="${id}">${nombre}</button>`).join("")}
+    </div>
+    <div id="vista-resumen" role="tabpanel" aria-labelledby="pestana-resumen" class="panel-resumen"></div>
+    <div id="vista-avance" role="tabpanel" aria-labelledby="pestana-avance" class="panel-avance" hidden></div>
+    <div id="vista-notas" role="tabpanel" aria-labelledby="pestana-notas" hidden><section><h2>Notas reales</h2><div class="panel-resultados"></div>
     ${puedeEditar ? `<details id="panel-editar-nota"><summary>Registrar o editar una nota</summary>
     <form id="panel-nota" class="adult-form"><label>Parcial <select name="parcial">${opciones}</select></label>
       <label>Fecha <input name="fecha" type="date" required></label>
@@ -88,18 +96,21 @@ export async function abrirPanelAdulto(raiz, nube, acceso, salir) {
       <label>Conceptos por reforzar <select name="conceptos" multiple></select></label>
       <label>Observaciones <textarea name="observaciones" maxlength="1000" rows="3"></textarea></label>
       <div><button type="submit" class="primary">Guardar nota</button> <button type="button" data-panel="nota-nueva">Nueva nota</button></div>
-    </form></details>` : ""}</section>
-    <section><details id="panel-editor-equipo"><summary><h2>Editor de equipamiento</h2></summary>
-      <p>Ajusta cómo se ven los accesorios sobre Loki y Haru. Los cambios se guardan en Supabase y se reflejan en todas las pantallas.</p>
-      <div class="eq-raiz"></div></details></section>
-    <section><h2>Cuenta y oro</h2><p>Usuario del juego <strong>Vale</strong></p><div class="panel-ajustes"></div>
-    <div class="panel-gestion"><form id="panel-oro" class="adult-form"><h3>Reponer oro</h3>
-      <label>Monedas <input name="cantidad" type="number" min="1" max="10000" required></label>
-      <label>Motivo del ajuste <input name="motivo" required maxlength="200"></label><button class="primary" type="submit">Añadir oro</button></form>
-    <form id="panel-clave" class="adult-form"><h3>Contraseña de Vale</h3>
-      <label>Nueva contraseña <input name="clave" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>
-      <label>Repetir contraseña <input name="repetir" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>
-      <button class="primary" type="submit">Establecer contraseña</button></form></div></section>`;
+    </form></details>` : ""}</section></div>
+    <div id="vista-juego" role="tabpanel" aria-labelledby="pestana-juego" hidden>
+      <div class="panel-juego"></div>
+      <section><details id="panel-editor-equipo"><summary><h2>Editor de equipamiento</h2></summary>
+        <p>Ajusta cómo se ven los accesorios sobre Loki y Haru. Los cambios se guardan en Supabase y se reflejan en todas las pantallas.</p>
+        <div class="eq-raiz"></div></details></section>
+      <section><h2>Cuenta de Vale</h2><p>Usuario del juego <strong>Vale</strong></p>
+      <div class="panel-gestion"><form id="panel-oro" class="adult-form"><h3>Reponer oro</h3>
+        <label>Monedas <input name="cantidad" type="number" min="1" max="10000" required></label>
+        <label>Motivo del ajuste <input name="motivo" required maxlength="200"></label><button class="primary" type="submit">Añadir oro</button></form>
+      <form id="panel-clave" class="adult-form"><h3>Contraseña de Vale</h3>
+        <label>Nueva contraseña <input name="clave" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>
+        <label>Repetir contraseña <input name="repetir" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>
+        <button class="primary" type="submit">Establecer contraseña</button></form></div></section>
+    </div>`;
   const $ = selector => raiz.querySelector(selector);
   const estado = $(".panel-estado");
   const notaForm = $("#panel-nota");
@@ -107,22 +118,47 @@ export async function abrirPanelAdulto(raiz, nube, acceso, salir) {
   let nuevaId = null;
   let ajusteId = null;
 
-  function graficas() {
-    const { evidencias, temasAnalizados, refuerzos, semanas } = analizarPartida(datos, temas);
-    $(".panel-resumen").innerHTML = `<section><h2>Qué reforzar</h2>${refuerzos.length ? `<ol class="panel-lista panel-refuerzos">${refuerzos.map(({ materia, modulo, tema, info, conceptos }) => {
-      const nombres = [...conceptos].map(id => modulo.conceptos.find(c => c.id === id)?.nombre ?? id);
-      return `<li><div><strong>${e(tema.nombre)}</strong><span>${e(materia.nombre)}</span></div><p>${e(info.motivo || "Marcado en una evaluación real.")}
-        ${nombres.length ? ` ${e(nombres.join(", "))}.` : ""}</p></li>`;
-    }).join("")}</ol>` : "<p>Aún no hay dificultades registradas. El dominio aparece cuando se reúne suficiente práctica.</p>"}</section>
-    <section><h2>Dominio y práctica</h2><div class="panel-graficas"><div><h3>Dominio por materia</h3>
-      ${catalogo.materias.map(materia => `<details><summary>${e(materia.nombre)} <span>${escala(dominio(evidencias.filter(m => m.materiaId === materia.id)))}</span></summary>
-        <ul class="panel-lista">${temasAnalizados.filter(t => t.materia.id === materia.id).map(t => `<li>${e(t.tema.nombre)} <span>${escala(t.info.conocimiento)}</span></li>`).join("")}</ul></details>`).join("")}
-      </div><div><h3>Aciertos por semana</h3>${semanas.length ? `<ul class="panel-lista">${semanas.map(([lunes, s]) => `<li>${e(lunes)} <meter min="0" max="${s.total}" value="${s.aciertos}" aria-label="${s.aciertos} de ${s.total} aciertos"></meter> <strong>${s.aciertos}/${s.total}</strong></li>`).join("")}</ul>` : "<p>Aún no hay práctica registrada.</p>"}</div></div></section>`;
-    $(".panel-resultados").innerHTML = resultados(datos, modulos, puedeEditar);
-    const ajustes = [...(datos.ajustesOro ?? [])].reverse();
-    $(".panel-ajustes").innerHTML = `<p>Saldo <strong>${saldoTienda(datos)} monedas</strong></p>${ajustes.length ? `<details><summary>Historial de reposiciones</summary>
-      <ul class="panel-lista">${ajustes.map(a => `<li>+${a.cantidad} · ${e(a.motivo)} · ${e(fechaLocal.format(a.momento))}</li>`).join("")}</ul></details>` : ""}`;
+  const mascotas = { loki: sprites, haru };
+  let editorEquipo = null;
+  const almacen = (() => { try { window.localStorage.getItem("valequest.editor"); return window.localStorage; } catch { return { getItem: () => null, setItem() {}, removeItem() {} }; } })();
+  const catalogoTienda = crearCatalogoTienda({ nube, almacenamiento: almacen, espacio: `${supabase.entorno}:${nube.usuarioSesion()}:editor`,
+    url: supabase.url, raiz, actualizarVista: () => { editorEquipo?.refrescar(); pintarJuego(); } });
+  let analisis = null;
+
+  function pintarJuego() {
+    if (!analisis) return;
+    $(".panel-juego").innerHTML = vistaJuego(analisis, datos, { mascotas, catalogo: catalogoTienda.articulos() });
   }
+  function graficas() {
+    const { refuerzos } = analizarPartida(datos, temas);
+    analisis = analizarProgreso(datos, temas, { catalogoMaterias: catalogo.materias });
+    $(".panel-resumen").innerHTML = vistaResumen(analisis, refuerzos);
+    $(".panel-avance").innerHTML = vistaAvance(analisis);
+    $(".panel-resultados").innerHTML = resultados(datos, modulos, puedeEditar);
+    pintarJuego();
+  }
+  function elegirPestana(id, enfocar = false) {
+    for (const boton of raiz.querySelectorAll("[data-pestana]")) {
+      const activa = boton.dataset.pestana === id;
+      boton.setAttribute("aria-selected", String(activa));
+      boton.tabIndex = activa ? 0 : -1;
+      raiz.querySelector(`#vista-${boton.dataset.pestana}`).hidden = !activa;
+      if (activa && enfocar) boton.focus();
+    }
+    try { sessionStorage.setItem("valequest.panel-pestana", id); } catch {}
+  }
+  raiz.querySelector(".pv-pestanas").addEventListener("click", evento => {
+    const boton = evento.target.closest("[data-pestana]");
+    if (boton) elegirPestana(boton.dataset.pestana);
+  });
+  raiz.querySelector(".pv-pestanas").addEventListener("keydown", evento => {
+    const botones = [...raiz.querySelectorAll("[data-pestana]")];
+    const actual = botones.findIndex(boton => boton.getAttribute("aria-selected") === "true");
+    const siguiente = { ArrowRight: actual + 1, ArrowLeft: actual - 1, Home: 0, End: botones.length - 1 }[evento.key];
+    if (siguiente === undefined) return;
+    evento.preventDefault();
+    elegirPestana(botones[(siguiente + botones.length) % botones.length].dataset.pestana, true);
+  });
 
   function conceptosNota(seleccion = []) {
     const { modulo } = modulos.get(notaForm.elements.parcial.value);
@@ -189,19 +225,15 @@ export async function abrirPanelAdulto(raiz, nube, acceso, salir) {
     } catch (error) { estado.textContent = error.message; }
     finally { boton.disabled = false; }
   });
-  let editorEquipo = null;
   const detallesEditor = $("#panel-editor-equipo");
   detallesEditor.addEventListener("toggle", () => {
     if (!detallesEditor.open || editorEquipo) return;
-    const contenedor = detallesEditor.querySelector(".eq-raiz");
-    let almacen;
-    try { almacen = window.localStorage; almacen.getItem("valequest.editor"); } catch { almacen = { getItem: () => null, setItem() {}, removeItem() {} }; }
-    const catalogoTienda = crearCatalogoTienda({ nube, almacenamiento: almacen, espacio: `${supabase.entorno}:${nube.usuarioSesion()}:editor`,
-      url: supabase.url, raiz: contenedor, actualizarVista: () => editorEquipo?.refrescar() });
-    editorEquipo = montarEditorEquipo(contenedor, { mascotas: { loki: sprites, haru }, catalogoTienda, nube, avisar: () => {} });
+    editorEquipo = montarEditorEquipo(detallesEditor.querySelector(".eq-raiz"), { mascotas, catalogoTienda, nube, avisar: () => {} });
     void catalogoTienda.actualizar();
   });
   graficas();
+  void catalogoTienda.actualizar();
+  try { const guardada = sessionStorage.getItem("valequest.panel-pestana"); if (guardada && raiz.querySelector(`#pestana-${guardada}`)) elegirPestana(guardada); } catch {}
   raiz.hidden = false;
   $("h1").focus();
 }

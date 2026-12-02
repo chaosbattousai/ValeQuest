@@ -37,7 +37,7 @@ export function fusionarCompras(datos, locales = [], remotas = []) {
 }
 
 export const mascotasEquipo = ["haru", "loki"];
-export const ranurasEquipo = ["cabeza", "cuello"];
+export const ranurasEquipo = ["aura", "alas", "mochila", "cabeza", "cuello", "medalla", "escudo"];
 const clavesEquipo = mascotasEquipo.flatMap(animal => ranurasEquipo.map(ranura => `${animal}-${ranura}`));
 
 export function equipoValido(datos) {

@@ -106,8 +106,8 @@ button[disabled] { cursor: default; }
 .retrato-mascota { display: block; }
 .capas-mascota, .capas-loki { stroke: #593d42; stroke-width: 1.5; stroke-linejoin: round; pointer-events: none; }
 .loki-con-capas { display: block; position: relative; flex: none; aspect-ratio: 1; }
-.loki-con-capas img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.capas-loki { position: absolute; inset: 0; width: 100%; height: 100%; }
+.loki-con-capas img { display: block; width: 100%; height: 100%; object-fit: contain; position: relative; }
+.capas-loki, .capas-loki-fondo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
 .game { height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); }
 .game-scroll { overflow: auto; overscroll-behavior: contain; background: radial-gradient(ellipse at 78% 40%, #eee4fb, transparent 48%), linear-gradient(#f5edfa, #faf5ee 70%); }

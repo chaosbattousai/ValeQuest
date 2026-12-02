@@ -39,15 +39,46 @@ export function arteAccesorio(tipo) {
   return Object.hasOwn(ilustraciones, tipo) ? ilustraciones[tipo] : "";
 }
 
-export function capasMascota(mascota, pose, equipo, catalogo) {
+export const accesorioEquipable = accesorio => Boolean(accesorio?.capa || accesorio?.agarre);
+
+export function miniaturaAccesorio(accesorio) {
+  return `<svg viewBox="0 0 96 96" aria-hidden="true">${accesorio.imagen
+    ? `<image data-imagen-tienda="${e(accesorio.imagen)}" x="4" y="4" width="88" height="88"/>`
+    : arteAccesorio(accesorio.arte)}</svg>`;
+}
+
+// Las capas de 96 × 96 se colocan respecto a los puntos calibrados de cada pose.
+const agarres = { cabeza: [48, 70], cuello: [48, 24], mochila: [63, 30], medalla: [48, 48],
+  escudo: [48, 48], alas: [48, 48], aura: [48, 70] };
+const ranurasDeFondo = new Set(["aura", "alas"]);
+
+function anclajeDe(anclajes, pose, ranura) {
+  if (ranura === "cabeza" || ranura === "cuello") return anclajes?.[ranura];
+  if (ranura === "aura") return [192, pose === "sleep" ? 306 : 324, 3.1, 0];
+  const cuello = anclajes?.cuello;
+  if (!cuello) return null;
+  const [x, y, , giro] = cuello;
+  switch (ranura) {
+    case "alas": return [x - 42, y + 6, 2.6, 0];
+    case "mochila": return [x - 50, y + 19, 1.08, -12];
+    case "escudo": return [x + 28, y + 52, .95, 6];
+    case "medalla": return [x + 5, y + 37, .37, giro];
+  }
+}
+
+export function capasMascota(mascota, pose, equipo, catalogo, fondo = false) {
   const anclajes = mascota.anclajes?.[pose === "blink" ? "idle" : pose];
-  return ranurasAccesorios.map(ranura => {
+  return ranurasAccesorios.filter(ranura => ranurasDeFondo.has(ranura) === fondo).map(ranura => {
     const accesorio = catalogo.find(objeto => objeto.id === equipo?.[ranura] && objeto.ranura === ranura);
-    const anclaje = anclajes?.[ranura];
-    if (!accesorio?.agarre || !anclaje) return "";
+    if (!accesorioEquipable(accesorio)) return "";
+    const anclaje = anclajeDe(anclajes, pose, ranura);
+    if (!anclaje) return "";
     const [x, y, escala, giro] = anclaje;
-    const [agarreX, agarreY] = accesorio.agarre;
-    return `<g data-capa-accesorio="${e(accesorio.id)}" transform="translate(${x} ${y}) rotate(${giro}) scale(${escala * (accesorio.escala ?? 1)}) translate(${-agarreX} ${-agarreY})">${arteAccesorio(accesorio.arte)}</g>`;
+    const [agarreX, agarreY] = accesorio.agarre ?? agarres[ranura];
+    const arte = accesorio.capa
+      ? `<image data-imagen-tienda="${e(accesorio.capa)}" width="96" height="96"/>` : arteAccesorio(accesorio.arte);
+    const ajuste = accesorio.escala ?? (accesorio.capa && ranura === "cuello" ? 1.6 : 1);
+    return `<g data-capa-accesorio="${e(accesorio.id)}" transform="translate(${x} ${y}) rotate(${giro}) scale(${escala * ajuste}) translate(${-agarreX} ${-agarreY})">${arte}</g>`;
   }).join("");
 }
 
@@ -56,7 +87,8 @@ export function retratoMascota(mascota, pose, equipo, catalogo, { alt = "", clas
   return `<svg ${id ? `id="${id}"` : ""} class="retrato-mascota ${clase}" viewBox="0 0 ${width} ${height}" preserveAspectRatio="${alineacion} meet"
     data-mascota="${mascota.character}" data-pose-mascota="${pose}"
     ${alt ? `role="img" aria-label="${e(alt)}"` : 'aria-hidden="true"'}>
-    <image href="${mascota.states[pose].src}" width="${width}" height="${height}"/>
+    <g class="capas-mascota-fondo">${capasMascota(mascota, pose, equipo, catalogo, true)}</g>
+    <image class="sprite-mascota" href="${mascota.states[pose].src}" width="${width}" height="${height}"/>
     <g class="capas-mascota">${capasMascota(mascota, pose, equipo, catalogo)}</g>
   </svg>`;
 }

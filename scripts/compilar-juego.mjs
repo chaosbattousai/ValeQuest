@@ -15,7 +15,7 @@ const serializar = valor => JSON.stringify(valor).replace(/</gu, "\\u003c");
 
 validarCatalogo();
 const catalogo = json("contenido/catalogo.json");
-const accesorios = json("contenido/tienda.json");
+const accesorios = json("contenido/tienda.json").map(accesorio => ({ ...accesorio, en_venta: false }));
 const idsAccesorios = new Set();
 for (const { id, nombre, ranura, arte, precio, agarre, escala = 1 } of accesorios) {
   assert.match(id, /^[a-z0-9-]+$/u);
@@ -84,7 +84,7 @@ function datosMascota(nombre) {
   const datos = json(`assets/${nombre}/states.json`);
   const { width, height } = datos.canvas;
   for (const pose of Object.keys(datos.states)) {
-    for (const ranura of ranurasAccesorios) {
+    for (const ranura of ["cabeza", "cuello"]) {
       const anclaje = datos.anclajes?.[pose]?.[ranura];
       assert.ok(anclaje === null || (Array.isArray(anclaje) && anclaje.length === 4 && anclaje.every(Number.isFinite)
         && anclaje[0] >= 0 && anclaje[0] <= width && anclaje[1] >= 0 && anclaje[1] <= height

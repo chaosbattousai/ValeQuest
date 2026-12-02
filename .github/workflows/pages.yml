@@ -38,7 +38,9 @@ jobs:
           node scripts/probar-reglas.mjs
           node scripts/validar-contenido.mjs
       - name: Preparar sitio
-        run: node scripts/compilar-juego.mjs --pages
+        env:
+          ENTORNO: ${{ vars.ENTORNO || 'prod' }}
+        run: node scripts/compilar-juego.mjs --pages --entorno=$ENTORNO
       - name: Comprobar contenido preparado
         run: node scripts/verificar-pages.mjs
       - name: Compilar el HTML autónomo

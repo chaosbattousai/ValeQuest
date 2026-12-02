@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <title>ValeQuest · Entrenamiento</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg stroke='%23ead3ff' stroke-width='.9' stroke-linejoin='round'%3E%3Cpath fill='%23c598fa' d='m16 2 11 14-11 14L5 16Z'/%3E%3Cpath fill='%238054cb' d='M16 2v28L5 16Z'/%3E%3Cpath fill='%23f7e8ff' d='m16 2 11 14H16Z'/%3E%3C/g%3E%3C/svg%3E">
+  <!-- aislamiento -->
   <!-- estilos -->
 </head>
 <body>
@@ -32,7 +33,32 @@
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
   </svg>
 
-  <div class="game" id="juego">
+  <!-- aviso-dev -->
+  <main id="acceso-valequest" class="acceso-valequest">
+    <div class="acceso-escena">
+      <section class="acceso-marca" aria-label="ValeQuest">
+        <span class="gem acceso-gema" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="m16 2 11 14-11 14L5 16Z"/><path d="M16 2v28L5 16Z"/><path d="m16 2 11 14H16Z"/></svg></span>
+        <h1>ValeQuest</h1>
+        <p>Tu aventura de estudio te espera.</p>
+      </section>
+      <section class="acceso-tarjeta" aria-labelledby="acceso-titulo">
+        <div class="acceso-loki">
+          <img id="acceso-loki" alt="" width="150" height="150">
+          <p class="acceso-bocadillo" id="acceso-frase">&#161;Hola! Te estaba esperando.</p>
+        </div>
+        <form id="form-acceso" class="adult-form">
+          <h2 id="acceso-titulo">&#191;Lista para la aventura?</h2>
+          <label>Usuario o correo <input name="usuario" autocomplete="username" autocapitalize="none" required></label>
+          <label>Contrase&#241;a <input id="acceso-clave" name="clave" type="password" autocomplete="current-password" required></label>
+          <label class="acceso-ver"><input type="checkbox" id="acceso-ver"> Mostrar contrase&#241;a</label>
+          <button class="primary" type="submit">Entrar a la aventura</button>
+          <p id="aviso-acceso" role="status"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+  <main id="panel-adulto" class="panel-adulto" hidden></main>
+  <div class="game" id="juego" hidden>
     <header class="topbar">
       <div class="topbar-inner">
         <button type="button" class="wordmark" data-action="inicio" aria-label="ValeQuest, versi&#243;n __APP_VERSION__, ir al inicio">
@@ -49,9 +75,7 @@
             <div class="nav-more-menu">
               <button type="button" data-action="jefes" data-requiere-mundo hidden><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg><span>Jefes y simulacros</span></button>
               <button type="button" data-action="misiones" data-requiere-mundo hidden><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg><span>Selector de misiones</span></button>
-              <button type="button" data-action="adulto"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span>Seguimiento adulto</span></button>
               <button type="button" data-action="cuenta-nube">Cuenta y progreso en la nube</button>
-              <button type="button" data-action="crear-cuenta-adulto">Crear cuenta de adulto</button>
             </div>
           </details>
           <button type="button" data-action="pausa" data-requiere-mundo hidden><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg><span>Pausar</span></button>

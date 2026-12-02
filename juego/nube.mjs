@@ -1,5 +1,9 @@
-const url = "https://pwollvbqihznoorrbuyn.supabase.co";
-const clave = "sb_publishable_ARUKSjCGPP9g0WdvLC-HuQ_Tj2NIHRZ";
+// La compilación elige el entorno (prod o dev) y lo incluye en los datos del juego.
+const entornoCompilado = (() => {
+  try { return JSON.parse(globalThis.document?.querySelector("#datos-valequest")?.textContent ?? "null")?.supabase; } catch { return null; }
+})();
+const url = entornoCompilado?.url ?? "https://pwollvbqihznoorrbuyn.supabase.co";
+const clave = entornoCompilado?.clave ?? "sb_publishable_ARUKSjCGPP9g0WdvLC-HuQ_Tj2NIHRZ";
 const sesionClave = "valequest.sesion.nube";
 const estadoClave = "valequest.estado.nube";
 
@@ -12,7 +16,7 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
       ? Object.fromEntries(Object.keys(valor).sort().map(k => [k, ordenar(valor[k])])) : valor;
     return JSON.stringify(ordenar(a)) === JSON.stringify(ordenar(b));
   };
-  const datosDeJuego = ({ notasReales, notasLocales, ...datos }) => datos;
+  const datosDeJuego = ({ notasReales, notasLocales, ajustesOro, ...datos }) => datos;
   const idsCompras = datos => (datos.compras ?? []).map(compra => compra.id);
   function programar() {
     if (temporizador || !sesion || !conexion) return;
@@ -44,11 +48,20 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
   }
   async function renovar() {
     if (!sesion?.refresh_token) throw new Error("Inicia sesión para sincronizar.");
-    sesion = await peticion("/auth/v1/token?grant_type=refresh_token", { method: "POST", body: JSON.stringify({ refresh_token: sesion.refresh_token }) }, false);
+    const usuario = sesion.user?.id;
+    const renovada = await peticion("/auth/v1/token?grant_type=refresh_token", { method: "POST", body: JSON.stringify({ refresh_token: sesion.refresh_token }) }, false);
+    if (usuario && leer(sesionClave)?.user?.id !== usuario) {
+      throw Object.assign(new Error("La cuenta cambió en otra pestaña."), { status: 401 });
+    }
+    sesion = renovada;
     escribir(sesionClave, sesion);
   }
-  async function autenticar(correo, contrasena) {
-    const nueva = await peticion("/auth/v1/token?grant_type=password", { method: "POST", body: JSON.stringify({ email: correo, password: contrasena }) }, false);
+  async function autenticar(correo, contrasena, admiteAlias = false) {
+    const esCorreo = !admiteAlias || correo.includes("@");
+    const ruta = esCorreo ? "/auth/v1/token?grant_type=password" : "/functions/v1/acceso-vale";
+    const nueva = await peticion(ruta, { method: "POST", body: JSON.stringify(esCorreo
+      ? { email: correo, password: contrasena } : { alias: correo, password: contrasena }) }, false);
+    if (!nueva?.access_token || !nueva?.refresh_token) throw new Error("No se pudo iniciar sesión.");
     sesion = nueva;
     escribir(sesionClave, sesion);
   }
@@ -70,6 +83,31 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
     if (partidas.length !== 1) throw new Error("La cuenta no tiene exactamente una partida vinculada. Contacta al adulto administrador.");
     return partidas[0];
   }
+  async function acceso() {
+    const roles = await api("/rest/v1/valequest_accesos?select=usuario_id,perfil_id,rol,editar_notas");
+    if (roles.length !== 1 || !["adulto", "jugadora"].includes(roles[0].rol)) {
+      throw Object.assign(new Error("La cuenta no tiene acceso a ValeQuest."), { status: 403 });
+    }
+    return roles[0];
+  }
+  async function iniciarSesion(usuario, contrasena) {
+    await autenticar(usuario, contrasena, true);
+    try { return await acceso(); }
+    catch (error) { salir(); throw error; }
+  }
+  async function abrirPartida(perfil, importar, obtenerDatos, reutilizarLocal) {
+    if (conexion?.perfil === perfil && reutilizarLocal) return reanudar(importar, obtenerDatos);
+    if (conexion?.pendiente) throw new Error("Hay progreso pendiente que este navegador no puede recuperar automáticamente.");
+    const partida = await obtener();
+    if (partida.perfil_id !== perfil) throw new Error("La cuenta no corresponde a esta partida.");
+    pausa = true;
+    try { importar(partida.datos, perfil); } finally { pausa = false; }
+    conexion = { perfil, revision: partida.revision, pendiente: false, comprasConfirmadas: idsCompras(partida.datos) };
+    escribir(estadoClave, conexion);
+    importarActual = importar; obtenerDatosActual = obtenerDatos;
+    avisar("Progreso cargado de Supabase.");
+  }
+  const operarPerfil = (operacion, datos) => api(`/rest/v1/rpc/${operacion}`, { method: "POST", body: JSON.stringify(datos) });
   function marcar(datos) {
     if (!conexion || pausa) return;
     conexion.pendiente = true;
@@ -180,7 +218,9 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
       // El usuario pudo guardar mientras se esperaba la respuesta.
       if (conexion.pendiente) { pendiente = true; return; }
       // Sin cambios remotos no se recarga la pantalla en la que está estudiando.
-      if (partida.revision !== conexion.revision || !iguales(partida.datos.notasReales, obtenerDatosActual().notasReales)) {
+      const local = obtenerDatosActual();
+      if (partida.revision !== conexion.revision || !iguales(partida.datos.notasReales, local.notasReales)
+        || !iguales(partida.datos.ajustesOro, local.ajustesOro)) {
         pausa = true;
         try { importarActual(partida.datos, conexion.perfil); } finally { pausa = false; }
       }
@@ -257,6 +297,10 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
     } finally { guardandoNota = false; }
   }
   return { conectar, reanudar, marcar, subirLocal, guardarNota, salir,
+    iniciarSesion, acceso, abrirPartida, leerPartida: obtener, operarPerfil,
+    tieneSesion: () => Boolean(sesion),
+    usuarioSesion: () => sesion?.user?.id,
+    nombreSesion: () => typeof sesion?.user?.user_metadata?.name === "string" ? sesion.user.user_metadata.name.trim().slice(0, 40) || "Vale" : "Vale",
     compraPendiente: id => Boolean(conexion?.pendiente && !conexion.comprasConfirmadas?.includes(id)),
     perfil: () => conexion?.perfil ?? null,
     reintentar: datos => { cancelar(); void reanudar(importarActual, datos); },

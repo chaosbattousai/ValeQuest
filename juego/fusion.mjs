@@ -83,6 +83,7 @@ export function fusionarPartidas(local, remota, materiaDe = intento => intento.m
   const unida = { ...remota, ...local, misiones: {}, historial: {} };
   unida.xpIds = [...new Set([...(remota.xpIds ?? []), ...(local.xpIds ?? [])])];
   unida.premios = unir(p => p.id, remota.premios, local.premios);
+  if (local.ajustesOro || remota.ajustesOro) unida.ajustesOro = remota.ajustesOro ?? [];
   if (local.compras || remota.compras) unida.compras = fusionarCompras(unida, local.compras, remota.compras);
   if (local.hitosLogros || remota.hitosLogros) unida.hitosLogros = [...new Set([...(remota.hitosLogros ?? []), ...(local.hitosLogros ?? [])])];
   if (remota.notasReales !== undefined) unida.notasReales = remota.notasReales;

@@ -1,0 +1,3 @@
+[functions.acceso-vale]
+# Este endpoint autentica el alias antes de emitir una sesión de Supabase.
+verify_jwt = false

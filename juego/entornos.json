@@ -1,0 +1,10 @@
+{
+  "prod": {
+    "url": "https://pwollvbqihznoorrbuyn.supabase.co",
+    "clave": "sb_publishable_ARUKSjCGPP9g0WdvLC-HuQ_Tj2NIHRZ"
+  },
+  "dev": {
+    "url": "https://feqgoyvxdxljokubngmf.supabase.co",
+    "clave": "sb_publishable_i0jhVpGfY5Q6u9gG8uGyUg_epB82rak"
+  }
+}

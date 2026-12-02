@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { crearNube } from "../juego/nube.mjs";
+import { espacioPartida } from "../juego/espacio-partida.mjs";
+import { abrirPerfil, clavePerfil } from "../juego/perfil.mjs";
 
 const almacen = new Map();
 const almacenamiento = { getItem: k => almacen.get(k) ?? null, setItem: (k,v) => almacen.set(k,v), removeItem: k => almacen.delete(k) };
@@ -79,4 +81,23 @@ recuperada.marcar(() => local);
 await new Promise(resolve => setTimeout(resolve, 0));
 assert.equal(remoto.preferencias.color, "dorado");
 console.log("Sincronización: inicio, guardado, reconexión, conflicto y cierre con cambios pendientes verificados.");
+
+const claves = new Map([[clavePerfil, "avance anterior"], ["valequest.estado.nube", JSON.stringify({ perfil: "principal", pendiente: true })]]);
+const navegador = { getItem: clave => claves.get(clave) ?? null, setItem: (clave, valor) => claves.set(clave, valor), removeItem: clave => claves.delete(clave) };
+const prueba = espacioPartida("prueba", navegador);
+assert.equal(prueba.getItem(clavePerfil), null);
+assert.equal(prueba.getItem("valequest.estado.nube"), null);
+prueba.setItem(clavePerfil, "avance de prueba");
+const principal = espacioPartida("principal", navegador);
+assert.equal(principal.getItem(clavePerfil), "avance anterior");
+assert.equal(JSON.parse(principal.getItem("valequest.estado.nube")).pendiente, true);
+principal.setItem(clavePerfil, "avance actualizado");
+assert.equal(espacioPartida("principal", navegador).getItem(clavePerfil), "avance actualizado");
+assert.equal(prueba.getItem(clavePerfil), "avance de prueba");
+assert.equal(navegador.getItem(clavePerfil), "avance anterior");
+const respaldo = abrirPerfil({ almacenamiento: () => prueba, temas: new Map(), informar: () => {} });
+assert.throws(() => respaldo.leerCopia(respaldo.exportar("prueba"), "principal"), /otra cuenta/);
+assert.equal(respaldo.leerCopia(respaldo.exportar("prueba"), "prueba").version, 2);
+assert.equal(respaldo.leerCopia(respaldo.exportar(), "principal").version, 2);
+console.log("Partidas: caché, cambios pendientes y copias de progreso aislados por perfil.");
 

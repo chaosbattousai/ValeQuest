@@ -58,6 +58,7 @@ export function montarEditorEquipo(raiz, { mascotas, catalogoTienda, nube, avisa
     return nivel.startsWith("acc") ? claveAjuste.accesorio(accesorio.id, especifica && mascota, pose)
       : claveAjuste.categoria(accesorio.ranura, especifica && mascota, pose);
   };
+  const otraMascota = () => Object.keys(nombresMascotas).find(id => id !== estado.mascota);
   const efectivo = () => configuracionAccesorio(accesorioActual(), estado.mascota, estado.pose, vigentes());
 
   raiz.innerHTML = `<div class="eq">
@@ -87,7 +88,9 @@ export function montarEditorEquipo(raiz, { mascotas, catalogoTienda, nube, avisa
         <div class="adult-form"><label>Desde otro accesorio <select data-eq-campo="origen-acc"></select></label>
         <button type="button" data-eq="copiar-acc">Copiar del accesorio</button>
         <label>Desde otra pose <select data-eq-campo="origen-pose"></select></label>
-        <button type="button" data-eq="copiar-pose">Copiar de la pose</button></div></details>
+        <button type="button" data-eq="copiar-pose">Copiar de la pose</button>
+        <button type="button" data-eq="copiar-mascota"></button>
+        <button type="button" data-eq="copiar-mascota-poses"></button></div></details>
       <div class="eq-acciones">
         <button type="button" class="primary" data-eq="guardar">Guardar</button>
         <button type="button" data-eq="restablecer">Restablecer este nivel</button>
@@ -120,6 +123,9 @@ export function montarEditorEquipo(raiz, { mascotas, catalogoTienda, nube, avisa
     $('[data-eq-campo="origen-acc"]').innerHTML = catalogo().filter(a => a.id !== estado.id)
       .map(a => `<option value="${e(a.id)}">${e(a.nombre)}</option>`).join("");
     $('[data-eq-campo="origen-pose"]').innerHTML = poses().filter(p => p !== estado.pose).map(p => `<option value="${p}">${p}</option>`).join("");
+    const otro = otraMascota(), nombreOtro = nombresMascotas[otro];
+    $('[data-eq="copiar-mascota"]').textContent = `Traer de ${nombreOtro} (esta pose)`;
+    $('[data-eq="copiar-mascota-poses"]').textContent = `Traer de ${nombreOtro} (todas las poses)`;
     $(".eq-categorias").innerHTML = `<legend>Categorías visibles</legend>` + Object.entries(categorias).map(([id, nombre]) =>
       `<label><input type="checkbox" data-eq-cat="${id}"${estado.apagadas.has(id) ? "" : " checked"}> ${nombre}</label>`).join("");
   }
@@ -393,6 +399,22 @@ export function montarEditorEquipo(raiz, { mascotas, catalogoTienda, nube, avisa
       case "copiar-acc": {
         const origen = raiz.querySelector('[data-eq-campo="origen-acc"]').value;
         copiar(claveDe(), claveDe(estado.nivel, catalogo().find(a => a.id === origen)), "Ajustes copiados del otro accesorio."); return;
+      }
+      case "copiar-mascota": {
+        if (!estado.nivel.endsWith("-mp")) { decir("Elige un nivel «en esta mascota y pose» para copiar entre personajes."); return; }
+        copiar(claveDe(), claveDe(estado.nivel, accesorioActual(), otraMascota(), estado.pose), `Ajustes traídos de ${nombresMascotas[otraMascota()]}.`); return;
+      }
+      case "copiar-mascota-poses": {
+        if (!estado.nivel.endsWith("-mp")) { decir("Elige un nivel «en esta mascota y pose» para copiar entre personajes."); return; }
+        const origen = claveDe(estado.nivel, accesorioActual(), otraMascota(), "x").replace(/\|x$/u, "|");
+        let copiadas = 0;
+        for (const [clave, valores] of vigentes()) {
+          if (!clave.startsWith(origen)) continue;
+          borrador.set(claveDe(estado.nivel, accesorioActual(), estado.mascota, clave.slice(origen.length)), structuredClone(valores));
+          copiadas++;
+        }
+        marcarCambios(); pintar(); construirControles();
+        decir(copiadas ? `Traídas ${copiadas} poses de ${nombresMascotas[otraMascota()]}. Revisa la vista y pulsa Guardar.` : "El otro personaje no tiene ajustes propios para este accesorio."); return;
       }
       case "copiar-pose": {
         const origen = raiz.querySelector('[data-eq-campo="origen-pose"]').value;

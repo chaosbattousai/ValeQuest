@@ -130,7 +130,8 @@ const escenarioBiblioteca = recurso("assets/escenarios/biblioteca.webp", "image/
 const avatar = recurso("assets/vale/avatar-anime.png", "image/png");
 const dragon = recurso("assets/jefes/dragon.png", "image/png");
 const golem = recurso("assets/jefes/golem.png", "image/png");
-const css = `:root{--escenario:url("${escenario}");--escenario-global:url("${escenarioGlobal}");--mapa-sociales:url("${mapaSociales}");--sala-desafios:url("${salaDesafios}");--escenario-biblioteca:url("${escenarioBiblioteca}")}\n${leer("juego/estilos.css")}\n${leer("juego/rpg.css")}`;
+const css = `:root{--escenario:url("${escenario}");--escenario-global:url("${escenarioGlobal}");--mapa-sociales:url("${mapaSociales}");--sala-desafios:url("${salaDesafios}");--escenario-biblioteca:url("${escenarioBiblioteca}")}\n${leer("juego/estilos.css")}\n${leer("juego/rpg.css")}
+${leer("juego/panel.css")}`;
 const versionAplicacion = leer("VERSION").trim();
 assert.match(versionAplicacion, /^\d+\.\d+\.\d+$/, "VERSION debe tener el formato mayor.menor.parche.");
 const plantillaCompilada = leer("juego/plantilla.html")

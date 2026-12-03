@@ -1,6 +1,6 @@
 import { escapar as e } from "./ayudas.mjs";
 import { bolsaOro, boton, icono } from "./vista.mjs";
-import { accesorioEquipable, miniaturaAccesorio, nombresMascotas, retratoMascota } from "./accesorios.mjs";
+import { accesorioEquipable, miniaturaAccesorio, nombresMascotas, retratoMascota, vitrinaMedallas } from "./accesorios.mjs";
 import { saldoTienda, tieneAccesorio } from "./compras.mjs";
 import { capasDeAccesorio } from "./motor-equipo.mjs";
 
@@ -111,6 +111,7 @@ export function probadorAccesorio(accesorio, mascotas, equipo, catalogo) {
     </div>
     <p class="probador-nota" role="status"></p>
     <div class="probador-retratos"><div class="probador-retrato"></div></div>
+    <div class="probador-vitrina"></div>
   </fieldset>`;
   const probador = marco.firstElementChild;
   actualizarProbador(probador, accesorio, mascotas, equipo, catalogo);
@@ -133,13 +134,17 @@ export function actualizarProbador(probador, accesorio, mascotas, equipo, catalo
   const puesto = solo ? { [accesorio.ranura]: accesorio.id } : { ...equipo[mascota], [accesorio.ranura]: accesorio.id };
   probador.querySelector(".probador-retrato").innerHTML = retratoMascota(mascotas[mascota], pose, puesto, catalogo,
     { alt: `${nombresMascotas[mascota]} con ${accesorio.nombre}` });
-  const visible = capasDeAccesorio(accesorio, mascotas[mascota], mascota, pose).length > 0;
-  probador.querySelector(".probador-nota").textContent = visible ? "" : "En esta pose el accesorio se oculta, pero sigue equipado.";
+  const medalla = accesorio.ranura === "medalla";
+  probador.querySelector(".probador-vitrina").innerHTML = medalla ? vitrinaMedallas([accesorio], accesorio.id) : "";
+  const visible = medalla || capasDeAccesorio(accesorio, mascotas[mascota], mascota, pose).length > 0;
+  probador.querySelector(".probador-nota").textContent = medalla ? "Las medallas se exhiben en la vitrina, no se visten."
+    : visible ? "" : "En esta pose el accesorio se oculta, pero sigue equipado.";
 }
 
-export function mochilaTienda(animal, mascotas, equipo, catalogo, datos) {
+export function mochilaTienda(animal, mascotas, equipo, catalogo, datos, logros = []) {
   const adquiridos = catalogo.filter(accesorio => accesorioEquipable(accesorio) && tieneAccesorio(datos, accesorio.id));
-  if (!adquiridos.length) return `<p>Los accesorios que compres aparecerán aquí.</p>${boton("tienda", "Ir a la tienda", "secondary", "tienda")}`;
+  const vitrina = vitrinaMedallas(adquiridos.filter(a => a.ranura === "medalla"), equipo[animal].medalla, logros, catalogo);
+  if (!adquiridos.length) return `<p>Los accesorios que compres aparecerán aquí.</p>${boton("tienda", "Ir a la tienda", "secondary", "tienda")}${vitrina}`;
   return `<div class="probador-opciones" role="group" aria-label="Mascota para equipar">
     ${Object.entries(nombresMascotas).map(([id, nombre]) => `<button type="button" class="secondary"
       data-action="elegir-mascota-equipo" data-id="${id}" aria-pressed="${animal === id}">${nombre}</button>`).join("")}
@@ -152,8 +157,9 @@ export function mochilaTienda(animal, mascotas, equipo, catalogo, datos) {
       return `<li><button type="button" class="secondary equipo-prueba-objeto" data-action="alternar-accesorio-tienda" data-id="${e(id)}"
         aria-pressed="${puesto}">
         ${miniaturaAccesorio(accesorio)}
-        <span><b>${e(nombre)}</b><small>${puesto ? "Quitar" : "Equipar"}</small></span>
+        <span><b>${e(nombre)}</b><small>${puesto ? "Quitar" : ranura === "medalla" ? "Destacar" : "Equipar"}</small></span>
       </button></li>`;
     }).join("")}</ul>
-  </div>`;
+  </div>
+  ${vitrina}`;
 }

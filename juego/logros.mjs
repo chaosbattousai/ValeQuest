@@ -84,6 +84,24 @@ export function galeriaDeLogros({ catalogo, capitulos, datos, superado, materiaD
   return { generales, mundos };
 }
 
+// Las medallas académicas y de combate no se compran: se ganan con estos logros. No guardan nada nuevo,
+// se calculan de la partida. Añadir aquí la materia cuando se cree una nueva.
+const medallaDeMateria = { sociales: "medals-social-studies", lenguaje: "medals-language", ingles: "medals-english",
+  science: "medals-science", matematicas: "medals-math", frances: "medals-french" };
+
+export function medallasDeLogro({ mundos }) {
+  const cuantos = (logros, prefijo) => logros.filter(l => l.id.startsWith(prefijo) && l.obtenido).length;
+  const academicas = mundos.filter(mundo => medallaDeMateria[mundo.id]).map(mundo => ({
+    id: medallaDeMateria[mundo.id], veces: cuantos(mundo.parciales.flatMap(p => p.logros), "parcial:"),
+    requisito: `Completa un parcial de ${mundo.nombre}.`, unidad: ["parcial", "parciales"]
+  }));
+  return [...academicas,
+    { id: "medals-boss-victory", veces: cuantos(mundos.flatMap(m => m.parciales.flatMap(p => p.logros)), "vencer-jefe:"),
+      requisito: "Vence a un jefe de parcial.", unidad: ["jefe", "jefes"] },
+    { id: "medals-dragon-victory", veces: cuantos(mundos.flatMap(m => m.principales), "vencer-dragon:"),
+      requisito: "Vence a un Dragón con al menos 80 %.", unidad: ["Dragón", "Dragones"] }];
+}
+
 export function logrosObtenidos({ generales, mundos }) {
   const obtenidos = generales.filter(logro => logro.obtenido);
   for (const mundo of mundos) {

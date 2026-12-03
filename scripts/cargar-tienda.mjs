@@ -96,7 +96,9 @@ for (const [carpeta, [ranura, precio, etiqueta]] of Object.entries(categorias)) 
     // `capa` conserva la imagen única de respaldo para clientes sin definición de render.
     const capa = ranura === "aura" ? definicion.capas.base : entrada.imagen;
     const id = `${carpeta}-${tema.replaceAll("_", "-")}`;
-    catalogo.push({ id, nombre: `${etiqueta} ${detalle}`, ranura, precio, imagen: entrada.imagen, capa, en_venta: true });
+    catalogo.push({ id, nombre: `${etiqueta} ${detalle}`, ranura, precio, imagen: entrada.imagen, capa,
+      // Las medallas académicas y de combate se ganan con logros; no se venden.
+      en_venta: !/^medals\/(academic|boss)\//u.test(entrada.imagen) });
     render.push({ id, ...definicion });
   }
 }

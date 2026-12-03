@@ -470,3 +470,15 @@
   .tablon-cantidad { font-size: .67rem; }
   .mapa-aviso-entrenamientos { font-size: .76rem; }
 }
+
+/* Vitrina de medallas */
+.vitrina-medallas { margin-top: 8px; padding: 10px 12px; border: 2px solid #d9b45a; border-radius: 12px; background: #3b2559; color: #fff5e3; }
+.vitrina-grupo h4 { margin: 4px 0; font-size: .85rem; color: #ffe5aa; }
+.vitrina-grupo ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.vitrina-grupo li { width: 78px; display: grid; justify-items: center; gap: 2px; padding: 4px; border-radius: 8px; text-align: center; font-size: .75rem; line-height: 1.2; }
+.vitrina-grupo li svg { width: 52px; height: 52px; }
+.vitrina-grupo li small { font-size: .68rem; color: #ffe5aa; }
+.vitrina-grupo li.vitrina-bloqueada svg { filter: grayscale(1); opacity: .38; }
+.vitrina-grupo li.vitrina-bloqueada small { color: #d9c8ee; }
+.vitrina-grupo li { align-content: start; }
+.vitrina-grupo li.vitrina-destacada { background: #ffffff1f; box-shadow: 0 0 0 2px #f1c67b; }

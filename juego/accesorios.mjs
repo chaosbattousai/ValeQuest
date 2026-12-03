@@ -6,6 +6,8 @@ import { capasRender, pintarCapas } from "./motor-equipo.mjs";
 export { arteAccesorio };
 
 export const ranurasAccesorios = ranurasEquipo;
+// Las medallas no se visten: se exhiben en la vitrina, bajo el personaje.
+const ranurasVestibles = ranurasEquipo.filter(ranura => ranura !== "medalla");
 export const nombresMascotas = { haru: "Haru", loki: "Loki" };
 
 export const accesorioEquipable = accesorio => Boolean(accesorio?.render || accesorio?.capa || accesorio?.agarre);
@@ -16,15 +18,40 @@ export function miniaturaAccesorio(accesorio) {
     : arteAccesorio(accesorio.arte)}</svg>`;
 }
 
+const gruposMedallas = [["shop", "Colección"], ["academic", "Académicas"], ["boss", "Logros especiales"]];
+
+// Vitrina: medallas compradas y medallas de logro (ganadas o por ganar), separadas por origen.
+export function vitrinaMedallas(compradas, destacada, logros = [], catalogo = []) {
+  const grupoDe = medalla => medalla.imagen?.split("/")[1] ?? "shop";
+  const deLogro = logros.flatMap(logro => {
+    const medalla = catalogo.find(m => m.id === logro.id);
+    // Una comprada antes de que dejaran de venderse se conserva aunque aún no se haya ganado.
+    return medalla && !(logro.veces === 0 && compradas.some(c => c.id === logro.id)) ? [{ medalla, logro }] : [];
+  });
+  const piezas = [...compradas.filter(c => !deLogro.some(x => x.medalla.id === c.id)).map(medalla => ({ medalla })), ...deLogro];
+  if (!piezas.length) return "";
+  const grupos = gruposMedallas.map(([carpeta, titulo]) => {
+    const lista = piezas.filter(({ medalla }) => grupoDe(medalla) === carpeta);
+    return lista.length ? `<div class="vitrina-grupo"><h4>${titulo}</h4><ul>${lista.map(({ medalla: m, logro }) => {
+      const bloqueada = logro && logro.veces === 0;
+      const clases = [bloqueada && "vitrina-bloqueada", m.id === destacada && "vitrina-destacada"].filter(Boolean).join(" ");
+      const detalle = !logro ? (m.id === destacada ? "Destacada" : "")
+        : bloqueada ? logro.requisito : `Ganada · ${logro.veces} ${logro.unidad[logro.veces === 1 ? 0 : 1]}`;
+      return `<li data-medalla="${e(m.id)}"${clases ? ` class="${clases}"` : ""}>${miniaturaAccesorio(m)}<span>${e(m.nombre)}</span>${detalle ? `<small>${e(detalle)}</small>` : ""}</li>`;
+    }).join("")}</ul></div>` : "";
+  }).join("");
+  return `<section class="vitrina-medallas" aria-label="Vitrina de medallas">${grupos}</section>`;
+}
+
 export function capasMascota(mascota, pose, equipo, catalogo, fondo = false, opciones = {}) {
-  const capas = capasRender(mascota, pose, equipo, catalogo, { ...opciones, ranuras: ranurasAccesorios });
+  const capas = capasRender(mascota, pose, equipo, catalogo, { ...opciones, ranuras: ranurasVestibles });
   return pintarCapas(capas, fondo);
 }
 
 export function retratoMascota(mascota, pose, equipo, catalogo, { alt = "", clase = "", id = "", alineacion = "xMidYMid", ajustes } = {}) {
   const { width, height } = mascota;
   const motor = ajustes ? { ajustes } : {};
-  const capas = capasRender(mascota, pose, equipo, catalogo, { ...motor, ranuras: ranurasAccesorios });
+  const capas = capasRender(mascota, pose, equipo, catalogo, { ...motor, ranuras: ranurasVestibles });
   return `<svg ${id ? `id="${id}"` : ""} class="retrato-mascota ${clase}" viewBox="0 0 ${width} ${height}" preserveAspectRatio="${alineacion} meet"
     data-mascota="${mascota.character}" data-pose-mascota="${pose}"
     ${alt ? `role="img" aria-label="${e(alt)}"` : 'aria-hidden="true"'}>

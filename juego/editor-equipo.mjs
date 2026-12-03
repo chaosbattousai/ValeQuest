@@ -4,7 +4,7 @@ import { escapar as e } from "./ayudas.mjs";
 import { retratoMascota, nombresMascotas } from "./accesorios.mjs";
 import { configuracionAccesorio, claveAjuste, puntosGuia, LIENZO } from "./motor-equipo.mjs";
 
-const categorias = { cabeza: "Sombreros y capuchas", cuello: "Pañoletas", mochila: "Bolsos", escudo: "Escudos", alas: "Alas", aura: "Auras", medalla: "Medallas" };
+const categorias = { cabeza: "Sombreros y capuchas", cuello: "Pañoletas", mochila: "Bolsos", escudo: "Escudos", alas: "Alas", aura: "Auras" };
 const niveles = {
   "acc-mp": "Solo este accesorio · en esta mascota y pose",
   acc: "Solo este accesorio · en todas las poses y mascotas",

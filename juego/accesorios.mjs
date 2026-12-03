@@ -13,8 +13,8 @@ export const nombresMascotas = { haru: "Haru", loki: "Loki" };
 export const accesorioEquipable = accesorio => Boolean(accesorio?.render || accesorio?.capa || accesorio?.agarre);
 
 // Centro del rombo amarillo de cada medalla académica, en píxeles de su PNG de 256 × 256.
-const rombos = { medal_english: [128, 186], medal_french: [130, 186], medal_language: [131, 186],
-  medal_math: [131, 185], medal_science: [129, 186], medal_social_studies: [136, 186] };
+const rombos = { medal_english: [128, 187], medal_french: [130, 187], medal_language: [132, 187],
+  medal_math: [131, 187], medal_science: [129, 187], medal_social_studies: [130, 187] };
 
 export function miniaturaAccesorio(accesorio, numero) {
   const rombo = numero && rombos[/medals\/academic\/(\w+)\.png$/u.exec(accesorio.imagen ?? "")?.[1]];

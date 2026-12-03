@@ -144,8 +144,8 @@ export function analizarProgreso(datos, temas, { ahora = Date.now(), catalogoMat
   // Simulacros, jefes y notas
   const simulacros = (datos.simulacros ?? []).map(intento => ({
     fecha: intento.fecha, tipo: intento.tipo ?? "simulacro", seleccion: intento.seleccion ?? [],
-    total: intento.preguntas.length, aciertos: intento.preguntas.filter(p => p.correcta).length,
-    porcentaje: porcentaje(intento.preguntas.filter(p => p.correcta).length, intento.preguntas.length)
+    total: intento.previstas ?? intento.preguntas.length, aciertos: intento.preguntas.filter(p => p.correcta).length, caido: Boolean(intento.caido),
+    porcentaje: porcentaje(intento.preguntas.filter(p => p.correcta).length, intento.previstas ?? intento.preguntas.length)
   })).sort((a, b) => String(a.fecha).localeCompare(String(b.fecha)));
 
   // Juego: oro, compras

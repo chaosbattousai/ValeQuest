@@ -482,3 +482,18 @@
 .vitrina-grupo li.vitrina-bloqueada small { color: #d9c8ee; }
 .vitrina-grupo li { align-content: start; }
 .vitrina-grupo li.vitrina-destacada { background: #ffffff1f; box-shadow: 0 0 0 2px #f1c67b; }
+
+/* Combate: vida del jefe, corazones de Vale y golpes */
+.medidor-jefe { --color-barra: #d9534f; }
+.medidor-jefe > span b { font-variant-numeric: tabular-nums; }
+.corazones { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; margin: 8px 0 0; font-size: .85rem; }
+.corazones [role="img"] { color: #ff6b81; font-size: 1.15rem; letter-spacing: 1px; line-height: 1.2; }
+.corazones i { font-style: normal; opacity: .55; }
+.aviso-golpe { margin: 6px 0 0; font-weight: bold; color: #ffe5aa; }
+.aviso-golpe[data-golpe="vale"] { color: #ffc2c9; }
+.encuentro-arte[data-golpe="true"] img { animation: golpe-jefe .6s ease-out; }
+.corazones[data-golpe="true"] [role="img"] { animation: golpe-vale .6s ease-out; }
+@keyframes golpe-jefe { 0%, 100% { transform: none; filter: drop-shadow(0 3px 8px #1a1127); } 20% { transform: translateX(-9px) rotate(-3deg); filter: brightness(1.9) saturate(.5); } 45% { transform: translateX(8px) rotate(2deg); } 70% { transform: translateX(-4px); } }
+@keyframes golpe-vale { 0%, 100% { transform: none; } 20% { transform: translateX(-6px) scale(1.12); } 45% { transform: translateX(5px); } 70% { transform: translateX(-3px); } }
+@media (prefers-reduced-motion: reduce) { .encuentro-arte[data-golpe="true"] img, .corazones[data-golpe="true"] [role="img"] { animation: none; } }
+.encuentro-portada .encuentro-arte { width: clamp(130px, 26vw, 320px); height: clamp(120px, 20vw, 220px); }

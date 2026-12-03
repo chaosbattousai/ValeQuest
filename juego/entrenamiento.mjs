@@ -4,7 +4,8 @@ import { crearDialogo, crearGlosario, escapar as e, prepararTablas } from "./ayu
 import { barajar, evaluar, secuenciaDeOpciones, solucion } from "./ejercicios.mjs";
 import { conceptosParaRepaso, dominio } from "./dominio.mjs";
 import { evaluarTema, prioridadEntrenamiento, compararEntrenamientos } from "./recomendaciones.mjs";
-import { configuracionJefe, elegirPreguntasTema, proteccionJefe, repartirPreguntas, seleccionarJefe, programarRefuerzo, resultadoJefe } from "./jefes.mjs";
+import { configuracionJefe, elegirPreguntasTema, proteccionJefe, repartirPreguntas, seleccionarJefe, programarRefuerzo, resultadoJefe,
+  vidasIniciales, vidasRestantes, cerrarPorCaida } from "./jefes.mjs";
 import { crearLoki } from "./loki.mjs";
 import { anotarAyuda, contarRespondidas, crearMision, cuentaParaCampana, idIntento, pendientesDe, prepararRefuerzo, registrarRevision, resultadoMision, temaSuperado } from "./misiones.mjs";
 import { premiarDragon, premiarRepaso } from "./premios.mjs";
@@ -692,7 +693,7 @@ function abrirJefes(origen) {
   mostrarPantallaRpg("desafios", `<header class="rpg-hero desafios-portada"><div class="shell encabezado-rpg">
     <div><p class="chapter">${e(materiaDesafio.nombre)} · ${e(capituloDesafio.nombre)}</p>
       <h1 id="titulo-rpg" tabindex="-1">Sala de desafíos</h1>
-      <p>En el combate puedes aprender de cada error. El Dragón guarda las soluciones para el final.</p></div>${accionesCabecera}</div></header>
+      <p>Cada acierto le quita vida al jefe y cada error te quita un corazón. El Dragón guarda las soluciones para el final.</p></div>${accionesCabecera}</div></header>
     <div class="shell sala-desafios">
       ${activo ? `<div class="desafio-reanudar"><div><b>${tituloDesafio(activo.tipo)} en pausa</b><p>${activo.indice} de ${activo.preguntas.length} respuestas registradas</p></div>
         ${boton("reanudar-simulacro", "Continuar simulacro", "primary", "arrow")}</div>` : ""}
@@ -742,6 +743,7 @@ function iniciarSimulacro(tipo) {
     if (!elegido.preguntas.length) return;
     guardado.datos.simulacroActivo = { id: idIntento(), materiaId: materiaDesafio.id, tipo, seleccion, ...elegido,
       indice: 0, combate: true, reglasEstrellas: 2 };
+    guardado.datos.simulacroActivo.vidas = vidasIniciales(guardado.datos.simulacroActivo.preguntas);
     registrarEncuentro(guardado.datos, guardado.datos.simulacroActivo, materiaDesafio.id);
     guardado.guardar();
     mostrarSimulacro();
@@ -792,7 +794,7 @@ function iniciarSimulacro(tipo) {
   }
   if (!preguntas.length) return;
   guardado.datos.simulacroActivo = { id: idIntento(), materiaId: materiaDesafio.id, tipo, seleccion, preguntas, indice: 0,
-    coberturaReducida };
+    coberturaReducida, vidas: vidasIniciales(preguntas) };
   registrarEncuentro(guardado.datos, guardado.datos.simulacroActivo, materiaDesafio.id);
   guardado.guardar();
   mostrarSimulacro();
@@ -829,14 +831,23 @@ function mostrarSimulacro() {
   const controlesHtml = controles(pregunta, { orden, borrador: ficha.borrador ?? null }, "examen-");
   const fase = intento.combate ? Math.min(configuracionJefe.fases.length - 1,
     Math.floor(intento.indice * configuracionJefe.fases.length / Math.max(1, intento.preguntas.filter(p => !p.refuerzo).length))) : 0;
-  const anterior = intento.combate && intento.indice > 0 ? intento.preguntas[intento.indice - 1] : null;
+  const previa = intento.indice > 0 ? intento.preguntas[intento.indice - 1] : null;
+  const anterior = intento.combate ? previa : null;
+  const conVidas = intento.vidas > 0;
+  const jefe = intento.tipo === "dragon" ? "Dragón" : "Gólem";
+  // Efecto del último golpe: al jefe si acertó, a Vale si falló (el refuerzo no cuesta corazones).
+  const golpe = !conVidas || !previa ? "" : previa.correcta ? "jefe" : previa.refuerzo ? "" : "vale";
+  const vidas = conVidas ? vidasRestantes(intento) : 0;
+  const proteccion = intento.combate || conVidas ? proteccionJefe(intento) : null;
   mostrarPantallaRpg("encuentro", `<header class="rpg-hero encuentro-portada"><div class="shell encabezado-rpg">
     <div><p class="chapter">${e(intento.combate ? configuracionJefe.fases[fase] : ficha.fase ?? entrada.capitulo.nombre)}</p>
       <h1 id="titulo-rpg" tabindex="-1">${intento.combate ? "Gólem Ancestral" : tituloDesafio(intento.tipo)}</h1>
       <label class="medidor-rpg global-rpg"><span>Pregunta ${intento.indice + 1} de ${intento.preguntas.length}</span>
         <progress max="${intento.preguntas.length}" value="${intento.indice}" aria-label="Preguntas respondidas"></progress></label>
-      ${intento.combate ? `<label class="medidor-rpg"><span>Protección del gólem</span><progress max="${proteccionJefe(intento).total}" value="${proteccionJefe(intento).restante}" aria-label="Protección restante"></progress></label>` : ""}</div>
-    <div class="encuentro-arte" data-fase="${fase}">${intento.tipo === "dragon" ? `<img src="${dragon}" alt="">` : golem ? `<img src="${golem}" alt="">` : arteColeccion("castillo")}</div></div></header>
+      ${proteccion ? `<label class="medidor-rpg medidor-jefe"><span>Vida del ${jefe} <b>${proteccion.restante} / ${proteccion.total}</b></span><progress max="${proteccion.total}" value="${proteccion.restante}" aria-label="Vida del ${jefe}"></progress></label>` : ""}
+      ${conVidas ? `<p class="corazones" data-golpe="${golpe === "vale"}"><span>Tus corazones</span> <span role="img" aria-label="${vidas} de ${intento.vidas} corazones">${"❤".repeat(vidas)}<i>${"♡".repeat(intento.vidas - vidas)}</i></span></p>` : ""}
+      ${golpe ? `<p class="aviso-golpe" data-golpe="${golpe}" role="status">${golpe === "jefe" ? `¡Golpe! El ${jefe} pierde vida.` : `El ${jefe} te alcanzó: pierdes un corazón.`}</p>` : ""}</div>
+    <div class="encuentro-arte" data-fase="${fase}" data-golpe="${golpe === "jefe"}">${intento.tipo === "dragon" ? `<img src="${dragon}" alt="">` : golem ? `<img src="${golem}" alt="">` : arteColeccion("castillo")}</div></div></header>
     <div class="shell encuentro-cuerpo">
       <form class="exercise reto-rpg" id="formulario-examen" aria-labelledby="enunciado-examen">
         ${anterior && !anterior.correcta ? `<div role="status"><b>Repasemos la pregunta anterior</b>${textoSolucion(preguntaSimulacro(anterior))}</div>` : ""}
@@ -845,7 +856,7 @@ function mostrarSimulacro() {
         <h2 id="enunciado-examen">${e(pregunta.enunciado)}</h2><div id="controles-examen">${controlesHtml}</div>
         <p id="aviso-examen" role="status"></p><div class="backup-actions">
           ${boton("pausar-simulacro", "Pausar", "secondary", "pause")}
-          <button type="submit" class="primary">${intento.indice + 1 === intento.preguntas.length ? "Entregar simulacro" : "Responder y continuar"} ${icono("arrow")}</button></div>
+          <button type="submit" class="primary">${intento.indice + 1 === intento.preguntas.length ? "Entregar simulacro" : conVidas ? "Atacar" : "Responder y continuar"} ${icono("arrow")}</button></div>
       </form>
       <aside class="loki-desafio">${retratoLokiEquipado("idle")}<div><b>Loki</b><p>${intento.combate ? "Cada intento te ayuda a aprender." : "Lee con calma. Las soluciones estarán al final."}</p>
         <p id="aviso-guardado-examen" role="status">${e(avisoGuardado)}</p></div></aside>
@@ -918,7 +929,10 @@ function responderSimulacro() {
     }
   }
   intento.indice++;
-  if (intento.indice === intento.preguntas.length) {
+  // Los intentos empezados antes de existir los corazones (sin `vidas`) terminan como siempre.
+  const caida = intento.vidas > 0 && vidasRestantes(intento) === 0;
+  if (caida || intento.indice === intento.preguntas.length) {
+    if (caida) cerrarPorCaida(intento);
     intento.fecha = new Date().toISOString();
     if (intento.tipo === "dragon") {
       // El Dragón premia al entregar, para no revelar aciertos durante el intento.
@@ -986,9 +1000,9 @@ function mostrarResultadoSimulacro(intento, recienTerminado = false) {
   capituloDesafio = capitulos[intento.seleccion[0]] ?? entrada.capitulo;
   const resultado = intento.combate ? resultadoJefe(intento) : null;
   const aciertos = resultado?.correctas ?? intento.preguntas.filter(p => p.correcta).length;
-  const totalResultado = resultado?.total ?? intento.preguntas.length;
+  const totalResultado = resultado?.total ?? intento.previstas ?? intento.preguntas.length;
   const porcentaje = Math.round(aciertos * 100 / totalResultado);
-  const superar = resultado?.victoria ?? (aciertos >= Math.ceil(intento.preguntas.length * .8));
+  const superar = resultado?.victoria ?? (!intento.caido && aciertos >= Math.ceil(intento.preguntas.length * .8));
   const numeroIntento = guardado.datos.simulacros?.indexOf(intento) + 1;
   const pendientes = intento.preguntas.filter(p => !p.correcta);
   const conceptos = [...new Set(pendientes.map(p =>
@@ -1006,13 +1020,16 @@ function mostrarResultadoSimulacro(intento, recienTerminado = false) {
   const pose = superar ? "celebrate" : "encourage";
   mostrarPantallaRpg("resultado", `<header class="rpg-hero desafios-portada"><div class="shell encabezado-rpg">
     <div><p class="chapter">${tituloDesafio(intento.tipo)} · ${e(materiaDesafio.nombre)}</p>
-      <h1 id="titulo-rpg" tabindex="-1">${intento.combate ? "Resultado del combate" : "Resultado del simulacro"}</h1></div>
+      <h1 id="titulo-rpg" tabindex="-1">${intento.caido ? "Te quedaste sin corazones" : intento.combate ? "Resultado del combate" : "Resultado del simulacro"}</h1></div>
     ${boton(recienTerminado ? "mapa-desafio" : "historial-simulacros", recienTerminado ? "Volver al mapa" : "Volver al historial", "secundario-oscuro", "back")}</div></header>
     <div class="shell resultado-cuerpo">
       <section class="resultado-resumen" data-superado="${superar}"><div class="resultado-nota"><small>${intento.combate ? "Aciertos iniciales" : "Nota del simulacro"}</small>
         <strong>${porcentaje} %</strong><span>${aciertos} de ${totalResultado} correctas</span></div>
-        <div><h2>${superar ? "¡Desafío superado!" : "Ya tienes una ruta de repaso"}</h2>
-          <p>${superar ? `Bien hecho, ${e(nombreJugador)}. Puedes revisar cómo resolviste cada pregunta.` : "Revisa las soluciones y practica estos temas antes de volver a intentarlo."}</p>
+        <div><h2>${superar ? "¡Desafío superado!" : intento.caido ? "Esta vez ganó el jefe" : "Ya tienes una ruta de repaso"}</h2>
+          <p>${superar ? `Bien hecho, ${e(nombreJugador)}. Puedes revisar cómo resolviste cada pregunta.`
+            : intento.caido ? `Respondiste ${intento.indice} preguntas y todo lo que ganaste se queda contigo. Revisa lo que falló y vuelve a intentarlo: saldrán preguntas nuevas.`
+              : "Revisa las soluciones y practica estos temas antes de volver a intentarlo."}</p>
+          ${intento.caido ? boton("jefes", "Volver a intentar", "primary", "flag") : ""}
           <p>${e(intento.seleccion.map(id => capitulos[id]?.nombre).filter(Boolean).join(" · "))}
             ${numeroIntento > 0 ? ` · Intento ${numeroIntento} · ${e(new Date(intento.fecha).toLocaleDateString("es-EC"))}` : ""}</p></div>
         ${!resultado && intento.xpGanada !== undefined ? `<p>${intento.xpGanada} XP · ${intento.xpGanada / 10 + (intento.oroBono ?? 0)} monedas${intento.oroBono ? " (incluye el premio semanal del Dragón)" : ""}</p>` : ""}
@@ -1040,7 +1057,7 @@ function historialSimulacros(origen) {
     const materiaIntento = temas.get(intento.preguntas[0].temaId)?.materia;
     return `<li><button type="button" data-action="resultado-simulacro" data-id="${i}" class="historial-intento">
       <span>${tituloDesafio(intento.tipo)}<small>${e(materiaIntento?.nombre ?? "")} · ${e(new Date(intento.fecha).toLocaleDateString("es-EC"))} · Intento ${i + 1}</small></span>
-      <b>${aciertos} / ${nota?.total ?? intento.preguntas.length}</b>${icono("arrow")}</button></li>`;
+      <b>${aciertos} / ${nota?.total ?? intento.previstas ?? intento.preguntas.length}${intento.caido ? " · cayó" : ""}</b>${icono("arrow")}</button></li>`;
   }).reverse().join("");
   mostrarPantallaRpg("historial", `<header class="rpg-hero desafios-portada"><div class="shell encabezado-rpg">
     <div><h1 id="titulo-rpg" tabindex="-1">Historial de simulacros</h1></div>

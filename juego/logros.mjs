@@ -91,16 +91,17 @@ const medallaDeMateria = { sociales: "medals-social-studies", lenguaje: "medals-
 
 export function medallasDeLogro({ mundos }) {
   const cuantos = (logros, prefijo) => logros.filter(l => l.id.startsWith(prefijo) && l.obtenido).length;
-  const academicas = mundos.filter(mundo => medallaDeMateria[mundo.id]).map(mundo => {
-    // Cada parcial completado da su propia medalla, numerada en el rombo.
-    const numeros = mundo.parciales.flatMap((parcial, indice) => parcial.logros.some(l => l.id === `parcial:${parcial.id}` && l.obtenido)
+  // Las medallas de parcial (materia y Gólem) llevan el número del parcial en el rombo.
+  const ganadas = (mundo, prefijo) => mundo.parciales.flatMap((parcial, indice) =>
+    parcial.logros.some(l => l.id === `${prefijo}:${parcial.id}` && l.obtenido)
       ? [Number(/parcial(\d+)$/u.exec(parcial.id)?.[1] ?? indice + 1)] : []);
-    return { id: medallaDeMateria[mundo.id], veces: numeros.length, numeros,
-      requisito: `Completa el parcial 1 de ${mundo.nombre}.`, unidad: ["parcial", "parciales"] };
-  });
-  return [...academicas,
-    { id: "medals-boss-victory", veces: cuantos(mundos.flatMap(m => m.parciales.flatMap(p => p.logros)), "vencer-jefe:"),
-      requisito: "Vence a un jefe de parcial.", unidad: ["jefe", "jefes"] },
+  const porParcial = (id, lista, requisito) => ({ id, veces: lista.length, ganadas: lista, requisito, unidad: ["parcial", "parciales"] });
+  const academicas = mundos.filter(mundo => medallaDeMateria[mundo.id]).map(mundo => porParcial(medallaDeMateria[mundo.id],
+    ganadas(mundo, "parcial").map(numero => ({ numero, texto: `parcial ${numero}` })), `Completa el parcial 1 de ${mundo.nombre}.`));
+  const golem = porParcial("medals-boss-victory", mundos.flatMap(mundo =>
+    ganadas(mundo, "vencer-jefe").map(numero => ({ numero, texto: `${mundo.nombre}, parcial ${numero}` }))), "Vence al jefe de un parcial.");
+  return [...academicas, golem,
+    // El Dragón es del año completo: una sola medalla.
     { id: "medals-dragon-victory", veces: cuantos(mundos.flatMap(m => m.principales), "vencer-dragon:"),
       requisito: "Vence a un Dragón con al menos 80 %.", unidad: ["Dragón", "Dragones"] }];
 }

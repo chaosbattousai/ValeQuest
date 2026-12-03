@@ -176,7 +176,7 @@ export function vistaAvance(a) {
     ${tarjeta("Preguntas donde más se atora", a.dificiles.length ? `<ol class="pv-lista">${a.dificiles.map(p => `<li>${e(p.enunciado)}<p class="pv-detalle">${e(p.tema)} · ${plural(p.errores, "error", "errores")} en ${p.intentos} intentos</p></li>`).join("")}</ol>`
       : "<p class=\"pa-nota\">Ninguna pregunta se ha fallado más de una vez.</p>", { sub: "Las más falladas" })}
     ${tarjeta("Simulacros y jefes", a.simulacros.length ? `<ul class="pv-lista">${a.simulacros.slice().reverse().slice(0, 10).map(s => `<li>${e(fecha.format(Date.parse(s.fecha)))} · ${e(s.tipo === "jefe" ? "Jefe" : s.tipo === "dragon" ? "Dragón" : "Simulacro")}
-      ${barra(s.porcentaje ?? 0, 100, `${s.porcentaje} %`)} <strong>${s.aciertos}/${s.total} (${pct(s.porcentaje)})</strong></li>`).join("")}</ul>`
+      ${barra(s.porcentaje ?? 0, 100, `${s.porcentaje} %`)} <strong>${s.aciertos}/${s.total} (${pct(s.porcentaje)})</strong>${s.caido ? " · se quedó sin corazones" : ""}</li>`).join("")}</ul>`
       : "<p class=\"pa-nota\">Todavía no hay simulacros ni jefes terminados.</p>", { sub: "Los 10 más recientes" })}`;
 }
 

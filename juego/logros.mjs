@@ -91,10 +91,13 @@ const medallaDeMateria = { sociales: "medals-social-studies", lenguaje: "medals-
 
 export function medallasDeLogro({ mundos }) {
   const cuantos = (logros, prefijo) => logros.filter(l => l.id.startsWith(prefijo) && l.obtenido).length;
-  const academicas = mundos.filter(mundo => medallaDeMateria[mundo.id]).map(mundo => ({
-    id: medallaDeMateria[mundo.id], veces: cuantos(mundo.parciales.flatMap(p => p.logros), "parcial:"),
-    requisito: `Completa un parcial de ${mundo.nombre}.`, unidad: ["parcial", "parciales"]
-  }));
+  const academicas = mundos.filter(mundo => medallaDeMateria[mundo.id]).map(mundo => {
+    // Cada parcial completado da su propia medalla, numerada en el rombo.
+    const numeros = mundo.parciales.flatMap((parcial, indice) => parcial.logros.some(l => l.id === `parcial:${parcial.id}` && l.obtenido)
+      ? [Number(/parcial(\d+)$/u.exec(parcial.id)?.[1] ?? indice + 1)] : []);
+    return { id: medallaDeMateria[mundo.id], veces: numeros.length, numeros,
+      requisito: `Completa el parcial 1 de ${mundo.nombre}.`, unidad: ["parcial", "parciales"] };
+  });
   return [...academicas,
     { id: "medals-boss-victory", veces: cuantos(mundos.flatMap(m => m.parciales.flatMap(p => p.logros)), "vencer-jefe:"),
       requisito: "Vence a un jefe de parcial.", unidad: ["jefe", "jefes"] },

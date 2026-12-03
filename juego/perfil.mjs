@@ -1,6 +1,6 @@
 import { registro, restaurarMision } from "./misiones.mjs";
 import { evaluar } from "./ejercicios.mjs";
-import { premiosValidos } from "./premios.mjs";
+import { ajustesOroValidos, premiosValidos } from "./premios.mjs";
 import { comprasValidas, equipoValido } from "./compras.mjs";
 
 export const clavePerfil = "valequest.perfil";
@@ -41,6 +41,7 @@ function validarPerfil(perfil, temas) {
   if (perfil.xpIds !== undefined && (!Array.isArray(perfil.xpIds)
     || new Set(perfil.xpIds).size !== perfil.xpIds.length || !perfil.xpIds.every(id => preguntas.has(id)))) return false;
   if (perfil.premios !== undefined && !premiosValidos(perfil.premios)) return false;
+  if (perfil.ajustesOro !== undefined && !ajustesOroValidos(perfil.ajustesOro)) return false;
   if (!comprasValidas(perfil) || !equipoValido(perfil)) return false;
   if (perfil.hitosLogros !== undefined && (!Array.isArray(perfil.hitosLogros)
     || new Set(perfil.hitosLogros).size !== perfil.hitosLogros.length
@@ -83,8 +84,11 @@ function validarPerfil(perfil, temas) {
       && misiones.every(mision => restaurarMision(temas.get(id), mision)));
 }
 
-function leer(texto, temas, ahora) {
+function leer(texto, temas, ahora, perfilId) {
   const valor = JSON.parse(texto);
+  if (perfilId && valor?.formato === formato && valor.perfilId && valor.perfilId !== perfilId) {
+    throw new Error("La copia pertenece a otra cuenta de ValeQuest.");
+  }
   const base = valor?.formato === formato ? valor.perfil : valor;
   const perfil = base?.version === 1 ? migrarV1(base, temas, ahora) : base;
   if (!validarPerfil(perfil, temas)) throw new Error("La copia es incompatible o está dañada.");
@@ -138,9 +142,9 @@ export function abrirPerfil({ almacenamiento, temas, informar, ahora = Date.now 
   return {
     get datos() { return datos; },
     guardar,
-    exportar: () => JSON.stringify({ formato, perfil: datos }, null, 2),
-    leerCopia(texto) {
-      return leer(texto, temas, ahora());
+    exportar: perfilId => JSON.stringify({ formato, perfilId, perfil: datos }, null, 2),
+    leerCopia(texto, perfilId) {
+      return leer(texto, temas, ahora(), perfilId);
     },
     importar(candidato) {
       if (!validarPerfil(candidato, temas)) throw new Error("La copia es incompatible o está dañada.");

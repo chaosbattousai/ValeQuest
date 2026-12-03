@@ -148,19 +148,19 @@ function mostrarLogros({ generales, mundos }) {
 }
 
 export function fichaAventurera({ catalogo, capitulos, evidencias, xpIds, equipado, oro, elegido, avatar, sprites,
-  equipoLoki, accesorios, mochilaCompras, superado, errores, logros, repaso, recomendaciones }) {
+  equipoLoki, accesorios, mochilaCompras, superado, errores, logros, repaso, recomendaciones, nombreJugador = "Vale" }) {
   const xp = xpIds.size * 10;
   const nivel = Math.floor(xp / 100) + 1;
   return `<header class="rpg-hero ficha-portada"><div class="shell encabezado-rpg">
-    <div><p class="chapter">VALE Y LOKI</p><h1 id="titulo-rpg" tabindex="-1">Ficha de aventurera</h1></div>
+    <div><p class="chapter">${e(nombreJugador)} Y LOKI</p><h1 id="titulo-rpg" tabindex="-1">Ficha de aventura</h1></div>
     ${boton("volver-rpg", "Volver", "secundario-oscuro", "back")}</div></header>
   <div class="shell ficha-cuerpo">
     <aside class="ficha-identidad"><div class="ficha-retratos">
-      <div class="marco-vale-rpg"><img class="retrato-vale-rpg" src="${avatar}" alt="Vale, aventurera"></div>
+      ${nombreJugador === "Vale" ? `<div class="marco-vale-rpg"><img class="retrato-vale-rpg" src="${avatar}" alt=""></div>` : ""}
       ${retratoMascota(sprites, "idle", equipoLoki, accesorios, { alt: "Loki, compañero husky", clase: "retrato-loki-rpg", alineacion: "xMidYMax" })}
       <span id="insignia-equipada-rpg" class="insignia-equipada" ${equipado ? "" : "hidden"}>${equipado ? arteColeccion(equipado) : ""}</span>
     </div><div class="ficha-identidad-texto">
-      <div class="ficha-nivel"><span class="emblema-nivel">${nivel}</span><div><h2>Vale</h2><small>Nivel ${nivel} · ${xp} XP globales</small></div></div>
+      <div class="ficha-nivel"><span class="emblema-nivel">${nivel}</span><div><h2>${e(nombreJugador)}</h2><small>Nivel ${nivel} · ${xp} XP globales</small></div></div>
       <p class="ficha-oro">${bolsaOro(oro)} <span>Oro disponible</span> <strong>${oro}</strong></p>
       <label class="medidor-rpg global-rpg"><span>XP para el siguiente nivel <b>${xp % 100} / 100</b></span>
         <progress max="100" value="${xp % 100}"></progress></label>

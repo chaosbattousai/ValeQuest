@@ -1,3 +1,5 @@
+import { espacioPartida } from "./espacio-partida.mjs";
+import { evidenciasDe } from "./evidencias.mjs";
 import { crearDialogo, crearGlosario, escapar as e, prepararTablas } from "./ayudas.mjs";
 import { barajar, evaluar, secuenciaDeOpciones, solucion } from "./ejercicios.mjs";
 import { conceptosParaRepaso, dominio } from "./dominio.mjs";
@@ -7,24 +9,26 @@ import { crearLoki } from "./loki.mjs";
 import { anotarAyuda, contarRespondidas, crearMision, cuentaParaCampana, idIntento, pendientesDe, prepararRefuerzo, registrarRevision, resultadoMision, temaSuperado } from "./misiones.mjs";
 import { premiarDragon, premiarRepaso } from "./premios.mjs";
 import { fusionarPartidas } from "./fusion.mjs";
-import { abrirPerfil } from "./perfil.mjs";
-import { registrarAdulto } from "./cuenta-adulto.mjs";
+import { abrirPerfil, clavePerfil } from "./perfil.mjs";
 import { crearNube } from "./nube.mjs";
 import { puntosDeRuta, svgDeRuta } from "./mapa.mjs";
 import { traduccion, permiteTraduccion } from "./idiomas.mjs";
 import { mostrarVisuales } from "./visuales.mjs";
 import { fichaAventurera, arteColeccion, crearAvisosLogros, mochilaLoki, puedeEquipar, tituloDesafio } from "./pantallas-rpg.mjs";
-import { confirmarAccesorio, indicadorTienda, listaTienda, mochilaTienda, pantallaTienda, probadorAccesorio } from "./tienda.mjs";
-import { capasMascota, equipoMascota, retratoMascota } from "./accesorios.mjs";
+import { confirmarAccesorio, indicadorTienda, listaTienda, mochilaTienda, pantallaTienda, probadorAccesorio, actualizarProbador } from "./tienda.mjs";
+import { accesorioEquipable, capasMascota, equipoMascota, retratoMascota } from "./accesorios.mjs";
+import { crearCatalogoTienda } from "./catalogo-tienda.mjs";
 import { galeriaDeLogros, logrosObtenidos, registrarAvanceLogros, registrarEncuentro } from "./logros.mjs";
-import { compraPara, saldoTienda, tieneAccesorio } from "./compras.mjs";
+import { compraPara, comprasValidas, saldoTienda, tieneAccesorio } from "./compras.mjs";
 import {
   boton, controles, icono, leccion, pantallaPregunta, resumen, retroalimentacion, tableroOrden, textoSolucion, textoSolucionTraducido, titulosEtapa
 } from "./vista.mjs";
 
 const $ = selector => document.querySelector(selector);
 const avisarLogros = crearAvisosLogros($("#aviso-logro"), $("#anuncio-logro"));
-const { catalogo, capitulos, sprites, avatar, dragon, golem, accesorios, haru } = JSON.parse($("#datos-valequest").textContent);
+const { catalogo, capitulos, sprites, avatar, dragon, golem, accesorios: accesoriosAnteriores, haru, supabase } =
+  JSON.parse($("#datos-valequest").textContent);
+const accesorios = [...accesoriosAnteriores];
 const mascotas = { haru, loki: sprites };
 const equipoActual = animal => equipoMascota(guardado.datos, animal);
 const equiposTienda = () => ({ haru: equipoActual("haru"), loki: equipoActual("loki") });
@@ -32,6 +36,9 @@ const compraPendiente = id => nube.compraPendiente(id);
 let avisoCompra = "";
 let compraEnCurso;
 let mascotaMochila = "loki";
+let categoriaTienda = "";
+let versionCatalogo = 0;
+let articulosVigentes;
 const retratoLokiEquipado = (pose, opciones) => retratoMascota(sprites, pose, equipoActual("loki"), accesorios, opciones);
 const temas = new Map();
 for (const materia of catalogo.materias) {
@@ -54,15 +61,25 @@ const spriteLoki = $("#loki-sprite");
 const lokiConCapas = spriteLoki.parentElement;
 const retratoLoki = lokiConCapas.parentElement;
 const capasLoki = lokiConCapas.querySelector(".capas-loki");
+const fondoLoki = lokiConCapas.querySelector(".capas-loki-fondo");
 const retratoConsulta = $("#loki-consulta");
 const dialogo = $("#consulta");
+$("#cuerpo-consulta").addEventListener("change", evento => {
+  const probador = evento.target.closest(".probador");
+  const accesorio = probador && accesorios.find(objeto => objeto.id === probador.dataset.accesorio);
+  if (accesorio) actualizarProbador(probador, accesorio, mascotas, equiposTienda(), accesorios);
+});
 const glosario = crearGlosario(() => guardarAyuda("glosario"));
 const ventana = crearDialogo({
   dialogo, titulo: $("#titulo-consulta"), cuerpo: $("#cuerpo-consulta"), glosario
 });
 let avisoGuardado = "";
+const perfilActual = document.body.dataset.perfilJuego;
+const nombreJugador = document.body.dataset.nombreJugador || "Vale";
+const espacioNube = espacioPartida(perfilActual);
+const copiaPrevia = espacioNube.getItem(clavePerfil);
 const guardado = abrirPerfil({
-  almacenamiento: () => localStorage,
+  almacenamiento: () => espacioNube,
   temas: new Map([...temas].map(([id, { tema }]) => [id, tema])),
   informar(texto) {
     avisoGuardado = texto;
@@ -91,7 +108,6 @@ let regresoTienda;
 let objetoSeleccionado = "";
 let materiaDesafio, capituloDesafio;
 let bibliotecaActiva;
-let historialDesdeAdulto = false;
 
 const traduccionActiva = (modulo, actividad = "leccion") =>
   permiteTraduccion(modulo, actividad) && Boolean(guardado.datos.preferencias.idiomas?.[modulo.id]);
@@ -290,12 +306,12 @@ function mostrarInicio() {
     ? `<div class="inicio-aventura-vacia"><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg><h3>El camino empieza aquí</h3><p>Aún no hay una aventura guardada. Elige un mundo para comenzar; tu progreso se irá guardando.</p></div>`
     : `<div class="inicio-aventura-vacia"><p>No hay aventuras disponibles todavía.</p></div>`;
   inicio.innerHTML = `<header class="inicio-hero"><div class="shell inicio-hero-inner"><div class="inicio-hero-copy">
-      <p class="chapter">TU AVENTURA TE ESPERA</p><h1>¡Hola, Vale!</h1><p>Tu próximo descubrimiento comienza en este reino.</p>
+      <p class="chapter">TU AVENTURA TE ESPERA</p><h1>¡Hola, ${e(nombreJugador)}!</h1><p>Tu próximo descubrimiento comienza en este reino.</p>
       <div class="inicio-nivel"><span class="inicio-insignia-nivel"><small>NIVEL</small><b>${Math.floor(xp / 100) + 1}</b></span>
         <span class="inicio-xp"><span class="inicio-xp-detalle"><b>Experiencia global</b><span>${xp % 100} / 100 XP</span></span><progress max="100" value="${xp % 100}" aria-label="Experiencia global del nivel"></progress></span>
       </div></div>
-      <div class="inicio-companeros" aria-label="Vale y Loki, listos para la aventura">
-        <figure class="inicio-personaje inicio-vale"><img src="${avatar}" alt="Vale, avatar de aventurera"><figcaption>Vale</figcaption></figure>
+      <div class="inicio-companeros" aria-label="${e(nombreJugador)} y Loki, listos para la aventura">
+        ${nombreJugador === "Vale" ? `<figure class="inicio-personaje inicio-vale"><img src="${avatar}" alt=""><figcaption>${e(nombreJugador)}</figcaption></figure>` : ""}
         <figure class="inicio-personaje inicio-loki">${retratoLokiEquipado("idle", { alt: "Loki, compañero husky" })}<figcaption>Loki</figcaption></figure>
       </div></div></header>
     <main class="shell inicio-contenido">
@@ -996,7 +1012,7 @@ function mostrarResultadoSimulacro(intento, recienTerminado = false) {
       <section class="resultado-resumen" data-superado="${superar}"><div class="resultado-nota"><small>${intento.combate ? "Aciertos iniciales" : "Nota del simulacro"}</small>
         <strong>${porcentaje} %</strong><span>${aciertos} de ${totalResultado} correctas</span></div>
         <div><h2>${superar ? "¡Desafío superado!" : "Ya tienes una ruta de repaso"}</h2>
-          <p>${superar ? "Bien hecho, Vale. Puedes revisar cómo resolviste cada pregunta." : "Revisa las soluciones y practica estos temas antes de volver a intentarlo."}</p>
+          <p>${superar ? `Bien hecho, ${e(nombreJugador)}. Puedes revisar cómo resolviste cada pregunta.` : "Revisa las soluciones y practica estos temas antes de volver a intentarlo."}</p>
           <p>${e(intento.seleccion.map(id => capitulos[id]?.nombre).filter(Boolean).join(" · "))}
             ${numeroIntento > 0 ? ` · Intento ${numeroIntento} · ${e(new Date(intento.fecha).toLocaleDateString("es-EC"))}` : ""}</p></div>
         ${!resultado && intento.xpGanada !== undefined ? `<p>${intento.xpGanada} XP · ${intento.xpGanada / 10 + (intento.oroBono ?? 0)} monedas${intento.oroBono ? " (incluye el premio semanal del Dragón)" : ""}</p>` : ""}
@@ -1017,8 +1033,6 @@ function mostrarResultadoSimulacro(intento, recienTerminado = false) {
 }
 
 function historialSimulacros(origen) {
-  if (pantallaRpg.dataset.vista === "adulto") historialDesdeAdulto = true;
-  if (pantallaRpg.dataset.vista === "desafios") historialDesdeAdulto = false;
   const intentos = guardado.datos.simulacros ?? [];
   const filas = intentos.map((intento, i) => {
     const nota = intento.combate ? resultadoJefe(intento) : null;
@@ -1030,7 +1044,7 @@ function historialSimulacros(origen) {
   }).reverse().join("");
   mostrarPantallaRpg("historial", `<header class="rpg-hero desafios-portada"><div class="shell encabezado-rpg">
     <div><h1 id="titulo-rpg" tabindex="-1">Historial de simulacros</h1></div>
-    ${boton(historialDesdeAdulto ? "adulto" : "jefes", "Volver", "secundario-oscuro", "back")}</div></header>
+    ${boton("jefes", "Volver", "secundario-oscuro", "back")}</div></header>
     <div class="shell resultado-cuerpo"><section class="resultado-soluciones">
     ${filas ? `<ol class="historial-lista">${filas}</ol>` : "<p>Tus resultados aparecerán aquí cuando termines un simulacro.</p>"}</section></div>`, origen);
 }
@@ -1048,35 +1062,7 @@ function mapaDesdeDesafio() {
   $("[data-action='volver-aventura']")?.focus({ preventScroll: true });
 }
 
-function evidencias() {
-  const resultado = new Map();
-  for (const [id, entrada] of temas) {
-    const bancoTema = new Map(entrada.tema.preguntas.map(p => [p.id, p]));
-    const intentos = [guardado.datos.misiones[id], ...(guardado.datos.historial[id] ?? [])].filter(Boolean);
-    for (const intento of intentos) {
-      const fichas = [...Object.entries(intento.preguntas),
-        ...[...intento.refuerzosAnteriores, intento.refuerzo].filter(Boolean).flatMap(r => r.ejercicios.map(ej => [ej.preguntaId, ej.ficha]))];
-      for (const [preguntaId, ficha] of fichas) {
-        const primera = ficha.revisiones[0];
-        if (!primera || !bancoTema.has(preguntaId)) continue;
-        const previa = resultado.get(preguntaId);
-        if (!previa || primera.momento > previa.momento) resultado.set(preguntaId, {
-          ...primera, preguntaId, temaId: id, conceptoId: bancoTema.get(preguntaId).conceptoId, materiaId: entrada.materia.id
-        });
-      }
-    }
-  }
-  for (const intento of guardado.datos.simulacros ?? []) {
-    for (const ficha of intento.preguntas) {
-      const fecha = Date.parse(ficha.fecha ?? intento.fecha);
-      const entrada = temas.get(ficha.temaId), pregunta = preguntaSimulacro(ficha);
-      if (!entrada || !pregunta || !fecha || (resultado.get(ficha.id)?.momento ?? 0) >= fecha) continue;
-      resultado.set(ficha.id, { preguntaId: ficha.id, temaId: ficha.temaId, conceptoId: pregunta.conceptoId,
-        materiaId: entrada.materia.id, estado: ficha.correcta ? "correcta" : "incorrecta", ayudas: [], momento: fecha });
-    }
-  }
-  return [...resultado.values()];
-}
+const evidencias = () => evidenciasDe(guardado.datos, temas);
 
 function leerLogros() {
   return galeriaDeLogros({ catalogo, capitulos, datos: guardado.datos, superado, materiaDeIntento: materiaDeSimulacro });
@@ -1112,6 +1098,7 @@ function abrirFicha(origen) {
   }).slice(0, 5).map(entrada => entrada.tema);
   const repaso = conceptosParaRepaso(datos, guardado.datos.preferencias.repasos ?? {}, Date.now()).length > 0;
   mostrarPantallaRpg("ficha", fichaAventurera({
+    nombreJugador,
     catalogo, capitulos, evidencias: datos, xpIds: new Set(guardado.datos.xpIds),
     equipado, oro: saldoTienda(guardado.datos), elegido: objetoSeleccionado, avatar, sprites, superado, repaso, recomendaciones,
     equipoLoki: equipoActual("loki"), accesorios,
@@ -1135,16 +1122,17 @@ function abrirTienda(origen) {
     };
   }
   mostrarPantallaRpg("tienda", pantallaTienda({ accesorios, datos: guardado.datos, haru, equipo: equipoActual("haru"),
-    pendiente: compraPendiente, aviso: avisoCompra }), origen);
+    pendiente: compraPendiente, aviso: avisoCompra, categoria: categoriaTienda, estado: catalogoTienda.estado() }), origen);
   poseHaru("welcome", 2400);
+  void catalogoTienda.actualizar();
 }
 
 function poseHaru(pose, duracion = 0) {
   const retrato = $("#haru-tienda");
   if (!retrato) return;
-  retrato.querySelector("image").setAttribute("href", haru.states[pose].src);
+  retrato.querySelector(".sprite-mascota").setAttribute("href", haru.states[pose].src);
   retrato.dataset.poseMascota = pose;
-  retrato.querySelector(".capas-mascota").innerHTML = capasMascota(haru, pose, equipoActual("haru"), accesorios);
+  pintarCapasRetrato(retrato);
   if (duracion) setTimeout(() => {
     if (retrato.isConnected && retrato.dataset.poseMascota === pose) poseHaru("idle");
   }, duracion);
@@ -1158,17 +1146,18 @@ function actualizarTienda() {
   const oro = saldoTienda(guardado.datos);
   if (Number(saldo.querySelector("strong").textContent) !== oro) saldo.innerHTML = indicadorTienda(oro);
   if (aviso.textContent !== avisoCompra) aviso.textContent = avisoCompra;
-  const estado = JSON.stringify([oro, (guardado.datos.compras ?? []).map(c => [c.accesorio, compraPendiente(c.id)])]);
+  const estado = JSON.stringify([oro, categoriaTienda, versionCatalogo, catalogoTienda.estado(),
+    (guardado.datos.compras ?? []).map(c => [c.accesorio, compraPendiente(c.id)])]);
   if (vitrina.dataset.estado === estado) return;
   const foco = vitrina.contains(document.activeElement) ? document.activeElement : null;
   vitrina.dataset.estado = estado;
-  vitrina.innerHTML = listaTienda(guardado.datos, accesorios, compraPendiente);
+  vitrina.innerHTML = listaTienda(guardado.datos, accesorios, compraPendiente, categoriaTienda, catalogoTienda.estado());
   if (foco?.dataset.action) vitrina.querySelector(`[data-action="${CSS.escape(foco.dataset.action)}"][data-id="${CSS.escape(foco.dataset.id)}"]`)
     ?.focus({ preventScroll: true });
 }
 
 function abrirCompra(origen) {
-  const accesorio = accesorios.find(objeto => objeto.id === origen.dataset.id);
+  const accesorio = accesorios.find(objeto => objeto.id === origen.dataset.id && objeto.en_venta);
   if (!accesorio || tieneAccesorio(guardado.datos, accesorio.id) || saldoTienda(guardado.datos) < accesorio.precio) return;
   compraEnCurso = accesorio.id;
   poseHaru("selling");
@@ -1179,7 +1168,7 @@ function abrirCompra(origen) {
 
 function completarCompra(origen) {
   if (!dialogo.open || !$("#haru-tienda") || compraEnCurso !== origen.dataset.id) return;
-  const accesorio = accesorios.find(objeto => objeto.id === compraEnCurso);
+  const accesorio = accesorios.find(objeto => objeto.id === compraEnCurso && objeto.en_venta);
   compraEnCurso = null;
   const datos = guardado.datos;
   const compra = compraPara(datos, accesorio, idIntento(), Date.now());
@@ -1238,159 +1227,6 @@ function iniciarRepasoEspaciado() {
   ventana.cerrar(false);
   cargarTema(entrada, true);
 }
-
-function opcionesConceptos(id, elegidos = []) {
-  return capitulos[id].conceptos.map(c => `<option value="${e(c.id)}" ${elegidos.includes(c.id) ? "selected" : ""}>${e(c.nombre)}</option>`).join("");
-}
-
-function abrirAdulto(origen, editarId = "", mensaje = "") {
-  const locales = new Map((guardado.datos.notasLocales ?? [])
-    .filter(borrador => borrador.perfil === nube.perfil()).map(({ nota }) => [nota.id, nota]));
-  const notas = notasConEdicionesLocales(locales);
-  const nota = notas.find(n => n.id === editarId);
-  const materiaFormulario = catalogo.materias.find(m => m.id === nota?.materiaId) ?? materia;
-  const moduloFormulario = materiaFormulario.capitulos.find(c => c.id === (nota?.capituloId ?? capitulo.id))?.id
-    ?? materiaFormulario.capitulos[0].id;
-  const materias = catalogo.materias.map(m => `<option value="${e(m.id)}" ${m === materiaFormulario ? "selected" : ""}>${e(m.nombre)}</option>`).join("");
-  const errores = new Set((guardado.datos.notasReales ?? []).flatMap(n => n.conceptos ?? []));
-  const repasar = [...temas.values()].filter(entrada => entrada.tema.preguntas.some(p => errores.has(p.conceptoId)));
-  const sugerencias = repasar.map(({ tema }) => `<button type="button" class="secondary" data-action="cambiar-tema" data-id="${e(tema.id)}">Repasar ${e(tema.nombre)}</button>`).join("");
-  const historial = [...notas].sort((a, b) => b.fecha.localeCompare(a.fecha)).map(n => {
-    const registro = catalogo.materias.find(m => m.id === n.materiaId);
-    const modulo = capitulos[n.capituloId];
-    const conceptos = (n.conceptos ?? []).map(id => modulo?.conceptos.find(c => c.id === id)?.nombre ?? id);
-    return `<li class="nota-escolar" data-materia="${e(n.materiaId)}" data-capitulo="${e(n.capituloId)}">
-      <div><b>${e(registro?.nombre ?? n.materiaId)} · ${e(modulo?.nombre ?? n.capituloId)}</b>
-        <small>${e(n.fecha)}${n.formato ? ` · ${e(n.formato)}` : ""} · ${locales.has(n.id) ? "Pendiente de sincronizar" : nube.perfil() ? "Sincronizada" : "Guardada en este dispositivo"}</small>
-        ${conceptos.length ? `<p>Conceptos señalados · ${conceptos.map(e).join(" · ")}</p>` : ""}
-        ${n.observaciones ? `<p>${e(n.observaciones)}</p>` : ""}</div>
-      <div><strong>${n.nota} / ${n.maximo}</strong><small>${Math.round(n.nota / n.maximo * 100)} %</small></div>
-      <button type="button" class="plain" data-action="editar-nota" data-id="${e(n.id)}">Editar</button></li>`;
-  }).join("");
-  const filtros = catalogo.materias.map(m => `<optgroup label="${e(m.nombre)}">${m.capitulos.map(c =>
-    `<option value="${e(c.id)}">${e(c.nombre)}</option>`).join("")}</optgroup>`).join("");
-  mostrarPantallaRpg("adulto", `<header class="rpg-hero seguimiento-portada"><div class="shell encabezado-rpg">
-    <div><h1 id="titulo-rpg" tabindex="-1">Seguimiento para adultos</h1></div>
-      ${boton("volver-rpg", "Volver", "secundario-oscuro", "back")}</div></header>
-    <div class="shell seguimiento-cuerpo">
-      <section class="ficha-atributo"><h2 id="titulo-form-nota" tabindex="-1">${nota ? "Editar nota escolar" : "Registrar nota escolar"}</h2>
-      <form id="form-nota" class="adult-form" aria-labelledby="titulo-form-nota">
-        <label>Materia <select name="materia" required>${materias}</select></label>
-        <label>Parcial <select name="capitulo" required>${opcionesParciales(materiaFormulario, moduloFormulario)}</select></label>
-        <label>Fecha <input type="date" name="fecha" required value="${e(nota?.fecha ?? "")}"></label>
-        <label>Formato de evaluación <input name="formato" value="${e(nota?.formato ?? "")}"></label>
-        <label>Nota obtenida <input type="number" name="nota" min="0" step="any" required value="${e(nota?.nota ?? "")}"></label>
-        <label>Nota máxima <input type="number" name="maximo" min="0.01" step="any" required value="${e(nota?.maximo ?? 10)}"></label>
-        <label class="nota-ancha">Conceptos con errores identificados <select name="conceptos" multiple size="5">${opcionesConceptos(moduloFormulario, nota?.conceptos)}</select></label>
-        <label class="nota-ancha">Observaciones <textarea name="observaciones">${e(nota?.observaciones ?? "")}</textarea></label>
-        <input type="hidden" name="id" value="${e(editarId)}"><p class="nota-ancha" role="status" id="aviso-nota">${e(mensaje)}</p>
-        <div class="backup-actions nota-ancha"><button class="primary" type="submit">Guardar resultado</button>${nota ? boton("adulto", "Cancelar edición") : ""}</div>
-      </form></section>
-      <div class="seguimiento-registro"><section class="ficha-atributo"><h2>Notas escolares</h2>
-        ${historial ? `<label class="nota-filtro">Filtrar por parcial <select id="filtro-notas"><option value="">Todos los parciales</option>${filtros}</select></label>
-          <ul class="notas-lista">${historial}</ul><p id="sin-notas-filtro" role="status" hidden>No hay notas para este parcial.</p>` : "<p>Aún no hay resultados escolares registrados.</p>"}
-        </section>
-        <section class="ficha-atributo"><h2>Simulacros de ValeQuest</h2>${boton("historial-simulacros", "Ver simulacros", "secondary", "book")}</section>
-        <section class="ficha-atributo"><h2>Repaso según errores registrados</h2>${sugerencias ? `<div class="backup-actions">${sugerencias}</div>` : "<p>Añade los conceptos con errores si quieres orientar el repaso.</p>"}</section>
-        <div>${boton("respaldo", "Copia de progreso", "plain")}</div>
-      </div>
-    </div>`, origen);
-  if (nota) $("#titulo-form-nota").focus();
-}
-
-function notasConEdicionesLocales(locales) {
-  const notas = new Map((guardado.datos.notasReales ?? []).map(nota => [nota.id, nota]));
-  for (const [id, nota] of locales) notas.set(id, nota);
-  return [...notas.values()];
-}
-
-function opcionesParciales(materia, actual) {
-  return materia.capitulos.map(c => `<option value="${e(c.id)}" ${c.id === actual ? "selected" : ""}>${e(c.nombre)}</option>`).join("");
-}
-
-pantallaRpg.addEventListener("change", evento => {
-  const campo = evento.target;
-  if (campo.id === "filtro-notas") {
-    const filas = [...pantallaRpg.querySelectorAll(".nota-escolar")];
-    for (const fila of filas) fila.hidden = Boolean(campo.value && fila.dataset.capitulo !== campo.value);
-    $("#sin-notas-filtro").hidden = filas.some(fila => !fila.hidden);
-    return;
-  }
-  const formulario = campo.form;
-  if (formulario?.getAttribute("id") !== "form-nota") return;
-  if (campo.name === "materia") formulario.elements.capitulo.innerHTML = opcionesParciales(catalogo.materias.find(m => m.id === campo.value));
-  if (campo.name === "capitulo" || campo.name === "materia") {
-    formulario.elements.conceptos.innerHTML = opcionesConceptos(formulario.elements.capitulo.value);
-  }
-});
-
-pantallaRpg.addEventListener("submit", async evento => {
-  if (evento.target.getAttribute("id") !== "form-nota") return;
-  evento.preventDefault();
-  const datos = new FormData(evento.target);
-  const materiaId = datos.get("materia");
-  const capituloId = datos.get("capitulo");
-  const obtenida = Number(datos.get("nota"));
-  const maximo = Number(datos.get("maximo"));
-  if (!catalogo.materias.find(m => m.id === materiaId)?.capitulos.some(c => c.id === capituloId)
-    || !Number.isFinite(obtenida) || !Number.isFinite(maximo) || maximo <= 0 || obtenida < 0 || obtenida > maximo) {
-    $("#aviso-nota").textContent = "Revisa la materia, el parcial y la escala de la nota.";
-    return;
-  }
-  const notas = guardado.datos.notasReales ??= [];
-  const id = datos.get("id") || idIntento();
-  const conceptos = datos.getAll("conceptos");
-  if (!conceptos.every(id => capitulos[capituloId].conceptos.some(concepto => concepto.id === id))) {
-    $("#aviso-nota").textContent = "Elige conceptos que pertenezcan al parcial seleccionado.";
-    return;
-  }
-  const nota = { id, materiaId, capituloId, fecha: datos.get("fecha"), nota: obtenida, maximo, conceptos,
-    formato: String(datos.get("formato")), observaciones: String(datos.get("observaciones")) };
-  const perfil = nube.perfil();
-  const ponerNota = valor => {
-    const actuales = guardado.datos.notasReales ??= [];
-    const indice = actuales.findIndex(n => n.id === id);
-    if (indice >= 0) actuales.splice(indice, 1, ...[valor].filter(Boolean));
-    else if (valor) actuales.push(valor);
-  };
-  if (!perfil) {
-    ponerNota(nota);
-    const persistida = guardado.guardar();
-    abrirAdulto(null, "", persistida ? "Resultado guardado en este dispositivo." : "Resultado en memoria. Descarga una copia para conservarlo.");
-    return;
-  }
-  const ediciones = guardado.datos.notasLocales ?? [];
-  const borrador = ediciones.find(b => b.perfil === perfil && b.nota.id === id);
-  const anterior = borrador && Object.hasOwn(borrador, "anterior") ? borrador.anterior : notas.find(n => n.id === id) ?? null;
-  guardado.datos.notasLocales = [...ediciones.filter(b => b !== borrador), { perfil, nota, anterior }];
-  const persistida = guardado.guardar();
-  const formulario = evento.target;
-  const control = formulario.querySelector('button[type="submit"]');
-  const aviso = formulario.querySelector("#aviso-nota");
-  control.disabled = true;
-  aviso.textContent = "Enviando nota…";
-  let mensaje;
-  try {
-    await nube.guardarNota(nota, anterior);
-    guardado.datos.notasLocales = (guardado.datos.notasLocales ?? []).filter(b => b.perfil !== perfil || b.nota.id !== id);
-    ponerNota(nota);
-    guardado.guardar();
-    mensaje = "Resultado sincronizado.";
-  } catch (error) {
-    const estado = persistida ? "La edición quedó pendiente en este dispositivo." : "La edición quedó en memoria.";
-    mensaje = error.codigo === "42501" ? `${estado} Entra con una cuenta adulta con permiso para editar notas.`
-      : error.codigo === "40001" ? `${estado} La nota cambió en otro dispositivo. Vuelve a abrirla antes de decidir si quieres aplicar tu edición.`
-        : `${estado} Vuelve a abrir la nota y guarda de nuevo cuando tengas conexión con la cuenta adulta.`;
-    if (Object.hasOwn(error, "notaActual")) {
-      ponerNota(error.notaActual);
-      const pendiente = guardado.datos.notasLocales?.find(b => b.perfil === perfil && b.nota.id === id);
-      if (pendiente) pendiente.anterior = error.notaActual;
-      guardado.guardar();
-      if (error.notaActual) mensaje += ` La nota sincronizada es ${error.notaActual.nota} de ${error.notaActual.maximo}.`;
-    }
-  } finally { control.disabled = false; }
-  if (formulario.isConnected) abrirAdulto(null, "", mensaje);
-});
 
 function devolverLoki() {
   if (retratoConsulta.hidden) return;
@@ -1615,78 +1451,16 @@ function abrirRespaldo(origen, mensaje = "") {
     <p role="status">${e(mensaje)}</p>`, origen);
 }
 
-function abrirRegistroAdulto(origen) {
-  ventana.mostrar("Crear cuenta de adulto", `<p>Usa tu correo para crear la cuenta de seguimiento.</p>
-    <form id="registro-adulto" class="adult-form">
-      <label>Correo electrónico <input name="correo" type="email" autocomplete="email" required></label>
-      <label>Contraseña <input name="contrasena" type="password" autocomplete="new-password" minlength="8" required></label>
-      <label>Repite la contraseña <input name="confirmacion" type="password" autocomplete="new-password" minlength="8" required></label>
-      <p role="status" id="aviso-registro"></p>
-      <button type="submit" class="primary">Crear cuenta</button>
-    </form>`, origen);
-}
-
 function abrirCuentaNube(origen) {
-  ventana.mostrar("Progreso en la nube", nube.conectado()
-    ? `<p>La sesión está guardada en este dispositivo. Revisa el estado de sincronización para saber si el progreso está en la nube.</p>
-      <p>Puedes subir el progreso de este dispositivo para reemplazar el guardado en la nube.</p>
-      ${boton("subir-local-nube", "Subir progreso de este dispositivo")}
-      <p id="aviso-cerrar-nube" role="status"></p>${boton("cerrar-sesion-nube", "Cerrar sesión")}`
-    : `<p>Inicia sesión con la cuenta adulta vinculada. Se cargará la partida de Supabase y reemplazará la que ves en este dispositivo. Si necesitas conservar la partida local, descarga una copia primero.</p>
-      ${boton("exportar", "Descargar progreso local")}
-      <form id="inicio-nube" class="adult-form">
-        <label>Correo electrónico <input name="correo" type="email" autocomplete="email" required></label>
-        <label>Contraseña <input name="contrasena" type="password" autocomplete="current-password" required></label>
-        <p id="aviso-inicio-nube" role="status"></p><button type="submit" class="primary">Conectar y cargar partida</button>
-      </form>`, origen);
+  const recuperacion = espacioNube.getItem("valequest.perfil.antes-del-acceso");
+  ventana.mostrar("Cuenta y progreso", `<p>${e($("#estado-nube").textContent)}</p>
+      ${boton("exportar", "Descargar progreso")}
+      ${recuperacion ? boton("exportar-antes-acceso", "Descargar copia anterior") : ""}
+      <p id="aviso-cerrar-nube" role="status"></p>${boton("cerrar-sesion-nube", "Cerrar sesión")}`, origen);
 }
-
-dialogo.addEventListener("submit", async evento => {
-  const formulario = evento.target;
-  if (formulario.id !== "inicio-nube") return;
-  evento.preventDefault();
-  const aviso = formulario.querySelector("#aviso-inicio-nube");
-  const botonEnviar = formulario.querySelector("button[type=submit]");
-  botonEnviar.disabled = true;
-  aviso.textContent = "Conectando…";
-  try {
-    await nube.conectar(formulario.elements.correo.value.trim(), formulario.elements.contrasena.value, cargarPartidaNube, () => guardado.datos);
-    formulario.reset();
-    ventana.cerrar(false);
-    mostrarInicio();
-    if (guardado.datos.simulacroActivo) mostrarSimulacro();
-  } catch (error) {
-    aviso.textContent = error.status === 400 ? "Revisa el correo y la contraseña." : error.message;
-  } finally { botonEnviar.disabled = false; }
-});
-
-dialogo.addEventListener("submit", async evento => {
-  const formulario = evento.target;
-  if (formulario.id !== "registro-adulto") return;
-  evento.preventDefault();
-  const correo = formulario.elements.correo.value.trim();
-  const contrasena = formulario.elements.contrasena.value;
-  const aviso = formulario.querySelector("#aviso-registro");
-  if (contrasena !== formulario.elements.confirmacion.value) {
-    aviso.textContent = "Las contraseñas no coinciden.";
-    return;
-  }
-  const enviar = formulario.querySelector("button[type='submit']");
-  enviar.disabled = true;
-  aviso.textContent = "Creando cuenta…";
-  try {
-    await registrarAdulto(correo, contrasena);
-    formulario.reset();
-    aviso.textContent = "Revisa tu correo para confirmar la cuenta. Después habrá que vincularla al perfil de Vale.";
-  } catch (error) {
-    aviso.textContent = error instanceof TypeError ? "No hay conexión. Inténtalo cuando vuelvas a tener internet." : error.message;
-  } finally {
-    enviar.disabled = false;
-  }
-});
 
 function exportarProgreso() {
-  const url = URL.createObjectURL(new Blob([guardado.exportar()], { type: "application/json" }));
+  const url = URL.createObjectURL(new Blob([guardado.exportar(perfilActual)], { type: "application/json" }));
   const enlace = document.createElement("a");
   enlace.href = url;
   enlace.download = "valequest-progreso.json";
@@ -1701,10 +1475,11 @@ dialogo.addEventListener("change", async evento => {
   if (campo.id !== "archivo-progreso" || !campo.files.length) return;
   let perfil;
   try {
-    perfil = guardado.leerCopia(await campo.files[0].text());
-  } catch {
+    perfil = guardado.leerCopia(await campo.files[0].text(), perfilActual);
+  } catch (error) {
     if (campo.isConnected && dialogo.open) {
-      abrirRespaldo(campo, "La copia es incompatible o está dañada. Tu progreso actual sigue disponible.");
+      const mensaje = error.message === "La copia pertenece a otra cuenta de ValeQuest." ? error.message : "La copia es incompatible o está dañada.";
+      abrirRespaldo(campo, `${mensaje} Tu progreso actual sigue disponible.`);
     }
     return;
   }
@@ -1720,6 +1495,11 @@ dialogo.addEventListener("change", async evento => {
 
 function importarProgreso() {
   if (!copiaElegida) return;
+  copiaElegida.ajustesOro = guardado.datos.ajustesOro;
+  if (!comprasValidas(copiaElegida)) {
+    abrirRespaldo(null, "La copia contiene compras que el oro de este perfil no cubre. Tu partida actual sigue disponible.");
+    return;
+  }
   guardado.importar(copiaElegida);
   iniciarXP();
   copiaElegida = null;
@@ -1947,7 +1727,7 @@ const acciones = {
     $("#titulo-equipo-tienda").focus();
   },
   "probar-accesorio": origen => {
-    const accesorio = accesorios.find(objeto => objeto.id === origen.dataset.id && objeto.agarre);
+    const accesorio = accesorios.find(objeto => objeto.id === origen.dataset.id && accesorioEquipable(objeto));
     if (accesorio) ventana.mostrar(accesorio.nombre, probadorAccesorio(accesorio, mascotas, equiposTienda(), accesorios), origen);
   },
   "elegir-mascota-equipo": origen => {
@@ -1957,7 +1737,7 @@ const acciones = {
   },
   "alternar-accesorio-tienda": origen => {
     const accesorio = accesorios.find(objeto => objeto.id === origen.dataset.id);
-    if (!accesorio?.agarre || !tieneAccesorio(guardado.datos, accesorio.id)) return;
+    if (!accesorioEquipable(accesorio) || !tieneAccesorio(guardado.datos, accesorio.id)) return;
     const clave = mascotaMochila + "-" + accesorio.ranura;
     const preferencias = (guardado.datos.preferencias.equipoTienda ??= {});
     const id = preferencias[clave]?.id === accesorio.id ? null : accesorio.id;
@@ -1967,7 +1747,7 @@ const acciones = {
     if (mascotaMochila === "loki") {
       pintarCapasLoki(panelLoki.dataset.pose);
       for (const retrato of juego.querySelectorAll('[data-mascota="loki"]')) {
-        retrato.querySelector(".capas-mascota").innerHTML = capasMascota(sprites, retrato.dataset.poseMascota, equipoActual("loki"), accesorios);
+        pintarCapasRetrato(retrato);
       }
     }
   },
@@ -1979,20 +1759,20 @@ const acciones = {
   "accesorio-ninguno": () => cambiarAccesorio(""),
   "accesorio-estrella": () => cambiarAccesorio("estrella"),
   "accesorio-laurel": () => cambiarAccesorio("laurel"),
-  adulto: abrirAdulto,
-  "crear-cuenta-adulto": abrirRegistroAdulto,
   "cuenta-nube": abrirCuentaNube,
-  "subir-local-nube": async () => {
-    if (!confirm("¿Reemplazar el progreso de la nube con el de este dispositivo? Los cambios que solo estén en la nube se perderán.")) return;
-    await nube.subirLocal(() => guardado.datos);
-    const aviso = $("#aviso-cerrar-nube");
-    if (aviso) aviso.textContent = $("#estado-nube").textContent;
+  "exportar-antes-acceso": () => {
+    const copia = espacioNube.getItem("valequest.perfil.antes-del-acceso");
+    if (!copia) return;
+    const enlace = document.createElement("a");
+    enlace.href = URL.createObjectURL(new Blob([copia], { type: "application/json" }));
+    enlace.download = "valequest-progreso-anterior.json";
+    enlace.click();
+    setTimeout(() => URL.revokeObjectURL(enlace.href), 1000);
   },
   "cerrar-sesion-nube": () => {
-    if (nube.salir()) ventana.cerrar();
+    if (nube.salir()) location.reload();
     else $("#aviso-cerrar-nube").textContent = "Se está enviando el progreso. Espera un momento y vuelve a intentar.";
   },
-  "editar-nota": origen => abrirAdulto(origen, origen.dataset.id),
   "abrir-mision-tablon": origen => {
     const entrada = temas.get(origen.dataset.id);
     if (!entrada) return;
@@ -2053,7 +1833,15 @@ const acciones = {
 };
 
 function pintarCapasLoki(pose) {
+  fondoLoki.innerHTML = capasMascota(sprites, pose, equipoActual("loki"), accesorios, true);
   capasLoki.innerHTML = capasMascota(sprites, pose, equipoActual("loki"), accesorios);
+}
+
+function pintarCapasRetrato(retrato) {
+  const { mascota, poseMascota } = retrato.dataset;
+  const equipo = equipoActual(mascota);
+  retrato.querySelector(".capas-mascota-fondo").innerHTML = capasMascota(mascotas[mascota], poseMascota, equipo, accesorios, true);
+  retrato.querySelector(".capas-mascota").innerHTML = capasMascota(mascotas[mascota], poseMascota, equipo, accesorios);
 }
 
 function refrescarMochilaTienda(origen) {
@@ -2096,6 +1884,11 @@ document.addEventListener("click", evento => {
 });
 
 document.addEventListener("change", evento => {
+  if (evento.target.id === "categoria-tienda") {
+    categoriaTienda = evento.target.value;
+    actualizarTienda();
+    return;
+  }
   if (evento.target.id === "filtro-entrenamientos") {
     const filas = [...vistaMapa.querySelectorAll(".tablon-lista-completa [data-parcial-entrenamiento]")];
     for (const fila of filas) fila.hidden = Boolean(evento.target.value && fila.dataset.parcialEntrenamiento !== evento.target.value);
@@ -2133,17 +1926,31 @@ mostrarInicio();
 if (guardado.datos.simulacroActivo) mostrarSimulacro();
 
 const preguntasNube = new Map([...temas.values()].flatMap(({ materia, tema }) => tema.preguntas.map(p => [p.id, materia.id])));
-const espacioNube = {
-  getItem: clave => localStorage.getItem(clave),
-  setItem: (clave, valor) => localStorage.setItem(clave, valor),
-  removeItem: clave => localStorage.removeItem(clave)
-};
 const nube = crearNube({ almacenamiento: espacioNube, preguntas: preguntasNube,
   fusionar: (local, remota) => fusionarPartidas(local, remota, materiaDeSimulacro),
   estado: texto => { $("#estado-nube").textContent = texto; actualizarTienda(); } });
+const catalogoTienda = crearCatalogoTienda({
+  nube, almacenamiento: espacioNube, espacio: `${supabase.entorno}:${nube.usuarioSesion()}:${perfilActual}`,
+  url: supabase.url, raiz: document.body, actualizarVista: aplicarCatalogoTienda
+});
+function aplicarCatalogoTienda() {
+  const articulos = catalogoTienda.articulos();
+  const vigentes = JSON.stringify([articulos, [...catalogoTienda.ajustes()]]);
+  if (vigentes !== articulosVigentes) {
+    articulosVigentes = vigentes;
+    accesorios.splice(accesoriosAnteriores.length, Infinity, ...articulos);
+    versionCatalogo++;
+    pintarCapasLoki(panelLoki.dataset.pose ?? "idle");
+    for (const retrato of juego.querySelectorAll(".retrato-mascota")) pintarCapasRetrato(retrato);
+    const mochila = $("#mochila-tienda");
+    if (mochila) mochila.innerHTML = mochilaTienda(mascotaMochila, mascotas, equiposTienda(), accesorios, guardado.datos);
+  }
+  actualizarTienda();
+}
+aplicarCatalogoTienda();
 const guardarLocal = guardado.guardar;
 // Navegar guarda en local; a la nube solo va lo que realmente cambió.
-const estadoJuego = ({ notasLocales, notasReales, ...datos }) => JSON.stringify(datos);
+const estadoJuego = ({ notasLocales, notasReales, ajustesOro, ...datos }) => JSON.stringify(datos);
 let marcado = estadoJuego(guardado.datos);
 guardado.guardar = () => {
   const resultado = guardarLocal();
@@ -2178,17 +1985,27 @@ function cargarPartidaNube(datos, perfil, { fusion = false } = {}) {
     scroll.scrollTop = posicionTienda;
   }
 }
-window.addEventListener("online", () => nube.reintentar(() => guardado.datos));
-document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible") nube.reintentar(() => guardado.datos);
-});
 juego.inert = true;
 try {
-  await nube.reanudar(cargarPartidaNube, () => guardado.datos);
+  if (!nube.perfil() && copiaPrevia && !espacioNube.getItem("valequest.perfil.antes-del-acceso")) {
+    espacioNube.setItem("valequest.perfil.antes-del-acceso", copiaPrevia);
+  }
+  if (document.body.dataset.sinConexion !== "true") {
+    await nube.abrirPartida(perfilActual, cargarPartidaNube, () => guardado.datos, Boolean(copiaPrevia) && !avisoGuardado);
+  } else {
+    if (avisoGuardado) throw new Error(avisoGuardado);
+    void nube.reanudar(cargarPartidaNube, () => guardado.datos);
+  }
   if (nube.conectado()) {
     mostrarInicio();
     if (guardado.datos.simulacroActivo) mostrarSimulacro();
   }
-} catch {
-  $("#estado-nube").textContent = "Sin conexión con Supabase. El progreso queda en este navegador.";
 } finally { juego.inert = false; }
+if (document.body.dataset.sinConexion !== "true") void catalogoTienda.actualizar();
+window.addEventListener("online", () => {
+  nube.reintentar(() => guardado.datos);
+  void catalogoTienda.actualizar();
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") nube.reintentar(() => guardado.datos);
+});

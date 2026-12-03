@@ -8,7 +8,13 @@ const dia = fecha => `${fecha.getFullYear()}-${dos(fecha.getMonth() + 1)}-${dos(
 const semana = fecha => dia(new Date(fecha.getFullYear(), fecha.getMonth(), fecha.getDate() - (fecha.getDay() + 6) % 7));
 
 export const oroTotal = datos => (datos.xpIds?.length ?? 0)
-  + (datos.premios ?? []).reduce((suma, premio) => suma + premio.cantidad, 0);
+  + (datos.premios ?? []).reduce((suma, premio) => suma + premio.cantidad, 0)
+  + (datos.ajustesOro ?? []).reduce((suma, ajuste) => suma + ajuste.cantidad, 0);
+
+export const ajustesOroValidos = lista => Array.isArray(lista)
+  && new Set(lista.map(ajuste => ajuste?.id)).size === lista.length
+  && lista.every(ajuste => typeof ajuste?.id === "string" && Number.isSafeInteger(ajuste.cantidad)
+    && ajuste.cantidad > 0 && typeof ajuste.motivo === "string" && Number.isSafeInteger(ajuste.momento));
 
 function otorgar(datos, id, cantidad, momento) {
   const lista = datos.premios ??= [];

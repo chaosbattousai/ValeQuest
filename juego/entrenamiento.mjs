@@ -18,7 +18,7 @@ import { fichaAventurera, arteColeccion, crearAvisosLogros, mochilaLoki, puedeEq
 import { confirmarAccesorio, indicadorTienda, listaTienda, mochilaTienda, pantallaTienda, probadorAccesorio, actualizarProbador } from "./tienda.mjs";
 import { accesorioEquipable, capasMascota, equipoMascota, retratoMascota } from "./accesorios.mjs";
 import { crearCatalogoTienda } from "./catalogo-tienda.mjs";
-import { galeriaDeLogros, logrosObtenidos, registrarAvanceLogros, registrarEncuentro } from "./logros.mjs";
+import { galeriaDeLogros, logrosObtenidos, medallasDeLogro, registrarAvanceLogros, registrarEncuentro } from "./logros.mjs";
 import { compraPara, comprasValidas, saldoTienda, tieneAccesorio } from "./compras.mjs";
 import {
   boton, controles, icono, leccion, pantallaPregunta, resumen, retroalimentacion, tableroOrden, textoSolucion, textoSolucionTraducido, titulosEtapa
@@ -1082,6 +1082,9 @@ function conAvisoLogros(accion) {
   anunciarLogrosNuevos(anteriores);
 }
 
+const htmlMochila = () => mochilaTienda(mascotaMochila, mascotas, equiposTienda(), accesorios, guardado.datos,
+  medallasDeLogro(leerLogros()));
+
 function abrirFicha(origen) {
   let cambioLogros = false;
   for (const mundo of catalogo.materias) {
@@ -1102,7 +1105,7 @@ function abrirFicha(origen) {
     catalogo, capitulos, evidencias: datos, xpIds: new Set(guardado.datos.xpIds),
     equipado, oro: saldoTienda(guardado.datos), elegido: objetoSeleccionado, avatar, sprites, superado, repaso, recomendaciones,
     equipoLoki: equipoActual("loki"), accesorios,
-    mochilaCompras: mochilaTienda(mascotaMochila, mascotas, equiposTienda(), accesorios, guardado.datos),
+    mochilaCompras: htmlMochila(),
     logros: leerLogros(),
     errores(id) {
       const intento = guardado.datos.misiones[id];
@@ -1203,7 +1206,7 @@ function volverDeTienda() {
   pantallaRpg.replaceChildren(...contenido);
   if (vista === "ficha") {
     $(".ficha-oro").innerHTML = indicadorTienda(saldoTienda(guardado.datos));
-    $("#mochila-tienda").innerHTML = mochilaTienda(mascotaMochila, mascotas, equiposTienda(), accesorios, guardado.datos);
+    $("#mochila-tienda").innerHTML = htmlMochila();
   }
   marcarNavegacionRpg(vista);
   scroll.scrollTop = posicion;
@@ -1846,7 +1849,7 @@ function pintarCapasRetrato(retrato) {
 
 function refrescarMochilaTienda(origen) {
   const mochila = $("#mochila-tienda");
-  mochila.innerHTML = mochilaTienda(mascotaMochila, mascotas, equiposTienda(), accesorios, guardado.datos);
+  mochila.innerHTML = htmlMochila();
   mochila.querySelector(`[data-action="${CSS.escape(origen.dataset.action)}"][data-id="${CSS.escape(origen.dataset.id)}"]`)?.focus({ preventScroll: true });
 }
 
@@ -1943,7 +1946,7 @@ function aplicarCatalogoTienda() {
     pintarCapasLoki(panelLoki.dataset.pose ?? "idle");
     for (const retrato of juego.querySelectorAll(".retrato-mascota")) pintarCapasRetrato(retrato);
     const mochila = $("#mochila-tienda");
-    if (mochila) mochila.innerHTML = mochilaTienda(mascotaMochila, mascotas, equiposTienda(), accesorios, guardado.datos);
+    if (mochila) mochila.innerHTML = htmlMochila();
   }
   actualizarTienda();
 }

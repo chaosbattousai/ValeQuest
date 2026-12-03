@@ -12,9 +12,16 @@ export const nombresMascotas = { haru: "Haru", loki: "Loki" };
 
 export const accesorioEquipable = accesorio => Boolean(accesorio?.render || accesorio?.capa || accesorio?.agarre);
 
-export function miniaturaAccesorio(accesorio) {
+// Centro del rombo amarillo de cada medalla académica, en píxeles de su PNG de 256 × 256.
+const rombos = { medal_english: [128, 186], medal_french: [130, 186], medal_language: [131, 186],
+  medal_math: [131, 185], medal_science: [129, 186], medal_social_studies: [136, 186] };
+
+export function miniaturaAccesorio(accesorio, numero) {
+  const rombo = numero && rombos[/medals\/academic\/(\w+)\.png$/u.exec(accesorio.imagen ?? "")?.[1]];
+  const cifra = rombo ? `<text class="medalla-numero" x="${(4 + rombo[0] * 88 / 256).toFixed(1)}" y="${(4 + rombo[1] * 88 / 256).toFixed(1)}"
+    text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" font-family="system-ui, sans-serif" fill="#4a2506">${numero}</text>` : "";
   return `<svg viewBox="0 0 96 96" aria-hidden="true">${accesorio.imagen
-    ? `<image data-imagen-tienda="${e(accesorio.imagen)}" x="4" y="4" width="88" height="88"/>`
+    ? `<image data-imagen-tienda="${e(accesorio.imagen)}" x="4" y="4" width="88" height="88"/>${cifra}`
     : arteAccesorio(accesorio.arte)}</svg>`;
 }
 
@@ -26,18 +33,22 @@ export function vitrinaMedallas(compradas, destacada, logros = [], catalogo = []
   const deLogro = logros.flatMap(logro => {
     const medalla = catalogo.find(m => m.id === logro.id);
     // Una comprada antes de que dejaran de venderse se conserva aunque aún no se haya ganado.
-    return medalla && !(logro.veces === 0 && compradas.some(c => c.id === logro.id)) ? [{ medalla, logro }] : [];
+    if (!medalla || (logro.veces === 0 && compradas.some(c => c.id === logro.id))) return [];
+    // Las académicas se repiten por parcial; sin ninguno se muestra la primera, en gris.
+    if (logro.numeros) return (logro.numeros.length ? logro.numeros : [1]).map(numero => ({ medalla, logro, numero }));
+    return [{ medalla, logro }];
   });
   const piezas = [...compradas.filter(c => !deLogro.some(x => x.medalla.id === c.id)).map(medalla => ({ medalla })), ...deLogro];
   if (!piezas.length) return "";
   const grupos = gruposMedallas.map(([carpeta, titulo]) => {
     const lista = piezas.filter(({ medalla }) => grupoDe(medalla) === carpeta);
-    return lista.length ? `<div class="vitrina-grupo"><h4>${titulo}</h4><ul>${lista.map(({ medalla: m, logro }) => {
+    return lista.length ? `<div class="vitrina-grupo"><h4>${titulo}</h4><ul>${lista.map(({ medalla: m, logro, numero }) => {
       const bloqueada = logro && logro.veces === 0;
       const clases = [bloqueada && "vitrina-bloqueada", m.id === destacada && "vitrina-destacada"].filter(Boolean).join(" ");
       const detalle = !logro ? (m.id === destacada ? "Destacada" : "")
-        : bloqueada ? logro.requisito : `Ganada · ${logro.veces} ${logro.unidad[logro.veces === 1 ? 0 : 1]}`;
-      return `<li data-medalla="${e(m.id)}"${clases ? ` class="${clases}"` : ""}>${miniaturaAccesorio(m)}<span>${e(m.nombre)}</span>${detalle ? `<small>${e(detalle)}</small>` : ""}</li>`;
+        : bloqueada ? logro.requisito : numero ? `Ganada · parcial ${numero}`
+          : `Ganada · ${logro.veces} ${logro.unidad[logro.veces === 1 ? 0 : 1]}`;
+      return `<li data-medalla="${e(m.id)}"${clases ? ` class="${clases}"` : ""}>${miniaturaAccesorio(m, numero)}<span>${e(m.nombre)}</span>${detalle ? `<small>${e(detalle)}</small>` : ""}</li>`;
     }).join("")}</ul></div>` : "";
   }).join("");
   return `<section class="vitrina-medallas" aria-label="Vitrina de medallas">${grupos}</section>`;

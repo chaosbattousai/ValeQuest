@@ -497,3 +497,59 @@
 @keyframes golpe-vale { 0%, 100% { transform: none; } 20% { transform: translateX(-6px) scale(1.12); } 45% { transform: translateX(5px); } 70% { transform: translateX(-3px); } }
 @media (prefers-reduced-motion: reduce) { .encuentro-arte[data-golpe="true"] img, .corazones[data-golpe="true"] [role="img"] { animation: none; } }
 .encuentro-portada .encuentro-arte { width: clamp(130px, 26vw, 320px); height: clamp(120px, 20vw, 220px); }
+
+/* ===== Escena de combate por turnos (juego/escena-batalla.mjs) ===== */
+.escena-envoltura { padding-top: 14px; }
+.escena-batalla { position: relative; width: min(100%, max(640px, calc((100dvh - 400px) * 16 / 9))); margin-inline: auto; color: #fff4df; }
+.escena-lienzo { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 2px solid #be9762; border-radius: 14px; background: #2b1c3f var(--fondo-escena) center / cover no-repeat; box-shadow: 0 10px 28px #1a102a55; isolation: isolate; }
+.escena-lienzo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg,#1a102a55 0%,transparent 34%,transparent 70%,#1a102a55 100%); pointer-events: none; z-index: 7; }
+.jefe-escena, .pj { position: absolute; background: center bottom / contain no-repeat; pointer-events: none; will-change: transform; }
+.jefe-escena { z-index: 2; left: 55%; top: -5%; width: 36%; aspect-ratio: 1; filter: drop-shadow(0 12px 10px #1a102a88); }
+.pj { z-index: 4; width: 20%; aspect-ratio: 1; filter: drop-shadow(0 6px 5px #1a102a88); }
+.pj[data-pj="loki"] { left: 5%; bottom: 8%; --dx: 250%; --dy: -92%; }
+.pj[data-pj="vale"] { left: 20%; bottom: 11%; --dx: 180%; --dy: -84%; z-index: 3; }
+.pj[data-pj="haru"] { left: 35%; bottom: 6%; --dx: 105%; --dy: -98%; z-index: 5; }
+.precarga { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; overflow: hidden; opacity: .02; pointer-events: none; }
+.precarga > * { position: absolute; display: block; width: 1px; height: 1px; left: 0; top: 0; }
+.escena-hud { position: absolute; z-index: 8; padding: 10px 14px; border: 1px solid #e5c875aa; border-radius: 12px; background: #231636dd; box-shadow: 0 6px 16px #12091f66; }
+.escena-hud-jefe { top: 3%; left: 2%; width: min(38%, 340px); }
+.escena-hud-jefe h1 { margin: 0 0 6px; font-size: clamp(1.05rem, 2vw, 1.6rem); letter-spacing: -.02em; line-height: 1.1; text-shadow: 0 2px 8px #200e2baf; }
+.escena-hud-jefe .chapter { margin: 0 0 2px; font-size: .74rem; }
+.escena-hud .medidor-rpg { margin-top: 6px; max-width: none; font-size: .8rem; }
+.escena-hud .aviso-golpe { margin: 8px 0 0; font-size: .86rem; line-height: 1.3; }
+.escena-hud-equipo { right: 2%; bottom: 4%; }
+.escena-hud-equipo .corazones { margin: 0; }
+.escena-cuerpo { grid-template-columns: minmax(0, 1fr); max-width: 940px; padding-top: 16px; }
+.escena-nota { margin: 0; color: #5d4a70; font-size: .88rem; text-align: center; }
+.escena-nota span:empty { display: none; }
+
+/* Animaciones de turno: solo transform y filtros, cortas; reduced-motion las desactiva */
+.pj[data-anim="saltar"] { animation: pj-saltar .72s cubic-bezier(.35,.05,.3,1) both; z-index: 6; }
+.pj[data-anim="fallar"] { animation: pj-fallar .5s ease-out both; }
+.pj[data-anim="herido"] { animation: pj-herido .7s ease-out both; }
+.jefe-escena[data-anim="golpeado"] { animation: jefe-golpeado .55s ease-out both; }
+.jefe-escena[data-anim="embestir"] { animation: jefe-embestir .65s ease-in-out both; z-index: 6; }
+.jefe-escena[data-anim="derrumbe"] { animation: jefe-derrumbe .6s ease-in both; }
+@keyframes pj-saltar { 0% { transform: none; } 48% { transform: translate(var(--dx), var(--dy)) scale(1.05); } 58% { transform: translate(var(--dx), var(--dy)) scale(1.05); } 100% { transform: none; } }
+@keyframes pj-fallar { 0% { transform: none; } 35% { transform: translateY(-6%) rotate(-3deg); } 100% { transform: none; } }
+@keyframes pj-herido { 0% { transform: translateX(0); } 20% { transform: translateX(-9%); } 40% { transform: translateX(5%); } 60% { transform: translateX(-4%); } 100% { transform: none; } }
+@keyframes jefe-golpeado { 0% { transform: none; filter: drop-shadow(0 12px 10px #1a102a88) brightness(1); } 25% { transform: translateX(4%); filter: drop-shadow(0 12px 10px #1a102a88) brightness(1.7); } 55% { transform: translateX(-2%); } 100% { transform: none; } }
+@keyframes jefe-embestir { 0% { transform: none; } 45% { transform: translate(-48%, 26%) scale(1.06); } 60% { transform: translate(-48%, 26%) scale(1.06); } 100% { transform: none; } }
+@keyframes jefe-derrumbe { 0% { transform: none; } 100% { transform: translateY(3%) scale(.97); } }
+@media (prefers-reduced-motion: reduce) {
+  .jefe-escena, .pj { animation: none !important; }
+}
+
+@media (max-width: 700px) {
+  .escena-batalla { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+  .escena-lienzo { order: 2; aspect-ratio: 1 / 1; border-radius: 10px; }
+  .escena-hud { position: static; width: auto; }
+  .escena-hud-jefe { order: 1; }
+  .escena-hud-equipo { order: 3; padding-block: 7px; }
+  .escena-hud-jefe .chapter { display: none; }
+  .jefe-escena { left: 40%; top: 0; width: 60%; }
+  .pj { width: 34%; }
+  .pj[data-pj="loki"] { left: -1%; bottom: 6%; --dx: 132%; --dy: -103%; }
+  .pj[data-pj="vale"] { left: 28%; bottom: 9%; --dx: 44%; --dy: -94%; }
+  .pj[data-pj="haru"] { left: 56%; bottom: 5%; --dx: -38%; --dy: -106%; }
+}

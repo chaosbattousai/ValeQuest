@@ -14,6 +14,7 @@ import { abrirPerfil, clavePerfil } from "./perfil.mjs";
 import { crearNube } from "./nube.mjs";
 import { puntosDeRuta, svgDeRuta } from "./mapa.mjs";
 import { mundoVisual } from "./mundos.mjs";
+import { escenaHtml, jugarTurno, cancelarTurno, posesEnReposo, quienAtaca } from "./escena-batalla.mjs";
 import { traduccion, permiteTraduccion } from "./idiomas.mjs";
 import { mostrarVisuales } from "./visuales.mjs";
 import { fichaAventurera, arteColeccion, crearAvisosLogros, mochilaLoki, puedeEquipar, tituloDesafio } from "./pantallas-rpg.mjs";
@@ -115,7 +116,9 @@ const traduccionActiva = (modulo, actividad = "leccion") =>
   permiteTraduccion(modulo, actividad) && Boolean(guardado.datos.preferencias.idiomas?.[modulo.id]);
 const bloqueTraducido = contenido => contenido ? `<div class="traduccion" lang="es">${contenido}</div>` : "";
 
+let turnoPendiente = null; // resultado del último turno por animar; no se guarda
 function mostrarPantallaRpg(tipo, html, origen) {
+  cancelarTurno();
   if (tipo !== "tienda") regresoTienda = null;
   if (pantallaRpg.hidden) {
     const base = $("#principal > :not([hidden]):not(#pantalla-rpg)");
@@ -841,16 +844,43 @@ function mostrarSimulacro() {
   const golpe = !conVidas || !previa ? "" : previa.correcta ? "jefe" : previa.refuerzo ? "" : "vale";
   const vidas = conVidas ? vidasRestantes(intento) : 0;
   const proteccion = intento.combate || conVidas ? proteccionJefe(intento) : null;
-  mostrarPantallaRpg("encuentro", `<header class="rpg-hero encuentro-portada"><div class="shell encabezado-rpg">
+  // Escena por turnos con corazones; los intentos antiguos sin corazones conservan la cabecera de siempre.
+  const criaturaId = intento.tipo === "dragon" ? "dragon" : "golem";
+  const criatura = batalla.criaturas[criaturaId];
+  const giro = turnoPendiente && previa && turnoPendiente.clave === `${previa.id}:${intento.indice - 1}` ? turnoPendiente : null;
+  turnoPendiente = null;
+  let cabecera = "", lateral = "", escenaDatos = null;
+  if (conVidas) {
+    const equipoEscena = batalla.equipo;
+    const atacante = quienAtaca(equipoEscena, intento.indice - 1);
+    const quita = previa?.correcta && !previa.refuerzo ? 1 : 0;
+    const pierde = previa && previa.correcta === false && !previa.refuerzo;
+    const vidaDespues = proteccion, corazonesDespues = { restantes: vidas, total: intento.vidas };
+    const vidaAntes = giro ? { ...vidaDespues, restante: Math.min(vidaDespues.total, vidaDespues.restante + quita) } : vidaDespues;
+    const corazonesAntes = giro && pierde ? { ...corazonesDespues, restantes: Math.min(intento.vidas, vidas + 1) } : corazonesDespues;
+    const asegurada = vidaDespues.restante === 0;
+    const aviso = !previa ? "" : giro?.final ? "¡Golpe final! Vale, Loki y Haru atacan juntos."
+      : asegurada ? (previa.correcta ? "¡Bien! Cada acierto suma para tus estrellas." : "Esta no salió, pero la victoria ya es tuya.")
+      : previa.correcta ? `¡${atacante.nombre} ataca! El ${jefe} pierde vida.`
+        : previa.refuerzo ? "" : `El ${jefe} contraatacó: pierdes un corazón.`;
+    cabecera = `<div class="shell escena-envoltura">${escenaHtml({ criatura: criaturaId, nombreCriatura: criatura.nombre, nombreCorto: jefe, equipo: equipoEscena,
+      fase, etiquetaFase: intento.combate ? configuracionJefe.fases[fase] : ficha.fase ?? entrada.capitulo.nombre,
+      pregunta: { numero: intento.indice + 1, total: intento.preguntas.length, respondidas: intento.indice },
+      vida: vidaAntes, corazones: corazonesAntes, aviso, golpe: golpe || (aviso ? "jefe" : ""), poses: posesEnReposo(giro ? vidaAntes : vidaDespues) })}</div>`;
+    escenaDatos = { atacante: atacante.id, acierto: Boolean(previa?.correcta), sinDano: Boolean(previa && !previa.correcta && previa.refuerzo), final: Boolean(giro?.final),
+      despues: { vida: vidaDespues, corazones: corazonesDespues }, reposo: posesEnReposo(vidaDespues) };
+  } else {
+    cabecera = `<header class="rpg-hero encuentro-portada"><div class="shell encabezado-rpg">
     <div><p class="chapter">${e(intento.combate ? configuracionJefe.fases[fase] : ficha.fase ?? entrada.capitulo.nombre)}</p>
       <h1 id="titulo-rpg" tabindex="-1">${intento.combate ? "Gólem Ancestral" : tituloDesafio(intento.tipo)}</h1>
       <label class="medidor-rpg global-rpg"><span>Pregunta ${intento.indice + 1} de ${intento.preguntas.length}</span>
-        <progress max="${intento.preguntas.length}" value="${intento.indice}" aria-label="Preguntas respondidas"></progress></label>
-      ${proteccion ? `<label class="medidor-rpg medidor-jefe"><span>Vida del ${jefe} <b>${proteccion.restante} / ${proteccion.total}</b></span><progress max="${proteccion.total}" value="${proteccion.restante}" aria-label="Vida del ${jefe}"></progress></label>` : ""}
-      ${conVidas ? `<p class="corazones" data-golpe="${golpe === "vale"}"><span>Tus corazones</span> <span role="img" aria-label="${vidas} de ${intento.vidas} corazones">${"❤".repeat(vidas)}<i>${"♡".repeat(intento.vidas - vidas)}</i></span></p>` : ""}
-      ${golpe ? `<p class="aviso-golpe" data-golpe="${golpe}" role="status">${golpe === "jefe" ? `¡Golpe! El ${jefe} pierde vida.` : `El ${jefe} te alcanzó: pierdes un corazón.`}</p>` : ""}</div>
-    <div class="encuentro-arte" data-fase="${fase}" data-golpe="${golpe === "jefe"}">${intento.tipo === "dragon" ? `<img src="${dragon}" alt="">` : golem ? `<img src="${golem}" alt="">` : arteColeccion("castillo")}</div></div></header>
-    <div class="shell encuentro-cuerpo">
+        <progress max="${intento.preguntas.length}" value="${intento.indice}" aria-label="Preguntas respondidas"></progress></label></div>
+    <div class="encuentro-arte" data-fase="${fase}">${intento.tipo === "dragon" ? `<img src="${dragon}" alt="">` : golem ? `<img src="${golem}" alt="">` : arteColeccion("castillo")}</div></div></header>`;
+    lateral = `<aside class="loki-desafio">${retratoLokiEquipado("idle")}<div><b>Loki</b><p>${intento.combate ? "Cada intento te ayuda a aprender." : "Lee con calma. Las soluciones estarán al final."}</p>
+        <p id="aviso-guardado-examen" role="status">${e(avisoGuardado)}</p></div></aside>`;
+  }
+  mostrarPantallaRpg("encuentro", `${cabecera}
+    <div class="shell encuentro-cuerpo${conVidas ? " escena-cuerpo" : ""}">
       <form class="exercise reto-rpg" id="formulario-examen" aria-labelledby="enunciado-examen">
         ${anterior && !anterior.correcta ? `<div role="status"><b>Repasemos la pregunta anterior</b>${textoSolucion(preguntaSimulacro(anterior))}</div>` : ""}
         ${ficha.refuerzo ? "<p>Pregunta de refuerzo</p>" : ""}
@@ -860,9 +890,16 @@ function mostrarSimulacro() {
           ${boton("pausar-simulacro", "Pausar", "secondary", "pause")}
           <button type="submit" class="primary">${intento.indice + 1 === intento.preguntas.length ? "Entregar simulacro" : conVidas ? "Atacar" : "Responder y continuar"} ${icono("arrow")}</button></div>
       </form>
-      <aside class="loki-desafio">${retratoLokiEquipado("idle")}<div><b>Loki</b><p>${intento.combate ? "Cada intento te ayuda a aprender." : "Lee con calma. Las soluciones estarán al final."}</p>
-        <p id="aviso-guardado-examen" role="status">${e(avisoGuardado)}</p></div></aside>
+      ${lateral || `<p class="escena-nota">${intento.combate ? "Cada intento te ayuda a aprender." : "Lee con calma. Las soluciones estarán al final."} <span id="aviso-guardado-examen" role="status">${e(avisoGuardado)}</span></p>`}
     </div>`, null);
+  if (escenaDatos) {
+    const raiz = pantallaRpg.querySelector(".escena-batalla"), formulario = pantallaRpg.querySelector("#formulario-examen");
+    const reducir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (giro && raiz) {
+      formulario.inert = !reducir;
+      jugarTurno(raiz, escenaDatos, { reducirMovimiento: reducir, alTerminar: () => { formulario.inert = false; } });
+    }
+  }
 }
 
 function pausarSimulacro() {
@@ -913,6 +950,7 @@ function responderSimulacro() {
     $("#aviso-examen").textContent = "Completa tu respuesta para continuar.";
     return;
   }
+  const restanteAntes = intento.vidas > 0 ? proteccionJefe(intento).restante : null;
   ficha.respuesta = ficha.borrador;
   ficha.correcta = evaluacion.estado === "correcta";
   if (intento.combate) {
@@ -930,6 +968,8 @@ function responderSimulacro() {
       }, barajar);
     }
   }
+  turnoPendiente = restanteAntes === null ? null : { clave: `${ficha.id}:${intento.indice}`, turno: intento.indice,
+    final: restanteAntes > 0 && proteccionJefe(intento).restante === 0 };
   intento.indice++;
   // Los intentos empezados antes de existir los corazones (sin `vidas`) terminan como siempre.
   const caida = intento.vidas > 0 && vidasRestantes(intento) === 0;

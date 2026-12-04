@@ -132,16 +132,32 @@ const avatar = recurso("assets/vale/avatar-anime.png", "image/png");
 // Una criatura nueva solo añade su entrada allí; las poses faltantes detienen la compilación.
 const configBatalla = json("juego/batalla.json");
 const webp = archivo => { assert.match(archivo, /^assets\/[\w\-/]+\.webp$/u, `Imagen de combate inválida: ${archivo}`); return recurso(archivo, "image/webp"); };
+// Las poses viajan una sola vez, como variables CSS; el juego solo cambia el atributo data-pose.
+const imagenesBatalla = {};
 const batalla = {
-  equipo: Object.fromEntries(Object.entries(configBatalla.equipo).map(([id, { nombre, carpeta, prefijo }]) =>
-    [id, { nombre, poses: Object.fromEntries(configBatalla.posesEquipo.map(pose => [pose, webp(`${carpeta}/${prefijo}_${pose}.webp`)])) }])),
-  criaturas: Object.fromEntries(Object.entries(configBatalla.criaturas).map(([id, { nombre, carpeta, poses, escenario }]) =>
-    [id, { nombre, escenario: webp(escenario), poses: Object.fromEntries(Object.entries(poses).map(([pose, archivo]) => [pose, webp(`${carpeta}/${archivo}.webp`)])) }])),
-  grupo: Object.fromEntries(Object.entries(configBatalla.grupo).map(([pantalla, archivo]) => [pantalla, webp(archivo)]))
+  equipo: Object.entries(configBatalla.equipo).map(([id, { nombre, carpeta, prefijo }]) => {
+    for (const pose of configBatalla.posesEquipo) imagenesBatalla[`${id}-${pose}`] = webp(`${carpeta}/${prefijo}_${pose}.webp`);
+    return { id, nombre };
+  }),
+  posesEquipo: configBatalla.posesEquipo,
+  criaturas: Object.fromEntries(Object.entries(configBatalla.criaturas).map(([id, { nombre, carpeta, poses, escenario }]) => {
+    for (const [pose, archivo] of Object.entries(poses)) imagenesBatalla[`${id}-${pose}`] = webp(`${carpeta}/${archivo}.webp`);
+    imagenesBatalla[`escenario-${id}`] = webp(escenario);
+    return [id, { nombre, poses: Object.keys(poses) }];
+  }))
 };
-const dragon = batalla.criaturas.dragon.poses.idle;
-const golem = batalla.criaturas.golem.poses.idle;
-const css = `:root{--escenario:url("${escenario}");--escenario-global:url("${escenarioGlobal}");--mapa-sociales:url("${mapaSociales}");--sala-desafios:url("${salaDesafios}");--escenario-biblioteca:url("${escenarioBiblioteca}")}\n${leer("juego/estilos.css")}\n${leer("juego/rpg.css")}
+for (const [pantalla, archivo] of Object.entries(configBatalla.grupo)) imagenesBatalla[`grupo-${pantalla}`] = webp(archivo);
+const variablesBatalla = Object.entries(imagenesBatalla).map(([id, url]) => `--img-${id}:url("${url}")`).join(";");
+const reglasBatalla = [
+  ...batalla.equipo.flatMap(({ id }) => batalla.posesEquipo.map(pose => `.pj[data-pj="${id}"][data-pose="${pose}"]{background-image:var(--img-${id}-${pose})}`)),
+  ...Object.entries(batalla.criaturas).flatMap(([id, { poses }]) => [
+    `.escena-batalla[data-criatura="${id}"]{--fondo-escena:var(--img-escenario-${id})}`,
+    ...poses.map(pose => `.jefe-escena[data-criatura="${id}"][data-pose="${pose}"]{background-image:var(--img-${id}-${pose})}`)]),
+  ...Object.keys(configBatalla.grupo).map(pantalla => `.grupo-escena[data-grupo="${pantalla}"]{background-image:var(--img-grupo-${pantalla})}`)
+].join("\n");
+const dragon = imagenesBatalla["dragon-idle"];
+const golem = imagenesBatalla["golem-idle"];
+const css = `:root{--escenario:url("${escenario}");--escenario-global:url("${escenarioGlobal}");--mapa-sociales:url("${mapaSociales}");--sala-desafios:url("${salaDesafios}");--escenario-biblioteca:url("${escenarioBiblioteca}");${variablesBatalla}}\n${reglasBatalla}\n${leer("juego/estilos.css")}\n${leer("juego/rpg.css")}
 ${leer("juego/panel.css")}`;
 const versionAplicacion = leer("VERSION").trim();
 assert.match(versionAplicacion, /^\d+\.\d+\.\d+$/, "VERSION debe tener el formato mayor.menor.parche.");

@@ -141,5 +141,6 @@ if (process.argv.includes("--inventario")) {
   if (!soloCatalogo) await enviar("/rest/v1/valequest_render_accesorio?on_conflict=id", {
     "Content-Type": "application/json", Prefer: "resolution=merge-duplicates"
   }, JSON.stringify(render));
-  console.log(`${catalogo.length} accesorios y ${listaArchivos.length} imágenes guardados en ${nombreEntorno}.`);
+  console.log(soloCatalogo ? `${catalogo.length} accesorios actualizados en ${nombreEntorno} (imágenes y render sin cambios).`
+    : `${catalogo.length} accesorios y ${listaArchivos.length} imágenes guardados en ${nombreEntorno}.`);
 }

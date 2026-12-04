@@ -154,6 +154,7 @@ export function analizarProgreso(datos, temas, { ahora = Date.now(), catalogoMat
     total: oroTotal(datos), saldo: saldoTienda(datos), gastado: (datos.compras ?? []).reduce((s, c) => s + c.precio, 0),
     porPreguntas: datos.xpIds?.length ?? 0,
     repasos: premios.filter(p => p.id.startsWith("repaso:")).length, dragones: premios.filter(p => p.id.startsWith("dragon:")).length, combates: premios.filter(p => p.id.startsWith("combate:")).length,
+    misiones: premios.filter(p => p.id.startsWith("mision:")).length, golems: premios.filter(p => p.id.startsWith("golem:")).length,
     bonos: premios.reduce((s, p) => s + p.cantidad, 0), repuesto: (datos.ajustesOro ?? []).reduce((s, a) => s + a.cantidad, 0),
     compras: [...(datos.compras ?? [])].sort((a, b) => b.momento - a.momento)
   };

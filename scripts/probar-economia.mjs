@@ -1,44 +1,82 @@
 // Plata y oro, premios por aciertos repetidos y cierre anticipado del combate al asegurar el 80 %.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { PLATA_POR_ORO, partirMonedas, costePlata, textoMonedas } from "../juego/monedas.mjs";
-import { oroTotal, premiarRepeticiones } from "../juego/premios.mjs";
+import { COBRE_POR_ORO, partirMonedas, textoMonedas, resumenMonedas, marcadorPrecio } from "../juego/monedas.mjs";
+import { bonificaciones, migrarEconomia, oroTotal, premiarGolem, premiarMision, premiarRepeticiones, VERSION_ECONOMIA } from "../juego/premios.mjs";
+import { fusionarPartidas } from "../juego/fusion.mjs";
 import { compraPara, saldoTienda } from "../juego/compras.mjs";
 import { cerrarPorVictoria, victoriaAsegurada, resultadoJefe, proteccionJefe, vidasIniciales, vidasRestantes } from "../juego/jefes.mjs";
 import { etiquetaCorazones, llenadoCorazones } from "../juego/escena-batalla.mjs";
 
-test("10 de plata valen 1 de oro y los textos concuerdan", () => {
-  assert.equal(PLATA_POR_ORO, 10);
-  assert.deepEqual(partirMonedas(0), { oro: 0, plata: 0 });
-  assert.deepEqual(partirMonedas(37), { oro: 3, plata: 7 });
-  assert.equal(costePlata(15), 150);
-  assert.equal(textoMonedas(1), "1 moneda de plata");
-  assert.equal(textoMonedas(7), "7 monedas de plata");
-  assert.equal(textoMonedas(30), "3 monedas de oro");
-  assert.equal(textoMonedas(21), "2 monedas de oro y 1 de plata");
+test("10 de cobre = 1 de plata, 10 de plata = 1 de oro y los textos concuerdan", () => {
+  assert.equal(COBRE_POR_ORO, 100);
+  assert.deepEqual(partirMonedas(0), { oro: 0, plata: 0, cobre: 0 });
+  assert.deepEqual(partirMonedas(137), { oro: 1, plata: 3, cobre: 7 });
+  assert.deepEqual(partirMonedas(1999), { oro: 19, plata: 9, cobre: 9 });
+  assert.equal(textoMonedas(1), "1 moneda de cobre");
+  assert.equal(textoMonedas(0), "0 monedas de cobre");
+  assert.equal(textoMonedas(50), "5 monedas de plata");
+  assert.equal(textoMonedas(300), "3 monedas de oro");
+  assert.equal(textoMonedas(150), "1 moneda de oro y 5 de plata");
+  assert.equal(textoMonedas(237), "2 monedas de oro, 3 de plata y 7 de cobre");
+  assert.equal(resumenMonedas(137), "1 oro 3 plata 7 cobre");
+  assert.match(marcadorPrecio(150), /<strong>1<\/strong> <span>oro<\/span> <strong>5<\/strong> <span>plata<\/span>$/u);
 });
 
-test("el saldo guardado se cuenta en plata: cada pregunta premiada vale 1", () => {
-  const datos = { xpIds: Array.from({ length: 28 }, (_, i) => `p${i}`), premios: [], compras: [] };
-  assert.equal(oroTotal(datos), 28);
-  assert.equal(textoMonedas(saldoTienda(datos)), "2 monedas de oro y 8 de plata");
+test("el saldo guardado se cuenta en cobre: cada pregunta premiada vale 1", () => {
+  const datos = { xpIds: Array.from({ length: 137 }, (_, i) => `p${i}`), premios: [], compras: [] };
+  assert.equal(oroTotal(datos), 137);
+  assert.equal(textoMonedas(saldoTienda(datos)), "1 moneda de oro, 3 de plata y 7 de cobre");
 });
 
-test("la tienda cobra el precio en oro como plata y conserva compras anteriores", () => {
-  const datos = { xpIds: Array.from({ length: 150 }, (_, i) => `p${i}`), premios: [], compras: [{ id: "vieja", accesorio: "viejo", precio: 20, momento: 1 }] };
-  assert.equal(saldoTienda(datos), 130, "una compra guardada antes vale lo mismo en plata: el saldo no cambia");
-  assert.equal(compraPara(datos, { id: "medalla", precio: 15 }, "c1", 5), null, "15 de oro = 150 de plata: no alcanza");
-  const compra = compraPara({ ...datos, xpIds: [...datos.xpIds, ...Array.from({ length: 30 }, (_, i) => `q${i}`)] }, { id: "medalla", precio: 15 }, "c1", 5);
+test("la tienda cobra el precio en cobre y el cambio sale solo", () => {
+  const datos = { xpIds: Array.from({ length: 180 }, (_, i) => `p${i}`), premios: [], compras: [{ id: "vieja", accesorio: "viejo", precio: 20, momento: 1 }] };
+  assert.equal(saldoTienda(datos), 160);
+  assert.equal(compraPara({ ...datos, xpIds: datos.xpIds.slice(0, 120) }, { id: "medalla", precio: 150 }, "c1", 5), null, "no alcanza");
+  const compra = compraPara(datos, { id: "medalla", precio: 150 }, "c1", 5);
   assert.deepEqual(compra, { id: "c1", accesorio: "medalla", precio: 150, momento: 5 });
+  assert.equal(textoMonedas(saldoTienda({ ...datos, compras: [...datos.compras, compra] })), "1 moneda de plata", "160 - 150 = 10 de cobre = 1 de plata");
 });
 
-test("los aciertos repetidos del combate pagan una vez por intento", () => {
+test("migración de economía: aciertos y compras igual, repaso y Dragón valorados ×10, una sola vez", () => {
+  const viejo = { version: 2, xpIds: ["a", "b"], premios: [{ id: "repaso:2026-12-01", cantidad: 5, momento: 1 }, { id: "dragon:sociales:2026-11-30", cantidad: 15, momento: 2 },
+    { id: "combate:x", cantidad: 3, momento: 3 }], compras: [{ id: "c", accesorio: "z", precio: 20, momento: 4 }], ajustesOro: [{ id: "r", cantidad: 7, motivo: "m", momento: 5 }] };
+  const nuevo = migrarEconomia(viejo);
+  assert.equal(nuevo.economia, VERSION_ECONOMIA);
+  assert.deepEqual(nuevo.premios.map(p => p.cantidad), [50, 150, 3]);
+  assert.deepEqual(nuevo.compras, viejo.compras);
+  assert.deepEqual(nuevo.ajustesOro, viejo.ajustesOro);
+  assert.equal(viejo.premios[0].cantidad, 5, "no modifica el original");
+  assert.deepEqual(migrarEconomia(nuevo), nuevo, "migrar dos veces no multiplica otra vez");
+  assert.equal(oroTotal(nuevo), 2 + 50 + 150 + 3 + 7);
+  assert.deepEqual(migrarEconomia({ version: 2 }).economia, VERSION_ECONOMIA, "sin premios también queda marcado");
+});
+
+test("fusionar un lado migrado con otro sin migrar no duplica ni pierde premios", () => {
+  const sinMigrar = { version: 2, xpIds: [], premios: [{ id: "repaso:2026-12-01", cantidad: 5, momento: 1 }], misiones: {}, historial: {}, simulacros: [] };
+  const migrado = migrarEconomia({ ...sinMigrar, premios: [{ id: "repaso:2026-12-01", cantidad: 5, momento: 1 }, { id: "repaso:2026-12-02", cantidad: 5, momento: 2 }] });
+  const unida = fusionarPartidas(sinMigrar, migrado);
+  assert.deepEqual(unida.premios.map(p => [p.id, p.cantidad]).sort(), [["repaso:2026-12-01", 50], ["repaso:2026-12-02", 100 / 2]].sort());
+});
+
+test("premios por logros: misión superada (plata) y Gólem (oro) una sola vez por identificador", () => {
   const datos = { xpIds: [], premios: [] };
-  const intento = { fecha: "2026-12-04T10:00:00.000Z", plataRepetida: 12 };
+  assert.equal(premiarMision(datos, "tema-1", 1), 30);
+  assert.equal(premiarMision(datos, "tema-1", 2), 0, "la misión ya pagó");
+  assert.equal(premiarMision(datos, "tema-2", 3), 30);
+  assert.equal(premiarGolem(datos, "parcial1", 4), 100);
+  assert.equal(premiarGolem(datos, "parcial1", 5), 0);
+  assert.equal(oroTotal(datos), 160);
+  assert.deepEqual([bonificaciones.repaso, bonificaciones.dragon], [50, 150]);
+});
+
+test("los aciertos repetidos del combate pagan 1 de cobre cada uno, una vez por intento", () => {
+  const datos = { xpIds: [], premios: [] };
+  const intento = { fecha: "2026-12-04T10:00:00.000Z", cobreRepetido: 12 };
   assert.equal(premiarRepeticiones(datos, intento, 1), 12);
   assert.equal(premiarRepeticiones(datos, intento, 2), 0, "no se duplica al repetir el cierre");
   assert.equal(oroTotal(datos), 12);
-  assert.equal(premiarRepeticiones(datos, { fecha: "x", plataRepetida: 0 }, 3), 0);
+  assert.equal(premiarRepeticiones(datos, { fecha: "x", cobreRepetido: 0 }, 3), 0);
 });
 
 const original = (correcta, extra = {}) => ({ id: Math.random().toString(36), temaId: "t", correcta, ...extra });

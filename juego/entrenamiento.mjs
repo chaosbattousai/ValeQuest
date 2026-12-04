@@ -8,7 +8,7 @@ import { configuracionJefe, elegirPreguntasTema, proteccionJefe, repartirPregunt
   vidasIniciales, vidasRestantes, cerrarPorCaida, cerrarPorVictoria, victoriaAsegurada } from "./jefes.mjs";
 import { crearLoki } from "./loki.mjs";
 import { anotarAyuda, contarRespondidas, crearMision, cuentaParaCampana, idIntento, pendientesDe, prepararRefuerzo, registrarRevision, resultadoMision, temaSuperado } from "./misiones.mjs";
-import { premiarDragon, premiarRepaso, premiarRepeticiones } from "./premios.mjs";
+import { bonificaciones, premiarDragon, premiarGolem, premiarMision, premiarRepaso, premiarRepeticiones, VERSION_ECONOMIA } from "./premios.mjs";
 import { fusionarPartidas } from "./fusion.mjs";
 import { abrirPerfil, clavePerfil } from "./perfil.mjs";
 import { crearNube } from "./nube.mjs";
@@ -23,7 +23,7 @@ import { accesorioEquipable, capasMascota, equipoMascota, retratoMascota } from 
 import { crearCatalogoTienda } from "./catalogo-tienda.mjs";
 import { galeriaDeLogros, logrosObtenidos, medallasDeLogro, registrarAvanceLogros, registrarEncuentro } from "./logros.mjs";
 import { compraPara, comprasValidas, saldoTienda, tieneAccesorio } from "./compras.mjs";
-import { costePlata, textoMonedas } from "./monedas.mjs";
+import { textoMonedas } from "./monedas.mjs";
 import {
   boton, controles, icono, leccion, pantallaPregunta, resumen, retroalimentacion, tableroOrden, textoSolucion, textoSolucionTraducido, titulosEtapa
 } from "./vista.mjs";
@@ -94,6 +94,24 @@ const guardado = abrirPerfil({
     aviso.hidden = false;
   }
 });
+// Premios por logros: se otorgan una sola vez (el identificador es el límite) y también a lo que Vale ya había hecho.
+function reclamarPremios() {
+  const nuevos = [];
+  for (const mundo of catalogo.materias) for (const parcial of mundo.capitulos) {
+    const datosParcial = capitulos[parcial.id];
+    for (const t of datosParcial.temas) {
+      if (superado(t.id) && premiarMision(guardado.datos, t.id)) nuevos.push({ id: `premio:mision:${t.id}`, icono: "moneda", etiqueta: "Premio",
+        nombre: `Misión superada: ${t.nombre}`, contexto: `+${textoMonedas(bonificaciones.mision)}` });
+    }
+    const vencido = (guardado.datos.simulacros ?? []).some(i => i.combate && i.seleccion.includes(parcial.id) && resultadoJefe(i).victoria);
+    if (vencido && premiarGolem(guardado.datos, parcial.id)) nuevos.push({ id: `premio:golem:${parcial.id}`, icono: "moneda", etiqueta: "Premio",
+      nombre: `Gólem derrotado: ${datosParcial.nombre}`, contexto: `+${textoMonedas(bonificaciones.golem)}` });
+  }
+  if (nuevos.length) avisarLogros(nuevos);
+  return nuevos.length > 0;
+}
+const guardarBase = guardado.guardar;
+guardado.guardar = (...argumentos) => { reclamarPremios(); return guardarBase(...argumentos); };
 const loki = crearLoki({
   raiz: panelLoki, imagen: spriteLoki, frase: $("#loki-frase"), recursos: sprites,
   movimientoReducido: matchMedia("(prefers-reduced-motion: reduce)"),
@@ -861,7 +879,7 @@ function mostrarSimulacro() {
     const corazonesAntes = giro && pierde ? { ...corazonesDespues, restantes: Math.min(intento.vidas, vidas + 1) } : corazonesDespues;
     const asegurada = vidaDespues.restante === 0;
     const aviso = !previa ? "" : giro?.final ? "¡Golpe final! Vale, Loki y Haru atacan juntos."
-      : asegurada ? (previa.correcta ? "¡Bien! Ganas 1 moneda de plata y sumas para tus estrellas." : "Esta no salió, pero la victoria ya es tuya.")
+      : asegurada ? (previa.correcta ? "¡Bien! Ganas 1 de cobre y sumas para tus estrellas." : "Esta no salió, pero la victoria ya es tuya.")
       : previa.correcta ? `¡${atacante.nombre} ataca! El ${jefe} pierde vida.`
         : previa.refuerzo ? "" : `El ${jefe} contraatacó: tus corazones bajan.`;
     cabecera = `<div class="shell escena-envoltura">${escenaHtml({ criatura: criaturaId, nombreCriatura: criatura.nombre, nombreCorto: jefe, equipo: equipoEscena,
@@ -882,11 +900,11 @@ function mostrarSimulacro() {
   }
   // Con el 80 % asegurado la jugadora elige: terminar y cobrar, o seguir por más plata y estrellas.
   const decision = conVidas && victoriaAsegurada(intento) && !intento.siguiendo;
-  const ganado = intento.combate ? (intento.xpGanada ?? 0) / 10 + (intento.plataRepetida ?? 0) : null;
+  const ganado = intento.combate ? (intento.xpGanada ?? 0) / 10 + (intento.cobreRepetido ?? 0) : null;
   const panelDecision = `<section class="reto-rpg decision-combate" aria-labelledby="titulo-decision">
         <h2 id="titulo-decision">¡Combate ganado!</h2>
         <p>Ya conseguiste el 80 % de aciertos, ${e(nombreJugador)}. Puedes terminar ahora y quedarte con tu premio, o seguir luchando:
-          cada acierto te da 1 moneda de plata y puedes ganar más estrellas.</p>
+          cada acierto te da 1 moneda de cobre y puedes ganar más estrellas.</p>
         <p class="decision-resumen">Quedan ${intento.preguntas.length - intento.indice} preguntas${ganado === null ? "" : ` · Llevas ${textoMonedas(ganado)} en este combate`}.</p>
         <div class="backup-actions">${boton("pausar-simulacro", "Pausar", "secondary", "pause")}
           ${boton("terminar-combate", "Terminar el combate", "secondary", "flag")}${boton("seguir-combate", "Seguir luchando", "primary", "arrow")}</div>
@@ -972,7 +990,7 @@ function responderSimulacro() {
     if (ficha.correcta && !guardado.datos.xpIds.includes(ficha.id)) {
       guardado.datos.xpIds.push(ficha.id);
       intento.xpGanada = (intento.xpGanada ?? 0) + 10;
-    } else if (ficha.correcta) intento.plataRepetida = (intento.plataRepetida ?? 0) + 1; // repetida: 1 de plata al terminar
+    } else if (ficha.correcta) intento.cobreRepetido = (intento.cobreRepetido ?? 0) + 1; // repetida: 1 de cobre al terminar
     if (!ficha.correcta) {
       const tema = temas.get(ficha.temaId).tema;
       programarRefuerzo(intento, tema, (p, t) => {
@@ -1001,7 +1019,7 @@ function finalizarIntento(intento) {
   intento.fecha = new Date().toISOString();
   if (intento.tipo === "dragon") {
     // El Dragón premia al entregar, para no revelar aciertos durante el intento.
-    intento.plataRepetida = intento.preguntas.filter(p => p.correcta && guardado.datos.xpIds.includes(p.id)).length;
+    intento.cobreRepetido = intento.preguntas.filter(p => p.correcta && guardado.datos.xpIds.includes(p.id)).length;
     const nuevas = intento.preguntas.filter(p => p.correcta && !guardado.datos.xpIds.includes(p.id)).map(p => p.id);
     guardado.datos.xpIds.push(...nuevas);
     intento.xpGanada = nuevas.length * 10;
@@ -1111,10 +1129,10 @@ function mostrarResultadoSimulacro(intento, recienTerminado = false) {
           ${intento.caido ? boton("jefes", "Volver a intentar", "primary", "flag") : ""}
           <p>${e(intento.seleccion.map(id => capitulos[id]?.nombre).filter(Boolean).join(" · "))}
             ${numeroIntento > 0 ? ` · Intento ${numeroIntento} · ${e(new Date(intento.fecha).toLocaleDateString("es-EC"))}` : ""}</p></div>
-        ${!resultado && intento.xpGanada !== undefined ? `<p>${intento.xpGanada} XP · ${textoMonedas(intento.xpGanada / 10 + (intento.plataRepetida ?? 0) + (intento.oroBono ?? 0))}${intento.oroBono ? " (incluye el premio semanal del Dragón)" : ""}</p>` : ""}
+        ${!resultado && intento.xpGanada !== undefined ? `<p>${intento.xpGanada} XP · ${textoMonedas(intento.xpGanada / 10 + (intento.cobreRepetido ?? 0) + (intento.oroBono ?? 0))}${intento.oroBono ? " (incluye el premio semanal del Dragón)" : ""}</p>` : ""}
         ${retratoLokiEquipado(pose, { clase: superar && recienTerminado ? "loki-resultado loki-festejo" : "loki-resultado" })}</section>
       ${resultado ? `<section class="resultado-repaso"><h2>Tu aventura por temas</h2>
-        <p>${resultado.estrellas ? `${resultado.estrellas} de 3 estrellas · ` : ""}${intento.xpGanada ?? 0} XP · ${textoMonedas((intento.xpGanada ?? 0) / 10 + (intento.plataRepetida ?? 0))} · ${resultado.refuerzosCorrectos} aciertos de refuerzo</p>
+        <p>${resultado.estrellas ? `${resultado.estrellas} de 3 estrellas · ` : ""}${intento.xpGanada ?? 0} XP · ${textoMonedas((intento.xpGanada ?? 0) / 10 + (intento.cobreRepetido ?? 0))} · ${resultado.refuerzosCorrectos} aciertos de refuerzo</p>
         <ul>${resultado.porTema.map(t => `<li>${e(temas.get(t.id)?.tema.nombre ?? t.id)}: ${t.correctas} de ${t.total} correctas en preguntas iniciales</li>`).join("")}</ul>
         ${intento.insuficientes?.length ? `<p>Faltan preguntas en: ${intento.insuficientes.map(t => `${e(temas.get(t.temaId)?.tema.nombre ?? t.temaId)} (${t.disponibles} disponibles)`).join(" · ")}.</p>` : ""}
         <p>Mejor resultado: ${Math.round(mejor.proporcion * 100)} % · ${mejor.estrellas} estrellas</p></section>` : ""}
@@ -1243,7 +1261,7 @@ function actualizarTienda() {
   const saldo = $(".tienda-saldo");
   const aviso = $("#aviso-compra-tienda");
   const oro = saldoTienda(guardado.datos);
-  if (Number(saldo.querySelector("[data-plata]")?.dataset.plata) !== oro) saldo.innerHTML = indicadorTienda(oro);
+  if (Number(saldo.querySelector("[data-cobre]")?.dataset.cobre) !== oro) saldo.innerHTML = indicadorTienda(oro);
   if (aviso.textContent !== avisoCompra) aviso.textContent = avisoCompra;
   const estado = JSON.stringify([oro, categoriaTienda, versionCatalogo, catalogoTienda.estado(),
     (guardado.datos.compras ?? []).map(c => [c.accesorio, compraPendiente(c.id)])]);
@@ -1257,7 +1275,7 @@ function actualizarTienda() {
 
 function abrirCompra(origen) {
   const accesorio = accesorios.find(objeto => objeto.id === origen.dataset.id && objeto.en_venta);
-  if (!accesorio || tieneAccesorio(guardado.datos, accesorio.id) || saldoTienda(guardado.datos) < costePlata(accesorio.precio)) return;
+  if (!accesorio || tieneAccesorio(guardado.datos, accesorio.id) || saldoTienda(guardado.datos) < accesorio.precio) return;
   compraEnCurso = accesorio.id;
   poseHaru("selling");
   ventana.mostrar("Confirmar compra", confirmarAccesorio(accesorio, saldoTienda(guardado.datos)), origen, {
@@ -2077,6 +2095,9 @@ function cargarPartidaNube(datos, perfil, { fusion = false } = {}) {
     avisoCompra = anuladas.length === 1 ? "Una compra quedó sin efecto porque el oro se gastó en otro dispositivo."
       : "Algunas compras quedaron sin efecto porque el oro se gastó en otro dispositivo.";
   }
+  // Una partida de la economía anterior (ya migrada al leerla) o con logros sin premiar sube a la nube enseguida.
+  const premiada = reclamarPremios();
+  if (datos.economia !== VERSION_ECONOMIA || premiada) setTimeout(() => { marcado = null; guardado.guardar(); }, 0);
   iniciarXP();
   restaurarPreferenciaLoki();
   cargarTema(temas.get(guardado.datos.temaActivo) ?? temas.values().next().value, true);
@@ -2103,6 +2124,7 @@ try {
     if (guardado.datos.simulacroActivo) mostrarSimulacro();
   }
 } finally { juego.inert = false; }
+if (reclamarPremios()) guardado.guardar();
 if (document.body.dataset.sinConexion !== "true") void catalogoTienda.actualizar();
 window.addEventListener("online", () => {
   nube.reintentar(() => guardado.datos);

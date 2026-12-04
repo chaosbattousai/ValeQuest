@@ -1,7 +1,7 @@
 // Vistas del panel adulto: HTML de resumen, avance y juego, con gráficos SVG pequeños. Sin dependencias.
 import { escapar as e } from "./ayudas.mjs";
 import { retratoMascota, nombresMascotas, equipoMascota } from "./accesorios.mjs";
-import { textoMonedas } from "./monedas.mjs";
+import { resumenMonedas, textoMonedas } from "./monedas.mjs";
 
 const fecha = new Intl.DateTimeFormat("es-EC", { dateStyle: "medium", timeZone: "America/Guayaquil" });
 const fechaCorta = new Intl.DateTimeFormat("es-EC", { day: "numeric", month: "short", timeZone: "America/Guayaquil" });
@@ -112,7 +112,7 @@ function dona(segmentos, centro, etiqueta) {
     return arco;
   }).join("");
   return `<div class="pa-dona"><svg viewBox="0 0 140 140" role="img" aria-label="${e(etiqueta)}: ${segmentos.map(x => `${x.nombre} ${x.valor}`).join(", ")}">${arcos}
-    <text x="70" y="68" text-anchor="middle" class="pa-dona-valor">${centro}</text><text x="70" y="84" text-anchor="middle" class="pv-eje">de plata</text></svg>
+    <text x="70" y="68" text-anchor="middle" class="pa-dona-valor">${centro}</text><text x="70" y="84" text-anchor="middle" class="pv-eje">de cobre</text></svg>
     <ul class="pa-leyenda">${segmentos.map((x, i) => `<li><i style="background:${COLORES_DONA[i]}"></i>${e(x.nombre)} <strong>${x.valor}</strong></li>`).join("")}</ul></div>`;
 }
 
@@ -189,10 +189,10 @@ export function vistaJuego(a, datos, { mascotas, catalogo }) {
     `<figure class="pv-mascota">${retratoMascota(mascotas[id], "idle", equipoMascota(datos, id), catalogo, { alt: `${nombre} con su equipo actual` })}<figcaption>${nombre}</figcaption></figure>`).join("")
     : "<p class=\"pa-nota\">Cargando el catálogo para mostrar el equipo…</p>";
   return `<div class="pa-kpis">
-      ${kpi({ icono: "🪙", tono: "oro", titulo: "Saldo", valor: `${oro.saldo}<small> de plata</small>`, detalle: `${textoMonedas(oro.saldo)} · ganado ${oro.total} · gastado ${oro.gastado} de plata` })}
-      ${kpi({ icono: "❓", tono: "lila", titulo: "Por preguntas", valor: `${oro.porPreguntas}`, detalle: "1 de plata por acierto nuevo" })}
-      ${kpi({ icono: "🐉", tono: "verde", titulo: "Bonos de estudio", valor: `${oro.bonos}`, detalle: `${oro.repasos} repasos · ${oro.dragones} dragones · ${oro.combates} combates` })}
-      ${kpi({ icono: "🎁", tono: "naranja", titulo: "Repuesto por adultos", valor: `${oro.repuesto}`, detalle: plural(ajustes.length, "ajuste", "ajustes") })}
+      ${kpi({ icono: "🪙", tono: "oro", titulo: "Saldo", valor: `${resumenMonedas(oro.saldo)}`, detalle: `ganado ${resumenMonedas(oro.total)} · gastado ${resumenMonedas(oro.gastado)}` })}
+      ${kpi({ icono: "❓", tono: "lila", titulo: "Por preguntas", valor: `${resumenMonedas(oro.porPreguntas)}`, detalle: "1 de cobre por acierto nuevo" })}
+      ${kpi({ icono: "🐉", tono: "verde", titulo: "Bonos de estudio", valor: `${resumenMonedas(oro.bonos)}`, detalle: `${oro.repasos} repasos · ${oro.misiones} misiones · ${oro.golems} gólems · ${oro.dragones} dragones · ${oro.combates} combates` })}
+      ${kpi({ icono: "🎁", tono: "naranja", titulo: "Repuesto por adultos", valor: `${resumenMonedas(oro.repuesto)}`, detalle: plural(ajustes.length, "ajuste", "ajustes") })}
     </div>
     <div class="pa-rejilla pa-dos">
       ${tarjeta("Cómo van vestidos", `<div class="pv-mascotas">${retratos}</div>`, { sub: "Equipo actual de cada uno" })}

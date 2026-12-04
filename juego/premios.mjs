@@ -34,6 +34,11 @@ export function premiarDragon(datos, materiaId, intento, ahora = Date.now()) {
   return otorgar(datos, `dragon:${materiaId}:${semana(new Date(ahora))}`, bonificaciones.dragon, ahora);
 }
 
+// Los aciertos de combate que ya habían dado una moneda (preguntas repetidas) pagan 1 de plata al terminar.
+// Un premio por intento: su identificador es la fecha de cierre, así que sincronizar o repetir no lo duplica.
+export const premiarRepeticiones = (datos, intento, ahora = Date.now()) => intento.plataRepetida > 0
+  ? otorgar(datos, `combate:${intento.fecha}`, intento.plataRepetida, ahora) : 0;
+
 export const premiosValidos = lista => Array.isArray(lista)
   && new Set(lista.map(p => p?.id)).size === lista.length
   && lista.every(p => typeof p?.id === "string" && Number.isInteger(p.cantidad) && p.cantidad > 0 && Number.isSafeInteger(p.momento));

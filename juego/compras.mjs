@@ -1,4 +1,5 @@
 import { oroTotal } from "./premios.mjs";
+import { costePlata } from "./monedas.mjs";
 
 export const saldoTienda = datos => oroTotal(datos)
   - (datos.compras ?? []).reduce((total, compra) => total + compra.precio, 0);
@@ -17,8 +18,10 @@ export function comprasValidas(datos) {
 }
 
 export function compraPara(datos, accesorio, id, momento) {
-  if (!accesorio || tieneAccesorio(datos, accesorio.id) || saldoTienda(datos) < accesorio.precio) return null;
-  return { id, accesorio: accesorio.id, precio: accesorio.precio, momento };
+  // El saldo y las compras se guardan en plata; el catálogo fija el precio en oro.
+  const precio = costePlata(accesorio?.precio ?? 0);
+  if (!accesorio || tieneAccesorio(datos, accesorio.id) || saldoTienda(datos) < precio) return null;
+  return { id, accesorio: accesorio.id, precio, momento };
 }
 
 export function fusionarCompras(datos, locales = [], remotas = []) {

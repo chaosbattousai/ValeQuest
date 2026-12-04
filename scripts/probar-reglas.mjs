@@ -182,8 +182,8 @@ assert.equal(actual.xpIds.length, 2);
 assert.match(estado, /combinó/);
 
 // Dos dispositivos pueden intentar gastar el mismo oro antes de sincronizar.
-const chapita = { id: "chapita-lunar", precio: 20 };
-const panuelo = { id: "panuelo-azul", precio: 20 };
+const chapita = { id: "chapita-lunar", precio: 2 }; // precio en oro: 2 de oro = 20 de plata
+const panuelo = { id: "panuelo-azul", precio: 2 };
 const carteraTienda = { ...base(), premios: Array.from({ length: 4 }, (_, i) => ({ id: `repaso:${i}`, cantidad: 5, momento: i })) };
 const localCompra = compraPara(carteraTienda, chapita, "compra-local", 1);
 const remotaCompra = compraPara(carteraTienda, panuelo, "compra-remota", 2);

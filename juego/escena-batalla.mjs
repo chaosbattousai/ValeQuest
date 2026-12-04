@@ -13,8 +13,23 @@ export function posesEnReposo({ restante, total }) {
 // Cada turno ataca un integrante, en orden; en el golpe final atacan los tres.
 export const quienAtaca = (equipo, turno) => equipo[((turno % equipo.length) + equipo.length) % equipo.length];
 
-const corazonesHtml = ({ restantes, total }) =>
-  `<p class="corazones"><span>Tus corazones</span> <span role="img" aria-label="${restantes} de ${total} corazones">${"❤".repeat(restantes)}<i>${"♡".repeat(total - restantes)}</i></span></p>`;
+// Siempre 5 corazones: cada error vacía una fracción, así el último queda vacío justo cuando ya no se puede llegar al 80 %.
+export const CORAZONES_VISIBLES = 5;
+const CORAZON = '<path d="M12 21.2S2.6 15.3 2.6 8.7C2.6 5.5 5 3.2 7.9 3.2c1.7 0 3.2.9 4.1 2.2.9-1.3 2.4-2.2 4.1-2.2 2.9 0 5.3 2.3 5.3 5.5 0 6.6-9.4 12.5-9.4 12.5Z"/>';
+export const llenadoCorazones = ({ restantes, total }) => Math.max(0, Math.min(1, restantes / Math.max(1, total))) * CORAZONES_VISIBLES;
+export const etiquetaCorazones = corazones => {
+  const unidades = Math.round(llenadoCorazones(corazones) * 10) / 10;
+  return `Te quedan ${String(unidades).replace(".", ",")} de ${CORAZONES_VISIBLES} corazones`;
+};
+const iconosCorazones = corazones => {
+  const lleno = llenadoCorazones(corazones);
+  return Array.from({ length: CORAZONES_VISIBLES }, (_, i) => {
+    const parte = Math.max(0, Math.min(1, lleno - i));
+    return `<span class="corazon" aria-hidden="true"><svg viewBox="0 0 24 24" class="corazon-vacio">${CORAZON}</svg><svg viewBox="0 0 24 24" class="corazon-lleno" style="clip-path:inset(0 ${(100 - parte * 100).toFixed(1)}% 0 0)">${CORAZON}</svg></span>`;
+  }).join("");
+};
+const corazonesHtml = corazones =>
+  `<p class="corazones"><span>Tus corazones</span> <span role="img" aria-label="${etiquetaCorazones(corazones)}">${iconosCorazones(corazones)}</span></p>`;
 
 const vidaHtml = ({ nombre, restante, total }) =>
   `<label class="medidor-rpg medidor-jefe"><span>Vida del ${e(nombre)} <b>${restante} / ${total}</b></span><progress max="${total}" value="${restante}" aria-label="Vida del ${e(nombre)}"></progress></label>`;
@@ -54,8 +69,8 @@ function actualizarHud(raiz, { vida, corazones }) {
   if (corazones) {
     const marca = raiz.querySelector(".corazones [role='img']");
     if (marca) {
-      marca.innerHTML = `${"❤".repeat(corazones.restantes)}<i>${"♡".repeat(corazones.total - corazones.restantes)}</i>`;
-      marca.setAttribute("aria-label", `${corazones.restantes} de ${corazones.total} corazones`);
+      marca.innerHTML = iconosCorazones(corazones);
+      marca.setAttribute("aria-label", etiquetaCorazones(corazones));
     }
   }
 }

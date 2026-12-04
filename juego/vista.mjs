@@ -2,6 +2,7 @@ import { escapar as e } from "./ayudas.mjs";
 import { solucion } from "./ejercicios.mjs";
 import { traduccion, textoOpcion } from "./idiomas.mjs";
 import { mostrarVisuales } from "./visuales.mjs";
+import { textoMonedas } from "./monedas.mjs";
 
 export const icono = nombre => `<svg class="icon" aria-hidden="true"><use href="#i-${nombre}"/></svg>`;
 export const boton = (accion, texto, clase = "secondary", figura = "") =>
@@ -174,7 +175,7 @@ export function resumen(mision, pendientes, hayHistorial, resultado, siguiente) 
   const conceptos = [...new Set(pendientes)];
   return `<h2 id="titulo-escena" tabindex="-1">Fin de la misión</h2>
     <div class="summary-stats"><strong>${resueltas} de ${total}</strong><span>preguntas resueltas</span></div>
-    ${mision.oroRepaso ? `<p>Repaso completado: +${mision.oroRepaso} monedas.</p>` : ""}
+    ${mision.oroRepaso ? `<p>Repaso completado: +${textoMonedas(mision.oroRepaso)}.</p>` : ""}
     <p>${resultado.superada ? "¡Meta alcanzada!" : `Meta para avanzar: ${resultado.meta} de ${total}. Te faltan ${resultado.meta - resultado.aciertos}.`}</p>
     <p>${pendientes.length
       ? `Te quedan ${pendientes.length} ${pendientes.length === 1 ? "pregunta pendiente" : "preguntas pendientes"}. Puedes practicar de nuevo para demostrar lo que aprendiste.`

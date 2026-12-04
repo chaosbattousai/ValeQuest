@@ -81,6 +81,16 @@ export function cerrarPorCaida(intento) {
   intento.preguntas = intento.preguntas.slice(0, intento.indice);
 }
 
+// Con la vida del jefe en 0 ya hay al menos 80 % de aciertos: los corazones alcanzan, así que la victoria no se puede perder.
+export const victoriaAsegurada = intento => intento.vidas > 0 && !intento.caido && proteccionJefe(intento).restante === 0;
+
+// Terminar el combate al asegurar la victoria: igual que al caer, se conservan solo las respondidas y cuántas había previstas.
+export function cerrarPorVictoria(intento) {
+  intento.anticipado = true;
+  intento.previstas = intento.preguntas.filter(p => !p.refuerzo).length;
+  intento.preguntas = intento.preguntas.slice(0, intento.indice);
+}
+
 export function resultadoJefe(intento, config = configuracionJefe) {
   const originales = intento.preguntas.filter(p => !p.refuerzo);
   const correctas = originales.filter(p => p.correcta).length;

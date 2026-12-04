@@ -23,3 +23,6 @@ ValeQuest-respaldo*.zip
 /scripts/verificar-migracion-sociales.mjs
 /scripts/verificar-respaldo.mjs
 /supabase/.temp/
+
+# Zona de descarga y descompresión local
+/temp/

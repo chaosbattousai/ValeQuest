@@ -144,7 +144,8 @@ const plantillaCompilada = leer("juego/plantilla.html")
 
 const huella = createHash("sha256").update(plantillaCompilada).digest("hex").slice(0, 8);
 const versionVisible = `${versionAplicacion}+${huella}`;
-const html = plantillaCompilada.replaceAll("__APP_VERSION__", versionVisible);
+// En prod la versión no se muestra a Vale; sigue en el DOM y aparece en «Cuenta y progreso».
+const html = plantillaCompilada.replaceAll("__APP_VERSION__", versionVisible).replace('class="app-version"', esDev ? 'class="app-version"' : 'class="app-version app-version-oculta"');
 
 if (paraPages) {
   const directorio = ruta(".valequest-pages/");

@@ -13,6 +13,7 @@ import { fusionarPartidas } from "./fusion.mjs";
 import { abrirPerfil, clavePerfil } from "./perfil.mjs";
 import { crearNube } from "./nube.mjs";
 import { puntosDeRuta, svgDeRuta } from "./mapa.mjs";
+import { mundoVisual } from "./mundos.mjs";
 import { traduccion, permiteTraduccion } from "./idiomas.mjs";
 import { mostrarVisuales } from "./visuales.mjs";
 import { fichaAventurera, arteColeccion, crearAvisosLogros, mochilaLoki, puedeEquipar, tituloDesafio } from "./pantallas-rpg.mjs";
@@ -288,8 +289,9 @@ function mostrarInicio() {
     const destino = temas.get(sesiones[m.id]?.temaId) ?? temas.get(niveles[0]?.id);
     if (!destino) return "";
     const explorado = Math.round(terminadas * 100 / Math.max(1, niveles.length));
-    return `<button class="mundo-card" type="button" data-action="abrir-mundo" data-id="${e(m.id)}" aria-label="Explorar ${e(m.nombre)}">
-      <span class="mundo-card-arte" aria-hidden="true"><svg viewBox="0 0 72 72"><path d="M12 61V34l10-8 8 8V20l9-8 9 8v9l8-6 7 6v32H12Z"/><path d="M7 61h58M19 61V39h10v22m13-34h8v8h-8m8 26V43h8v18M36 61V46h8v15"/></svg><span>REINO DE APRENDIZAJE</span></span>
+    const visual = mundoVisual(m.id);
+    return `<button class="mundo-card" type="button" data-action="abrir-mundo" data-id="${e(m.id)}" aria-label="Explorar ${e(m.nombre)}" style="${visual.estilo}">
+      <span class="mundo-card-arte" aria-hidden="true"><svg viewBox="0 0 72 72">${visual.dibujo}</svg><span>${e(visual.lema)}</span></span>
       <span class="mundo-card-cuerpo"><span class="mundo-card-titulo"><b>${e(m.nombre)}</b><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         <span class="mundo-card-detalle">${modulos.length} ${modulos.length === 1 ? "parcial" : "parciales"} · ${niveles.length} ${niveles.length === 1 ? "misión" : "misiones"}</span>
         <span class="mundo-card-progreso"><progress max="${niveles.length || 1}" value="${terminadas}" aria-label="${e(`Misiones superadas de ${m.nombre}`)}"></progress><small>${terminadas} de ${niveles.length} misiones superadas · ${explorado} % explorado</small></span>
@@ -319,9 +321,9 @@ function mostrarInicio() {
       <div class="inicio-tablero">
         <section class="inicio-aventuras" aria-labelledby="titulo-aventuras"><div class="inicio-seccion-titulo"><div><p class="inicio-kicker">TU CAMINO</p><h2 id="titulo-aventuras">Continuar aventura</h2></div><span class="inicio-contador">${aventuras.length} ${aventuras.length === 1 ? "aventura" : "aventuras"}</span></div>
           ${lista || vacio}</section>
-        <aside class="inicio-recomendacion" aria-labelledby="titulo-recomendacion"><div class="inicio-recomendacion-icono" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 28c-2.7 0-4.8-2.1-4.8-4.8 0-2.6 2.1-5.3 4.8-8.1 2.7 2.8 4.8 5.5 4.8 8.1 0 2.7-2.1 4.8-4.8 4.8Z"/><ellipse cx="13.7" cy="18.9" rx="4" ry="5.2" transform="rotate(-22 13.7 18.9)"/><ellipse cx="21.2" cy="12.7" rx="3.8" ry="5" transform="rotate(-8 21.2 12.7)"/><ellipse cx="28.8" cy="12.7" rx="3.8" ry="5" transform="rotate(8 28.8 12.7)"/><ellipse cx="34.3" cy="18.9" rx="4" ry="5.2" transform="rotate(22 34.3 18.9)"/></svg></div>
-          <p class="inicio-kicker">LOKI TE ACOMPAÑA</p><h2 id="titulo-recomendacion">Una sugerencia para hoy</h2><p>${e(mensaje)}</p>
-          ${pendientes ? `<button type="button" class="secondary" data-action="continuar-materia" data-id="${e(pendientes.m.id)}">Retomar ${e(pendientes.m.nombre)}</button>` : ""}</aside>
+        <aside class="inicio-recomendacion" aria-labelledby="titulo-recomendacion"><figure class="inicio-recomendacion-loki">${retratoLokiEquipado(pendientes ? "encourage" : "idle", { alt: "" })}</figure>
+          <div class="inicio-recomendacion-texto"><p class="inicio-kicker">LOKI TE ACOMPAÑA</p><h2 id="titulo-recomendacion">Una sugerencia para hoy</h2><p>${e(mensaje)}</p>
+          ${pendientes ? `<button type="button" class="secondary" data-action="continuar-materia" data-id="${e(pendientes.m.id)}">Retomar ${e(pendientes.m.nombre)}</button>` : ""}</div></aside>
       </div>
       <section class="inicio-mundos" aria-labelledby="titulo-mundos"><div class="inicio-seccion-titulo"><div><p class="inicio-kicker">DESCUBRE Y APRENDE</p><h2 id="titulo-mundos">Tus mundos</h2></div></div>
         <div class="mundos">${mundos || "<p>Los mundos aparecerán aquí cuando estén incluidos en el catálogo.</p>"}</div></section>
@@ -1474,6 +1476,7 @@ function abrirRespaldo(origen, mensaje = "") {
 function abrirCuentaNube(origen) {
   const recuperacion = espacioNube.getItem("valequest.perfil.antes-del-acceso");
   ventana.mostrar("Cuenta y progreso", `<p>${e($("#estado-nube").textContent)}</p>
+      <p><small>Versión ${e($(".app-version")?.textContent.replace(/^v/, "") ?? "")}</small></p>
       ${boton("exportar", "Descargar progreso")}
       ${recuperacion ? boton("exportar-antes-acceso", "Descargar copia anterior") : ""}
       <p id="aviso-cerrar-nube" role="status"></p>${boton("cerrar-sesion-nube", "Cerrar sesión")}`, origen);
@@ -1948,7 +1951,7 @@ if (guardado.datos.simulacroActivo) mostrarSimulacro();
 const preguntasNube = new Map([...temas.values()].flatMap(({ materia, tema }) => tema.preguntas.map(p => [p.id, materia.id])));
 const nube = crearNube({ almacenamiento: espacioNube, preguntas: preguntasNube,
   fusionar: (local, remota) => fusionarPartidas(local, remota, materiaDeSimulacro),
-  estado: texto => { $("#estado-nube").textContent = texto; actualizarTienda(); } });
+  estado: texto => { const aviso = $("#estado-nube"); aviso.textContent = texto; aviso.classList.toggle("estado-nube-discreto", /^Progreso (guardado|cargado)/.test(texto)); actualizarTienda(); } });
 const catalogoTienda = crearCatalogoTienda({
   nube, almacenamiento: espacioNube, espacio: `${supabase.entorno}:${nube.usuarioSesion()}:${perfilActual}`,
   url: supabase.url, raiz: document.body, actualizarVista: aplicarCatalogoTienda

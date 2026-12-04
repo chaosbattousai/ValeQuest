@@ -566,11 +566,11 @@ body:has(#consulta[open] .dialog-loki:not([hidden])) #loki { visibility: hidden;
   .mapa-marco { padding: 5px; }
   .mapa-lienzo { border-radius: 8px; }
   .mapa-nodo { width: 68px; min-height: 62px; }
-  .mapa-hito { width: 41px; height: 41px; }
-  .mapa-hito svg { width: 29px; height: 29px; }
-  .mapa-sello { min-width: 18px; height: 18px; font-size: .58rem; }
+  .mapa-hito { width: 30px; height: 30px; }
+  .mapa-hito svg { width: 21px; height: 21px; }
+  .mapa-sello { top: -5px; right: -7px; min-width: 16px; height: 16px; padding-inline: 2px; font-size: .52rem; }
   .mapa-nodo-titulo { max-width: 68px; min-height: 16px; padding: 1px 3px; font-size: .49rem; }
-  .mapa-jefe { width: 78px; padding: 4px; border-radius: 9px; }
+  .mapa-jefe { top: 2%; right: auto; left: 2%; width: 78px; padding: 4px; border-radius: 9px; }
   .mapa-jefe-arte { width: 38px; height: 38px; }
   .mapa-jefe-arte svg { width: 28px; height: 28px; }
   .mapa-jefe b { font-size: .59rem; }

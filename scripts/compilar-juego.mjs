@@ -128,8 +128,19 @@ const mapaSociales = recurso("assets/escenarios/mapa-sociales.webp", "image/webp
 const salaDesafios = recurso("assets/escenarios/sala-desafios.webp", "image/webp");
 const escenarioBiblioteca = recurso("assets/escenarios/biblioteca.webp", "image/webp");
 const avatar = recurso("assets/vale/avatar-anime.png", "image/png");
-const dragon = recurso("assets/jefes/dragon.png", "image/png");
-const golem = recurso("assets/jefes/golem.png", "image/png");
+// Imágenes de combate: equipo, criaturas, escenarios y pantallas de grupo, descritas en juego/batalla.json.
+// Una criatura nueva solo añade su entrada allí; las poses faltantes detienen la compilación.
+const configBatalla = json("juego/batalla.json");
+const webp = archivo => { assert.match(archivo, /^assets\/[\w\-/]+\.webp$/u, `Imagen de combate inválida: ${archivo}`); return recurso(archivo, "image/webp"); };
+const batalla = {
+  equipo: Object.fromEntries(Object.entries(configBatalla.equipo).map(([id, { nombre, carpeta, prefijo }]) =>
+    [id, { nombre, poses: Object.fromEntries(configBatalla.posesEquipo.map(pose => [pose, webp(`${carpeta}/${prefijo}_${pose}.webp`)])) }])),
+  criaturas: Object.fromEntries(Object.entries(configBatalla.criaturas).map(([id, { nombre, carpeta, poses, escenario }]) =>
+    [id, { nombre, escenario: webp(escenario), poses: Object.fromEntries(Object.entries(poses).map(([pose, archivo]) => [pose, webp(`${carpeta}/${archivo}.webp`)])) }])),
+  grupo: Object.fromEntries(Object.entries(configBatalla.grupo).map(([pantalla, archivo]) => [pantalla, webp(archivo)]))
+};
+const dragon = batalla.criaturas.dragon.poses.idle;
+const golem = batalla.criaturas.golem.poses.idle;
 const css = `:root{--escenario:url("${escenario}");--escenario-global:url("${escenarioGlobal}");--mapa-sociales:url("${mapaSociales}");--sala-desafios:url("${salaDesafios}");--escenario-biblioteca:url("${escenarioBiblioteca}")}\n${leer("juego/estilos.css")}\n${leer("juego/rpg.css")}
 ${leer("juego/panel.css")}`;
 const versionAplicacion = leer("VERSION").trim();
@@ -138,7 +149,7 @@ const plantillaCompilada = leer("juego/plantilla.html")
   .replace("<!-- aislamiento -->", () => aislamientoDev)
   .replace("<!-- aviso-dev -->", () => avisoDev)
   .replace("<!-- estilos -->", () => `<style>\n${css}\n</style>`)
-  .replace("<!-- datos -->", () => `<script id="datos-valequest" type="application/json">${serializar({ supabase: { ...entornos[entornoElegido], entorno: entornoElegido }, catalogo, capitulos, sprites, avatar, dragon, golem, accesorios, haru })}</script>`)
+  .replace("<!-- datos -->", () => `<script id="datos-valequest" type="application/json">${serializar({ supabase: { ...entornos[entornoElegido], entorno: entornoElegido }, catalogo, capitulos, sprites, avatar, dragon, golem, batalla, accesorios, haru })}</script>`)
   .replace("<!-- motor -->", () => `<script type="importmap">${serializar({ imports: importaciones })}</script>
   <script type="module">import "${entrada}";</script>`);
 

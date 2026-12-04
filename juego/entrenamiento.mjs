@@ -28,7 +28,7 @@ import {
 
 const $ = selector => document.querySelector(selector);
 const avisarLogros = crearAvisosLogros($("#aviso-logro"), $("#anuncio-logro"));
-const { catalogo, capitulos, sprites, avatar, dragon, golem, accesorios: accesoriosAnteriores, haru, supabase } =
+const { catalogo, capitulos, sprites, avatar, dragon, golem, batalla, accesorios: accesoriosAnteriores, haru, supabase } =
   JSON.parse($("#datos-valequest").textContent);
 const accesorios = [...accesoriosAnteriores];
 const mascotas = { haru, loki: sprites };

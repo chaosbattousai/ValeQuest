@@ -128,9 +128,36 @@ const mapaSociales = recurso("assets/escenarios/mapa-sociales.webp", "image/webp
 const salaDesafios = recurso("assets/escenarios/sala-desafios.webp", "image/webp");
 const escenarioBiblioteca = recurso("assets/escenarios/biblioteca.webp", "image/webp");
 const avatar = recurso("assets/vale/avatar-anime.png", "image/png");
-const dragon = recurso("assets/jefes/dragon.png", "image/png");
-const golem = recurso("assets/jefes/golem.png", "image/png");
-const css = `:root{--escenario:url("${escenario}");--escenario-global:url("${escenarioGlobal}");--mapa-sociales:url("${mapaSociales}");--sala-desafios:url("${salaDesafios}");--escenario-biblioteca:url("${escenarioBiblioteca}")}\n${leer("juego/estilos.css")}\n${leer("juego/rpg.css")}
+// Imágenes de combate: equipo, criaturas, escenarios y pantallas de grupo, descritas en juego/batalla.json.
+// Una criatura nueva solo añade su entrada allí; las poses faltantes detienen la compilación.
+const configBatalla = json("juego/batalla.json");
+const webp = archivo => { assert.match(archivo, /^assets\/[\w\-/]+\.webp$/u, `Imagen de combate inválida: ${archivo}`); return recurso(archivo, "image/webp"); };
+// Las poses viajan una sola vez, como variables CSS; el juego solo cambia el atributo data-pose.
+const imagenesBatalla = {};
+const batalla = {
+  equipo: Object.entries(configBatalla.equipo).map(([id, { nombre, carpeta, prefijo }]) => {
+    for (const pose of configBatalla.posesEquipo) imagenesBatalla[`${id}-${pose}`] = webp(`${carpeta}/${prefijo}_${pose}.webp`);
+    return { id, nombre };
+  }),
+  posesEquipo: configBatalla.posesEquipo,
+  criaturas: Object.fromEntries(Object.entries(configBatalla.criaturas).map(([id, { nombre, carpeta, poses, escenario }]) => {
+    for (const [pose, archivo] of Object.entries(poses)) imagenesBatalla[`${id}-${pose}`] = webp(`${carpeta}/${archivo}.webp`);
+    imagenesBatalla[`escenario-${id}`] = webp(escenario);
+    return [id, { nombre, poses: Object.keys(poses) }];
+  }))
+};
+for (const [pantalla, archivo] of Object.entries(configBatalla.grupo)) imagenesBatalla[`grupo-${pantalla}`] = webp(archivo);
+const variablesBatalla = Object.entries(imagenesBatalla).map(([id, url]) => `--img-${id}:url("${url}")`).join(";");
+const reglasBatalla = [
+  ...batalla.equipo.flatMap(({ id }) => batalla.posesEquipo.map(pose => `.pj[data-pj="${id}"][data-pose="${pose}"]{background-image:var(--img-${id}-${pose})}`)),
+  ...Object.entries(batalla.criaturas).flatMap(([id, { poses }]) => [
+    `.escena-batalla[data-criatura="${id}"]{--fondo-escena:var(--img-escenario-${id})}`,
+    ...poses.map(pose => `.jefe-escena[data-criatura="${id}"][data-pose="${pose}"]{background-image:var(--img-${id}-${pose})}`)]),
+  ...Object.keys(configBatalla.grupo).map(pantalla => `.grupo-escena[data-grupo="${pantalla}"]{background-image:var(--img-grupo-${pantalla})}`)
+].join("\n");
+const dragon = imagenesBatalla["dragon-idle"];
+const golem = imagenesBatalla["golem-idle"];
+const css = `:root{--escenario:url("${escenario}");--escenario-global:url("${escenarioGlobal}");--mapa-sociales:url("${mapaSociales}");--sala-desafios:url("${salaDesafios}");--escenario-biblioteca:url("${escenarioBiblioteca}");${variablesBatalla}}\n${reglasBatalla}\n${leer("juego/estilos.css")}\n${leer("juego/rpg.css")}
 ${leer("juego/panel.css")}`;
 const versionAplicacion = leer("VERSION").trim();
 assert.match(versionAplicacion, /^\d+\.\d+\.\d+$/, "VERSION debe tener el formato mayor.menor.parche.");
@@ -138,13 +165,14 @@ const plantillaCompilada = leer("juego/plantilla.html")
   .replace("<!-- aislamiento -->", () => aislamientoDev)
   .replace("<!-- aviso-dev -->", () => avisoDev)
   .replace("<!-- estilos -->", () => `<style>\n${css}\n</style>`)
-  .replace("<!-- datos -->", () => `<script id="datos-valequest" type="application/json">${serializar({ supabase: { ...entornos[entornoElegido], entorno: entornoElegido }, catalogo, capitulos, sprites, avatar, dragon, golem, accesorios, haru })}</script>`)
+  .replace("<!-- datos -->", () => `<script id="datos-valequest" type="application/json">${serializar({ supabase: { ...entornos[entornoElegido], entorno: entornoElegido }, catalogo, capitulos, sprites, avatar, dragon, golem, batalla, accesorios, haru })}</script>`)
   .replace("<!-- motor -->", () => `<script type="importmap">${serializar({ imports: importaciones })}</script>
   <script type="module">import "${entrada}";</script>`);
 
 const huella = createHash("sha256").update(plantillaCompilada).digest("hex").slice(0, 8);
 const versionVisible = `${versionAplicacion}+${huella}`;
-const html = plantillaCompilada.replaceAll("__APP_VERSION__", versionVisible);
+// En prod la versión no se muestra a Vale; sigue en el DOM y aparece en «Cuenta y progreso».
+const html = plantillaCompilada.replaceAll("__APP_VERSION__", versionVisible).replace('class="app-version"', esDev ? 'class="app-version"' : 'class="app-version app-version-oculta"');
 
 if (paraPages) {
   const directorio = ruta(".valequest-pages/");

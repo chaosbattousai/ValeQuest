@@ -117,9 +117,10 @@ export async function abrirPanelAdulto(raiz, nube, acceso, salir) {
           <section class="pa-tarjeta"><details id="panel-editor-equipo"><summary><span><h2>Editor de equipamiento</h2><p>Ajusta cómo se ven los accesorios sobre Loki y Haru. Se guarda en Supabase y se refleja en todas las pantallas.</p></span></summary>
             <div class="eq-raiz"></div></details></section>
           <section class="pa-tarjeta"><header class="pa-tarjeta-cab"><div><h2>Cuenta de Vale</h2><p>Usuario del juego <strong>Vale</strong></p></div></header>
-          <div class="panel-gestion"><form id="panel-oro" class="adult-form"><h3>Reponer oro</h3>
-            <label>Monedas <input name="cantidad" type="number" min="1" max="10000" required></label>
-            <label>Motivo del ajuste <input name="motivo" required maxlength="200"></label><button class="primary" type="submit">Añadir oro</button></form>
+          <div class="panel-gestion"><form id="panel-oro" class="adult-form"><h3>Reponer monedas</h3><p class="pa-nota">Hasta 10 000 de cobre (100 de oro) por ajuste.</p>
+            <label>Cantidad <input name="cantidad" type="number" min="1" max="10000" required></label>
+            <label>Moneda <select name="unidad"><option value="1">de cobre</option><option value="10">de plata</option><option value="100">de oro</option></select></label>
+            <label>Motivo del ajuste <input name="motivo" required maxlength="200"></label><button class="primary" type="submit">Añadir monedas</button></form>
           <form id="panel-clave" class="adult-form"><h3>Contraseña de Vale</h3>
             <label>Nueva contraseña <input name="clave" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>
             <label>Repetir contraseña <input name="repetir" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>
@@ -230,7 +231,7 @@ export async function abrirPanelAdulto(raiz, nube, acceso, salir) {
         $("#panel-editar-nota").open = false;
       } else if (form.id === "panel-oro") {
         await nube.operarPerfil("valequest_reponer_oro", { p_perfil, p_id: ajusteId ??= crypto.randomUUID(),
-          p_cantidad: Number(valores.get("cantidad")), p_motivo: valores.get("motivo").trim() });
+          p_cantidad: Number(valores.get("cantidad")) * Number(valores.get("unidad") ?? 1), p_motivo: valores.get("motivo").trim() });
         form.reset();
         ajusteId = null;
       } else if (form.id === "panel-clave") {

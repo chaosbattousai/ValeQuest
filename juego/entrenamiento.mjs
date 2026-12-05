@@ -5,14 +5,16 @@ import { barajar, evaluar, secuenciaDeOpciones, solucion } from "./ejercicios.mj
 import { conceptosParaRepaso, dominio } from "./dominio.mjs";
 import { evaluarTema, prioridadEntrenamiento, compararEntrenamientos } from "./recomendaciones.mjs";
 import { configuracionJefe, elegirPreguntasTema, proteccionJefe, repartirPreguntas, seleccionarJefe, programarRefuerzo, resultadoJefe,
-  vidasIniciales, vidasRestantes, cerrarPorCaida } from "./jefes.mjs";
+  vidasIniciales, vidasRestantes, cerrarPorCaida, cerrarPorVictoria, victoriaAsegurada } from "./jefes.mjs";
 import { crearLoki } from "./loki.mjs";
 import { anotarAyuda, contarRespondidas, crearMision, cuentaParaCampana, idIntento, pendientesDe, prepararRefuerzo, registrarRevision, resultadoMision, temaSuperado } from "./misiones.mjs";
-import { premiarDragon, premiarRepaso } from "./premios.mjs";
+import { bonificaciones, premiarDragon, premiarGolem, premiarMision, premiarRepaso, premiarRepeticiones, VERSION_ECONOMIA } from "./premios.mjs";
 import { fusionarPartidas } from "./fusion.mjs";
 import { abrirPerfil, clavePerfil } from "./perfil.mjs";
 import { crearNube } from "./nube.mjs";
 import { puntosDeRuta, svgDeRuta } from "./mapa.mjs";
+import { mundoVisual } from "./mundos.mjs";
+import { escenaHtml, jugarTurno, cancelarTurno, posesEnReposo, quienAtaca } from "./escena-batalla.mjs";
 import { traduccion, permiteTraduccion } from "./idiomas.mjs";
 import { mostrarVisuales } from "./visuales.mjs";
 import { fichaAventurera, arteColeccion, crearAvisosLogros, mochilaLoki, puedeEquipar, tituloDesafio } from "./pantallas-rpg.mjs";
@@ -21,13 +23,14 @@ import { accesorioEquipable, capasMascota, equipoMascota, retratoMascota } from 
 import { crearCatalogoTienda } from "./catalogo-tienda.mjs";
 import { galeriaDeLogros, logrosObtenidos, medallasDeLogro, registrarAvanceLogros, registrarEncuentro } from "./logros.mjs";
 import { compraPara, comprasValidas, saldoTienda, tieneAccesorio } from "./compras.mjs";
+import { textoMonedas } from "./monedas.mjs";
 import {
   boton, controles, icono, leccion, pantallaPregunta, resumen, retroalimentacion, tableroOrden, textoSolucion, textoSolucionTraducido, titulosEtapa
 } from "./vista.mjs";
 
 const $ = selector => document.querySelector(selector);
 const avisarLogros = crearAvisosLogros($("#aviso-logro"), $("#anuncio-logro"));
-const { catalogo, capitulos, sprites, avatar, dragon, golem, accesorios: accesoriosAnteriores, haru, supabase } =
+const { catalogo, capitulos, sprites, avatar, dragon, golem, batalla, accesorios: accesoriosAnteriores, haru, supabase } =
   JSON.parse($("#datos-valequest").textContent);
 const accesorios = [...accesoriosAnteriores];
 const mascotas = { haru, loki: sprites };
@@ -91,6 +94,24 @@ const guardado = abrirPerfil({
     aviso.hidden = false;
   }
 });
+// Premios por logros: se otorgan una sola vez (el identificador es el límite) y también a lo que Vale ya había hecho.
+function reclamarPremios() {
+  const nuevos = [];
+  for (const mundo of catalogo.materias) for (const parcial of mundo.capitulos) {
+    const datosParcial = capitulos[parcial.id];
+    for (const t of datosParcial.temas) {
+      if (superado(t.id) && premiarMision(guardado.datos, t.id)) nuevos.push({ id: `premio:mision:${t.id}`, icono: "moneda", etiqueta: "Premio",
+        nombre: `Misión superada: ${t.nombre}`, contexto: `+${textoMonedas(bonificaciones.mision)}` });
+    }
+    const vencido = (guardado.datos.simulacros ?? []).some(i => i.combate && i.seleccion.includes(parcial.id) && resultadoJefe(i).victoria);
+    if (vencido && premiarGolem(guardado.datos, parcial.id)) nuevos.push({ id: `premio:golem:${parcial.id}`, icono: "moneda", etiqueta: "Premio",
+      nombre: `Gólem derrotado: ${datosParcial.nombre}`, contexto: `+${textoMonedas(bonificaciones.golem)}` });
+  }
+  if (nuevos.length) avisarLogros(nuevos);
+  return nuevos.length > 0;
+}
+const guardarBase = guardado.guardar;
+guardado.guardar = (...argumentos) => { reclamarPremios(); return guardarBase(...argumentos); };
 const loki = crearLoki({
   raiz: panelLoki, imagen: spriteLoki, frase: $("#loki-frase"), recursos: sprites,
   movimientoReducido: matchMedia("(prefers-reduced-motion: reduce)"),
@@ -114,7 +135,9 @@ const traduccionActiva = (modulo, actividad = "leccion") =>
   permiteTraduccion(modulo, actividad) && Boolean(guardado.datos.preferencias.idiomas?.[modulo.id]);
 const bloqueTraducido = contenido => contenido ? `<div class="traduccion" lang="es">${contenido}</div>` : "";
 
+let turnoPendiente = null; // resultado del último turno por animar; no se guarda
 function mostrarPantallaRpg(tipo, html, origen) {
+  cancelarTurno();
   if (tipo !== "tienda") regresoTienda = null;
   if (pantallaRpg.hidden) {
     const base = $("#principal > :not([hidden]):not(#pantalla-rpg)");
@@ -288,8 +311,9 @@ function mostrarInicio() {
     const destino = temas.get(sesiones[m.id]?.temaId) ?? temas.get(niveles[0]?.id);
     if (!destino) return "";
     const explorado = Math.round(terminadas * 100 / Math.max(1, niveles.length));
-    return `<button class="mundo-card" type="button" data-action="abrir-mundo" data-id="${e(m.id)}" aria-label="Explorar ${e(m.nombre)}">
-      <span class="mundo-card-arte" aria-hidden="true"><svg viewBox="0 0 72 72"><path d="M12 61V34l10-8 8 8V20l9-8 9 8v9l8-6 7 6v32H12Z"/><path d="M7 61h58M19 61V39h10v22m13-34h8v8h-8m8 26V43h8v18M36 61V46h8v15"/></svg><span>REINO DE APRENDIZAJE</span></span>
+    const visual = mundoVisual(m.id);
+    return `<button class="mundo-card" type="button" data-action="abrir-mundo" data-id="${e(m.id)}" aria-label="Explorar ${e(m.nombre)}" style="${visual.estilo}">
+      <span class="mundo-card-arte" aria-hidden="true"><svg viewBox="0 0 72 72">${visual.dibujo}</svg><span>${e(visual.lema)}</span></span>
       <span class="mundo-card-cuerpo"><span class="mundo-card-titulo"><b>${e(m.nombre)}</b><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         <span class="mundo-card-detalle">${modulos.length} ${modulos.length === 1 ? "parcial" : "parciales"} · ${niveles.length} ${niveles.length === 1 ? "misión" : "misiones"}</span>
         <span class="mundo-card-progreso"><progress max="${niveles.length || 1}" value="${terminadas}" aria-label="${e(`Misiones superadas de ${m.nombre}`)}"></progress><small>${terminadas} de ${niveles.length} misiones superadas · ${explorado} % explorado</small></span>
@@ -319,9 +343,9 @@ function mostrarInicio() {
       <div class="inicio-tablero">
         <section class="inicio-aventuras" aria-labelledby="titulo-aventuras"><div class="inicio-seccion-titulo"><div><p class="inicio-kicker">TU CAMINO</p><h2 id="titulo-aventuras">Continuar aventura</h2></div><span class="inicio-contador">${aventuras.length} ${aventuras.length === 1 ? "aventura" : "aventuras"}</span></div>
           ${lista || vacio}</section>
-        <aside class="inicio-recomendacion" aria-labelledby="titulo-recomendacion"><div class="inicio-recomendacion-icono" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 28c-2.7 0-4.8-2.1-4.8-4.8 0-2.6 2.1-5.3 4.8-8.1 2.7 2.8 4.8 5.5 4.8 8.1 0 2.7-2.1 4.8-4.8 4.8Z"/><ellipse cx="13.7" cy="18.9" rx="4" ry="5.2" transform="rotate(-22 13.7 18.9)"/><ellipse cx="21.2" cy="12.7" rx="3.8" ry="5" transform="rotate(-8 21.2 12.7)"/><ellipse cx="28.8" cy="12.7" rx="3.8" ry="5" transform="rotate(8 28.8 12.7)"/><ellipse cx="34.3" cy="18.9" rx="4" ry="5.2" transform="rotate(22 34.3 18.9)"/></svg></div>
-          <p class="inicio-kicker">LOKI TE ACOMPAÑA</p><h2 id="titulo-recomendacion">Una sugerencia para hoy</h2><p>${e(mensaje)}</p>
-          ${pendientes ? `<button type="button" class="secondary" data-action="continuar-materia" data-id="${e(pendientes.m.id)}">Retomar ${e(pendientes.m.nombre)}</button>` : ""}</aside>
+        <aside class="inicio-recomendacion" aria-labelledby="titulo-recomendacion"><figure class="inicio-recomendacion-loki">${retratoLokiEquipado(pendientes ? "encourage" : "idle", { alt: "" })}</figure>
+          <div class="inicio-recomendacion-texto"><p class="inicio-kicker">LOKI TE ACOMPAÑA</p><h2 id="titulo-recomendacion">Una sugerencia para hoy</h2><p>${e(mensaje)}</p>
+          ${pendientes ? `<button type="button" class="secondary" data-action="continuar-materia" data-id="${e(pendientes.m.id)}">Retomar ${e(pendientes.m.nombre)}</button>` : ""}</div></aside>
       </div>
       <section class="inicio-mundos" aria-labelledby="titulo-mundos"><div class="inicio-seccion-titulo"><div><p class="inicio-kicker">DESCUBRE Y APRENDE</p><h2 id="titulo-mundos">Tus mundos</h2></div></div>
         <div class="mundos">${mundos || "<p>Los mundos aparecerán aquí cuando estén incluidos en el catálogo.</p>"}</div></section>
@@ -722,12 +746,12 @@ function materiaDeSimulacro(intento) {
   return intento.materiaId ?? temas.get(intento.preguntas[0]?.temaId)?.materia.id;
 }
 
-function iniciarSimulacro(tipo) {
+function iniciarSimulacro(tipo, seleccionFija = null) {
   if (guardado.datos.simulacroActivo) {
     mostrarSimulacro();
     return;
   }
-  const seleccion = tipo === "jefe" ? [capituloDesafio.id] : [...pantallaRpg.querySelectorAll('[name="parcial-examen"]:checked')].map(el => el.value);
+  const seleccion = seleccionFija ?? (tipo === "jefe" ? [capituloDesafio.id] : [...pantallaRpg.querySelectorAll('[name="parcial-examen"]:checked')].map(el => el.value));
   if (!seleccion.length) {
     $("#aviso-seleccion").textContent = "Elige al menos un parcial.";
     return;
@@ -839,28 +863,75 @@ function mostrarSimulacro() {
   const golpe = !conVidas || !previa ? "" : previa.correcta ? "jefe" : previa.refuerzo ? "" : "vale";
   const vidas = conVidas ? vidasRestantes(intento) : 0;
   const proteccion = intento.combate || conVidas ? proteccionJefe(intento) : null;
-  mostrarPantallaRpg("encuentro", `<header class="rpg-hero encuentro-portada"><div class="shell encabezado-rpg">
+  // Escena por turnos con corazones; los intentos antiguos sin corazones conservan la cabecera de siempre.
+  const criaturaId = intento.tipo === "dragon" ? "dragon" : "golem";
+  const criatura = batalla.criaturas[criaturaId];
+  const giro = turnoPendiente && previa && turnoPendiente.clave === `${previa.id}:${intento.indice - 1}` ? turnoPendiente : null;
+  turnoPendiente = null;
+  let cabecera = "", lateral = "", escenaDatos = null;
+  if (conVidas) {
+    const equipoEscena = batalla.equipo;
+    const atacante = quienAtaca(equipoEscena, intento.indice - 1);
+    const quita = previa?.correcta && !previa.refuerzo ? 1 : 0;
+    const pierde = previa && previa.correcta === false && !previa.refuerzo;
+    const vidaDespues = proteccion, corazonesDespues = { restantes: vidas, total: intento.vidas };
+    const vidaAntes = giro ? { ...vidaDespues, restante: Math.min(vidaDespues.total, vidaDespues.restante + quita) } : vidaDespues;
+    const corazonesAntes = giro && pierde ? { ...corazonesDespues, restantes: Math.min(intento.vidas, vidas + 1) } : corazonesDespues;
+    const asegurada = vidaDespues.restante === 0;
+    const aviso = !previa ? "" : giro?.final ? "¡Golpe final! Vale, Loki y Haru atacan juntos."
+      : asegurada ? (previa.correcta ? "¡Bien! Ganas 1 de cobre y sumas para tus estrellas." : "Esta no salió, pero la victoria ya es tuya.")
+      : previa.correcta ? `¡${atacante.nombre} ataca! El ${jefe} pierde vida.`
+        : previa.refuerzo ? "" : `El ${jefe} contraatacó: tus corazones bajan.`;
+    cabecera = `<div class="shell escena-envoltura">${escenaHtml({ criatura: criaturaId, nombreCriatura: criatura.nombre, nombreCorto: jefe, equipo: equipoEscena,
+      fase, etiquetaFase: intento.combate ? configuracionJefe.fases[fase] : ficha.fase ?? entrada.capitulo.nombre,
+      pregunta: { numero: intento.indice + 1, total: intento.preguntas.length, respondidas: intento.indice },
+      vida: vidaAntes, corazones: corazonesAntes, aviso, golpe: golpe || (aviso ? "jefe" : ""), poses: posesEnReposo(giro ? vidaAntes : vidaDespues) })}</div>`;
+    escenaDatos = { atacante: atacante.id, acierto: Boolean(previa?.correcta), sinDano: Boolean(previa && !previa.correcta && previa.refuerzo), final: Boolean(giro?.final),
+      despues: { vida: vidaDespues, corazones: corazonesDespues }, reposo: posesEnReposo(vidaDespues) };
+  } else {
+    cabecera = `<header class="rpg-hero encuentro-portada"><div class="shell encabezado-rpg">
     <div><p class="chapter">${e(intento.combate ? configuracionJefe.fases[fase] : ficha.fase ?? entrada.capitulo.nombre)}</p>
       <h1 id="titulo-rpg" tabindex="-1">${intento.combate ? "Gólem Ancestral" : tituloDesafio(intento.tipo)}</h1>
       <label class="medidor-rpg global-rpg"><span>Pregunta ${intento.indice + 1} de ${intento.preguntas.length}</span>
-        <progress max="${intento.preguntas.length}" value="${intento.indice}" aria-label="Preguntas respondidas"></progress></label>
-      ${proteccion ? `<label class="medidor-rpg medidor-jefe"><span>Vida del ${jefe} <b>${proteccion.restante} / ${proteccion.total}</b></span><progress max="${proteccion.total}" value="${proteccion.restante}" aria-label="Vida del ${jefe}"></progress></label>` : ""}
-      ${conVidas ? `<p class="corazones" data-golpe="${golpe === "vale"}"><span>Tus corazones</span> <span role="img" aria-label="${vidas} de ${intento.vidas} corazones">${"❤".repeat(vidas)}<i>${"♡".repeat(intento.vidas - vidas)}</i></span></p>` : ""}
-      ${golpe ? `<p class="aviso-golpe" data-golpe="${golpe}" role="status">${golpe === "jefe" ? `¡Golpe! El ${jefe} pierde vida.` : `El ${jefe} te alcanzó: pierdes un corazón.`}</p>` : ""}</div>
-    <div class="encuentro-arte" data-fase="${fase}" data-golpe="${golpe === "jefe"}">${intento.tipo === "dragon" ? `<img src="${dragon}" alt="">` : golem ? `<img src="${golem}" alt="">` : arteColeccion("castillo")}</div></div></header>
-    <div class="shell encuentro-cuerpo">
-      <form class="exercise reto-rpg" id="formulario-examen" aria-labelledby="enunciado-examen">
+        <progress max="${intento.preguntas.length}" value="${intento.indice}" aria-label="Preguntas respondidas"></progress></label></div>
+    <div class="encuentro-arte" data-fase="${fase}">${intento.tipo === "dragon" ? `<img src="${dragon}" alt="">` : golem ? `<img src="${golem}" alt="">` : arteColeccion("castillo")}</div></div></header>`;
+    lateral = `<aside class="loki-desafio">${retratoLokiEquipado("idle")}<div><b>Loki</b><p>${intento.combate ? "Cada intento te ayuda a aprender." : "Lee con calma. Las soluciones estarán al final."}</p>
+        <p id="aviso-guardado-examen" role="status">${e(avisoGuardado)}</p></div></aside>`;
+  }
+  // Con el 80 % asegurado la jugadora elige: terminar y cobrar, o seguir por más plata y estrellas.
+  const decision = conVidas && victoriaAsegurada(intento) && !intento.siguiendo;
+  const ganado = intento.combate ? (intento.xpGanada ?? 0) / 10 + (intento.cobreRepetido ?? 0) : null;
+  const panelDecision = `<section class="reto-rpg decision-combate" aria-labelledby="titulo-decision">
+        <h2 id="titulo-decision">¡Combate ganado!</h2>
+        <p>Ya conseguiste el 80 % de aciertos, ${e(nombreJugador)}. Puedes terminar ahora y quedarte con tu premio, o seguir luchando:
+          cada acierto te da 1 moneda de cobre y puedes ganar más estrellas.</p>
+        <p class="decision-resumen">Quedan ${intento.preguntas.length - intento.indice} preguntas${ganado === null ? "" : ` · Llevas ${textoMonedas(ganado)} en este combate`}.</p>
+        <div class="backup-actions">${boton("pausar-simulacro", "Pausar", "secondary", "pause")}
+          ${boton("terminar-combate", "Terminar el combate", "secondary", "flag")}${boton("seguir-combate", "Seguir luchando", "primary", "arrow")}</div>
+      </section>`;
+  const formularioHtml = `<form class="exercise reto-rpg" id="formulario-examen" aria-labelledby="enunciado-examen">
         ${anterior && !anterior.correcta ? `<div role="status"><b>Repasemos la pregunta anterior</b>${textoSolucion(preguntaSimulacro(anterior))}</div>` : ""}
         ${ficha.refuerzo ? "<p>Pregunta de refuerzo</p>" : ""}
         ${pregunta.contexto ? `<p class="question-context">${e(pregunta.contexto)}</p>` : ""}
         <h2 id="enunciado-examen">${e(pregunta.enunciado)}</h2><div id="controles-examen">${controlesHtml}</div>
         <p id="aviso-examen" role="status"></p><div class="backup-actions">
           ${boton("pausar-simulacro", "Pausar", "secondary", "pause")}
+          ${conVidas && victoriaAsegurada(intento) ? boton("terminar-combate", "Terminar el combate", "secondary", "flag") : ""}
           <button type="submit" class="primary">${intento.indice + 1 === intento.preguntas.length ? "Entregar simulacro" : conVidas ? "Atacar" : "Responder y continuar"} ${icono("arrow")}</button></div>
-      </form>
-      <aside class="loki-desafio">${retratoLokiEquipado("idle")}<div><b>Loki</b><p>${intento.combate ? "Cada intento te ayuda a aprender." : "Lee con calma. Las soluciones estarán al final."}</p>
-        <p id="aviso-guardado-examen" role="status">${e(avisoGuardado)}</p></div></aside>
+      </form>`;
+  mostrarPantallaRpg("encuentro", `${cabecera}
+    <div class="shell encuentro-cuerpo${conVidas ? " escena-cuerpo" : ""}">
+      ${decision ? panelDecision : formularioHtml}
+      ${lateral || `<p class="escena-nota">${intento.combate ? "Cada intento te ayuda a aprender." : "Lee con calma. Las soluciones estarán al final."} <span id="aviso-guardado-examen" role="status">${e(avisoGuardado)}</span></p>`}
     </div>`, null);
+  if (escenaDatos) {
+    const raiz = pantallaRpg.querySelector(".escena-batalla"), formulario = pantallaRpg.querySelector("#formulario-examen, .decision-combate");
+    const reducir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (giro && raiz) {
+      formulario.inert = !reducir;
+      jugarTurno(raiz, escenaDatos, { reducirMovimiento: reducir, alTerminar: () => { formulario.inert = false; } });
+    }
+  }
 }
 
 function pausarSimulacro() {
@@ -911,6 +982,7 @@ function responderSimulacro() {
     $("#aviso-examen").textContent = "Completa tu respuesta para continuar.";
     return;
   }
+  const restanteAntes = intento.vidas > 0 ? proteccionJefe(intento).restante : null;
   ficha.respuesta = ficha.borrador;
   ficha.correcta = evaluacion.estado === "correcta";
   if (intento.combate) {
@@ -918,7 +990,7 @@ function responderSimulacro() {
     if (ficha.correcta && !guardado.datos.xpIds.includes(ficha.id)) {
       guardado.datos.xpIds.push(ficha.id);
       intento.xpGanada = (intento.xpGanada ?? 0) + 10;
-    }
+    } else if (ficha.correcta) intento.cobreRepetido = (intento.cobreRepetido ?? 0) + 1; // repetida: 1 de cobre al terminar
     if (!ficha.correcta) {
       const tema = temas.get(ficha.temaId).tema;
       programarRefuerzo(intento, tema, (p, t) => {
@@ -928,27 +1000,121 @@ function responderSimulacro() {
       }, barajar);
     }
   }
+  turnoPendiente = restanteAntes === null ? null : { clave: `${ficha.id}:${intento.indice}`, turno: intento.indice,
+    final: restanteAntes > 0 && proteccionJefe(intento).restante === 0 };
   intento.indice++;
   // Los intentos empezados antes de existir los corazones (sin `vidas`) terminan como siempre.
   const caida = intento.vidas > 0 && vidasRestantes(intento) === 0;
   if (caida || intento.indice === intento.preguntas.length) {
     if (caida) cerrarPorCaida(intento);
-    intento.fecha = new Date().toISOString();
-    if (intento.tipo === "dragon") {
-      // El Dragón premia al entregar, para no revelar aciertos durante el intento.
-      const nuevas = intento.preguntas.filter(p => p.correcta && !guardado.datos.xpIds.includes(p.id)).map(p => p.id);
-      guardado.datos.xpIds.push(...nuevas);
-      intento.xpGanada = nuevas.length * 10;
-      intento.oroBono = premiarDragon(guardado.datos, temas.get(intento.preguntas[0].temaId).materia.id, intento);
-    }
-    (guardado.datos.simulacros ??= []).push(intento);
-    guardado.datos.simulacroActivo = null;
-    guardado.guardar();
-    mostrarResultadoSimulacro(intento, true);
+    finalizarIntento(intento);
   } else {
     guardado.guardar();
     mostrarSimulacro();
   }
+}
+
+// Cierra un intento (terminado, caído o terminado antes al asegurar la victoria): premios, historial y resultado.
+function finalizarIntento(intento) {
+  intento.fecha = new Date().toISOString();
+  if (intento.tipo === "dragon") {
+    // El Dragón premia al entregar, para no revelar aciertos durante el intento.
+    intento.cobreRepetido = intento.preguntas.filter(p => p.correcta && guardado.datos.xpIds.includes(p.id)).length;
+    const nuevas = intento.preguntas.filter(p => p.correcta && !guardado.datos.xpIds.includes(p.id)).map(p => p.id);
+    guardado.datos.xpIds.push(...nuevas);
+    intento.xpGanada = nuevas.length * 10;
+    intento.oroBono = premiarDragon(guardado.datos, temas.get(intento.preguntas[0].temaId).materia.id, intento);
+  }
+  premiarRepeticiones(guardado.datos, intento);
+  (guardado.datos.simulacros ??= []).push(intento);
+  guardado.datos.simulacroActivo = null;
+  guardado.guardar();
+  mostrarCierreCombate(intento);
+}
+
+// La jugadora termina el combate al asegurar el 80 %; solo cuenta lo respondido.
+function terminarCombateAnticipado() {
+  const intento = guardado.datos.simulacroActivo;
+  if (!intento || !victoriaAsegurada(intento)) return;
+  cerrarPorVictoria(intento);
+  finalizarIntento(intento);
+}
+
+// Al cerrar un combate con corazones: victoria o «¿Continuar?»; después, el resultado de siempre.
+function mostrarCierreCombate(intento) {
+  if (!(intento.vidas > 0)) { mostrarResultadoSimulacro(intento, true); return; }
+  const entrada = temas.get(intento.preguntas[0].temaId);
+  materiaDesafio = entrada.materia;
+  capituloDesafio = capitulos[intento.seleccion[0]] ?? entrada.capitulo;
+  if (intento.caido) mostrarContinuar(intento); else mostrarVictoria(intento);
+}
+
+const criaturaDe = intento => batalla.criaturas[intento.tipo === "dragon" ? "dragon" : "golem"];
+const estrellasHtml = n => `<span class="estrellas-cierre" role="img" aria-label="${n} de 3 estrellas">${[1, 2, 3].map(i => `<i data-llena="${i <= n}">★</i>`).join("")}</span>`;
+
+function mostrarVictoria(intento) {
+  const resultado = intento.combate ? resultadoJefe(intento) : null;
+  const aciertos = resultado?.correctas ?? intento.preguntas.filter(p => p.correcta).length;
+  const total = resultado?.total ?? intento.previstas ?? intento.preguntas.length;
+  const criatura = criaturaDe(intento);
+  const cobre = (intento.xpGanada ?? 0) / 10 + (intento.cobreRepetido ?? 0) + (intento.oroBono ?? 0);
+  const premioGolem = (guardado.datos.premios ?? []).find(p => p.id === `golem:${intento.seleccion[0]}` && p.momento >= Date.parse(intento.fecha));
+  const premios = [intento.xpGanada ? `${intento.xpGanada} XP` : "", cobre ? `Monedas del combate: ${textoMonedas(cobre)}` : "",
+    premioGolem ? `Premio por derrotar al ${criatura.nombre} por primera vez: ${textoMonedas(premioGolem.cantidad)}` : ""].filter(Boolean);
+  mostrarPantallaRpg("resultado", `<header class="rpg-hero desafios-portada hero-compacto"><div class="shell encabezado-rpg">
+    <div><p class="chapter">${e(criatura.nombre)} · ${e(materiaDesafio.nombre)}</p><h1 id="titulo-rpg" tabindex="-1">¡Victoria!</h1></div></div></header>
+    <div class="shell cierre-cuerpo"><section class="cierre-combate" data-cierre="victoria">
+      <div class="grupo-escena" data-grupo="victory" role="img" aria-label="Vale, Loki y Haru celebran juntos"></div>
+      <div class="cierre-texto"><h2>¡Derrotaron al ${e(criatura.nombre)}!</h2>
+        <p>${aciertos} de ${total} aciertos${resultado ? ` ${estrellasHtml(resultado.estrellas)}` : ""}</p>
+        ${intento.anticipado ? "<p>Terminaste al asegurar el 80 %. Si pelean hasta el final, pueden ganar más estrellas.</p>" : ""}
+        ${premios.length ? `<ul class="cierre-premios">${premios.map(texto => `<li>${e(texto)}</li>`).join("")}</ul>` : ""}
+        <div class="backup-actions">${boton("ver-resultado-cierre", "Ver mi resultado", "primary", "arrow")}${boton("mapa-desafio", "Volver al mapa", "secondary", "back")}</div></div>
+    </section></div>`, null);
+}
+
+function mostrarContinuar(intento) {
+  const criatura = criaturaDe(intento);
+  const temasFallados = [...new Set(intento.preguntas.filter(p => !p.correcta).map(p => p.temaId))];
+  mostrarPantallaRpg("resultado", `<header class="rpg-hero desafios-portada hero-compacto"><div class="shell encabezado-rpg">
+    <div><p class="chapter">${e(criatura.nombre)} · ${e(materiaDesafio.nombre)}</p><h1 id="titulo-rpg" tabindex="-1">Descansemos un momento</h1></div></div></header>
+    <div class="shell cierre-cuerpo"><section class="cierre-combate" data-cierre="caida">
+      <div class="grupo-escena" data-grupo="defeat" role="img" aria-label="Vale, Loki y Haru descansan agotados"></div>
+      <div class="cierre-texto"><h2>El ${e(criatura.nombre)} ganó esta ronda</h2>
+        <p>Respondiste ${intento.indice} preguntas. Todo lo que ganaste se queda contigo, y lo que falló te dice qué reforzar.</p>
+        <p class="cierre-pregunta">¿Qué hacemos ahora?</p></div>
+      <div class="cierre-opciones">
+        <article class="cierre-opcion"><div class="grupo-escena" data-grupo="continue" role="img" aria-label="El equipo se prepara para otra ronda"></div>
+          <h3>¡Sí, otra vez!</h3><p>Los tres se recuperan y empiezas con preguntas nuevas.</p>${boton("otra-vez-combate", "¡Sí, otra vez!", "primary", "flag")}</article>
+        <article class="cierre-opcion"><div class="grupo-escena" data-grupo="retreat" role="img" aria-label="El equipo se va a estudiar con sus libros"></div>
+          <h3>Primero voy a estudiar</h3><p>Loki te lleva a repasar ${temasFallados.length === 1 ? "el tema que falló" : "los temas que fallaron"}.</p>${boton("estudiar-tras-combate", "Primero voy a estudiar", "secondary", "book")}</article>
+      </div>
+      <p class="cierre-enlace">${boton("ver-resultado-cierre", "Ver mi resultado", "plain", "arrow")}</p>
+    </section></div>`, null);
+}
+
+function reintentarCombate() {
+  const intento = guardado.datos.simulacros?.at(-1);
+  if (!intento || guardado.datos.simulacroActivo) return;
+  conAvisoLogros(() => iniciarSimulacro(intento.tipo, intento.seleccion));
+}
+
+function estudiarTrasCaida() {
+  const intento = guardado.datos.simulacros?.at(-1);
+  const entrada = temas.get(intento?.preguntas.find(p => !p.correcta)?.temaId);
+  if (!entrada) { if (intento) mostrarResultadoSimulacro(intento, true); return; }
+  ventana.cerrar(false);
+  cargarTema(entrada, true);
+  loki.cambiarContexto("tras-combate", "Repasemos juntos lo que falló y volvemos más fuertes.");
+  loki.reaccionar("celebrate", "¡Muy buena decisión! Repasemos juntos lo que falló.");
+}
+
+function seguirCombate() {
+  const intento = guardado.datos.simulacroActivo;
+  if (!intento || !victoriaAsegurada(intento)) return;
+  intento.siguiendo = true;
+  guardado.guardar();
+  mostrarSimulacro();
 }
 
 pantallaRpg.addEventListener("input", evento => {
@@ -1032,10 +1198,10 @@ function mostrarResultadoSimulacro(intento, recienTerminado = false) {
           ${intento.caido ? boton("jefes", "Volver a intentar", "primary", "flag") : ""}
           <p>${e(intento.seleccion.map(id => capitulos[id]?.nombre).filter(Boolean).join(" · "))}
             ${numeroIntento > 0 ? ` · Intento ${numeroIntento} · ${e(new Date(intento.fecha).toLocaleDateString("es-EC"))}` : ""}</p></div>
-        ${!resultado && intento.xpGanada !== undefined ? `<p>${intento.xpGanada} XP · ${intento.xpGanada / 10 + (intento.oroBono ?? 0)} monedas${intento.oroBono ? " (incluye el premio semanal del Dragón)" : ""}</p>` : ""}
+        ${!resultado && intento.xpGanada !== undefined ? `<p>${intento.xpGanada} XP · ${textoMonedas(intento.xpGanada / 10 + (intento.cobreRepetido ?? 0) + (intento.oroBono ?? 0))}${intento.oroBono ? " (incluye el premio semanal del Dragón)" : ""}</p>` : ""}
         ${retratoLokiEquipado(pose, { clase: superar && recienTerminado ? "loki-resultado loki-festejo" : "loki-resultado" })}</section>
       ${resultado ? `<section class="resultado-repaso"><h2>Tu aventura por temas</h2>
-        <p>${resultado.estrellas ? `${resultado.estrellas} de 3 estrellas · ` : ""}${intento.xpGanada ?? 0} XP · ${(intento.xpGanada ?? 0) / 10} monedas · ${resultado.refuerzosCorrectos} aciertos de refuerzo</p>
+        <p>${resultado.estrellas ? `${resultado.estrellas} de 3 estrellas · ` : ""}${intento.xpGanada ?? 0} XP · ${textoMonedas((intento.xpGanada ?? 0) / 10 + (intento.cobreRepetido ?? 0))} · ${resultado.refuerzosCorrectos} aciertos de refuerzo</p>
         <ul>${resultado.porTema.map(t => `<li>${e(temas.get(t.id)?.tema.nombre ?? t.id)}: ${t.correctas} de ${t.total} correctas en preguntas iniciales</li>`).join("")}</ul>
         ${intento.insuficientes?.length ? `<p>Faltan preguntas en: ${intento.insuficientes.map(t => `${e(temas.get(t.temaId)?.tema.nombre ?? t.temaId)} (${t.disponibles} disponibles)`).join(" · ")}.</p>` : ""}
         <p>Mejor resultado: ${Math.round(mejor.proporcion * 100)} % · ${mejor.estrellas} estrellas</p></section>` : ""}
@@ -1164,7 +1330,7 @@ function actualizarTienda() {
   const saldo = $(".tienda-saldo");
   const aviso = $("#aviso-compra-tienda");
   const oro = saldoTienda(guardado.datos);
-  if (Number(saldo.querySelector("strong").textContent) !== oro) saldo.innerHTML = indicadorTienda(oro);
+  if (Number(saldo.querySelector("[data-cobre]")?.dataset.cobre) !== oro) saldo.innerHTML = indicadorTienda(oro);
   if (aviso.textContent !== avisoCompra) aviso.textContent = avisoCompra;
   const estado = JSON.stringify([oro, categoriaTienda, versionCatalogo, catalogoTienda.estado(),
     (guardado.datos.compras ?? []).map(c => [c.accesorio, compraPendiente(c.id)])]);
@@ -1474,6 +1640,7 @@ function abrirRespaldo(origen, mensaje = "") {
 function abrirCuentaNube(origen) {
   const recuperacion = espacioNube.getItem("valequest.perfil.antes-del-acceso");
   ventana.mostrar("Cuenta y progreso", `<p>${e($("#estado-nube").textContent)}</p>
+      <p><small>Versión ${e($(".app-version")?.textContent.replace(/^v/, "") ?? "")}</small></p>
       ${boton("exportar", "Descargar progreso")}
       ${recuperacion ? boton("exportar-antes-acceso", "Descargar copia anterior") : ""}
       <p id="aviso-cerrar-nube" role="status"></p>${boton("cerrar-sesion-nube", "Cerrar sesión")}`, origen);
@@ -1719,6 +1886,11 @@ const acciones = {
   jefes: abrirJefes,
   "iniciar-jefe": () => conAvisoLogros(() => iniciarSimulacro("jefe")),
   "iniciar-dragon": () => conAvisoLogros(() => iniciarSimulacro("dragon")),
+  "terminar-combate": () => conAvisoLogros(terminarCombateAnticipado),
+  "seguir-combate": seguirCombate,
+  "ver-resultado-cierre": () => mostrarResultadoSimulacro(guardado.datos.simulacros?.at(-1), true),
+  "otra-vez-combate": reintentarCombate,
+  "estudiar-tras-combate": estudiarTrasCaida,
   "reanudar-simulacro": reanudarSimulacro,
   "reanudar-alternativo": origen => {
     if (guardado.datos.simulacroActivo) return;
@@ -1890,7 +2062,7 @@ function cambiarAccesorio(nombre) {
 }
 
 const accionesEncuentro = new Set(["pausar-simulacro", "reanudar-simulacro", "simulacro-inicio",
-  "confirmar-abandono", "abandonar-simulacro", "examen-agregar-ficha", "examen-quitar-ficha", "exportar"]);
+  "confirmar-abandono", "abandonar-simulacro", "examen-agregar-ficha", "examen-quitar-ficha", "exportar", "terminar-combate", "seguir-combate"]);
 document.addEventListener("error", evento => {
   if (evento.target instanceof HTMLImageElement) evento.target.closest(".recurso-visual")?.setAttribute("hidden", "");
 }, true);
@@ -1948,7 +2120,7 @@ if (guardado.datos.simulacroActivo) mostrarSimulacro();
 const preguntasNube = new Map([...temas.values()].flatMap(({ materia, tema }) => tema.preguntas.map(p => [p.id, materia.id])));
 const nube = crearNube({ almacenamiento: espacioNube, preguntas: preguntasNube,
   fusionar: (local, remota) => fusionarPartidas(local, remota, materiaDeSimulacro),
-  estado: texto => { $("#estado-nube").textContent = texto; actualizarTienda(); } });
+  estado: texto => { const aviso = $("#estado-nube"); aviso.textContent = texto; aviso.classList.toggle("estado-nube-discreto", /^Progreso (guardado|cargado)/.test(texto)); actualizarTienda(); } });
 const catalogoTienda = crearCatalogoTienda({
   nube, almacenamiento: espacioNube, espacio: `${supabase.entorno}:${nube.usuarioSesion()}:${perfilActual}`,
   url: supabase.url, raiz: document.body, actualizarVista: aplicarCatalogoTienda
@@ -1995,6 +2167,9 @@ function cargarPartidaNube(datos, perfil, { fusion = false } = {}) {
     avisoCompra = anuladas.length === 1 ? "Una compra quedó sin efecto porque el oro se gastó en otro dispositivo."
       : "Algunas compras quedaron sin efecto porque el oro se gastó en otro dispositivo.";
   }
+  // Una partida de la economía anterior (ya migrada al leerla) o con logros sin premiar sube a la nube enseguida.
+  const premiada = reclamarPremios();
+  if (datos.economia !== VERSION_ECONOMIA || premiada) setTimeout(() => { marcado = null; guardado.guardar(); }, 0);
   iniciarXP();
   restaurarPreferenciaLoki();
   cargarTema(temas.get(guardado.datos.temaActivo) ?? temas.values().next().value, true);
@@ -2021,6 +2196,7 @@ try {
     if (guardado.datos.simulacroActivo) mostrarSimulacro();
   }
 } finally { juego.inert = false; }
+if (reclamarPremios()) guardado.guardar();
 if (document.body.dataset.sinConexion !== "true") void catalogoTienda.actualizar();
 window.addEventListener("online", () => {
   nube.reintentar(() => guardado.datos);

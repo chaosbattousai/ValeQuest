@@ -1,6 +1,7 @@
 import { escapar as e } from "./ayudas.mjs";
 import { dominio } from "./dominio.mjs";
 import { bolsaOro, boton, icono } from "./vista.mjs";
+import { marcadorMonedas } from "./monedas.mjs";
 import { retratoMascota } from "./accesorios.mjs";
 
 const figuras = {
@@ -32,11 +33,11 @@ export function crearAvisosLogros(banner, anuncio) {
     tarjeta.className = "aviso-logro-tarjeta";
     tarjeta.style.setProperty("--duracion-aviso", `${duracion}ms`);
     tarjeta.innerHTML = `<span class="insignia-rpg">${arteColeccion(logro.icono)}</span>
-      <div class="aviso-logro-texto"><span>Logro conseguido</span><strong>${e(logro.nombre)}</strong>
+      <div class="aviso-logro-texto"><span>${e(logro.etiqueta ?? "Logro conseguido")}</span><strong>${e(logro.nombre)}</strong>
       ${logro.contexto ? `<small>${e(logro.contexto)}</small>` : ""}</div>`;
     banner.replaceChildren(tarjeta);
     banner.hidden = false;
-    anuncio.textContent = ["Logro conseguido", logro.nombre, logro.contexto].filter(Boolean).join(". ");
+    anuncio.textContent = [logro.etiqueta ?? "Logro conseguido", logro.nombre, logro.contexto].filter(Boolean).join(". ");
     setTimeout(() => {
       banner.hidden = true;
       banner.replaceChildren();
@@ -161,7 +162,7 @@ export function fichaAventurera({ catalogo, capitulos, evidencias, xpIds, equipa
       <span id="insignia-equipada-rpg" class="insignia-equipada" ${equipado ? "" : "hidden"}>${equipado ? arteColeccion(equipado) : ""}</span>
     </div><div class="ficha-identidad-texto">
       <div class="ficha-nivel"><span class="emblema-nivel">${nivel}</span><div><h2>${e(nombreJugador)}</h2><small>Nivel ${nivel} · ${xp} XP globales</small></div></div>
-      <p class="ficha-oro">${bolsaOro(oro)} <span>Oro disponible</span> <strong>${oro}</strong></p>
+      <p class="ficha-oro">${bolsaOro(oro)} <span class="saldo-monedas" data-cobre="${oro}">Tienes ${marcadorMonedas(oro)}</span></p>
       <label class="medidor-rpg global-rpg"><span>XP para el siguiente nivel <b>${xp % 100} / 100</b></span>
         <progress max="100" value="${xp % 100}"></progress></label>
       <section class="ficha-mochila" aria-labelledby="titulo-mochila"><h3 id="titulo-mochila">Insignias de Loki</h3>

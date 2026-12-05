@@ -28,6 +28,7 @@ export function crearLoki({ raiz, imagen, frase, recursos, movimientoReducido, a
   let parpadeo;
   let inactividad;
   let transicion;
+  let fraseTransitoria = null; // texto propio de una reacción puntual
 
   function cancelar() {
     clearTimeout(parpadeo);
@@ -42,7 +43,7 @@ export function crearLoki({ raiz, imagen, frase, recursos, movimientoReducido, a
       imagen.src = recursos.states[estado].src;
       alCambiarPose?.(estado);
     }
-    const texto = estado === "idle" || estado === "blink" ? reposo : frases[estado];
+    const texto = estado === "idle" || estado === "blink" ? reposo : fraseTransitoria ?? frases[estado];
     if (frase.textContent !== texto) frase.textContent = texto;
   }
 
@@ -71,6 +72,7 @@ export function crearLoki({ raiz, imagen, frase, recursos, movimientoReducido, a
 
   function volver() {
     cancelar();
+    fraseTransitoria = null;
     if (pausada) {
       mostrar("sleep");
     } else {
@@ -107,9 +109,10 @@ export function crearLoki({ raiz, imagen, frase, recursos, movimientoReducido, a
       ayudaAbierta = false;
       volver();
     },
-    reaccionar(estado) {
+    reaccionar(estado, texto = null) {
       if (!Object.hasOwn(transitorias, estado) || ayudaAbierta || pausada) return;
       cancelar();
+      fraseTransitoria = texto;
       mostrar(estado);
       transicion = setTimeout(volver, transitorias[estado]);
     },

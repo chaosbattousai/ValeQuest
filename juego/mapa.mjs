@@ -1,46 +1,56 @@
+// Puntos de paso del sendero pintado en assets/escenarios/mapa-sociales.webp, en fracciones del lienzo (3:2).
+// Recorre el camino de la esquina inferior izquierda hasta el pie del castillo, sin cruzarse.
 const trazado = [
-  [.095, .875], [.13, .83], [.245, .765], [.36, .695], [.48, .655], [.56, .625],
-  [.605, .575], [.595, .52], [.625, .475], [.67, .435], [.715, .405], [.765, .365],
-  [.79, .325], [.755, .3], [.69, .292], [.62, .29], [.55, .302], [.485, .33],
-  [.42, .375], [.365, .43], [.335, .475], [.365, .52], [.43, .55], [.51, .575],
-  [.595, .585], [.675, .545], [.735, .495], [.775, .44], [.81, .38], [.84, .315],
-  [.82, .245]
+  [.075, .89], [.12, .865], [.20, .835], [.30, .81], [.40, .795], [.455, .775], [.47, .745], [.46, .71],
+  [.49, .685], [.54, .66], [.575, .63], [.54, .585], [.45, .57], [.35, .54], [.33, .50], [.36, .48],
+  [.42, .47], [.49, .455], [.54, .44], [.565, .42], [.555, .39], [.58, .37], [.62, .36], [.66, .35],
+  [.69, .345], [.73, .32], [.755, .30], [.80, .285], [.85, .27], [.875, .25], [.88, .23], [.85, .21],
+  [.80, .20], [.755, .19], [.745, .17], [.77, .155], [.82, .15]
 ];
+const ASPECTO = 1.5;
+const pasos = (() => {
+  const salida = [];
+  for (let i = 1; i < trazado.length; i++) {
+    const [x1, y1] = trazado[i - 1], [x2, y2] = trazado[i];
+    const n = Math.max(1, Math.ceil(Math.hypot((x2 - x1) * ASPECTO, y2 - y1) / .002));
+    for (let k = i === 1 ? 0 : 1; k <= n; k++) salida.push({ x: x1 + (x2 - x1) * k / n, y: y1 + (y2 - y1) * k / n });
+  }
+  return salida;
+})();
+const distancia = (a, b) => Math.hypot((a.x - b.x) * ASPECTO, a.y - b.y);
+
+// Coloca los nodos con la misma distancia directa entre vecinos: así las curvas cerradas no los amontonan.
+function repartir(separacion) {
+  const nodos = [pasos[0]];
+  for (const punto of pasos) if (nodos.every(nodo => distancia(punto, nodo) >= separacion)) nodos.push(punto);
+  return nodos;
+}
 
 export function puntosDeRuta(cantidad) {
   if (!Number.isInteger(cantidad) || cantidad < 1) return [];
-  if (cantidad === 1) return [{ x: .48, y: .63 }];
-
-  const longitudes = [];
-  let total = 0;
-  for (let i = 1; i < trazado.length; i++) {
-    const [x1, y1] = trazado[i - 1];
-    const [x2, y2] = trazado[i];
-    const largo = Math.hypot(x2 - x1, y2 - y1);
-    longitudes.push(largo);
-    total += largo;
+  if (cantidad === 1) return [{ x: .47, y: .745 }];
+  let bajo = 0, alto = 1;
+  for (let i = 0; i < 40; i++) {
+    const medio = (bajo + alto) / 2;
+    if (repartir(medio).length >= cantidad) bajo = medio; else alto = medio;
   }
-
-  return Array.from({ length: cantidad }, (_, indice) => {
-    const objetivo = total * indice / (cantidad - 1);
-    let acumulado = 0;
-    for (let tramo = 0; tramo < longitudes.length; tramo++) {
-      const largo = longitudes[tramo];
-      if (acumulado + largo >= objetivo || tramo === longitudes.length - 1) {
-        const proporcion = largo ? (objetivo - acumulado) / largo : 0;
-        const [x1, y1] = trazado[tramo];
-        const [x2, y2] = trazado[tramo + 1];
-        return { x: x1 + (x2 - x1) * proporcion, y: y1 + (y2 - y1) * proporcion };
-      }
-      acumulado += largo;
-    }
-    return { x: .94, y: .18 };
-  });
+  const nodos = repartir(bajo).slice(0, cantidad);
+  // Con más nodos de los que caben, el último queda al final del camino.
+  nodos[cantidad - 1] = pasos.at(-1);
+  return nodos;
 }
 
+// Traza el sendero pintado como una curva suave por sus puntos de paso (Catmull-Rom → Bézier).
 export function svgDeRuta(puntos) {
-  if (!puntos.length) return "";
-  return puntos.map(({ x, y }, indice) => `${indice ? "L" : "M"}${(x * 1000).toFixed(1)},${(y * 667).toFixed(1)}`).join(" ");
+  if (puntos.length < 2) return "";
+  const p = trazado.map(([x, y]) => [x * 1000, y * 667]);
+  let d = `M${p[0][0].toFixed(1)},${p[0][1].toFixed(1)}`;
+  for (let i = 0; i < p.length - 1; i++) {
+    const a = p[Math.max(0, i - 1)], b = p[i], c = p[i + 1], f = p[Math.min(p.length - 1, i + 2)];
+    const c1 = [b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6], c2 = [c[0] - (f[0] - b[0]) / 6, c[1] - (f[1] - b[1]) / 6];
+    d += ` C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${c[0].toFixed(1)},${c[1].toFixed(1)}`;
+  }
+  return d;
 }
 
 // Conserva el orden y los nombres del material, sin ocultar temas pendientes.

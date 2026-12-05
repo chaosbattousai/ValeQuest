@@ -1,0 +1,28 @@
+{
+  "equipo": {
+    "vale": { "nombre": "Vale", "carpeta": "assets/vale", "prefijo": "vale" },
+    "loki": { "nombre": "Loki", "carpeta": "assets/loki", "prefijo": "loki" },
+    "haru": { "nombre": "Haru", "carpeta": "assets/haru", "prefijo": "haru" }
+  },
+  "posesEquipo": ["idle", "attack", "miss", "hurt", "defeat", "victory"],
+  "criaturas": {
+    "golem": {
+      "nombre": "Gólem Ancestral",
+      "carpeta": "assets/jefes/golem",
+      "poses": { "idle": "golem_idle", "hit": "golem_hit", "attack": "golem_attack", "weak": "golem_cracked", "defeated": "golem_defeated" },
+      "escenario": "assets/jefes/escenarios/golem_santuario_del_saber.webp"
+    },
+    "dragon": {
+      "nombre": "Dragón Examen",
+      "carpeta": "assets/jefes/dragon",
+      "poses": { "idle": "dragon_idle", "hit": "dragon_hit", "attack": "dragon_attack", "weak": "dragon_wounded", "defeated": "dragon_defeated" },
+      "escenario": "assets/jefes/escenarios/dragon_archivo_del_infinito.webp"
+    }
+  },
+  "grupo": {
+    "continue": "assets/team/team_continue.webp",
+    "retreat": "assets/team/team_retreat.webp",
+    "defeat": "assets/team/team_defeat.webp",
+    "victory": "assets/team/team_victory.webp"
+  }
+}

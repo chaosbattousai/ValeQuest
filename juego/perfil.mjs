@@ -40,6 +40,7 @@ function validarPerfil(perfil, temas) {
   const preguntas = new Map([...temas.values()].flatMap(tema => tema.preguntas.map(p => [p.id, { pregunta: p, temaId: tema.id }])));
   if (perfil.xpIds !== undefined && (!Array.isArray(perfil.xpIds)
     || new Set(perfil.xpIds).size !== perfil.xpIds.length || !perfil.xpIds.every(id => preguntas.has(id)))) return false;
+  if (perfil.estrellasTema !== undefined && !registro(perfil.estrellasTema)) return false; // los valores fuera de rango se descartan al leer
   if (perfil.economia !== undefined && perfil.economia !== VERSION_ECONOMIA) return false;
   if (perfil.premios !== undefined && !premiosValidos(perfil.premios)) return false;
   if (perfil.ajustesOro !== undefined && !ajustesOroValidos(perfil.ajustesOro)) return false;

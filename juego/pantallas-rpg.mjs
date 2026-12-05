@@ -1,4 +1,5 @@
 import { escapar as e } from "./ayudas.mjs";
+import { htmlEstrellas } from "./estrellas.mjs";
 import { dominio } from "./dominio.mjs";
 import { bolsaOro, boton, icono } from "./vista.mjs";
 import { marcadorMonedas } from "./monedas.mjs";
@@ -58,7 +59,7 @@ export function crearAvisosLogros(banner, anuncio) {
 
 export const tituloDesafio = tipo => tipo === "dragon" ? "Dragón Examen" : "Jefe del parcial";
 
-function atributo(materia, capitulos, evidencias, xpIds, superado, errores) {
+function atributo(materia, capitulos, evidencias, xpIds, superado, errores, estrellasDe) {
   const modulos = materia.capitulos.map(c => capitulos[c.id]);
   const temas = modulos.flatMap(c => c.temas);
   const muestras = evidencias.filter(d => d.materiaId === materia.id);
@@ -73,7 +74,7 @@ function atributo(materia, capitulos, evidencias, xpIds, superado, errores) {
       const pendientes = errores(t.id);
       const conceptos = [...new Set(t.preguntas.map(p => p.conceptoId))].map(id =>
         `<li>${e(c.conceptos.find(concepto => concepto.id === id).nombre)} · ${dominio(datosTema.filter(d => d.conceptoId === id))}</li>`).join("");
-      return `<details><summary>${e(t.nombre)} <small>${dominio(datosTema)}</small></summary>
+      return `<details><summary>${e(t.nombre)} ${htmlEstrellas(estrellasDe(t.id))} <small>${dominio(datosTema)}</small></summary>
         <p>${superado(t.id) ? "Misión superada" : "Misión por superar"} · ${datosTema.length} de ${t.preguntas.length} preguntas evaluadas${pendientes ? ` · ${pendientes} por reforzar` : ""}</p><ul>${conceptos}</ul></details>`;
     }).join("");
     return `<details class="ficha-parcial"><summary>${e(c.nombre)} <small>${avance} de ${c.temas.length} misiones superadas</small></summary>
@@ -122,7 +123,7 @@ function mostrarLogros({ generales, mundos }) {
 }
 
 export function fichaAventurera({ catalogo, capitulos, evidencias, xpIds, oro, avatar, sprites,
-  equipoLoki, accesorios, mochilaCompras, superado, errores, logros, repaso, recomendaciones, medallero, repisa, nombreJugador = "Vale" }) {
+  equipoLoki, accesorios, mochilaCompras, superado, errores, logros, repaso, recomendaciones, medallero, repisa, estrellasDe = () => 0, nombreJugador = "Vale" }) {
   const xp = xpIds.size * 10;
   const nivel = Math.floor(xp / 100) + 1;
   return `<header class="rpg-hero ficha-portada"><div class="shell encabezado-rpg">
@@ -148,7 +149,7 @@ export function fichaAventurera({ catalogo, capitulos, evidencias, xpIds, oro, a
         <div id="mochila-tienda">${mochilaCompras}</div>
       </section>
       ${mostrarLogros(logros)}
-      <section><h2>Atributos por asignatura</h2>${catalogo.materias.map(m => atributo(m, capitulos, evidencias, xpIds, superado, errores)).join("")}
+      <section><h2>Atributos por asignatura</h2>${catalogo.materias.map(m => atributo(m, capitulos, evidencias, xpIds, superado, errores, estrellasDe)).join("")}
         <details class="dominio-nota"><summary>Cómo se calcula el dominio</summary><p>Requiere tres preguntas distintas. Se ponderan hasta doce respuestas, con mayor peso para las más recientes. Un acierto sin ayuda vale un punto y un acierto con ayuda vale medio.</p></details></section>
       <section class="ficha-repaso">${retratoMascota(sprites, "idle", equipoLoki, accesorios)}<div><h2>Loki recomienda</h2>
         <p>${recomendaciones.length ? "Puedes volver a practicar estos temas." : "Cuando practiques, aquí podrás encontrar temas para repasar."}</p>

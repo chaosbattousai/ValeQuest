@@ -593,3 +593,13 @@
 .inicio-vale .repisa-medallas { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); z-index: 1; padding: 2px 6px; }
 .inicio-vale .repisa-medallas svg { width: 32px; height: 32px; }
 @media (max-width: 700px) { .inicio-vale .repisa-medallas { bottom: 20px; gap: 3px; padding: 1px 4px; } .inicio-vale .repisa-medallas svg { width: 24px; height: 24px; } }
+
+/* Estrellas por tema */
+.estrellas { color: #8f6110; font-size: 1rem; letter-spacing: 1px; line-height: 1; white-space: nowrap; }
+.estrella-vacia { color: #7d6a96; }
+.mapa-nodo .estrellas { color: #f1c67b; font-size: .85rem; text-shadow: 0 1px 2px #130d22, 0 0 4px #130d22; }
+.mapa-nodo .estrella-vacia { color: #fff; }
+.mapa-estrellas { display: grid; gap: 2px; margin: 8px 0; }
+.mapa-estrellas small { color: #6b5a82; }
+.mapa-estrellas b { font-size: 1.4rem; }
+.ficha-temas summary .estrellas { margin-inline: 6px; }

@@ -20,6 +20,7 @@ import { traduccion, permiteTraduccion } from "./idiomas.mjs";
 import { mostrarVisuales } from "./visuales.mjs";
 import { fichaAventurera, arteColeccion, crearAvisosLogros, tituloDesafio } from "./pantallas-rpg.mjs";
 import { alternarLucida, normalizarLucidas } from "./medallero.mjs";
+import { estrellasDeTema, etiquetaEstrellas, htmlEstrellas, mensajeFaltan, mensajeGanada, registrarEstrellas } from "./estrellas.mjs";
 import { confirmarAccesorio, indicadorTienda, listaTienda, mochilaTienda, pantallaTienda, probadorAccesorio, actualizarProbador } from "./tienda.mjs";
 import { accesorioEquipable, capasMascota, equipoMascota, piezasMedallero, repisaMedallas, retratoMascota, vitrinaMedallas } from "./accesorios.mjs";
 import { crearCatalogoTienda } from "./catalogo-tienda.mjs";
@@ -205,6 +206,7 @@ function iniciarXP() {
   guardado.guardar();
 }
 iniciarXP();
+sincronizarEstrellas();
 
 ayudasLoki.innerHTML = [
   boton("pista", "Dame una pista", "secondary", "bulb"),
@@ -528,7 +530,11 @@ function navegar(direccion) {
     }
   }
   renderizar();
-  if (mision.etapa === "resumen") loki.reaccionar(resultadoMision(mision).superada ? "celebrate" : "encourage");
+  if (mision.etapa === "resumen") {
+    const gana = sincronizarEstrellas().find(subida => subida.temaId === tema.id);
+    if (gana) loki.reaccionar("celebrate", mensajeGanada(tema.nombre, gana.desde, gana.hasta));
+    else loki.reaccionar(resultadoMision(mision).superada ? "celebrate" : "encourage");
+  }
 }
 
 function siguienteTema() {
@@ -567,8 +573,21 @@ function iconoCandado() {
   return '<svg class="icon mapa-candado" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>';
 }
 
+// Sube el máximo guardado de estrellas de todos los temas; devuelve las que subieron.
+function sincronizarEstrellas() {
+  const subidas = registrarEstrellas(guardado.datos, [...temas.values()].map(entrada => entrada.tema));
+  if (subidas.length) guardado.guardar();
+  return subidas;
+}
+
+function bloqueEstrellas(parada) {
+  const info = estrellasDeTema(guardado.datos, parada);
+  return `<div class="mapa-estrellas"><small>Estrellas</small><b>${htmlEstrellas(info.estrellas)}</b><span>${mensajeFaltan(info)}</span></div>`;
+}
+
 function renderizarMapa(idSeleccionado = tema.id) {
   if (!capituloMapa || !materiaMapa) return;
+  sincronizarEstrellas();
   const paradas = capituloMapa.temas;
   const muestras = evidencias();
   const informacion = new Map(materiaMapa.capitulos.flatMap(c => capitulos[c.id].temas.map(t => {
@@ -626,9 +645,9 @@ function renderizarMapa(idSeleccionado = tema.id) {
     return `<button type="button" class="mapa-nodo estado-${situacion}${seleccionada ? " seleccionado" : ""}${pendiente ? " con-refuerzo" : ""}"
       style="--nodo-x:${(punto.x * 100).toFixed(2)}%;--nodo-y:${(punto.y * 100).toFixed(2)}%"
       data-action="seleccionar-parada" data-id="${e(parada.id)}" aria-pressed="${seleccionada}"
-      aria-label="Parada ${i + 1}: ${e(parada.nombre)}. ${hecha ? "Superada" : actual ? "En curso" : accesible ? "Disponible" : "Bloqueada"}${pendiente ? ". Refuerzo pendiente" : ""}">
+      aria-label="Parada ${i + 1}: ${e(parada.nombre)}. ${hecha ? "Superada" : actual ? "En curso" : accesible ? "Disponible" : "Bloqueada"}${pendiente ? ". Refuerzo pendiente" : ""}. ${etiquetaEstrellas(estrellasDeTema(guardado.datos, parada).estrellas)}">
       <span class="mapa-hito">${dibujoHito(i)}<span class="mapa-sello" aria-hidden="true">${hecha ? "✓" : accesible ? String(i + 1) : iconoCandado()}</span></span>
-      <span class="mapa-nodo-titulo">${e(nombre)}</span><span class="mapa-nodo-estado">${pendiente ? "Practicar" : informacion.get(parada.id)?.dominado ? "Dominado" : hecha ? "Superada" : guardada?.etapa === "resumen" ? "Terminada" : actual ? "En progreso" : accesible ? "Disponible" : "Bloqueada"}</span></button>`;
+      <span class="mapa-nodo-titulo">${e(nombre)}</span>${htmlEstrellas(estrellasDeTema(guardado.datos, parada).estrellas)}<span class="mapa-nodo-estado">${pendiente ? "Practicar" : informacion.get(parada.id)?.dominado ? "Dominado" : hecha ? "Superada" : guardada?.etapa === "resumen" ? "Terminada" : actual ? "En progreso" : accesible ? "Disponible" : "Bloqueada"}</span></button>`;
   }).join("");
   const evidencia = muestras.filter(muestra => muestra.temaId === elegida);
   const conocimiento = informacion.get(elegida).conocimiento;
@@ -664,6 +683,7 @@ function renderizarMapa(idSeleccionado = tema.id) {
       <p class="mapa-estado ${completada ? "estado-verde" : enCurso ? "estado-morado" : abierta ? "estado-dorado" : "estado-cerrado"}">${completada ? "Misión superada" : intento?.etapa === "resumen" ? "Actividades terminadas" : enCurso ? "Aventura en curso" : abierta ? "Parada disponible · sin empezar" : "Parada bloqueada · sin empezar"}${informacion.get(elegida).dificultad ? " · Requiere entrenamiento" : informacion.get(elegida).dominado ? " · Dominado" : ""}</p>
       ${intento ? `<div class="mapa-intento"><b>${repasoActual ? "Avance del repaso" : "Avance del intento"}</b><span>${resultado.respondidas} de ${resultado.total} respondidas</span><progress max="${resultado.total || 1}" value="${resultado.respondidas}" aria-label="Preguntas respondidas en este intento"></progress>
         <span>${resultado.aciertos} de ${resultado.total} correctas · Meta: ${resultado.meta} aciertos</span><div class="mapa-fases">${fases}</div></div>` : '<p class="mapa-sin-intento">Todavía no hay un intento guardado para esta parada.</p>'}
+      ${bloqueEstrellas(entrada)}
       <div class="mapa-datos"><div><small>Dominio estimado</small><b>${e(conocimiento)}</b></div><div><small>Preguntas evaluadas en el historial</small><b>${cobertura} de ${preguntas} preguntas</b></div><div><small>Experiencia de la misión</small><b>${xp} XP</b></div></div>
       ${pendientes.length ? `<div class="mapa-pendientes"><b>Conceptos pendientes en este intento</b><p>${pendientes.map(e).join(" · ")}</p></div>` : refuerzo ? '<p class="mapa-refuerzo">Esta misión conserva respuestas pendientes que puedes reforzar.</p>' : ""}
       ${accion}${informacion.get(elegida).dificultad || informacion.get(elegida).repaso ? `<button type="button" class="secondary mapa-accion" data-action="entrenar-tema" data-id="${e(elegida)}">Entrenar habilidad ${icono("spark")}</button>` : ""}<button type="button" class="plain mapa-secundaria" data-action="jefes">Enfrentarse al jefe ${icono("arrow")}</button>
@@ -1284,6 +1304,7 @@ function abrirFicha(origen) {
     if (registrarAvanceLogros(guardado.datos, mundo, capitulos, superado)) cambioLogros = true;
   }
   if (cambioLogros) guardado.guardar();
+  sincronizarEstrellas();
   const datos = evidencias();
   const recomendaciones = [...temas.values()].filter(({ tema: t }) => {
     const intento = guardado.datos.misiones[t.id];
@@ -1294,7 +1315,8 @@ function abrirFicha(origen) {
   mostrarPantallaRpg("ficha", fichaAventurera({
     nombreJugador,
     catalogo, capitulos, evidencias: datos, xpIds: new Set(guardado.datos.xpIds),
-    oro: saldoTienda(guardado.datos), medallero: htmlMedallero(), repisa: htmlRepisa(), avatar, sprites, superado, repaso, recomendaciones,
+    oro: saldoTienda(guardado.datos), medallero: htmlMedallero(), repisa: htmlRepisa(),
+    estrellasDe: id => estrellasDeTema(guardado.datos, temas.get(id).tema).estrellas, avatar, sprites, superado, repaso, recomendaciones,
     equipoLoki: equipoActual("loki"), accesorios,
     mochilaCompras: htmlMochila(),
     logros: leerLogros(),
@@ -2167,6 +2189,7 @@ function cargarPartidaNube(datos, perfil, { fusion = false } = {}) {
   const premiada = reclamarPremios();
   if (datos.economia !== VERSION_ECONOMIA || premiada) setTimeout(() => { marcado = null; guardado.guardar(); }, 0);
   iniciarXP();
+  sincronizarEstrellas();
   restaurarPreferenciaLoki();
   cargarTema(temas.get(guardado.datos.temaActivo) ?? temas.values().next().value, true);
   mostrarInicio();

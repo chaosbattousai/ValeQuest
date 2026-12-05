@@ -2753,6 +2753,1176 @@
           "respuesta": {
             "opcionId": "o3"
           }
+        },
+        {
+          "id": "ingles-parcial1-s1-i1",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-screen-1"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «s».",
+            "La respuesta es: screen."
+          ],
+          "explicacion": "El dibujo muestra «screen» (pantalla).",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "email"
+            },
+            {
+              "id": "o2",
+              "texto": "screen"
+            },
+            {
+              "id": "o3",
+              "texto": "chat"
+            },
+            {
+              "id": "o4",
+              "texto": "turn off"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s1-i2",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-screen-2"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «s».",
+            "La respuesta es: screen."
+          ],
+          "explicacion": "El dibujo muestra «screen» (pantalla).",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "video games"
+            },
+            {
+              "id": "o2",
+              "texto": "turn on"
+            },
+            {
+              "id": "o3",
+              "texto": "screen"
+            },
+            {
+              "id": "o4",
+              "texto": "file"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s1-i3",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-headphones-1"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «h».",
+            "La respuesta es: headphones."
+          ],
+          "explicacion": "El dibujo muestra «headphones» (audífonos).",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "smart speaker"
+            },
+            {
+              "id": "o2",
+              "texto": "microphone"
+            },
+            {
+              "id": "o3",
+              "texto": "app"
+            },
+            {
+              "id": "o4",
+              "texto": "headphones"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o4"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s1-i4",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-headphones-2"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «h».",
+            "La respuesta es: headphones."
+          ],
+          "explicacion": "El dibujo muestra «headphones» (audífonos).",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "headphones"
+            },
+            {
+              "id": "o2",
+              "texto": "screen"
+            },
+            {
+              "id": "o3",
+              "texto": "upload"
+            },
+            {
+              "id": "o4",
+              "texto": "competition"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o1"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s1-i5",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-microphone-1"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «m».",
+            "La respuesta es: microphone."
+          ],
+          "explicacion": "El dibujo muestra «microphone» (micrófono).",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "email"
+            },
+            {
+              "id": "o2",
+              "texto": "microphone"
+            },
+            {
+              "id": "o3",
+              "texto": "chat"
+            },
+            {
+              "id": "o4",
+              "texto": "turn off"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s1-i6",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-microphone-2"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «m».",
+            "La respuesta es: microphone."
+          ],
+          "explicacion": "El dibujo muestra «microphone» (micrófono).",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "video games"
+            },
+            {
+              "id": "o2",
+              "texto": "turn on"
+            },
+            {
+              "id": "o3",
+              "texto": "microphone"
+            },
+            {
+              "id": "o4",
+              "texto": "file"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s1-i7",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-file-1"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «f».",
+            "La respuesta es: file."
+          ],
+          "explicacion": "El dibujo muestra «file» (archivo).",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "smart speaker"
+            },
+            {
+              "id": "o2",
+              "texto": "headphones"
+            },
+            {
+              "id": "o3",
+              "texto": "app"
+            },
+            {
+              "id": "o4",
+              "texto": "file"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o4"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s1-i8",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-file-2"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «f».",
+            "La respuesta es: file."
+          ],
+          "explicacion": "El dibujo muestra «file» (archivo).",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "file"
+            },
+            {
+              "id": "o2",
+              "texto": "screen"
+            },
+            {
+              "id": "o3",
+              "texto": "upload"
+            },
+            {
+              "id": "o4",
+              "texto": "competition"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o1"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s1-i9",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-email-1"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «e».",
+            "La respuesta es: email."
+          ],
+          "explicacion": "El dibujo muestra «email» (correo electrónico).",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "file"
+            },
+            {
+              "id": "o2",
+              "texto": "email"
+            },
+            {
+              "id": "o3",
+              "texto": "chat"
+            },
+            {
+              "id": "o4",
+              "texto": "turn off"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s1-i10",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-email-2"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «e».",
+            "La respuesta es: email."
+          ],
+          "explicacion": "El dibujo muestra «email» (correo electrónico).",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "video games"
+            },
+            {
+              "id": "o2",
+              "texto": "turn on"
+            },
+            {
+              "id": "o3",
+              "texto": "email"
+            },
+            {
+              "id": "o4",
+              "texto": "microphone"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s1-i11",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-upload-1"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «u».",
+            "La respuesta es: upload."
+          ],
+          "explicacion": "El dibujo muestra «upload» (subir un archivo).",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "smart speaker"
+            },
+            {
+              "id": "o2",
+              "texto": "headphones"
+            },
+            {
+              "id": "o3",
+              "texto": "app"
+            },
+            {
+              "id": "o4",
+              "texto": "upload"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o4"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s1-i12",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-upload-2"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «u».",
+            "La respuesta es: upload."
+          ],
+          "explicacion": "El dibujo muestra «upload» (subir un archivo).",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "upload"
+            },
+            {
+              "id": "o2",
+              "texto": "screen"
+            },
+            {
+              "id": "o3",
+              "texto": "email"
+            },
+            {
+              "id": "o4",
+              "texto": "competition"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o1"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s1-i13",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-app-1"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «a».",
+            "La respuesta es: app."
+          ],
+          "explicacion": "El dibujo muestra «app» (aplicación).",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "file"
+            },
+            {
+              "id": "o2",
+              "texto": "app"
+            },
+            {
+              "id": "o3",
+              "texto": "chat"
+            },
+            {
+              "id": "o4",
+              "texto": "turn off"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s1-i14",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-app-2"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «a».",
+            "La respuesta es: app."
+          ],
+          "explicacion": "El dibujo muestra «app» (aplicación).",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "video games"
+            },
+            {
+              "id": "o2",
+              "texto": "turn on"
+            },
+            {
+              "id": "o3",
+              "texto": "app"
+            },
+            {
+              "id": "o4",
+              "texto": "microphone"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s1-i15",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-video-games-1"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «v».",
+            "La respuesta es: video games."
+          ],
+          "explicacion": "El dibujo muestra «video games» (videojuegos).",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "smart speaker"
+            },
+            {
+              "id": "o2",
+              "texto": "headphones"
+            },
+            {
+              "id": "o3",
+              "texto": "upload"
+            },
+            {
+              "id": "o4",
+              "texto": "video games"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o4"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s1-i16",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-video-games-2"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «v».",
+            "La respuesta es: video games."
+          ],
+          "explicacion": "El dibujo muestra «video games» (videojuegos).",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "video games"
+            },
+            {
+              "id": "o2",
+              "texto": "screen"
+            },
+            {
+              "id": "o3",
+              "texto": "email"
+            },
+            {
+              "id": "o4",
+              "texto": "competition"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o1"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s1-i17",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-chat-1"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «c».",
+            "La respuesta es: chat."
+          ],
+          "explicacion": "El dibujo muestra «chat» (chatear).",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "file"
+            },
+            {
+              "id": "o2",
+              "texto": "chat"
+            },
+            {
+              "id": "o3",
+              "texto": "video games"
+            },
+            {
+              "id": "o4",
+              "texto": "turn off"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s1-i18",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-chat-2"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «c».",
+            "La respuesta es: chat."
+          ],
+          "explicacion": "El dibujo muestra «chat» (chatear).",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "app"
+            },
+            {
+              "id": "o2",
+              "texto": "turn on"
+            },
+            {
+              "id": "o3",
+              "texto": "chat"
+            },
+            {
+              "id": "o4",
+              "texto": "microphone"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s1-i19",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-competition-1"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «c».",
+            "La respuesta es: competition."
+          ],
+          "explicacion": "El dibujo muestra «competition» (competencia / concurso).",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "smart speaker"
+            },
+            {
+              "id": "o2",
+              "texto": "headphones"
+            },
+            {
+              "id": "o3",
+              "texto": "upload"
+            },
+            {
+              "id": "o4",
+              "texto": "competition"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o4"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s1-i20",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-competition-2"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «c».",
+            "La respuesta es: competition."
+          ],
+          "explicacion": "El dibujo muestra «competition» (competencia / concurso).",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "competition"
+            },
+            {
+              "id": "o2",
+              "texto": "screen"
+            },
+            {
+              "id": "o3",
+              "texto": "email"
+            },
+            {
+              "id": "o4",
+              "texto": "chat"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o1"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s1-i21",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-smart-speaker-1"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «s».",
+            "La respuesta es: smart speaker."
+          ],
+          "explicacion": "El dibujo muestra «smart speaker» (parlante inteligente).",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "file"
+            },
+            {
+              "id": "o2",
+              "texto": "smart speaker"
+            },
+            {
+              "id": "o3",
+              "texto": "video games"
+            },
+            {
+              "id": "o4",
+              "texto": "turn off"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s1-i22",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-smart-speaker-2"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «s».",
+            "La respuesta es: smart speaker."
+          ],
+          "explicacion": "El dibujo muestra «smart speaker» (parlante inteligente).",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "app"
+            },
+            {
+              "id": "o2",
+              "texto": "turn on"
+            },
+            {
+              "id": "o3",
+              "texto": "smart speaker"
+            },
+            {
+              "id": "o4",
+              "texto": "microphone"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s1-i23",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-turn-on-1"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «t».",
+            "La respuesta es: turn on."
+          ],
+          "explicacion": "El dibujo muestra «turn on» (encender).",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "competition"
+            },
+            {
+              "id": "o2",
+              "texto": "headphones"
+            },
+            {
+              "id": "o3",
+              "texto": "upload"
+            },
+            {
+              "id": "o4",
+              "texto": "turn on"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o4"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s1-i24",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-turn-on-2"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «t».",
+            "La respuesta es: turn on."
+          ],
+          "explicacion": "El dibujo muestra «turn on» (encender).",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "turn on"
+            },
+            {
+              "id": "o2",
+              "texto": "screen"
+            },
+            {
+              "id": "o3",
+              "texto": "email"
+            },
+            {
+              "id": "o4",
+              "texto": "chat"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o1"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s1-i25",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-turn-off-1"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «t».",
+            "La respuesta es: turn off."
+          ],
+          "explicacion": "El dibujo muestra «turn off» (apagar).",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "file"
+            },
+            {
+              "id": "o2",
+              "texto": "turn off"
+            },
+            {
+              "id": "o3",
+              "texto": "video games"
+            },
+            {
+              "id": "o4",
+              "texto": "turn on"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s1-i26",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-turn-off-2"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «t».",
+            "La respuesta es: turn off."
+          ],
+          "explicacion": "El dibujo muestra «turn off» (apagar).",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "app"
+            },
+            {
+              "id": "o2",
+              "texto": "smart speaker"
+            },
+            {
+              "id": "o3",
+              "texto": "turn off"
+            },
+            {
+              "id": "o4",
+              "texto": "microphone"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          },
+          "pistasReveladoras": [
+            2
+          ]
         }
       ]
     },
@@ -4642,6 +5812,366 @@
           "respuesta": {
             "opcionId": "o2"
           }
+        },
+        {
+          "id": "ingles-parcial1-s2-i1",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-rocket-1"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «r».",
+            "La respuesta es: rocket."
+          ],
+          "explicacion": "El dibujo muestra «rocket» (cohete).",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "griffin"
+            },
+            {
+              "id": "o2",
+              "texto": "rocket"
+            },
+            {
+              "id": "o3",
+              "texto": "Mars"
+            },
+            {
+              "id": "o4",
+              "texto": "dragon"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s2-i2",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-rocket-2"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «r».",
+            "La respuesta es: rocket."
+          ],
+          "explicacion": "El dibujo muestra «rocket» (cohete).",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "moon"
+            },
+            {
+              "id": "o2",
+              "texto": "feathers"
+            },
+            {
+              "id": "o3",
+              "texto": "rocket"
+            },
+            {
+              "id": "o4",
+              "texto": "griffin"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s2-i3",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-moon-1"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «m».",
+            "La respuesta es: moon."
+          ],
+          "explicacion": "El dibujo muestra «moon» (luna).",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "tourist"
+            },
+            {
+              "id": "o2",
+              "texto": "mermaid"
+            },
+            {
+              "id": "o3",
+              "texto": "astronaut"
+            },
+            {
+              "id": "o4",
+              "texto": "moon"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o4"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s2-i4",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-moon-2"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «m».",
+            "La respuesta es: moon."
+          ],
+          "explicacion": "El dibujo muestra «moon» (luna).",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "moon"
+            },
+            {
+              "id": "o2",
+              "texto": "unicorn"
+            },
+            {
+              "id": "o3",
+              "texto": "rocket"
+            },
+            {
+              "id": "o4",
+              "texto": "tourist"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o1"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s2-i5",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-mars-1"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «m».",
+            "La respuesta es: Mars."
+          ],
+          "explicacion": "El dibujo muestra «Mars» (Marte).",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "centaur"
+            },
+            {
+              "id": "o2",
+              "texto": "Mars"
+            },
+            {
+              "id": "o3",
+              "texto": "Earth"
+            },
+            {
+              "id": "o4",
+              "texto": "unicorn"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s2-i6",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-mars-2"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «m».",
+            "La respuesta es: Mars."
+          ],
+          "explicacion": "El dibujo muestra «Mars» (Marte).",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "moon"
+            },
+            {
+              "id": "o2",
+              "texto": "dragon"
+            },
+            {
+              "id": "o3",
+              "texto": "Mars"
+            },
+            {
+              "id": "o4",
+              "texto": "centaur"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s2-i7",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-earth-1"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «e».",
+            "La respuesta es: Earth."
+          ],
+          "explicacion": "El dibujo muestra «Earth» (Tierra).",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "feathers"
+            },
+            {
+              "id": "o2",
+              "texto": "griffin"
+            },
+            {
+              "id": "o3",
+              "texto": "moon"
+            },
+            {
+              "id": "o4",
+              "texto": "Earth"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o4"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s2-i8",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-earth-2"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «e».",
+            "La respuesta es: Earth."
+          ],
+          "explicacion": "El dibujo muestra «Earth» (Tierra).",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "Earth"
+            },
+            {
+              "id": "o2",
+              "texto": "mermaid"
+            },
+            {
+              "id": "o3",
+              "texto": "astronaut"
+            },
+            {
+              "id": "o4",
+              "texto": "feathers"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o1"
+          },
+          "pistasReveladoras": [
+            2
+          ]
         }
       ]
     },
@@ -11523,5 +13053,245 @@
         "ingles-parcial1-s18"
       ]
     }
-  ]
+  ],
+  "recursosVisuales": {
+    "ingles-visual-screen-1": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/screen-1.svg",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Un teléfono vertical con un paisaje de sol y montañas en su superficie iluminada."
+    },
+    "ingles-visual-screen-2": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/screen-2.svg",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Un aparato grande sobre un pie, con un triángulo de reproducción de video en su superficie."
+    },
+    "ingles-visual-headphones-1": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/headphones-1.svg",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Una banda curva sobre la cabeza con una almohadilla roja en cada extremo, para cubrir las orejas."
+    },
+    "ingles-visual-headphones-2": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/headphones-2.svg",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Una banda con dos almohadillas verdes y, arriba, una nota musical con ondas de sonido."
+    },
+    "ingles-visual-microphone-1": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/microphone-1.svg",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Una cápsula redonda con rejilla sostenida por un soporte curvo, un tallo y una base."
+    },
+    "ingles-visual-microphone-2": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/microphone-2.svg",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Un objeto de mano con una cabeza roja redonda y un mango oscuro; a los lados salen ondas de sonido."
+    },
+    "ingles-visual-file-1": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/file-1.svg",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Una hoja de papel con una esquina doblada y varias líneas de texto."
+    },
+    "ingles-visual-file-2": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/file-2.svg",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Una carpeta amarilla de la que asoma una hoja con líneas de texto."
+    },
+    "ingles-visual-email-1": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/email-1.svg",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Un sobre cerrado, blanco, con la solapa triangular marcada."
+    },
+    "ingles-visual-email-2": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/email-2.svg",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Un sobre abierto azul con una carta que muestra el símbolo de arroba."
+    },
+    "ingles-visual-upload-1": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/upload-1.svg",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Una nube azul con una flecha roja que apunta hacia arriba."
+    },
+    "ingles-visual-upload-2": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/upload-2.svg",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Un teléfono con una foto en la pantalla y una flecha roja que sube hacia una nube pequeña."
+    },
+    "ingles-visual-app-1": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/app-1.svg",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Un teléfono con una cuadrícula de pequeños cuadrados de colores en su pantalla."
+    },
+    "ingles-visual-app-2": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/app-2.svg",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Un cuadrado de esquinas redondeadas, morado, con una estrella blanca y un globo rojo de aviso en una esquina."
+    },
+    "ingles-visual-video-games-1": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/video-games-1.svg",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Un mando con una cruz blanca a la izquierda y tres botones de colores a la derecha."
+    },
+    "ingles-visual-video-games-2": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/video-games-2.svg",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Una consola portátil amarilla con una pantalla pequeña verde, una cruz y dos botones rojos."
+    },
+    "ingles-visual-chat-1": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/chat-1.svg",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Dos globos de diálogo, uno azul y otro amarillo, con tres puntos cada uno."
+    },
+    "ingles-visual-chat-2": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/chat-2.svg",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Un teléfono con mensajes cortos alternados a izquierda y derecha en su pantalla."
+    },
+    "ingles-visual-competition-1": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/competition-1.svg",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Una copa dorada con dos asas, una estrella en el centro y una base."
+    },
+    "ingles-visual-competition-2": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/competition-2.svg",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Tres bloques de distinta altura numerados 1, 2 y 3, con una estrella sobre el más alto."
+    },
+    "ingles-visual-smart-speaker-1": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/smart-speaker-1.svg",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Un cilindro oscuro con rejilla y un anillo de luz azul en la parte superior."
+    },
+    "ingles-visual-smart-speaker-2": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/smart-speaker-2.svg",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Un aparato bajo y redondo con un anillo verde de luz y, encima, un globo de diálogo con tres puntos."
+    },
+    "ingles-visual-turn-on-1": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/turn-on-1.svg",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Una bombilla amarilla encendida con rayos de luz alrededor."
+    },
+    "ingles-visual-turn-on-2": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/turn-on-2.svg",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Un interruptor verde con la perilla blanca a la derecha y una raya vertical blanca a la izquierda."
+    },
+    "ingles-visual-turn-off-1": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/turn-off-1.svg",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Una bombilla gris apagada, sin rayos de luz."
+    },
+    "ingles-visual-turn-off-2": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/turn-off-2.svg",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Un interruptor gris con la perilla blanca a la izquierda y un círculo blanco a la derecha."
+    },
+    "ingles-visual-rocket-1": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/rocket-1.svg",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Un cohete blanco con punta roja, ventana azul y fuego en la parte de abajo, sobre un fondo de estrellas."
+    },
+    "ingles-visual-rocket-2": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/rocket-2.svg",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Un cohete inclinado hacia la esquina superior derecha, con una estela de rayas punteadas y estrellas."
+    },
+    "ingles-visual-moon-1": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/moon-1.svg",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Una luna creciente amarilla pálida sobre un cielo oscuro con estrellas."
+    },
+    "ingles-visual-moon-2": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/moon-2.svg",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Un círculo grande gris claro con cráteres, sobre un cielo oscuro con estrellas."
+    },
+    "ingles-visual-mars-1": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/mars-1.svg",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Un planeta rojizo con cráteres oscuros, rodeado de estrellas."
+    },
+    "ingles-visual-mars-2": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/mars-2.svg",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Un planeta rojo con una mancha blanca en su parte superior, una órbita punteada y una pequeña luna gris."
+    },
+    "ingles-visual-earth-1": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/earth-1.svg",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Un globo azul con manchas verdes de tierra sobre un fondo de espacio con estrellas."
+    },
+    "ingles-visual-earth-2": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/earth-2.svg",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Un globo azul con tierra verde y nubes blancas, y una luna gris pequeña que lo orbita en una línea punteada."
+    }
+  }
 }

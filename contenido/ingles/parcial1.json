@@ -587,7 +587,26 @@
     "beard": "barba",
     "bat": "murciélago",
     "top": "parte de arriba",
-    "fur": "pelaje"
+    "fur": "pelaje",
+    "myth": "mito",
+    "myths": "mitos",
+    "hero": "héroe",
+    "heroes": "héroes",
+    "beast": "bestia",
+    "beasts": "bestias",
+    "front": "delantero / de adelante",
+    "human": "humano",
+    "goat's": "de cabra",
+    "lion's": "de león",
+    "both": "los dos / ambos",
+    "they're": "ellos son / ellas son (they are)",
+    "different": "distinto / diferente",
+    "dangerous": "peligroso",
+    "sail": "navegar / llevar un barco",
+    "rocks": "rocas",
+    "sometimes": "a veces",
+    "same": "mismo / igual",
+    "instead": "en su lugar"
   },
   "ayudas": {
     "ingles-parcial1-s1-reglas": {
@@ -600,7 +619,7 @@
       "titulo": "Myths y Space: ¿qué es? 🐉🚀",
       "etiqueta": "Ver explicación y reglas",
       "tipo": "html",
-      "html": "<p>Practica Myths y Space: ¿qué es? 🐉🚀 usando los dibujos y las palabras de la guía.</p>"
+      "html": "<p>Palabras de <b>Myths y Space</b>:</p><table><tr><th>Inglés</th><th>Español</th></tr><tr><td>dragon</td><td>dragón</td></tr><tr><td>unicorn</td><td>unicornio</td></tr><tr><td>mermaid</td><td>sirena (mitad pez)</td></tr><tr><td>siren</td><td>sirena (mitad pájaro)</td></tr><tr><td>harpy</td><td>arpía</td></tr><tr><td>griffin</td><td>grifo</td></tr><tr><td>centaur</td><td>centauro</td></tr><tr><td>feathers</td><td>plumas</td></tr><tr><td>rocket</td><td>cohete</td></tr><tr><td>astronaut</td><td>astronauta</td></tr><tr><td>tourist</td><td>turista</td></tr><tr><td>moon</td><td>luna</td></tr><tr><td>Mars</td><td>Marte</td></tr><tr><td>Earth</td><td>Tierra</td></tr></table>"
     },
     "ingles-parcial1-s3-reglas": {
       "titulo": "Spell it! Escribe la palabra ✏️",
@@ -3976,13 +3995,13 @@
     {
       "id": "ingles-parcial1-s2",
       "nombre": "Myths y Space: ¿qué es? 🐉🚀",
-      "resumen": "Practica Myths y Space: ¿qué es? 🐉🚀 con los ejercicios de la guía.",
+      "resumen": "Los myths son historias antiguas con héroes y bestias que no son reales. Aprende cómo es cada criatura (griffin, dragon, centaur, unicorn, sirens, harpies y mermaids), sus partes del cuerpo y las palabras del espacio.",
       "objetivos": [
-        "Practicar Myths y Space: ¿qué es? 🐉🚀.",
+        "Describir a las criaturas de los myths y de qué animales tiene partes cada una.",
         "Conocer las partes del cuerpo de las criaturas y decidir si frases sobre ellas son verdaderas o falsas."
       ],
-      "explicacionHtml": "<p>Practica Myths y Space: ¿qué es? 🐉🚀 usando los dibujos y las palabras de la guía.</p>",
-      "ejemploHtml": "<p>Consulta la explicación y sus ejemplos antes de practicar.</p>",
+      "explicacionHtml": "<p>Los <b>myths</b> (mitos) son historias antiguas de muchos países. Algunas hablan de <b>heroes</b> (héroes) y de <b>beasts</b> (bestias) raras y emocionantes que no son reales.</p>\n<p><b>Lee el blog de Myths</b> (primero en inglés, luego en español):</p>\n<p>🦅 <b>Griffins</b><br><i>Griffins have the head, wings, front legs, and claws of an eagle and the body and back legs of a lion. They make nests from gold.</i><br>Los griffins tienen la cabeza, las alas, las patas delanteras y las garras de un águila, y el cuerpo y las patas traseras de un león. Hacen sus nidos de oro.</p>\n<p>🐉 <b>Dragons</b><br><i>A dragon is a beast that has the body of a lizard. Dragons don't have fur like a cat or feathers like a bird; they have scales like a fish. Some dragons have wings like a bat, and some can breathe fire.</i><br>Un dragon es una bestia con cuerpo de lagarto. No tiene pelo como un gato ni plumas como un ave: tiene escamas como un pez. Algunos tienen alas como un murciélago y algunos pueden echar fuego.</p>\n<p>🏹 <b>Centaurs</b><br><i>The centaur is part horse and part human. It has the head and top half of a man, and the body and legs of a horse.</i><br>El centaur es mitad caballo y mitad humano. Tiene la cabeza y la mitad de arriba de un hombre, y el cuerpo y las patas de un caballo.</p>\n<p>🦄 <b>Unicorns</b><br><i>A unicorn is a beautiful white horse with one long horn on its head. It has a goat's feet and beard, and a lion's tail.</i><br>Un unicorn es un hermoso caballo blanco con un cuerno largo en la cabeza. Tiene patas y barba de cabra, y cola de león.</p>\n<p>🪽 <b>Sirens y harpies</b><br><i>Sirens and harpies are both part bird, part woman, but they're different. Sirens live near water. They sing beautifully, but they're dangerous because people sail their boats into rocks to listen to them. Harpies can't sing, but they can fly. They live in nests and steal food from people.</i><br>Las sirens y las harpies son mitad pájaro, mitad mujer, pero son distintas. Las sirens viven cerca del agua. Cantan muy bonito, pero son peligrosas porque la gente lleva sus barcos contra las rocas para escucharlas. Las harpies no pueden cantar, pero sí pueden volar. Viven en nidos y roban comida a las personas.</p>\n<p>🧜‍♀️ <b>Mermaids</b><br><i>Sometimes people think mermaids are the same as sirens, but mermaids are half woman, half fish. They have beautiful long hair but they don't have legs. Instead they have a fish tail with scales.</i><br>A veces la gente cree que las mermaids son lo mismo que las sirens, pero las mermaids son mitad mujer, mitad pez. Tienen un pelo largo y hermoso, pero no tienen piernas. En su lugar tienen una cola de pez con escamas.</p>\n<div class=\"key\">🔑 <b>Clave:</b> las tres criaturas <b>mitad ave</b> son el <b>griffin</b> (águila + león), la <b>siren</b> y la <b>harpy</b> (mujer + pájaro). La <b>siren canta</b>; la <b>harpy no puede cantar</b> y roba comida. La <b>mermaid</b> no es mitad pájaro: es mitad <b>pez</b> y no tiene piernas.</div>\n<table><tr><th>Criatura</th><th>De qué animales viene</th></tr><tr><td>griffin</td><td>águila (cabeza, alas, garras, patas delanteras) + león (cuerpo, patas traseras, cola)</td></tr><tr><td>dragon</td><td>cuerpo de lagarto, escamas de pez, alas de murciélago</td></tr><tr><td>centaur</td><td>hombre (cabeza y mitad de arriba) + caballo (cuerpo y patas)</td></tr><tr><td>unicorn</td><td>caballo + cabra (patas y barba) + león (cola)</td></tr><tr><td>siren / harpy</td><td>mujer + pájaro</td></tr><tr><td>mermaid</td><td>mujer + pez (cola con escamas)</td></tr></table>\n<p><b>Palabras del espacio (Space):</b></p><table><tr><th>Inglés</th><th>Español</th></tr><tr><td>rocket</td><td>cohete</td></tr><tr><td>astronaut</td><td>astronauta</td></tr><tr><td>tourist</td><td>turista</td></tr><tr><td>moon</td><td>luna</td></tr><tr><td>Mars</td><td>Marte</td></tr><tr><td>Earth</td><td>Tierra</td></tr></table>\n<p><b>Errores comunes:</b><br>❌ “Griffins make their nests from feathers.” ✅ Los hacen de <b>gold</b> (oro).<br>❌ “Dragons have feathers.” ✅ Tienen <b>scales</b> (escamas), no plumas ni pelo.<br>❌ “A unicorn has two horns.” ✅ Tiene <b>one</b> long horn.<br>❌ “Harpies can sing.” ✅ Las <b>sirens</b> cantan; las harpies <b>can't</b>.<br>❌ “Mermaids have legs.” ✅ Tienen una <b>fish tail</b>.</p>",
+      "ejemploHtml": "<p><b>Ejemplo resuelto:</b> “How many of the beasts are part bird?” (¿cuántas bestias son en parte pájaro?) → griffin (águila) + siren + harpy → <b>3</b>. ✅</p>\n<p><b>Otro ejemplo:</b> “Centaurs have the legs of a horse.” → el centaur tiene el cuerpo y las patas de un caballo → <b>verdadero</b>. ✅</p>",
       "ayudas": [
         "ingles-parcial1-s2-reglas",
         "ingles-parcial1-s2-partes"

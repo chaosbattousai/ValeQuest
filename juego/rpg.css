@@ -603,3 +603,24 @@
 .mapa-estrellas small { color: #6b5a82; }
 .mapa-estrellas b { font-size: 1.4rem; }
 .ficha-temas summary .estrellas { margin-inline: 6px; }
+
+/* Candados del gólem y del dragón, y gólem de temas elegidos */
+.desafio-elegido { background: radial-gradient(ellipse at 12% 50%,#e1d3f4,transparent 61%),#f6f0fb; }
+.desafio-elegido .desafio-parciales legend { color: #4a3566; }
+.desafio-elegido .desafio-parciales label { border-color: #8c6fb3; background: #fff; }
+.desafio-bloqueo { margin: 10px 0 8px; padding: 10px 12px; border: 1px solid #e0b872; border-radius: 10px; background: #fff0d8; font-size: .86rem; }
+.desafio-bloqueo p { margin: 0 0 4px; }
+.desafio-bloqueo ul { margin: 6px 0 0; padding-left: 18px; }
+.desafio-bloqueo li { margin: 2px 0; }
+.desafio-bloqueo .plain { min-height: 32px; padding: 2px 0; text-align: left; }
+.desafio-dragon .desafio-bloqueo { background: #ffffff14; border-color: #ead1fa55; }
+
+/* Mapa global de la materia */
+.mapa-lienzo-materia { background-image: var(--mapa-materia); background-size: cover; }
+.mapa-lienzo-materia .mapa-nodo-titulo { opacity: 1; transform: none; }
+@media (min-width: 851px) {
+  .mapa-nodo-dragon .mapa-hito { width: 66px; height: 66px; }
+  .mapa-nodo-dragon .mapa-hito svg { width: 44px; height: 44px; }
+}
+.mapa-nodo-dragon.estado-disponible .mapa-hito { background: linear-gradient(145deg,#9b3d52,#5d1f33); border-color: #ffd48a; box-shadow: 0 0 0 3px #ffd48a66,0 5px 11px #291a3aaa,inset 0 0 0 3px #ffffff35; }
+.mapa-golem, .mapa-detalle ul { font-size: .9rem; }

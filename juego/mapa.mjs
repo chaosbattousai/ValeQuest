@@ -59,3 +59,40 @@ export function agruparParadas(grupos, paradas) {
   return grupos.map(grupo => ({ titulo: grupo.titulo,
     paradas: grupo.temaIds.map(id => porId.get(id)).filter(Boolean) }));
 }
+
+// ---- Mapa global de la materia: ilustración assets/escenarios/mapa-materia.webp (3:2) ----
+// Camino pintado, de la esquina inferior izquierda a la entrada del refugio del dragón, en fracciones del lienzo.
+export const rutaMateria = [
+  [.027, .949], [.051, .918], [.077, .895], [.143, .872], [.208, .866], [.262, .855], [.322, .818], [.363, .784], [.443, .772],
+  [.522, .762], [.564, .719], [.552, .686], [.517, .629], [.455, .601], [.403, .585], [.372, .552], [.379, .523], [.42, .502],
+  [.486, .493], [.559, .501], [.638, .493], [.67, .465], [.667, .447], [.627, .426], [.56, .399], [.512, .382], [.504, .362],
+  [.515, .346], [.571, .326], [.651, .321], [.71, .3], [.755, .26], [.806, .242], [.836, .213], [.839, .177], [.861, .172], [.898, .171]
+];
+// Los seis pueblos pintados junto al camino, en el orden del recorrido.
+const aldeas = [[.208, .866], [.564, .719], [.379, .523], [.667, .447], [.504, .362], [.806, .242]];
+// Qué pueblos ocupan los parciales según cuántos haya, repartidos a lo largo del camino.
+const reparto = { 0: [], 1: [2], 2: [1, 4], 3: [0, 2, 4], 4: [0, 1, 3, 5], 5: [0, 1, 2, 4, 5], 6: [0, 1, 2, 3, 4, 5] };
+
+// Con más pueblos de los pintados se reparten a distancias iguales sobre el camino.
+function porLongitud(cantidad) {
+  const tramos = rutaMateria.slice(1).map(([x, y], i) => Math.hypot((x - rutaMateria[i][0]) * 1536, (y - rutaMateria[i][1]) * 1024));
+  const largo = tramos.reduce((suma, tramo) => suma + tramo, 0);
+  return Array.from({ length: cantidad }, (_, k) => {
+    let falta = (k + .5) / (cantidad + .5) * largo;
+    for (let i = 0; i < tramos.length; i++) {
+      if (falta <= tramos[i]) {
+        const f = falta / tramos[i];
+        return [rutaMateria[i][0] + (rutaMateria[i + 1][0] - rutaMateria[i][0]) * f, rutaMateria[i][1] + (rutaMateria[i + 1][1] - rutaMateria[i][1]) * f];
+      }
+      falta -= tramos[i];
+    }
+    return rutaMateria.at(-1);
+  });
+}
+
+// Un punto por parcial y, al final, el refugio del dragón.
+export function puntosMateria(cantidadParciales) {
+  if (!Number.isInteger(cantidadParciales) || cantidadParciales < 0) return [];
+  const pueblos = cantidadParciales <= 6 ? reparto[cantidadParciales].map(i => aldeas[i]) : porLongitud(cantidadParciales);
+  return [...pueblos, rutaMateria.at(-1)].map(([x, y]) => ({ x, y }));
+}

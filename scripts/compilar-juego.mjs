@@ -125,6 +125,7 @@ const entrada = empotrarModulo("entrada-publica.mjs");
 const escenario = recurso("assets/escenarios/sendero.webp", "image/webp");
 const escenarioGlobal = recurso("assets/escenarios/refugio-global.webp", "image/webp");
 const mapaSociales = recurso("assets/escenarios/mapa-sociales.webp", "image/webp");
+const mapaMateria = recurso("assets/escenarios/mapa-materia.webp", "image/webp");
 const salaDesafios = recurso("assets/escenarios/sala-desafios.webp", "image/webp");
 const escenarioBiblioteca = recurso("assets/escenarios/biblioteca.webp", "image/webp");
 const avatar = recurso("assets/vale/avatar-anime.png", "image/png");
@@ -157,7 +158,7 @@ const reglasBatalla = [
 ].join("\n");
 const dragon = imagenesBatalla["dragon-idle"];
 const golem = imagenesBatalla["golem-idle"];
-const css = `:root{--escenario:url("${escenario}");--escenario-global:url("${escenarioGlobal}");--mapa-sociales:url("${mapaSociales}");--sala-desafios:url("${salaDesafios}");--escenario-biblioteca:url("${escenarioBiblioteca}");${variablesBatalla}}\n${reglasBatalla}\n${leer("juego/estilos.css")}\n${leer("juego/rpg.css")}
+const css = `:root{--escenario:url("${escenario}");--escenario-global:url("${escenarioGlobal}");--mapa-sociales:url("${mapaSociales}");--mapa-materia:url("${mapaMateria}");--sala-desafios:url("${salaDesafios}");--escenario-biblioteca:url("${escenarioBiblioteca}");${variablesBatalla}}\n${reglasBatalla}\n${leer("juego/estilos.css")}\n${leer("juego/rpg.css")}
 ${leer("juego/panel.css")}`;
 const versionAplicacion = leer("VERSION").trim();
 assert.match(versionAplicacion, /^\d+\.\d+\.\d+$/, "VERSION debe tener el formato mayor.menor.parche.");

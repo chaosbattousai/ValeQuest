@@ -73,7 +73,7 @@ export function galeriaDeLogros({ catalogo, capitulos, datos, superado, materiaD
           logro(`parcial:${id}`, "castillo", "Parcial completado", `Supera todas sus misiones. ${avance.completadas} de ${avance.total}.`,
             hitos.has(`parcial:${id}`) || avance.superado),
           logro(idJefe, "escudo", "Cara a cara con el jefe", "Inicia el combate del parcial.", hitos.has(idJefe) || jefes.length > 0),
-          logro(`vencer-jefe:${id}`, "trofeo", "Jefe del parcial vencido", "Termina un combate con victoria.", jefes.some(i => i.combate && resultadoJefe(i).victoria))
+          logro(`vencer-jefe:${id}`, "trofeo", "Jefe del parcial vencido", "Termina un combate con victoria.", jefes.some(i => i.combate && !i.temasElegidos && resultadoJefe(i).victoria))
         ],
         misiones: capitulo.temas.map(tema => logro(`mision:${tema.id}`, "bandera", tema.nombre,
           "Supera la misión con al menos 80 % de aciertos.", superado(tema.id)))

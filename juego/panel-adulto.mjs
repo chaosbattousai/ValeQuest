@@ -50,7 +50,7 @@ export function analizarPartida(datos, temas, ahora = Date.now()) {
 function resultados(datos, modulos, puedeEditar) {
   const notas = [...(datos.notasReales ?? [])].sort((a, b) => b.fecha.localeCompare(a.fecha));
   return notas.length ? `<ul class="panel-lista">${notas.map(nota => {
-    const simulacro = (datos.simulacros ?? []).filter(i => i.seleccion.length === 1 && i.seleccion[0] === nota.capituloId
+    const simulacro = (datos.simulacros ?? []).filter(i => i.seleccion.length === 1 && i.seleccion[0] === nota.capituloId && i.temasElegidos === undefined
       && typeof i.fecha === "string" && i.fecha.slice(0, 10) <= nota.fecha).sort((a, b) => b.fecha.localeCompare(a.fecha))[0];
     const comparacion = simulacro ? `Simulacro anterior ${porcentaje(simulacro.preguntas.filter(p => p.correcta).length, simulacro.preguntas.length)} %` : "Sin simulacro comparable";
     return `<li><strong>${e(modulos.get(nota.capituloId)?.etiqueta ?? nota.capituloId)}</strong> · ${e(nota.fecha)} · ${e(nota.formato)}

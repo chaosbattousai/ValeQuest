@@ -2753,6 +2753,7 @@
           "conceptoId": "ingles-parcial1-s4-concepto",
           "dificultad": 1,
           "enunciado": "🎧 I listen to music with my ___.",
+          "instruccion": "Elige la palabra que completa la oración.",
           "pistas": [
             "Busca la acción de la oración. ¿Qué objeto sirve para hacerla o qué palabra completa esa acción?",
             "¿Con qué escuchas música? 🎧"
@@ -2829,6 +2830,7 @@
           "conceptoId": "ingles-parcial1-s4-concepto",
           "dificultad": 1,
           "enunciado": "🎤 I sing into the ___.",
+          "instruccion": "Elige la palabra que completa la oración.",
           "pistas": [
             "Busca la acción de la oración. ¿Qué objeto sirve para hacerla o qué palabra completa esa acción?",
             "¿En qué cantas? 🎤"
@@ -2905,6 +2907,7 @@
           "conceptoId": "ingles-parcial1-s4-concepto",
           "dificultad": 1,
           "enunciado": "📺 Please ___ the TV. It's too loud!",
+          "instruccion": "Elige la palabra que completa la oración.",
           "pistas": [
             "Busca la acción de la oración. ¿Qué objeto sirve para hacerla o qué palabra completa esa acción?",
             "El TV está muy fuerte… hay que APAGARLO."
@@ -2981,6 +2984,7 @@
           "conceptoId": "ingles-parcial1-s4-concepto",
           "dificultad": 1,
           "enunciado": "📧 I send an ___ to my teacher.",
+          "instruccion": "Elige la palabra que completa la oración.",
           "pistas": [
             "Busca la acción de la oración. ¿Qué objeto sirve para hacerla o qué palabra completa esa acción?",
             "Envías un correo electrónico."
@@ -3057,6 +3061,7 @@
           "conceptoId": "ingles-parcial1-s4-concepto",
           "dificultad": 1,
           "enunciado": "📸 I ___ my photos to the internet.",
+          "instruccion": "Elige la palabra que completa la oración.",
           "pistas": [
             "Busca la acción de la oración. ¿Qué objeto sirve para hacerla o qué palabra completa esa acción?",
             "Subir fotos a internet."
@@ -3133,6 +3138,7 @@
           "conceptoId": "ingles-parcial1-s4-concepto",
           "dificultad": 1,
           "enunciado": "🎮 My brother plays ___ every day.",
+          "instruccion": "Elige la palabra que completa la oración.",
           "pistas": [
             "Busca la acción de la oración. ¿Qué objeto sirve para hacerla o qué palabra completa esa acción?",
             "Juega videojuegos."
@@ -3209,6 +3215,7 @@
           "conceptoId": "ingles-parcial1-s4-concepto",
           "dificultad": 1,
           "enunciado": "🏆 I won the ___!",
+          "instruccion": "Elige la palabra que completa la oración.",
           "pistas": [
             "Busca la acción de la oración. ¿Qué objeto sirve para hacerla o qué palabra completa esa acción?",
             "Ganaste un concurso."
@@ -3285,6 +3292,7 @@
           "conceptoId": "ingles-parcial1-s4-concepto",
           "dificultad": 1,
           "enunciado": "🔊 The ___ plays music when I talk to it.",
+          "instruccion": "Elige la palabra que completa la oración.",
           "pistas": [
             "Busca la acción de la oración. ¿Qué objeto sirve para hacerla o qué palabra completa esa acción?",
             "Un parlante inteligente te escucha."
@@ -3361,6 +3369,7 @@
           "conceptoId": "ingles-parcial1-s4-concepto",
           "dificultad": 1,
           "enunciado": "💬 I ___ with my friends on my phone.",
+          "instruccion": "Elige la palabra que completa la oración.",
           "pistas": [
             "Busca la acción de la oración. ¿Qué objeto sirve para hacerla o qué palabra completa esa acción?",
             "Conversas por mensajes."
@@ -3437,6 +3446,7 @@
           "conceptoId": "ingles-parcial1-s4-concepto",
           "dificultad": 1,
           "enunciado": "📱 My tablet has a big ___.",
+          "instruccion": "Elige la palabra que completa la oración.",
           "pistas": [
             "Busca la acción de la oración. ¿Qué objeto sirve para hacerla o qué palabra completa esa acción?",
             "La parte donde ves las imágenes."
@@ -3513,6 +3523,7 @@
           "conceptoId": "ingles-parcial1-s4-concepto",
           "dificultad": 1,
           "enunciado": "🌑 It's dark! Please ___ the lights.",
+          "instruccion": "Elige la palabra que completa la oración.",
           "pistas": [
             "Busca la acción de la oración. ¿Qué objeto sirve para hacerla o qué palabra completa esa acción?",
             "Está oscuro… hay que ENCENDER."
@@ -3589,6 +3600,7 @@
           "conceptoId": "ingles-parcial1-s4-concepto",
           "dificultad": 1,
           "enunciado": "📲 I have a new ___ on my phone for English.",
+          "instruccion": "Elige la palabra que completa la oración.",
           "pistas": [
             "Busca la acción de la oración. ¿Qué objeto sirve para hacerla o qué palabra completa esa acción?",
             "Una aplicación."
@@ -3682,6 +3694,7 @@
           "conceptoId": "ingles-parcial1-s5-concepto",
           "dificultad": 1,
           "enunciado": "I ___ going to visit my grandma.",
+          "instruccion": "Elige am, is o are para completar la oración.",
           "pistas": [
             "Subraya el sujeto y cámbialo por I, he, she, it, we o they. Eso te indica la forma del verbo be.",
             "Con I siempre va AM."
@@ -3718,6 +3731,7 @@
           "conceptoId": "ingles-parcial1-s5-concepto",
           "dificultad": 1,
           "enunciado": "The dragon ___ going to breathe fire.",
+          "instruccion": "Elige am, is o are para completar la oración.",
           "pistas": [
             "Subraya el sujeto y cámbialo por I, he, she, it, we o they. Eso te indica la forma del verbo be.",
             "The dragon = it → IS."
@@ -3754,6 +3768,7 @@
           "conceptoId": "ingles-parcial1-s5-concepto",
           "dificultad": 1,
           "enunciado": "The astronauts ___ going to float in space.",
+          "instruccion": "Elige am, is o are para completar la oración.",
           "pistas": [
             "Subraya el sujeto y cámbialo por I, he, she, it, we o they. Eso te indica la forma del verbo be.",
             "The astronauts = they → ARE."
@@ -3790,6 +3805,7 @@
           "conceptoId": "ingles-parcial1-s5-concepto",
           "dificultad": 1,
           "enunciado": "We ___ going to upload the photos.",
+          "instruccion": "Elige am, is o are para completar la oración.",
           "pistas": [
             "Subraya el sujeto y cámbialo por I, he, she, it, we o they. Eso te indica la forma del verbo be.",
             "We → ARE."
@@ -3826,6 +3842,7 @@
           "conceptoId": "ingles-parcial1-s5-concepto",
           "dificultad": 1,
           "enunciado": "She ___ going to send an email.",
+          "instruccion": "Elige am, is o are para completar la oración.",
           "pistas": [
             "Subraya el sujeto y cámbialo por I, he, she, it, we o they. Eso te indica la forma del verbo be.",
             "She → IS."
@@ -3862,6 +3879,7 @@
           "conceptoId": "ingles-parcial1-s5-concepto",
           "dificultad": 1,
           "enunciado": "My brother ___ going to play video games.",
+          "instruccion": "Elige am, is o are para completar la oración.",
           "pistas": [
             "Subraya el sujeto y cámbialo por I, he, she, it, we o they. Eso te indica la forma del verbo be.",
             "My brother = he → IS."
@@ -3898,6 +3916,7 @@
           "conceptoId": "ingles-parcial1-s5-concepto",
           "dificultad": 1,
           "enunciado": "You ___ going to win the competition!",
+          "instruccion": "Elige am, is o are para completar la oración.",
           "pistas": [
             "Subraya el sujeto y cámbialo por I, he, she, it, we o they. Eso te indica la forma del verbo be.",
             "You → ARE."
@@ -3934,6 +3953,7 @@
           "conceptoId": "ingles-parcial1-s5-concepto",
           "dificultad": 1,
           "enunciado": "Vale and her mom ___ going to study English.",
+          "instruccion": "Elige am, is o are para completar la oración.",
           "pistas": [
             "Subraya el sujeto y cámbialo por I, he, she, it, we o they. Eso te indica la forma del verbo be.",
             "Vale and her mom = they (2 personas) → ARE."
@@ -3987,6 +4007,7 @@
           "conceptoId": "ingles-parcial1-s6-concepto",
           "dificultad": 1,
           "enunciado": "☁️ Look at those black clouds! It ___ rain.",
+          "instruccion": "Elige will o going to para completar la oración.",
           "pistas": [
             "Busca si la frase muestra una señal presente, un plan ya pensado, una opinión o una decisión del momento.",
             "Dice LOOK y vemos las nubes → going to. It → is."
@@ -4027,6 +4048,7 @@
           "conceptoId": "ingles-parcial1-s6-concepto",
           "dificultad": 1,
           "enunciado": "🤖 I think robots ___ work on Mars one day.",
+          "instruccion": "Elige will o going to para completar la oración.",
           "pistas": [
             "Busca si la frase muestra una señal presente, un plan ya pensado, una opinión o una decisión del momento.",
             "I THINK + futuro lejano → will."
@@ -4067,6 +4089,7 @@
           "conceptoId": "ingles-parcial1-s6-concepto",
           "dificultad": 1,
           "enunciado": "🧺 We have the food. We ___ have a picnic tomorrow.",
+          "instruccion": "Elige will o going to para completar la oración.",
           "pistas": [
             "Busca si la frase muestra una señal presente, un plan ya pensado, una opinión o una decisión del momento.",
             "Ya tenemos la comida: es un plan → going to. We → are."
@@ -4107,6 +4130,7 @@
           "conceptoId": "ingles-parcial1-s6-concepto",
           "dificultad": 1,
           "enunciado": "🐉 The dragon is flying toward the castle. It ___ attack it!",
+          "instruccion": "Elige will o going to para completar la oración.",
           "pistas": [
             "Busca si la frase muestra una señal presente, un plan ya pensado, una opinión o una decisión del momento.",
             "Vemos lo que pasa → going to. It → is."
@@ -4147,6 +4171,7 @@
           "conceptoId": "ingles-parcial1-s6-concepto",
           "dificultad": 1,
           "enunciado": "☀️ In the future, rockets ___ use solar energy.",
+          "instruccion": "Elige will o going to para completar la oración.",
           "pistas": [
             "Busca si la frase muestra una señal presente, un plan ya pensado, una opinión o una decisión del momento.",
             "IN THE FUTURE → will."
@@ -4187,6 +4212,7 @@
           "conceptoId": "ingles-parcial1-s6-concepto",
           "dificultad": 1,
           "enunciado": "🙋‍♀️ Your bag is heavy. I ___ help you!",
+          "instruccion": "Elige will o going to para completar la oración.",
           "pistas": [
             "Busca si la frase muestra una señal presente, un plan ya pensado, una opinión o una decisión del momento.",
             "Decides en el momento ayudar → will."
@@ -4227,6 +4253,7 @@
           "conceptoId": "ingles-parcial1-s6-concepto",
           "dificultad": 1,
           "enunciado": "🎟️ I bought a ticket. I ___ visit my cousins next week.",
+          "instruccion": "Elige will o going to para completar la oración.",
           "pistas": [
             "Busca si la frase muestra una señal presente, un plan ya pensado, una opinión o una decisión del momento.",
             "Ya compraste el boleto: plan → going to. I → am."
@@ -4267,6 +4294,7 @@
           "conceptoId": "ingles-parcial1-s6-concepto",
           "dificultad": 1,
           "enunciado": "🚀 Maybe people ___ live on the moon.",
+          "instruccion": "Elige will o going to para completar la oración.",
           "pistas": [
             "Busca si la frase muestra una señal presente, un plan ya pensado, una opinión o una decisión del momento.",
             "MAYBE (tal vez) es una predicción → will."
@@ -4307,6 +4335,7 @@
           "conceptoId": "ingles-parcial1-s6-concepto",
           "dificultad": 1,
           "enunciado": "🎤 She has the microphone. She ___ sing a song.",
+          "instruccion": "Elige will o going to para completar la oración.",
           "pistas": [
             "Busca si la frase muestra una señal presente, un plan ya pensado, una opinión o una decisión del momento.",
             "Vemos que tiene el micrófono → going to. She → is."
@@ -4347,6 +4376,7 @@
           "conceptoId": "ingles-parcial1-s6-concepto",
           "dificultad": 1,
           "enunciado": "🌍 One day I ___ travel to space.",
+          "instruccion": "Elige will o going to para completar la oración.",
           "pistas": [
             "Busca si la frase muestra una señal presente, un plan ya pensado, una opinión o una decisión del momento.",
             "ONE DAY (algún día) → will."
@@ -4404,6 +4434,7 @@
           "conceptoId": "ingles-parcial1-s7-concepto",
           "dificultad": 2,
           "enunciado": "play → ___",
+          "instruccion": "Escribe el verbo en pasado (past simple).",
           "pistas": [
             "Decide si el verbo es regular. Si lo es, revisa cómo termina la forma base antes de añadir la terminación.",
             "Regular: + ed"
@@ -4430,6 +4461,7 @@
           "conceptoId": "ingles-parcial1-s7-concepto",
           "dificultad": 2,
           "enunciado": "watch → ___",
+          "instruccion": "Escribe el verbo en pasado (past simple).",
           "pistas": [
             "Decide si el verbo es regular. Si lo es, revisa cómo termina la forma base antes de añadir la terminación.",
             "Regular: + ed"
@@ -4456,6 +4488,7 @@
           "conceptoId": "ingles-parcial1-s7-concepto",
           "dificultad": 2,
           "enunciado": "study → ___",
+          "instruccion": "Escribe el verbo en pasado (past simple).",
           "pistas": [
             "Decide si el verbo es regular. Si lo es, revisa cómo termina la forma base antes de añadir la terminación.",
             "Termina en consonante + y: cambia y por ied"
@@ -4482,6 +4515,7 @@
           "conceptoId": "ingles-parcial1-s7-concepto",
           "dificultad": 2,
           "enunciado": "dance → ___",
+          "instruccion": "Escribe el verbo en pasado (past simple).",
           "pistas": [
             "Decide si el verbo es regular. Si lo es, revisa cómo termina la forma base antes de añadir la terminación.",
             "Termina en e: solo + d"
@@ -4508,6 +4542,7 @@
           "conceptoId": "ingles-parcial1-s7-concepto",
           "dificultad": 2,
           "enunciado": "chat → ___",
+          "instruccion": "Escribe el verbo en pasado (past simple).",
           "pistas": [
             "Decide si el verbo es regular. Si lo es, revisa cómo termina la forma base antes de añadir la terminación.",
             "Corto: se duplica la t + ed"
@@ -4534,6 +4569,7 @@
           "conceptoId": "ingles-parcial1-s7-concepto",
           "dificultad": 2,
           "enunciado": "upload → ___",
+          "instruccion": "Escribe el verbo en pasado (past simple).",
           "pistas": [
             "Decide si el verbo es regular. Si lo es, revisa cómo termina la forma base antes de añadir la terminación.",
             "Regular: + ed"
@@ -4560,6 +4596,7 @@
           "conceptoId": "ingles-parcial1-s7-concepto",
           "dificultad": 2,
           "enunciado": "go → ___",
+          "instruccion": "Escribe el verbo en pasado (past simple).",
           "pistas": [
             "Decide si el verbo es regular. Si lo es, revisa cómo termina la forma base antes de añadir la terminación.",
             "Irregular. Mira la tabla."
@@ -4586,6 +4623,7 @@
           "conceptoId": "ingles-parcial1-s7-concepto",
           "dificultad": 2,
           "enunciado": "eat → ___",
+          "instruccion": "Escribe el verbo en pasado (past simple).",
           "pistas": [
             "Decide si el verbo es regular. Si lo es, revisa cómo termina la forma base antes de añadir la terminación.",
             "Irregular. Mira la tabla."
@@ -4612,6 +4650,7 @@
           "conceptoId": "ingles-parcial1-s7-concepto",
           "dificultad": 2,
           "enunciado": "see → ___",
+          "instruccion": "Escribe el verbo en pasado (past simple).",
           "pistas": [
             "Decide si el verbo es regular. Si lo es, revisa cómo termina la forma base antes de añadir la terminación.",
             "Irregular. Mira la tabla."
@@ -4638,6 +4677,7 @@
           "conceptoId": "ingles-parcial1-s7-concepto",
           "dificultad": 2,
           "enunciado": "win → ___",
+          "instruccion": "Escribe el verbo en pasado (past simple).",
           "pistas": [
             "Decide si el verbo es regular. Si lo es, revisa cómo termina la forma base antes de añadir la terminación.",
             "Irregular. Mira la tabla."
@@ -4664,6 +4704,7 @@
           "conceptoId": "ingles-parcial1-s7-concepto",
           "dificultad": 2,
           "enunciado": "send → ___",
+          "instruccion": "Escribe el verbo en pasado (past simple).",
           "pistas": [
             "Decide si el verbo es regular. Si lo es, revisa cómo termina la forma base antes de añadir la terminación.",
             "Irregular. Mira la tabla."
@@ -4690,6 +4731,7 @@
           "conceptoId": "ingles-parcial1-s7-concepto",
           "dificultad": 2,
           "enunciado": "fly → ___",
+          "instruccion": "Escribe el verbo en pasado (past simple).",
           "pistas": [
             "Decide si el verbo es regular. Si lo es, revisa cómo termina la forma base antes de añadir la terminación.",
             "Irregular. Mira la tabla."
@@ -4716,6 +4758,7 @@
           "conceptoId": "ingles-parcial1-s7-concepto",
           "dificultad": 2,
           "enunciado": "have → ___",
+          "instruccion": "Escribe el verbo en pasado (past simple).",
           "pistas": [
             "Decide si el verbo es regular. Si lo es, revisa cómo termina la forma base antes de añadir la terminación.",
             "Irregular. Mira la tabla."
@@ -4742,6 +4785,7 @@
           "conceptoId": "ingles-parcial1-s7-concepto",
           "dificultad": 2,
           "enunciado": "buy → ___",
+          "instruccion": "Escribe el verbo en pasado (past simple).",
           "pistas": [
             "Decide si el verbo es regular. Si lo es, revisa cómo termina la forma base antes de añadir la terminación.",
             "Irregular. Mira la tabla."
@@ -4785,6 +4829,7 @@
           "conceptoId": "ingles-parcial1-s8-concepto",
           "dificultad": 2,
           "enunciado": "Yesterday I ___ video games with my brother. (play)",
+          "instruccion": "Escribe en pasado el verbo del paréntesis (past simple).",
           "pistas": [
             "Busca cuándo ocurrió la acción. Después decide si el verbo entre paréntesis sigue la regla regular.",
             "Regular: play + ed"
@@ -4810,6 +4855,7 @@
           "conceptoId": "ingles-parcial1-s8-concepto",
           "dificultad": 2,
           "enunciado": "Last week we ___ to the beach. (go)",
+          "instruccion": "Escribe en pasado el verbo del paréntesis (past simple).",
           "pistas": [
             "Busca cuándo ocurrió la acción. Después decide si el verbo entre paréntesis sigue la regla regular.",
             "Irregular: go → went"
@@ -4835,6 +4881,7 @@
           "conceptoId": "ingles-parcial1-s8-concepto",
           "dificultad": 2,
           "enunciado": "She ___ an email to her teacher. (send)",
+          "instruccion": "Escribe en pasado el verbo del paréntesis (past simple).",
           "pistas": [
             "Busca cuándo ocurrió la acción. Después decide si el verbo entre paréntesis sigue la regla regular.",
             "Irregular: send → sent"
@@ -4860,6 +4907,7 @@
           "conceptoId": "ingles-parcial1-s8-concepto",
           "dificultad": 2,
           "enunciado": "The first man ___ on the moon in 1969. (walk)",
+          "instruccion": "Escribe en pasado el verbo del paréntesis (past simple).",
           "pistas": [
             "Busca cuándo ocurrió la acción. Después decide si el verbo entre paréntesis sigue la regla regular.",
             "Regular: walk + ed"
@@ -4885,6 +4933,7 @@
           "conceptoId": "ingles-parcial1-s8-concepto",
           "dificultad": 2,
           "enunciado": "My team ___ the competition last year! (win)",
+          "instruccion": "Escribe en pasado el verbo del paréntesis (past simple).",
           "pistas": [
             "Busca cuándo ocurrió la acción. Después decide si el verbo entre paréntesis sigue la regla regular.",
             "Irregular: win → won"
@@ -4910,6 +4959,7 @@
           "conceptoId": "ingles-parcial1-s8-concepto",
           "dificultad": 2,
           "enunciado": "I ___ a dragon in a movie yesterday. (see)",
+          "instruccion": "Escribe en pasado el verbo del paréntesis (past simple).",
           "pistas": [
             "Busca cuándo ocurrió la acción. Después decide si el verbo entre paréntesis sigue la regla regular.",
             "Irregular: see → saw"
@@ -4935,6 +4985,7 @@
           "conceptoId": "ingles-parcial1-s8-concepto",
           "dificultad": 2,
           "enunciado": "They ___ the photos to the computer. (upload)",
+          "instruccion": "Escribe en pasado el verbo del paréntesis (past simple).",
           "pistas": [
             "Busca cuándo ocurrió la acción. Después decide si el verbo entre paréntesis sigue la regla regular.",
             "Regular: upload + ed"
@@ -4960,6 +5011,7 @@
           "conceptoId": "ingles-parcial1-s8-concepto",
           "dificultad": 2,
           "enunciado": "We ___ pizza for dinner last night. (eat)",
+          "instruccion": "Escribe en pasado el verbo del paréntesis (past simple).",
           "pistas": [
             "Busca cuándo ocurrió la acción. Después decide si el verbo entre paréntesis sigue la regla regular.",
             "Irregular: eat → ate"
@@ -5002,6 +5054,7 @@
           "conceptoId": "ingles-parcial1-s9-concepto",
           "dificultad": 1,
           "enunciado": "I ___ playing video games at 8 o'clock.",
+          "instruccion": "Elige was o were para completar la oración.",
           "pistas": [
             "Ubica el sujeto antes del espacio y decide si es I, he, she, it o un plural.",
             "I → was"
@@ -5034,6 +5087,7 @@
           "conceptoId": "ingles-parcial1-s9-concepto",
           "dificultad": 1,
           "enunciado": "My mom ___ cooking dinner.",
+          "instruccion": "Elige was o were para completar la oración.",
           "pistas": [
             "Ubica el sujeto antes del espacio y decide si es I, he, she, it o un plural.",
             "My mom = she → was"
@@ -5066,6 +5120,7 @@
           "conceptoId": "ingles-parcial1-s9-concepto",
           "dificultad": 1,
           "enunciado": "We ___ watching a movie about dragons.",
+          "instruccion": "Elige was o were para completar la oración.",
           "pistas": [
             "Ubica el sujeto antes del espacio y decide si es I, he, she, it o un plural.",
             "We → were"
@@ -5098,6 +5153,7 @@
           "conceptoId": "ingles-parcial1-s9-concepto",
           "dificultad": 1,
           "enunciado": "The astronauts ___ floating in space.",
+          "instruccion": "Elige was o were para completar la oración.",
           "pistas": [
             "Ubica el sujeto antes del espacio y decide si es I, he, she, it o un plural.",
             "The astronauts = they → were"
@@ -5130,6 +5186,7 @@
           "conceptoId": "ingles-parcial1-s9-concepto",
           "dificultad": 1,
           "enunciado": "She ___ chatting with her friends.",
+          "instruccion": "Elige was o were para completar la oración.",
           "pistas": [
             "Ubica el sujeto antes del espacio y decide si es I, he, she, it o un plural.",
             "She → was"
@@ -5162,6 +5219,7 @@
           "conceptoId": "ingles-parcial1-s9-concepto",
           "dificultad": 1,
           "enunciado": "You ___ singing into the microphone.",
+          "instruccion": "Elige was o were para completar la oración.",
           "pistas": [
             "Ubica el sujeto antes del espacio y decide si es I, he, she, it o un plural.",
             "You → were"
@@ -5194,6 +5252,7 @@
           "conceptoId": "ingles-parcial1-s9-concepto",
           "dificultad": 1,
           "enunciado": "It ___ raining yesterday morning.",
+          "instruccion": "Elige was o were para completar la oración.",
           "pistas": [
             "Ubica el sujeto antes del espacio y decide si es I, he, she, it o un plural.",
             "It → was"
@@ -5226,6 +5285,7 @@
           "conceptoId": "ingles-parcial1-s9-concepto",
           "dificultad": 1,
           "enunciado": "My cousins ___ swimming in the sea.",
+          "instruccion": "Elige was o were para completar la oración.",
           "pistas": [
             "Ubica el sujeto antes del espacio y decide si es I, he, she, it o un plural.",
             "My cousins = they → were"
@@ -5275,6 +5335,7 @@
           "conceptoId": "ingles-parcial1-s10-concepto",
           "dificultad": 2,
           "enunciado": "I was ___ (read) a book.",
+          "instruccion": "Escribe el verbo del paréntesis con -ing.",
           "pistas": [
             "Mira cómo termina el verbo base. Revisa si conserva todas sus letras antes de añadir -ing.",
             "read + ing"
@@ -5301,6 +5362,7 @@
           "conceptoId": "ingles-parcial1-s10-concepto",
           "dificultad": 2,
           "enunciado": "She was ___ (dance) at the party.",
+          "instruccion": "Escribe el verbo del paréntesis con -ing.",
           "pistas": [
             "Mira cómo termina el verbo base. Revisa si conserva todas sus letras antes de añadir -ing.",
             "Quita la e: danc + ing"
@@ -5327,6 +5389,7 @@
           "conceptoId": "ingles-parcial1-s10-concepto",
           "dificultad": 2,
           "enunciado": "They were ___ (swim) in the pool.",
+          "instruccion": "Escribe el verbo del paréntesis con -ing.",
           "pistas": [
             "Mira cómo termina el verbo base. Revisa si conserva todas sus letras antes de añadir -ing.",
             "Duplica la m: swimm + ing"
@@ -5353,6 +5416,7 @@
           "conceptoId": "ingles-parcial1-s10-concepto",
           "dificultad": 2,
           "enunciado": "He was ___ (run) in the park.",
+          "instruccion": "Escribe el verbo del paréntesis con -ing.",
           "pistas": [
             "Mira cómo termina el verbo base. Revisa si conserva todas sus letras antes de añadir -ing.",
             "Duplica la n: runn + ing"
@@ -5379,6 +5443,7 @@
           "conceptoId": "ingles-parcial1-s10-concepto",
           "dificultad": 2,
           "enunciado": "We were ___ (study) English.",
+          "instruccion": "Escribe el verbo del paréntesis con -ing.",
           "pistas": [
             "Mira cómo termina el verbo base. Revisa si conserva todas sus letras antes de añadir -ing.",
             "study + ing (la y se queda)"
@@ -5405,6 +5470,7 @@
           "conceptoId": "ingles-parcial1-s10-concepto",
           "dificultad": 2,
           "enunciado": "I was ___ (chat) with my friend.",
+          "instruccion": "Escribe el verbo del paréntesis con -ing.",
           "pistas": [
             "Mira cómo termina el verbo base. Revisa si conserva todas sus letras antes de añadir -ing.",
             "Duplica la t: chatt + ing"
@@ -5448,6 +5514,7 @@
           "conceptoId": "ingles-parcial1-s11-concepto",
           "dificultad": 1,
           "enunciado": "📞 I ___ video games when my mom called.",
+          "instruccion": "Elige la forma correcta del verbo para completar la oración.",
           "pistas": [
             "Dibuja dos momentos: lo que ya estaba ocurriendo y lo que sucedió después en un instante.",
             "Acción larga interrumpida → was playing"
@@ -5480,6 +5547,7 @@
           "conceptoId": "ingles-parcial1-s11-concepto",
           "dificultad": 1,
           "enunciado": "🔌 We were watching TV when the lights ___ off.",
+          "instruccion": "Elige la forma correcta del verbo para completar la oración.",
           "pistas": [
             "Dibuja dos momentos: lo que ya estaba ocurriendo y lo que sucedió después en un instante.",
             "Acción corta después de WHEN → went"
@@ -5512,6 +5580,7 @@
           "conceptoId": "ingles-parcial1-s11-concepto",
           "dificultad": 1,
           "enunciado": "🎧 While she ___ to music, her dog ate her sandwich.",
+          "instruccion": "Elige la forma correcta del verbo para completar la oración.",
           "pistas": [
             "Dibuja dos momentos: lo que ya estaba ocurriendo y lo que sucedió después en un instante.",
             "Después de WHILE → was listening"
@@ -5544,6 +5613,7 @@
           "conceptoId": "ingles-parcial1-s11-concepto",
           "dificultad": 1,
           "enunciado": "🌧️ It was raining when we ___ the house.",
+          "instruccion": "Elige la forma correcta del verbo para completar la oración.",
           "pistas": [
             "Dibuja dos momentos: lo que ya estaba ocurriendo y lo que sucedió después en un instante.",
             "Acción corta con WHEN → simple past"
@@ -5576,6 +5646,7 @@
           "conceptoId": "ingles-parcial1-s11-concepto",
           "dificultad": 1,
           "enunciado": "📱 My phone ___ while I was taking photos.",
+          "instruccion": "Elige la forma correcta del verbo para completar la oración.",
           "pistas": [
             "Dibuja dos momentos: lo que ya estaba ocurriendo y lo que sucedió después en un instante.",
             "El teléfono se cayó: acción corta → fell"
@@ -5608,6 +5679,7 @@
           "conceptoId": "ingles-parcial1-s11-concepto",
           "dificultad": 1,
           "enunciado": "🚀 The astronauts ___ when the rocket started.",
+          "instruccion": "Elige la forma correcta del verbo para completar la oración.",
           "pistas": [
             "Dibuja dos momentos: lo que ya estaba ocurriendo y lo que sucedió después en un instante.",
             "Acción larga que estaba pasando → were sleeping"
@@ -5657,6 +5729,7 @@
           "conceptoId": "ingles-parcial1-s12-concepto",
           "dificultad": 1,
           "enunciado": "She ___ like video games. (presente)",
+          "instruccion": "Elige la forma negativa correcta para completar la oración.",
           "pistas": [
             "Primero distingue presente de pasado. En presente, mira también si el sujeto es he, she o it.",
             "She → doesn't"
@@ -5693,6 +5766,7 @@
           "conceptoId": "ingles-parcial1-s12-concepto",
           "dificultad": 1,
           "enunciado": "I ___ go to school yesterday.",
+          "instruccion": "Elige la forma negativa correcta para completar la oración.",
           "pistas": [
             "Primero distingue presente de pasado. En presente, mira también si el sujeto es he, she o it.",
             "YESTERDAY es pasado → didn't"
@@ -5729,6 +5803,7 @@
           "conceptoId": "ingles-parcial1-s12-concepto",
           "dificultad": 1,
           "enunciado": "They ___ have a computer. (presente)",
+          "instruccion": "Elige la forma negativa correcta para completar la oración.",
           "pistas": [
             "Primero distingue presente de pasado. En presente, mira también si el sujeto es he, she o it.",
             "They → don't"
@@ -5765,6 +5840,7 @@
           "conceptoId": "ingles-parcial1-s12-concepto",
           "dificultad": 1,
           "enunciado": "We ___ sleeping at 10 o'clock.",
+          "instruccion": "Elige la forma negativa correcta para completar la oración.",
           "pistas": [
             "Primero distingue presente de pasado. En presente, mira también si el sujeto es he, she o it.",
             "We + -ing en pasado → weren't"
@@ -5801,6 +5877,7 @@
           "conceptoId": "ingles-parcial1-s12-concepto",
           "dificultad": 1,
           "enunciado": "He ___ watching TV.",
+          "instruccion": "Elige la forma negativa correcta para completar la oración.",
           "pistas": [
             "Primero distingue presente de pasado. En presente, mira también si el sujeto es he, she o it.",
             "He + -ing en pasado → wasn't"
@@ -5837,6 +5914,7 @@
           "conceptoId": "ingles-parcial1-s12-concepto",
           "dificultad": 1,
           "enunciado": "Robots ___ work on the sun.",
+          "instruccion": "Elige la forma negativa correcta para completar la oración.",
           "pistas": [
             "Primero distingue presente de pasado. En presente, mira también si el sujeto es he, she o it.",
             "Futuro (will) → won't"
@@ -5873,6 +5951,7 @@
           "conceptoId": "ingles-parcial1-s12-concepto",
           "dificultad": 1,
           "enunciado": "I ___ going to play today.",
+          "instruccion": "Elige la forma negativa correcta para completar la oración.",
           "pistas": [
             "Primero distingue presente de pasado. En presente, mira también si el sujeto es he, she o it.",
             "I → am not"
@@ -5909,6 +5988,7 @@
           "conceptoId": "ingles-parcial1-s12-concepto",
           "dificultad": 1,
           "enunciado": "The dragon ___ going to attack.",
+          "instruccion": "Elige la forma negativa correcta para completar la oración.",
           "pistas": [
             "Primero distingue presente de pasado. En presente, mira también si el sujeto es he, she o it.",
             "The dragon = it → isn't"
@@ -5945,6 +6025,7 @@
           "conceptoId": "ingles-parcial1-s12-concepto",
           "dificultad": 1,
           "enunciado": "Penguins ___ fly.",
+          "instruccion": "Elige la forma negativa correcta para completar la oración.",
           "pistas": [
             "Primero distingue presente de pasado. En presente, mira también si el sujeto es he, she o it.",
             "Habilidad → can't"
@@ -5981,6 +6062,7 @@
           "conceptoId": "ingles-parcial1-s12-concepto",
           "dificultad": 1,
           "enunciado": "The headphones ___ new. (presente)",
+          "instruccion": "Elige la forma negativa correcta para completar la oración.",
           "pistas": [
             "Primero distingue presente de pasado. En presente, mira también si el sujeto es he, she o it.",
             "The headphones = they → aren't"
@@ -6033,7 +6115,7 @@
           "id": "ingles-parcial1-s13-p1",
           "conceptoId": "ingles-parcial1-s13-concepto",
           "dificultad": 1,
-          "enunciado": " Elige la palabra que corresponde al dibujo.",
+          "enunciado": "Elige la oración bien escrita.",
           "pistas": [
             "Identifica el objeto o personaje. Después compara las letras de las opciones con la palabra que recuerdas.",
             "Después de didn't, el verbo va normal: play."
@@ -6065,7 +6147,7 @@
           "id": "ingles-parcial1-s13-p2",
           "conceptoId": "ingles-parcial1-s13-concepto",
           "dificultad": 1,
-          "enunciado": " Elige la palabra que corresponde al dibujo.",
+          "enunciado": "Elige la oración bien escrita.",
           "pistas": [
             "Identifica el objeto o personaje. Después compara las letras de las opciones con la palabra que recuerdas.",
             "Después de doesn't: like (sin s)."
@@ -6097,7 +6179,7 @@
           "id": "ingles-parcial1-s13-p3",
           "conceptoId": "ingles-parcial1-s13-concepto",
           "dificultad": 1,
-          "enunciado": " Elige la palabra que corresponde al dibujo.",
+          "enunciado": "Elige la oración bien escrita.",
           "pistas": [
             "Identifica el objeto o personaje. Después compara las letras de las opciones con la palabra que recuerdas.",
             "Después de didn't: go (no went)."
@@ -6129,7 +6211,7 @@
           "id": "ingles-parcial1-s13-p4",
           "conceptoId": "ingles-parcial1-s13-concepto",
           "dificultad": 1,
-          "enunciado": " Elige la palabra que corresponde al dibujo.",
+          "enunciado": "Elige la oración bien escrita.",
           "pistas": [
             "Identifica el objeto o personaje. Después compara las letras de las opciones con la palabra que recuerdas.",
             "Después de can't: swim (sin s)."
@@ -6161,7 +6243,7 @@
           "id": "ingles-parcial1-s13-p5",
           "conceptoId": "ingles-parcial1-s13-concepto",
           "dificultad": 1,
-          "enunciado": " Elige la palabra que corresponde al dibujo.",
+          "enunciado": "Elige la oración bien escrita.",
           "pistas": [
             "Identifica el objeto o personaje. Después compara las letras de las opciones con la palabra que recuerdas.",
             "They → weren't."
@@ -6193,7 +6275,7 @@
           "id": "ingles-parcial1-s13-p6",
           "conceptoId": "ingles-parcial1-s13-concepto",
           "dificultad": 1,
-          "enunciado": " Elige la palabra que corresponde al dibujo.",
+          "enunciado": "Elige la oración bien escrita.",
           "pistas": [
             "Identifica el objeto o personaje. Después compara las letras de las opciones con la palabra que recuerdas.",
             "Después de won't: rain (sin s)."
@@ -6243,6 +6325,7 @@
           "conceptoId": "ingles-parcial1-s14-concepto",
           "dificultad": 2,
           "enunciado": "I played video games. → ___",
+          "instruccion": "Cambia la oración a negativa y escríbela completa.",
           "pistas": [
             "Conserva el sujeto y el resto de la oración. Cambia el auxiliar y revisa qué forma del verbo va después.",
             "Pasado → didn't + play"
@@ -6270,6 +6353,7 @@
           "conceptoId": "ingles-parcial1-s14-concepto",
           "dificultad": 2,
           "enunciado": "She is happy. → ___",
+          "instruccion": "Cambia la oración a negativa y escríbela completa.",
           "pistas": [
             "Conserva el sujeto y el resto de la oración. Cambia el auxiliar y revisa qué forma del verbo va después.",
             "is → isn't"
@@ -6297,6 +6381,7 @@
           "conceptoId": "ingles-parcial1-s14-concepto",
           "dificultad": 2,
           "enunciado": "We were sleeping. → ___",
+          "instruccion": "Cambia la oración a negativa y escríbela completa.",
           "pistas": [
             "Conserva el sujeto y el resto de la oración. Cambia el auxiliar y revisa qué forma del verbo va después.",
             "were → weren't"
@@ -6324,6 +6409,7 @@
           "conceptoId": "ingles-parcial1-s14-concepto",
           "dificultad": 2,
           "enunciado": "He can sing. → ___",
+          "instruccion": "Cambia la oración a negativa y escríbela completa.",
           "pistas": [
             "Conserva el sujeto y el resto de la oración. Cambia el auxiliar y revisa qué forma del verbo va después.",
             "can → can't"
@@ -6352,6 +6438,7 @@
           "conceptoId": "ingles-parcial1-s14-concepto",
           "dificultad": 2,
           "enunciado": "They will travel to Mars. → ___",
+          "instruccion": "Cambia la oración a negativa y escríbela completa.",
           "pistas": [
             "Conserva el sujeto y el resto de la oración. Cambia el auxiliar y revisa qué forma del verbo va después.",
             "will → won't"
@@ -6379,6 +6466,7 @@
           "conceptoId": "ingles-parcial1-s14-concepto",
           "dificultad": 2,
           "enunciado": "She sent an email. → ___",
+          "instruccion": "Cambia la oración a negativa y escríbela completa.",
           "pistas": [
             "Conserva el sujeto y el resto de la oración. Cambia el auxiliar y revisa qué forma del verbo va después.",
             "Pasado → didn't + send (normal)"
@@ -6423,6 +6511,7 @@
           "conceptoId": "ingles-parcial1-s15-concepto",
           "dificultad": 1,
           "enunciado": "🐟✅ Fish ___ swim.",
+          "instruccion": "Elige can o can't para completar la oración.",
           "pistas": [
             "Lee la habilidad y decide si el sujeto puede realizarla en la situación indicada por la oración o el dibujo.",
             "✅ → can"
@@ -6455,6 +6544,7 @@
           "conceptoId": "ingles-parcial1-s15-concepto",
           "dificultad": 1,
           "enunciado": "🐧❌ Penguins ___ fly.",
+          "instruccion": "Elige can o can't para completar la oración.",
           "pistas": [
             "Lee la habilidad y decide si el sujeto puede realizarla en la situación indicada por la oración o el dibujo.",
             "❌ → can't"
@@ -6487,6 +6577,7 @@
           "conceptoId": "ingles-parcial1-s15-concepto",
           "dificultad": 1,
           "enunciado": "🐦👩❌🎵 Harpies ___ sing.",
+          "instruccion": "Elige can o can't para completar la oración.",
           "pistas": [
             "Lee la habilidad y decide si el sujeto puede realizarla en la situación indicada por la oración o el dibujo.",
             "En el libro: harpies can't sing."
@@ -6519,6 +6610,7 @@
           "conceptoId": "ingles-parcial1-s15-concepto",
           "dificultad": 1,
           "enunciado": "🐦👩✅🪽 Harpies ___ fly.",
+          "instruccion": "Elige can o can't para completar la oración.",
           "pistas": [
             "Lee la habilidad y decide si el sujeto puede realizarla en la situación indicada por la oración o el dibujo.",
             "En el libro: they can fly."
@@ -6551,6 +6643,7 @@
           "conceptoId": "ingles-parcial1-s15-concepto",
           "dificultad": 1,
           "enunciado": "🧜‍♀️❌🚶‍♀️ Mermaids ___ walk. They don't have legs.",
+          "instruccion": "Elige can o can't para completar la oración.",
           "pistas": [
             "Lee la habilidad y decide si el sujeto puede realizarla en la situación indicada por la oración o el dibujo.",
             "No tienen piernas → can't."
@@ -6583,6 +6676,7 @@
           "conceptoId": "ingles-parcial1-s15-concepto",
           "dificultad": 1,
           "enunciado": "🔊✅🎵 A smart speaker ___ play music.",
+          "instruccion": "Elige can o can't para completar la oración.",
           "pistas": [
             "Lee la habilidad y decide si el sujeto puede realizarla en la situación indicada por la oración o el dibujo.",
             "✅ → can"
@@ -6615,6 +6709,7 @@
           "conceptoId": "ingles-parcial1-s15-concepto",
           "dificultad": 1,
           "enunciado": "🎧❌🗣️ My headphones ___ talk.",
+          "instruccion": "Elige can o can't para completar la oración.",
           "pistas": [
             "Lee la habilidad y decide si el sujeto puede realizarla en la situación indicada por la oración o el dibujo.",
             "Los audífonos no hablan → can't"
@@ -6647,6 +6742,7 @@
           "conceptoId": "ingles-parcial1-s15-concepto",
           "dificultad": 1,
           "enunciado": "🐉✅🔥 Some dragons ___ breathe fire.",
+          "instruccion": "Elige can o can't para completar la oración.",
           "pistas": [
             "Lee la habilidad y decide si el sujeto puede realizarla en la situación indicada por la oración o el dibujo.",
             "✅ → can"
@@ -6679,6 +6775,7 @@
           "conceptoId": "ingles-parcial1-s15-concepto",
           "dificultad": 1,
           "enunciado": "👨‍🚀✅ Astronauts ___ float in space.",
+          "instruccion": "Elige can o can't para completar la oración.",
           "pistas": [
             "Lee la habilidad y decide si el sujeto puede realizarla en la situación indicada por la oración o el dibujo.",
             "✅ → can"
@@ -6711,6 +6808,7 @@
           "conceptoId": "ingles-parcial1-s15-concepto",
           "dificultad": 1,
           "enunciado": "👶❌🚗 Babies ___ drive a car.",
+          "instruccion": "Elige can o can't para completar la oración.",
           "pistas": [
             "Lee la habilidad y decide si el sujeto puede realizarla en la situación indicada por la oración o el dibujo.",
             "Los bebés no pueden manejar → can't"
@@ -6989,6 +7087,7 @@
           "conceptoId": "ingles-parcial1-s17-concepto",
           "dificultad": 1,
           "enunciado": "👧📱 Vale has a tablet. It is ___ tablet.",
+          "instruccion": "Elige la palabra posesiva correcta para completar la oración.",
           "pistas": [
             "Busca quién posee el objeto. El posesivo se decide por esa persona o grupo, no por el objeto.",
             "Vale es una niña → her"
@@ -7041,6 +7140,7 @@
           "conceptoId": "ingles-parcial1-s17-concepto",
           "dificultad": 1,
           "enunciado": "👦🎮 Tom has video games. They are ___ video games.",
+          "instruccion": "Elige la palabra posesiva correcta para completar la oración.",
           "pistas": [
             "Busca quién posee el objeto. El posesivo se decide por esa persona o grupo, no por el objeto.",
             "Tom es un niño → his"
@@ -7093,6 +7193,7 @@
           "conceptoId": "ingles-parcial1-s17-concepto",
           "dificultad": 1,
           "enunciado": "🙋‍♀️🎧 I have headphones. They are ___ headphones.",
+          "instruccion": "Elige la palabra posesiva correcta para completar la oración.",
           "pistas": [
             "Busca quién posee el objeto. El posesivo se decide por esa persona o grupo, no por el objeto.",
             "I → my"
@@ -7145,6 +7246,7 @@
           "conceptoId": "ingles-parcial1-s17-concepto",
           "dificultad": 1,
           "enunciado": "👨‍🚀👨‍🚀🚀 The astronauts have a rocket. It is ___ rocket.",
+          "instruccion": "Elige la palabra posesiva correcta para completar la oración.",
           "pistas": [
             "Busca quién posee el objeto. El posesivo se decide por esa persona o grupo, no por el objeto.",
             "Varios astronautas (they) → their"
@@ -7197,6 +7299,7 @@
           "conceptoId": "ingles-parcial1-s17-concepto",
           "dificultad": 1,
           "enunciado": "🐉🪽 The dragon opened ___ wings.",
+          "instruccion": "Elige la palabra posesiva correcta para completar la oración.",
           "pistas": [
             "Busca quién posee el objeto. El posesivo se decide por esa persona o grupo, no por el objeto.",
             "Un animal (it) → its"
@@ -7249,6 +7352,7 @@
           "conceptoId": "ingles-parcial1-s17-concepto",
           "dificultad": 1,
           "enunciado": "👨‍👩‍👧🏠 We live here. This is ___ house.",
+          "instruccion": "Elige la palabra posesiva correcta para completar la oración.",
           "pistas": [
             "Busca quién posee el objeto. El posesivo se decide por esa persona o grupo, no por el objeto.",
             "We → our"
@@ -7353,6 +7457,7 @@
           "conceptoId": "ingles-parcial1-s17-concepto",
           "dificultad": 1,
           "enunciado": "👩‍🏫📧 The teacher sent ___ email.",
+          "instruccion": "Elige la palabra posesiva correcta para completar la oración.",
           "pistas": [
             "Busca quién posee el objeto. El posesivo se decide por esa persona o grupo, no por el objeto.",
             "La profesora es mujer → her"
@@ -7405,6 +7510,7 @@
           "conceptoId": "ingles-parcial1-s17-concepto",
           "dificultad": 1,
           "enunciado": "👨‍💼📁 The businessman lost ___ file.",
+          "instruccion": "Elige la palabra posesiva correcta para completar la oración.",
           "pistas": [
             "Busca quién posee el objeto. El posesivo se decide por esa persona o grupo, no por el objeto.",
             "Businessman es hombre → his"
@@ -7457,6 +7563,7 @@
           "conceptoId": "ingles-parcial1-s17-concepto",
           "dificultad": 1,
           "enunciado": "🧜‍♀️🧜‍♀️ Mermaids have a fish tail. ___ tail has scales.",
+          "instruccion": "Elige la palabra posesiva correcta para completar la oración.",
           "pistas": [
             "Busca quién posee el objeto. El posesivo se decide por esa persona o grupo, no por el objeto.",
             "Mermaids (varias = they) → Their"
@@ -7505,6 +7612,7 @@
           "conceptoId": "ingles-parcial1-s17-concepto",
           "dificultad": 1,
           "enunciado": "🦄 The unicorn has one horn on ___ head.",
+          "instruccion": "Elige la palabra posesiva correcta para completar la oración.",
           "pistas": [
             "Busca quién posee el objeto. El posesivo se decide por esa persona o grupo, no por el objeto.",
             "Un animal (it) → its"
@@ -7557,6 +7665,7 @@
           "conceptoId": "ingles-parcial1-s17-concepto",
           "dificultad": 1,
           "enunciado": "👧👦 My brother and I have a dog. It's ___ dog.",
+          "instruccion": "Elige la palabra posesiva correcta para completar la oración.",
           "pistas": [
             "Busca quién posee el objeto. El posesivo se decide por esa persona o grupo, no por el objeto.",
             "My brother and I = we → our"
@@ -7626,6 +7735,7 @@
           "conceptoId": "ingles-parcial1-s18-concepto",
           "dificultad": 1,
           "enunciado": "Yesterday I ___ an email to my teacher.",
+          "instruccion": "Elige la opción correcta para completar la oración.",
           "pistas": [
             "Localiza la señal de tiempo, el sujeto y si la oración afirma o niega algo. Usa esas tres pistas para decidir.",
             "Yesterday → pasado → sent"
@@ -7662,6 +7772,7 @@
           "conceptoId": "ingles-parcial1-s18-concepto",
           "dificultad": 1,
           "enunciado": "Look! The rocket ___ going to fly.",
+          "instruccion": "Elige la opción correcta para completar la oración.",
           "pistas": [
             "Localiza la señal de tiempo, el sujeto y si la oración afirma o niega algo. Usa esas tres pistas para decidir.",
             "The rocket = it → is"
@@ -7698,6 +7809,7 @@
           "conceptoId": "ingles-parcial1-s18-concepto",
           "dificultad": 1,
           "enunciado": "I think people ___ live on Mars one day.",
+          "instruccion": "Elige la opción correcta para completar la oración.",
           "pistas": [
             "Localiza la señal de tiempo, el sujeto y si la oración afirma o niega algo. Usa esas tres pistas para decidir.",
             "I think + futuro → will"
@@ -7734,6 +7846,7 @@
           "conceptoId": "ingles-parcial1-s18-concepto",
           "dificultad": 1,
           "enunciado": "She ___ playing video games when I called her.",
+          "instruccion": "Elige la opción correcta para completar la oración.",
           "pistas": [
             "Localiza la señal de tiempo, el sujeto y si la oración afirma o niega algo. Usa esas tres pistas para decidir.",
             "She en pasado continuo → was"
@@ -7770,6 +7883,7 @@
           "conceptoId": "ingles-parcial1-s18-concepto",
           "dificultad": 1,
           "enunciado": "We ___ go to school last Saturday.",
+          "instruccion": "Elige la opción correcta para completar la oración.",
           "pistas": [
             "Localiza la señal de tiempo, el sujeto y si la oración afirma o niega algo. Usa esas tres pistas para decidir.",
             "Last Saturday → pasado → didn't"
@@ -7806,6 +7920,7 @@
           "conceptoId": "ingles-parcial1-s18-concepto",
           "dificultad": 1,
           "enunciado": "My cat ___ swim. It hates water!",
+          "instruccion": "Elige la opción correcta para completar la oración.",
           "pistas": [
             "Localiza la señal de tiempo, el sujeto y si la oración afirma o niega algo. Usa esas tres pistas para decidir.",
             "Odia el agua → no sabe nadar → can't"
@@ -7842,6 +7957,7 @@
           "conceptoId": "ingles-parcial1-s18-concepto",
           "dificultad": 1,
           "enunciado": "Vale and Sofi uploaded ___ photos.",
+          "instruccion": "Elige la opción correcta para completar la oración.",
           "pistas": [
             "Localiza la señal de tiempo, el sujeto y si la oración afirma o niega algo. Usa esas tres pistas para decidir.",
             "Dos niñas (they) → their"
@@ -7878,6 +7994,7 @@
           "conceptoId": "ingles-parcial1-s18-concepto",
           "dificultad": 1,
           "enunciado": "The astronauts ___ floating in space at 9 o'clock.",
+          "instruccion": "Elige la opción correcta para completar la oración.",
           "pistas": [
             "Localiza la señal de tiempo, el sujeto y si la oración afirma o niega algo. Usa esas tres pistas para decidir.",
             "They en pasado → were"
@@ -7914,6 +8031,7 @@
           "conceptoId": "ingles-parcial1-s18-concepto",
           "dificultad": 1,
           "enunciado": "Please ___ your headphones. It's time to sleep.",
+          "instruccion": "Elige la opción correcta para completar la oración.",
           "pistas": [
             "Localiza la señal de tiempo, el sujeto y si la oración afirma o niega algo. Usa esas tres pistas para decidir.",
             "Hora de dormir → apagar → turn off"
@@ -7950,6 +8068,7 @@
           "conceptoId": "ingles-parcial1-s18-concepto",
           "dificultad": 1,
           "enunciado": "He ___ going to win the competition. He is very good!",
+          "instruccion": "Elige la opción correcta para completar la oración.",
           "pistas": [
             "Localiza la señal de tiempo, el sujeto y si la oración afirma o niega algo. Usa esas tres pistas para decidir.",
             "He → is"

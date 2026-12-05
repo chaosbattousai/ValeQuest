@@ -767,6 +767,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "La Revolución Marcista fue un movimiento armado y revolucionario.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "✅",
           "respuesta": {
             "valor": true
@@ -792,6 +793,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "La Revolución Marcista se hizo para apoyar a Juan José Flores.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "❓",
           "respuesta": {
             "valor": false
@@ -817,6 +819,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "El triunvirato fue un gobierno provisional.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "❓",
           "respuesta": {
             "valor": true
@@ -842,6 +845,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "La Revolución Marcista terminó con el dominio político que Flores tenía desde 1830.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "❓",
           "respuesta": {
             "valor": true
@@ -867,6 +871,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "Después del marcismo hubo mucha estabilidad, sin conflictos.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "❓",
           "respuesta": {
             "valor": false
@@ -892,6 +897,7 @@
           "tipo": "escrita",
           "dificultad": 3,
           "enunciado": "La Revolución Marcista empezó el 6 de ___ de 1845.",
+          "instruccion": "Escribe la palabra o el dato que falta.",
           "icono": "📅",
           "respuesta": {
             "aceptadas": [
@@ -921,6 +927,7 @@
           "tipo": "escrita",
           "dificultad": 3,
           "enunciado": "El gobierno de tres personas se llama ___.",
+          "instruccion": "Escribe la palabra o el dato que falta.",
           "icono": "👤",
           "respuesta": {
             "aceptadas": [
@@ -951,6 +958,7 @@
           "tipo": "escrita",
           "dificultad": 3,
           "enunciado": "La Asamblea Constituyente marcista se reunió en la ciudad de ___.",
+          "instruccion": "Escribe la palabra o el dato que falta.",
           "icono": "🏛️",
           "respuesta": {
             "aceptadas": [
@@ -1683,6 +1691,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "Roca apoyó la educación, la cultura y la libertad de prensa.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "📰",
           "respuesta": {
             "valor": true
@@ -1708,6 +1717,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "Roca quería implantar una monarquía en el Ecuador.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "❓",
           "respuesta": {
             "valor": false
@@ -1733,6 +1743,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "Con Roca se restauró el orden constitucional.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "❓",
           "respuesta": {
             "valor": true
@@ -1758,6 +1769,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "Robles gobernó sin ningún problema ni lucha.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "❓",
           "respuesta": {
             "valor": false
@@ -1783,6 +1795,7 @@
           "tipo": "escrita",
           "dificultad": 3,
           "enunciado": "Roca construyó la iglesia Matriz de ___.",
+          "instruccion": "Escribe la palabra o el dato que falta.",
           "icono": "⛪",
           "respuesta": {
             "aceptadas": [
@@ -1812,6 +1825,7 @@
           "tipo": "escrita",
           "dificultad": 3,
           "enunciado": "Flores quería implantar una ___ en el Ecuador.",
+          "instruccion": "Escribe la palabra o el dato que falta.",
           "icono": "👑",
           "respuesta": {
             "aceptadas": [
@@ -2370,6 +2384,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "García Moreno participó en la Revolución Marcista para sacar a Flores.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "❓",
           "respuesta": {
             "valor": true
@@ -2395,6 +2410,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "García Moreno separó la Iglesia del Estado.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "❓",
           "respuesta": {
             "valor": false
@@ -2420,6 +2436,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "García Moreno nació en una familia aristocrática de latifundistas.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "❓",
           "respuesta": {
             "valor": true
@@ -2491,6 +2508,7 @@
           "tipo": "escrita",
           "dificultad": 3,
           "enunciado": "García Moreno nació en la ciudad de ___.",
+          "instruccion": "Escribe la palabra o el dato que falta.",
           "icono": "🎂",
           "respuesta": {
             "aceptadas": [
@@ -2520,6 +2538,7 @@
           "tipo": "escrita",
           "dificultad": 3,
           "enunciado": "García Moreno elaboró la Carta ___.",
+          "instruccion": "Escribe la palabra o el dato que falta.",
           "icono": "📜",
           "respuesta": {
             "aceptadas": [
@@ -2549,6 +2568,7 @@
           "tipo": "escrita",
           "dificultad": 3,
           "enunciado": "García Moreno fue presidente por ___ períodos (escribe el número).",
+          "instruccion": "Escribe la palabra o el dato que falta.",
           "icono": "🔢",
           "respuesta": {
             "aceptadas": [
@@ -3065,6 +3085,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "García Moreno apoyó la naciente actividad bancaria.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "🏦",
           "respuesta": {
             "valor": true
@@ -3089,6 +3110,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "García Moreno abrió la Universidad Central.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "🎓",
           "respuesta": {
             "valor": true
@@ -3110,6 +3132,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "García Moreno cerró todas las escuelas del país.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "❓",
           "respuesta": {
             "valor": false
@@ -3134,6 +3157,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "García Moreno construyó y mejoró carreteras y caminos.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "❓",
           "respuesta": {
             "valor": true
@@ -3158,6 +3182,7 @@
           "tipo": "escrita",
           "dificultad": 3,
           "enunciado": "García Moreno inició el ___.",
+          "instruccion": "Escribe la palabra o el dato que falta.",
           "icono": "🚂",
           "respuesta": {
             "aceptadas": [
@@ -3696,6 +3721,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "Durante el auge cacaotero mejoró la infraestructura de las ciudades.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "❓",
           "respuesta": {
             "valor": true
@@ -3745,6 +3771,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "Depender solo del cacao fue un problema para la economía.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "❓",
           "respuesta": {
             "valor": true
@@ -3769,6 +3796,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "La crisis cacaotera trajo pérdidas económicas a los productores ecuatorianos.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "❓",
           "respuesta": {
             "valor": true
@@ -3793,6 +3821,7 @@
           "tipo": "escrita",
           "dificultad": 3,
           "enunciado": "La crisis cacaotera empezó en el año ___.",
+          "instruccion": "Escribe la palabra o el dato que falta.",
           "icono": "🌍",
           "respuesta": {
             "aceptadas": [
@@ -4538,6 +4567,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "Juan Montalvo estudió Derecho.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "❓",
           "respuesta": {
             "valor": true
@@ -4562,6 +4592,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "Juan León Mera también fue pintor.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "❓",
           "respuesta": {
             "valor": true
@@ -4586,6 +4617,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "Marietta de Veintimilla nació en Ambato.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "❓",
           "respuesta": {
             "valor": false
@@ -4610,6 +4642,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "Juan Montalvo escribió el Himno del Ecuador.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "❓",
           "respuesta": {
             "valor": false
@@ -4634,6 +4667,7 @@
           "tipo": "escrita",
           "dificultad": 3,
           "enunciado": "Juan Montalvo escribió Las ___.",
+          "instruccion": "Escribe la palabra o el dato que falta.",
           "icono": "✒️",
           "respuesta": {
             "aceptadas": [
@@ -4659,6 +4693,7 @@
           "tipo": "escrita",
           "dificultad": 3,
           "enunciado": "A Marietta de Veintimilla le decían “la ___”.",
+          "instruccion": "Escribe la palabra o el dato que falta.",
           "icono": "👩",
           "respuesta": {
             "aceptadas": [
@@ -4687,6 +4722,7 @@
           "tipo": "escrita",
           "dificultad": 3,
           "enunciado": "Montalvo y Mera nacieron en ___.",
+          "instruccion": "Escribe la palabra o el dato que falta.",
           "icono": "🏙️",
           "respuesta": {
             "aceptadas": [
@@ -5134,6 +5170,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "Con el Estado laico hubo libertad de expresión y de pensamiento.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "❓",
           "respuesta": {
             "valor": true
@@ -5157,6 +5194,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "García Moreno implantó el Estado laico.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "❓",
           "respuesta": {
             "valor": false
@@ -5182,6 +5220,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "Con el laicismo se establecieron códigos civiles basados en la división de poderes.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "❓",
           "respuesta": {
             "valor": true
@@ -5231,6 +5270,7 @@
           "tipo": "escrita",
           "dificultad": 3,
           "enunciado": "El laicismo lo implantó Eloy ___.",
+          "instruccion": "Escribe la palabra o el dato que falta.",
           "icono": "👤",
           "respuesta": {
             "aceptadas": [
@@ -5260,6 +5300,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "El principio del laicismo incluía tolerancia, respeto y espíritu crítico y científico.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "🔬",
           "respuesta": {
             "valor": true
@@ -5285,6 +5326,7 @@
           "tipo": "escrita",
           "dificultad": 3,
           "enunciado": "La educación fue laica y ___.",
+          "instruccion": "Escribe la palabra o el dato que falta.",
           "icono": "📚",
           "respuesta": {
             "aceptadas": [
@@ -5909,6 +5951,7 @@
           "tipo": "escrita",
           "dificultad": 3,
           "enunciado": "El diario El Comercio se fundó en el año ___.",
+          "instruccion": "Escribe la palabra o el dato que falta.",
           "icono": "📰",
           "respuesta": {
             "aceptadas": [
@@ -5935,6 +5978,7 @@
           "tipo": "escrita",
           "dificultad": 3,
           "enunciado": "El diario El Universo se fundó en el año ___.",
+          "instruccion": "Escribe la palabra o el dato que falta.",
           "icono": "📰",
           "respuesta": {
             "aceptadas": [
@@ -6604,6 +6648,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "La plutocracia es una forma de gobierno en que el poder está en manos de las personas más ricas.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "❓",
           "respuesta": {
             "valor": true
@@ -6627,6 +6672,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "Durante la plutocracia, los bancos controlaban gran parte de la economía.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "❓",
           "respuesta": {
             "valor": true
@@ -6652,6 +6698,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "Durante la plutocracia la riqueza se repartió entre todos.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "❓",
           "respuesta": {
             "valor": false
@@ -6677,6 +6724,7 @@
           "tipo": "escrita",
           "dificultad": 3,
           "enunciado": "El gobierno de los más ricos se llama ___.",
+          "instruccion": "Escribe la palabra o el dato que falta.",
           "icono": "💰",
           "respuesta": {
             "aceptadas": [
@@ -6704,6 +6752,7 @@
           "tipo": "escrita",
           "dificultad": 3,
           "enunciado": "El Período Plutocrático empezó en el año ___.",
+          "instruccion": "Escribe la palabra o el dato que falta.",
           "icono": "🗓️",
           "respuesta": {
             "aceptadas": [
@@ -7230,6 +7279,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "Durante el Período Plutocrático, el Banco Comercial y Agrícola de Guayaquil tuvo gran control y monopolio sobre la emisión del dinero.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "🏦",
           "respuesta": {
             "valor": true
@@ -7253,6 +7303,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "Las huelgas obreras de Guayaquil (como la del 15 de noviembre de 1922) buscaban mejores condiciones laborales y derechos para los trabajadores.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "✊",
           "respuesta": {
             "valor": true
@@ -7276,6 +7327,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "En la década de 1920, la economía se mantuvo estable gracias a que los precios del cacao subieron y nunca hubo plagas.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "📉",
           "respuesta": {
             "valor": false
@@ -7299,6 +7351,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "La plutocracia es una forma de gobierno en la que el poder político y económico se encuentra en manos de las personas más ricas.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "💰",
           "respuesta": {
             "valor": true
@@ -7322,6 +7375,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "El Período Plutocrático terminó con la Revolución Liberal de Alfaro.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "🪖",
           "respuesta": {
             "valor": false
@@ -7347,6 +7401,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "Durante la plutocracia el Estado reprimió a los obreros.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "✊",
           "respuesta": {
             "valor": true
@@ -7372,6 +7427,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "Durante la plutocracia la riqueza del cacao llegó a todos por igual.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "💰",
           "respuesta": {
             "valor": false
@@ -7423,6 +7479,7 @@
           "tipo": "escrita",
           "dificultad": 3,
           "enunciado": "El Período Plutocrático terminó con la Revolución ___.",
+          "instruccion": "Escribe la palabra o el dato que falta.",
           "icono": "🪖",
           "respuesta": {
             "aceptadas": [
@@ -7452,6 +7509,7 @@
           "tipo": "escrita",
           "dificultad": 3,
           "enunciado": "La plaga del cacao se llamaba “escoba de ___”.",
+          "instruccion": "Escribe la palabra o el dato que falta.",
           "icono": "🐛",
           "respuesta": {
             "aceptadas": [
@@ -7824,6 +7882,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "Una crisis política trae inestabilidad y cambios.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "❓",
           "respuesta": {
             "valor": true
@@ -7846,6 +7905,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "El arte comprometido solo sirve para decorar.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "❓",
           "respuesta": {
             "valor": false
@@ -7870,6 +7930,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "La música y la literatura pueden ser arte comprometido.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "❓",
           "respuesta": {
             "valor": true
@@ -7894,6 +7955,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "El arte puede comunicar ideas e invitar a reflexionar.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "❓",
           "respuesta": {
             "valor": true
@@ -7918,6 +7980,7 @@
           "tipo": "escrita",
           "dificultad": 3,
           "enunciado": "El arte que busca el cambio social se llama arte ___.",
+          "instruccion": "Escribe la palabra o el dato que falta.",
           "icono": "🎨",
           "respuesta": {
             "aceptadas": [
@@ -8454,6 +8517,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "En las tiendas se compra ropa, juguetes y productos para el hogar.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "❓",
           "respuesta": {
             "valor": true
@@ -8476,6 +8540,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "Guayaquil es la capital del Ecuador.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "❓",
           "respuesta": {
             "valor": false
@@ -8500,6 +8565,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "El corviche y el seco de gallina son platos típicos montubios.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "❓",
           "respuesta": {
             "valor": true
@@ -8521,6 +8587,7 @@
           "tipo": "verdadero-falso",
           "dificultad": 2,
           "enunciado": "El comercio electrónico es una forma moderna de comprar y vender por internet.",
+          "instruccion": "Decide si la afirmación es verdadera o falsa.",
           "icono": "📶",
           "respuesta": {
             "valor": true
@@ -8545,6 +8612,7 @@
           "tipo": "escrita",
           "dificultad": 3,
           "enunciado": "La capital del Ecuador es ___.",
+          "instruccion": "Escribe la palabra o el dato que falta.",
           "icono": "🏛️",
           "respuesta": {
             "aceptadas": [

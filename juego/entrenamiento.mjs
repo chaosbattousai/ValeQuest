@@ -912,6 +912,7 @@ function mostrarSimulacro() {
   const formularioHtml = `<form class="exercise reto-rpg" id="formulario-examen" aria-labelledby="enunciado-examen">
         ${anterior && !anterior.correcta ? `<div role="status"><b>Repasemos la pregunta anterior</b>${textoSolucion(preguntaSimulacro(anterior))}</div>` : ""}
         ${ficha.refuerzo ? "<p>Pregunta de refuerzo</p>" : ""}
+        ${pregunta.instruccion ? `<p class="question-instruction">${e(pregunta.instruccion)}</p>` : ""}
         ${pregunta.contexto ? `<p class="question-context">${e(pregunta.contexto)}</p>` : ""}
         <h2 id="enunciado-examen">${e(pregunta.enunciado)}</h2><div id="controles-examen">${controlesHtml}</div>
         <p id="aviso-examen" role="status"></p><div class="backup-actions">
@@ -2120,7 +2121,8 @@ if (guardado.datos.simulacroActivo) mostrarSimulacro();
 const preguntasNube = new Map([...temas.values()].flatMap(({ materia, tema }) => tema.preguntas.map(p => [p.id, materia.id])));
 const nube = crearNube({ almacenamiento: espacioNube, preguntas: preguntasNube,
   fusionar: (local, remota) => fusionarPartidas(local, remota, materiaDeSimulacro),
-  estado: texto => { const aviso = $("#estado-nube"); aviso.textContent = texto; aviso.classList.toggle("estado-nube-discreto", /^Progreso (guardado|cargado)/.test(texto)); actualizarTienda(); } });
+  estado: texto => { const aviso = $("#estado-nube"); aviso.textContent = texto; aviso.classList.toggle("estado-nube-discreto", /^Progreso (guardado|cargado)/.test(texto));
+    aviso.classList.toggle("estado-nube-guardando", /^Guardando/.test(texto)); actualizarTienda(); } });
 const catalogoTienda = crearCatalogoTienda({
   nube, almacenamiento: espacioNube, espacio: `${supabase.entorno}:${nube.usuarioSesion()}:${perfilActual}`,
   url: supabase.url, raiz: document.body, actualizarVista: aplicarCatalogoTienda

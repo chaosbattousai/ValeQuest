@@ -1,7 +1,9 @@
 // El saldo se cuenta en cobre: 1 por pregunta premiada (xpIds) más las bonificaciones de estudio.
 // Cada bonificación tiene un identificador por periodo o por logro: ese es su límite.
 // Cobre: aciertos. Plata: constancia (repaso diario, misión superada). Oro: grandes victorias (Gólem, Dragón).
-export const bonificaciones = { repaso: 50, dragon: 150, mision: 30, golem: 100, aprobadoDragon: 0.8 };
+import { resultadoJefe } from "./jefes.mjs";
+
+export const bonificaciones = { repaso: 50, dragon: 150, mision: 30, golem: 100, golemElegido: 0.8, aprobadoDragon: 0.8 };
 
 // Versión 2: la moneda pasa de «una moneda» a cobre/plata/oro. Los aciertos conservan su valor (1 de cobre)
 // y las bonificaciones del repaso y el Dragón se valoran de nuevo (×10: antes 5 y 15, ahora 50 y 150 de cobre).
@@ -52,7 +54,35 @@ export const premiarRepeticiones = (datos, intento, ahora = Date.now()) => inten
 
 // Una vez por misión: la primera vez que se supera (plata). Una vez por parcial: la primera victoria contra su Gólem (oro).
 export const premiarMision = (datos, temaId, ahora = Date.now()) => otorgar(datos, `mision:${temaId}`, bonificaciones.mision, ahora);
-export const premiarGolem = (datos, capituloId, ahora = Date.now()) => otorgar(datos, `golem:${capituloId}`, bonificaciones.golem, ahora);
+// El Gólem completo paga lo que falte hasta el premio completo: lo ya cobrado por temas elegidos de ese parcial se descuenta.
+export function premiarGolem(datos, capituloId, ahora = Date.now()) {
+  const cobrado = (datos.premios ?? []).filter(premio => premio.id.startsWith(`golem-tema:${capituloId}:`))
+    .reduce((suma, premio) => suma + premio.cantidad, 0);
+  const resto = bonificaciones.golem - cobrado;
+  return resto > 0 ? otorgar(datos, `golem:${capituloId}`, resto, ahora) : 0;
+}
+
+// Gólem de temas elegidos: cada tema paga una porción del premio completo (80 %, redondeada hacia abajo), una sola vez.
+export const oroPorTema = totalTemas => totalTemas > 0 ? Math.floor(bonificaciones.golemElegido * bonificaciones.golem / totalTemas) : 0;
+
+// No paga si el Gólem completo de ese parcial ya se cobró.
+export function premiarGolemElegido(datos, capituloId, temasElegidos, totalTemas, ahora = Date.now()) {
+  if ((datos.premios ?? []).some(premio => premio.id === `golem:${capituloId}`)) return 0;
+  const parte = oroPorTema(totalTemas);
+  if (!parte) return 0;
+  return temasElegidos.reduce((suma, temaId) => suma + otorgar(datos, `golem-tema:${capituloId}:${temaId}`, parte, ahora), 0);
+}
+
+// Recorre en orden las victorias contra el Gólem de un parcial y devuelve los premios nuevos. Repetirlo no duplica.
+export function premiarGolems(datos, capituloId, totalTemas, simulacros, ahora = Date.now()) {
+  const antes = (datos.premios ?? []).length;
+  for (const intento of simulacros ?? []) {
+    if (!intento.combate || !intento.seleccion?.includes(capituloId) || !resultadoJefe(intento).victoria) continue;
+    if (Array.isArray(intento.temasElegidos)) premiarGolemElegido(datos, capituloId, intento.temasElegidos, totalTemas, ahora);
+    else premiarGolem(datos, capituloId, ahora);
+  }
+  return (datos.premios ?? []).slice(antes).map(({ id, cantidad }) => ({ id, cantidad }));
+}
 
 export const premiosValidos = lista => Array.isArray(lista)
   && new Set(lista.map(p => p?.id)).size === lista.length

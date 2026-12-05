@@ -56,8 +56,9 @@ export function pantallaPregunta({ pregunta, ficha, etapa, indice, ids, mision, 
       </ol>
     </div>
     <div id="texto-pregunta">
+      ${pregunta.instruccion ? `<p class="question-instruction" id="instruccion-pregunta">${e(pregunta.instruccion)}</p>` : ""}
       ${pregunta.contexto ? `<p class="question-context" id="contexto-pregunta">${e(pregunta.contexto)}</p>` : ""}
-      <h2 id="titulo-escena" tabindex="-1" ${pregunta.contexto ? 'aria-describedby="contexto-pregunta"' : ""}>${e(pregunta.enunciado)}</h2>
+      <h2 id="titulo-escena" tabindex="-1" ${pregunta.instruccion || pregunta.contexto ? `aria-describedby="${[pregunta.instruccion && "instruccion-pregunta", pregunta.contexto && "contexto-pregunta"].filter(Boolean).join(" ")}"` : ""}>${e(pregunta.enunciado)}</h2>
       ${enEspanol(traducir ? traduccion(pregunta)?.enunciado : null)}
       ${mostrarVisuales(pregunta.visuales, recursos, traducir)}
     </div>

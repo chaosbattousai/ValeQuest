@@ -188,6 +188,7 @@ export function validarCapitulo(modulo, entrada, materiaId) {
       referencias(pregunta.ayudas, ayudas, id);
       validarRespuesta(pregunta);
       if (pregunta.contexto !== undefined) assert.ok(texto(pregunta.contexto), `${id}: contexto vacío`);
+      if (pregunta.instruccion !== undefined) assert.ok(texto(pregunta.instruccion) && pregunta.instruccion.length <= 160, `${id}: instrucción vacía o demasiado larga`);
       if (pregunta.aptaParaSimulacro !== undefined) assert.equal(typeof pregunta.aptaParaSimulacro, "boolean", id);
       if (pregunta.aptaParaSimulacro === false) {
         assert.ok(texto(pregunta.notaEditorial), `${id}: falta el motivo de la revisión editorial`);

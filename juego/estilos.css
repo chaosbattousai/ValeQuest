@@ -712,3 +712,6 @@ body:has(#consulta[open] .dialog-loki:not([hidden])) #loki { visibility: hidden;
 @keyframes estado-nube-aparece { to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { #estado-nube.estado-nube-guardando { animation-duration: .01s; } }
 @media (max-width: 700px) { #estado-nube { left: 8px; bottom: 8px; max-width: calc(100vw - 16px); font-size: .8rem; } }
+
+/* Instrucción de la pregunta: qué hay que hacer, siempre visible encima del enunciado. */
+.question-instruction { margin: 0 0 6px; padding-left: 9px; border-left: 3px solid #b99ad6; color: #4a2d6c; font-size: .98rem; font-weight: 700; line-height: 1.35; }

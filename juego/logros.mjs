@@ -22,8 +22,8 @@ export const VECES_DRAGON = [3, 10];
 
 export function progresoDragon(materia, capitulos, simulacros, materiaDeIntento) {
   const dragones = (simulacros ?? []).filter(intento => intento.tipo === "dragon" && materiaDeIntento(intento) === materia.id);
-  const banco = new Set(materia.capitulos.flatMap(({ id }) => capitulos[id].temas.flatMap(tema =>
-    tema.preguntas.filter(pregunta => pregunta.aptaParaSimulacro !== false).map(pregunta => pregunta.id))));
+  const banco = new Set(materia.capitulos.flatMap(({ id }) => (capitulos[id]?.temas ?? []).flatMap(tema =>
+    (tema.preguntas ?? []).filter(pregunta => pregunta.aptaParaSimulacro !== false).map(pregunta => pregunta.id))));
   const vistas = new Set(dragones.flatMap(intento => intento.preguntas.map(pregunta => pregunta.id)).filter(id => banco.has(id)));
   return { veces: dragones.length, bancoTotal: banco.size, bancoVisto: vistas.size };
 }

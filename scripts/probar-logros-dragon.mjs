@@ -59,3 +59,11 @@ test("los hitos nuevos son aceptados por el validador del perfil (mismo prefijo 
     assert.match(id, /^(mundo|parcial|enfrentar-jefe|enfrentar-dragon):[a-z0-9-]+$/u);
   }
 });
+
+test("un parcial sin temas o un tema sin lista de preguntas no rompe la galería", () => {
+  const raro = { p1: { id: "p1", nombre: "P1", temas: [{ id: "t", nombre: "T" }] } };
+  assert.deepEqual(progresoDragon(materia, raro, [], i => i.materiaId), { veces: 0, bancoTotal: 0, bancoVisto: 0 });
+  assert.deepEqual(progresoDragon(materia, { p1: { id: "p1", nombre: "P1" } }, [], i => i.materiaId).bancoTotal, 0);
+  const g = galeriaDeLogros({ catalogo, capitulos: raro, datos: {}, superado: () => false, materiaDeIntento: i => i.materiaId });
+  assert.equal(g.mundos[0].principales.find(l => l.id === "dragon-banco:m").obtenido, false, "sin banco no se da por visto");
+});

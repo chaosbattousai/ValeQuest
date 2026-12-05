@@ -587,32 +587,59 @@
     "beard": "barba",
     "bat": "murciélago",
     "top": "parte de arriba",
-    "fur": "pelaje"
+    "fur": "pelaje",
+    "myth": "mito",
+    "myths": "mitos",
+    "hero": "héroe",
+    "heroes": "héroes",
+    "beast": "bestia",
+    "beasts": "bestias",
+    "front": "delantero / de adelante",
+    "human": "humano",
+    "goat's": "de cabra",
+    "lion's": "de león",
+    "both": "los dos / ambos",
+    "they're": "ellos son / ellas son (they are)",
+    "different": "distinto / diferente",
+    "dangerous": "peligroso",
+    "sail": "navegar / llevar un barco",
+    "rocks": "rocas",
+    "sometimes": "a veces",
+    "same": "mismo / igual",
+    "instead": "en su lugar",
+    "soccer": "fútbol",
+    "goes": "va",
+    "mail": "correo",
+    "load": "cargar",
+    "headphone": "audífono (uno solo)",
+    "tour": "recorrido / visita",
+    "maid": "sirvienta / doncella",
+    "mer": "mar (en palabras como mermaid)"
   },
   "ayudas": {
     "ingles-parcial1-s1-reglas": {
       "titulo": "Technology: ¿qué es? 👀",
       "etiqueta": "Ver explicación y reglas",
       "tipo": "html",
-      "html": "<p>Mira el dibujo y elige la palabra. Si no sabes, recuerda tu cuaderno de <b>Technology Vocabulary</b>:</p>\n<table><tr><th>Inglés</th><th>Español</th></tr><tr><td>screen</td><td>pantalla</td></tr><tr><td>headphones</td><td>audífonos</td></tr><tr><td>microphone</td><td>micrófono</td></tr><tr><td>file</td><td>archivo</td></tr><tr><td>email</td><td>correo electrónico</td></tr><tr><td>upload</td><td>subir un archivo</td></tr><tr><td>app</td><td>aplicación</td></tr><tr><td>video games</td><td>videojuegos</td></tr><tr><td>chat</td><td>chatear</td></tr><tr><td>competition</td><td>competencia / concurso</td></tr><tr><td>smart speaker</td><td>parlante inteligente</td></tr><tr><td>turn on / turn off</td><td>encender / apagar</td></tr></table>"
+      "html": "<p>Estas son las palabras de <b>Technology</b>. En el examen las puedes ver en un dibujo, en una definición, en una oración o como traducción.</p>\n<table><tr><th>Inglés</th><th>Español</th><th>Ejemplo</th></tr>\n<tr><td>screen</td><td>pantalla</td><td>My tablet has a big screen.</td></tr>\n<tr><td>headphones</td><td>audífonos</td><td>I listen to music with my headphones.</td></tr>\n<tr><td>microphone</td><td>micrófono</td><td>She sings into the microphone.</td></tr>\n<tr><td>file</td><td>archivo</td><td>I saved my homework in a file.</td></tr>\n<tr><td>email</td><td>correo electrónico</td><td>I send an email to my teacher.</td></tr>\n<tr><td>upload</td><td>subir un archivo</td><td>I upload my photos to the internet.</td></tr>\n<tr><td>app</td><td>aplicación</td><td>This app helps me learn English.</td></tr>\n<tr><td>video games</td><td>videojuegos</td><td>My brother plays video games.</td></tr>\n<tr><td>chat</td><td>chatear</td><td>I chat with my friends on my phone.</td></tr>\n<tr><td>competition</td><td>competencia / concurso</td><td>I won the competition!</td></tr>\n<tr><td>smart speaker</td><td>parlante inteligente</td><td>The smart speaker plays music when I talk to it.</td></tr>\n<tr><td>turn on</td><td>encender</td><td>Please turn on the lights.</td></tr>\n<tr><td>turn off</td><td>apagar</td><td>Please turn off the TV.</td></tr></table>\n<div class=\"key\">🔑 <b>Claves:</b> <b>headphones</b> siempre lleva <b>s</b> (son dos auriculares). <b>video games</b> son dos palabras. <b>turn on</b> y <b>turn off</b> son verbos: <i>turn on the light</i> = encender la luz. <b>chat</b> también es un verbo: <i>we chat</i>.</div>\n<p><b>Errores comunes:</b><br>❌ headphone ✅ headphones<br>❌ videogames ✅ video games (dos palabras)<br>❌ I upload an email ✅ I <b>send</b> an email (upload es subir un archivo a internet)</p>"
     },
     "ingles-parcial1-s2-reglas": {
       "titulo": "Myths y Space: ¿qué es? 🐉🚀",
       "etiqueta": "Ver explicación y reglas",
       "tipo": "html",
-      "html": "<p>Practica Myths y Space: ¿qué es? 🐉🚀 usando los dibujos y las palabras de la guía.</p>"
+      "html": "<p>Palabras de <b>Myths y Space</b>:</p><table><tr><th>Inglés</th><th>Español</th></tr><tr><td>dragon</td><td>dragón</td></tr><tr><td>unicorn</td><td>unicornio</td></tr><tr><td>mermaid</td><td>sirena (mitad pez)</td></tr><tr><td>siren</td><td>sirena (mitad pájaro)</td></tr><tr><td>harpy</td><td>arpía</td></tr><tr><td>griffin</td><td>grifo</td></tr><tr><td>centaur</td><td>centauro</td></tr><tr><td>feathers</td><td>plumas</td></tr><tr><td>rocket</td><td>cohete</td></tr><tr><td>astronaut</td><td>astronauta</td></tr><tr><td>tourist</td><td>turista</td></tr><tr><td>moon</td><td>luna</td></tr><tr><td>Mars</td><td>Marte</td></tr><tr><td>Earth</td><td>Tierra</td></tr></table>"
     },
     "ingles-parcial1-s3-reglas": {
       "titulo": "Spell it! Escribe la palabra ✏️",
       "etiqueta": "Ver explicación y reglas",
       "tipo": "html",
-      "html": "<p>Escribe la palabra completa. Fíjate bien en las letras.</p><div class=\"key\">🔑 Palabras difíciles: head<b>ph</b>ones (ph suena como f) · micro<b>ph</b>one · compe<b>ti</b>tion · up<b>loa</b>d · scr<b>ee</b>n (dos e) · Mar<b>s</b> · tour<b>ist</b></div>"
+      "html": "<p>Aquí tienes que <b>escribir</b> la palabra en inglés. Para no equivocarte con las letras, di la palabra en voz alta, pártela en trozos y revisa cada trozo.</p>\n<table><tr><th>Palabra</th><th>Trucos para escribirla</th></tr>\n<tr><td>headphones</td><td>head + phones (la <b>ph</b> suena como f)</td></tr>\n<tr><td>microphone</td><td>micro + phone</td></tr>\n<tr><td>screen</td><td>s-c-r-e-e-n (dos e)</td></tr>\n<tr><td>competition</td><td>com-pe-ti-tion (termina en -tion)</td></tr>\n<tr><td>upload</td><td>up + load</td></tr>\n<tr><td>email</td><td>e + mail (también se acepta e-mail)</td></tr>\n<tr><td>tourist</td><td>tour + ist</td></tr>\n<tr><td>astronaut</td><td>astro + naut</td></tr>\n<tr><td>mermaid</td><td>mer + maid</td></tr>\n<tr><td>griffin</td><td>dos <b>f</b>: gri-ff-in</td></tr>\n<tr><td>centaur</td><td>cent + <b>au</b> + r</td></tr>\n<tr><td>feathers</td><td>f + <b>ea</b> + thers</td></tr></table>\n<div class=\"key\">🔑 <b>Clave:</b> <b>Mars</b> y <b>Earth</b> son nombres de planetas, por eso se escriben con letra <b>mayúscula</b> al empezar. Las demás palabras van con minúscula.</div>\n<p><b>Errores comunes:</b><br>❌ hedphones ✅ headphones<br>❌ competicion ✅ competition<br>❌ gryffin / grifin ✅ griffin<br>❌ centor ✅ centaur</p>"
     },
     "ingles-parcial1-s4-reglas": {
       "titulo": "Completa con la palabra correcta 🧩",
       "etiqueta": "Ver explicación y reglas",
       "tipo": "html",
-      "html": "<p>Lee toda la oración primero (usa el mouse para ver qué significa cada palabra). Luego piensa: ¿qué objeto o acción tiene sentido?</p>"
+      "html": "<p>Aquí completas una oración con la palabra que tiene sentido. Lee <b>toda</b> la oración antes de elegir.</p>\n<p><b>Pasos:</b> 1) Lee la oración completa. 2) ¿El espacio necesita una <b>cosa</b> o una <b>acción</b>? 3) Mira las palabras de alrededor (pistas). 4) Prueba tu respuesta y comprueba que suene bien.</p>\n<table><tr><th>Pista en la oración</th><th>Qué necesita el espacio</th><th>Ejemplo</th></tr>\n<tr><td>my / the / a / an + ___</td><td>una <b>cosa</b> (sustantivo)</td><td>I sing into the <b>microphone</b>.</td></tr>\n<tr><td>Please ___ / I ___ (verbo)</td><td>una <b>acción</b> (verbo)</td><td>Please <b>turn off</b> the TV.</td></tr>\n<tr><td>an + ___</td><td>una palabra que empieza con <b>vocal</b></td><td>I send an <b>email</b>.</td></tr></table>\n<div class=\"key\">🔑 <b>Clave:</b> <b>a</b> va antes de sonido de consonante (a screen, a file) y <b>an</b> antes de sonido de vocal (an email, an app, an astronaut). Si la oración dice <i>an ___</i>, la respuesta empieza con vocal.</div>\n<p><b>Errores comunes:</b><br>❌ I send a email ✅ I send <b>an</b> email<br>❌ Please turn the TV ✅ Please turn <b>off</b> the TV (falta on / off para saber si es encender o apagar)</p>"
     },
     "ingles-parcial1-s5-reglas": {
       "titulo": "am / is / are + going to 🎯",
@@ -636,7 +663,7 @@
       "titulo": "Completa la oración en pasado 📖",
       "etiqueta": "Ver explicación y reglas",
       "tipo": "html",
-      "html": "<div class=\"key\">🔑 Busca la pista de tiempo: <b>yesterday, last…, ago</b> → pasado. Después decide si el verbo es regular (-ed) o irregular.</div>"
+      "html": "<p>Aquí completas la oración con el verbo en <b>simple past</b> (pasado). Primero busca la pista de tiempo y luego decide cómo se forma el pasado.</p>\n<p><b>Pasos:</b> 1) Busca la pista: <b>yesterday</b> (ayer), <b>last</b> week / night / year (la semana / noche / año pasado), <b>ago</b> (hace…), <b>in</b> 1969. 2) ¿El verbo es regular o irregular? 3) Escríbelo en pasado; es igual para todos (I, he, they…).</p>\n<table><tr><th>Tipo</th><th>Cómo se forma</th><th>Ejemplo</th></tr>\n<tr><td>Regular</td><td>+ <b>ed</b> (dance → danced · study → studied · stop → stopped)</td><td>Yesterday I <b>played</b> video games.</td></tr>\n<tr><td>Irregular</td><td>cambia por completo</td><td>Last week we <b>went</b> to the beach.</td></tr></table>\n<p><b>Irregulares frecuentes:</b> go → went · eat → ate · see → saw · have → had · win → won · send → sent · fly → flew · swim → swam · make → made · take → took · buy → bought · write → wrote · sing → sang · run → ran · come → came.</p>\n<p><b>Errores comunes:</b><br>❌ I goed to the beach ✅ I <b>went</b> to the beach<br>❌ She sended an email ✅ She <b>sent</b> an email<br>❌ He plays yesterday ✅ He <b>played</b> yesterday</p>"
     },
     "ingles-parcial1-s9-reglas": {
       "titulo": "was o were? 🎬",
@@ -648,7 +675,7 @@
       "titulo": "Escribe el verbo con -ing ✏️",
       "etiqueta": "Ver explicación y reglas",
       "tipo": "html",
-      "html": "<div class=\"key\">🔑 Reglas: la mayoría + ing · termina en e: quita la e (dance → dancing) · corto consonante-vocal-consonante: duplica (swim → swimming)</div>"
+      "html": "<p>Después de <b>was / were</b> (y de <b>am / is / are</b>) el verbo lleva <b>-ing</b>. Hay tres reglas para escribirlo:</p>\n<table><tr><th>Regla</th><th>Ejemplos</th></tr>\n<tr><td>La mayoría: solo agrega <b>-ing</b></td><td>play → play<b>ing</b> · read → read<b>ing</b> · listen → listen<b>ing</b></td></tr>\n<tr><td>Termina en <b>e</b>: quita la e y agrega -ing</td><td>dance → danc<b>ing</b> · make → mak<b>ing</b> · write → writ<b>ing</b></td></tr>\n<tr><td>Corto, consonante + vocal + consonante: <b>duplica</b> la última letra</td><td>swim → swi<b>mm</b>ing · run → ru<b>nn</b>ing · chat → cha<b>tt</b>ing · stop → sto<b>pp</b>ing</td></tr></table>\n<p><b>Errores comunes:</b><br>❌ dancing con e: “danceing” ✅ dancing<br>❌ swiming ✅ swimming<br>❌ runing ✅ running</p>"
     },
     "ingles-parcial1-s11-reglas": {
       "titulo": "Past simple o past continuous? (when / while) ⚡",
@@ -666,25 +693,25 @@
       "titulo": "¿Cuál está bien escrita? ✅❌",
       "etiqueta": "Ver explicación y reglas",
       "tipo": "html",
-      "html": "<div class=\"key\">🔑 Recuerda: después de <b>didn't / doesn't / don't / won't / can't</b> el verbo va <b>normal</b>: sin -ed, sin -s, sin -ing.</div>"
+      "html": "<p>Aquí tienes que reconocer cuál oración está <b>bien escrita</b>. En las negativas hay una regla que no falla:</p>\n<div class=\"key\">🔑 <b>Regla:</b> después de <b>didn't / doesn't / don't / won't / can't</b> el verbo va en su forma <b>normal</b>: sin <b>-ed</b>, sin <b>-s</b>, sin <b>-ing</b> y sin <b>to</b>.</div>\n<table><tr><th>Palabra negativa</th><th>❌ Mal</th><th>✅ Bien</th></tr>\n<tr><td>didn't</td><td>I didn't played / went</td><td>I didn't <b>play</b> / <b>go</b></td></tr>\n<tr><td>doesn't</td><td>She doesn't likes pizza</td><td>She doesn't <b>like</b> pizza</td></tr>\n<tr><td>don't</td><td>They don't playing</td><td>They don't <b>play</b></td></tr>\n<tr><td>won't</td><td>He won't goes</td><td>He won't <b>go</b></td></tr>\n<tr><td>can't</td><td>I can't to swim</td><td>I can't <b>swim</b></td></tr></table>\n<p>¿Por qué? Porque <b>didn't</b> (o doesn't, don't…) ya lleva el pasado o la -s: el verbo no la repite.</p>"
     },
     "ingles-parcial1-s14-reglas": {
       "titulo": "Escribe la oración en negativo ✍️",
       "etiqueta": "Ver explicación y reglas",
       "tipo": "html",
-      "html": "<p>Copia la oración y cámbiala a negativo.</p><div class=\"key\">🔑 Pasos: 1) ¿En qué tiempo está? 2) Busca su negativo en la tabla. 3) Si usas didn't/doesn't/don't, pon el verbo normal.</div>"
+      "html": "<p>Aquí tienes que <b>escribir</b> la oración en negativo. Copia la oración y cámbiala.</p>\n<p><b>Pasos:</b> 1) ¿En qué tiempo está? 2) Busca su negativo en la tabla. 3) Si usas <b>didn't / doesn't / don't</b>, pon el verbo en su forma normal.</p>\n<table><tr><th>Oración positiva</th><th>Oración negativa</th></tr>\n<tr><td>I played video games.</td><td>I <b>didn't play</b> video games.</td></tr>\n<tr><td>She plays the piano.</td><td>She <b>doesn't play</b> the piano.</td></tr>\n<tr><td>They play soccer.</td><td>They <b>don't play</b> soccer.</td></tr>\n<tr><td>She is happy.</td><td>She <b>isn't</b> happy.</td></tr>\n<tr><td>We were sleeping.</td><td>We <b>weren't</b> sleeping.</td></tr>\n<tr><td>It will rain.</td><td>It <b>won't</b> rain.</td></tr>\n<tr><td>He is going to sing.</td><td>He <b>isn't going to</b> sing.</td></tr>\n<tr><td>Penguins can fly.</td><td>Penguins <b>can't</b> fly.</td></tr></table>\n<p><b>Errores comunes:</b><br>❌ I didn't played ✅ I didn't <b>play</b><br>❌ She doesn't plays ✅ She doesn't <b>play</b></p>"
     },
     "ingles-parcial1-s15-reglas": {
       "titulo": "can o can't? 💪",
       "etiqueta": "Ver explicación y reglas",
       "tipo": "html",
-      "html": "<p><b>can</b> = puede / sabe hacer algo. <b>can't</b> = no puede / no sabe.</p>\n<div class=\"key\">🔑 Fórmula: <b>sujeto + can / can't + verbo normal</b><br>✅ <i>She can swim.</i> ❌ She can swims. ❌ She can to swim.<br>Es igual para todos: I can, he can, they can.</div>\n<p>💡 Mira los dibujos: ✅ = can · ❌ = can't</p>"
+      "html": "<p><b>can</b> = puede / sabe hacer algo. <b>can't</b> = no puede / no sabe.</p>\n<div class=\"key\">🔑 <b>Fórmula:</b> sujeto + <b>can / can't</b> + verbo normal.<br>✅ She can swim. ❌ She can swims. ❌ She can to swim.<br>Es igual para todos: I can, he can, they can.</div>\n<p><b>¿can o can't?</b> Lee la frase completa. Casi siempre te da una razón: ¿ese animal, persona o cosa <b>puede</b> hacerlo?</p>\n<table><tr><th>Pista</th><th>Ejemplo</th></tr>\n<tr><td><b>but</b> (pero) cambia la idea</td><td>Penguins are birds, <b>but</b> they <b>can't</b> fly.</td></tr>\n<tr><td>una razón: <b>so</b> (así que) / <b>because</b></td><td>Harpies have wings, <b>so</b> they <b>can</b> fly.</td></tr>\n<tr><td>una frase con “no tiene…”</td><td>Mermaids <b>can't</b> walk. They don't have legs.</td></tr></table>\n<p>Piensa en lo que ya sabes del tema: los <b>peces nadan</b>, los <b>bebés no manejan</b>, las <b>sirens cantan</b> pero las <b>harpies no</b>.</p>"
     },
     "ingles-parcial1-s16-reglas": {
       "titulo": "¿Cuál está bien escrita? (can) ✅❌",
       "etiqueta": "Ver explicación y reglas",
       "tipo": "html",
-      "html": "<p>Practica ¿Cuál está bien escrita? (can) ✅❌ usando los dibujos y las palabras de la guía.</p>"
+      "html": "<p>Aquí eliges la oración con <b>can</b> bien escrita. Hay tres formas y todas siguen la misma regla: <b>can / can't + verbo normal</b>.</p>\n<table><tr><th>Forma</th><th>Fórmula</th><th>Ejemplo</th></tr>\n<tr><td>Afirmativa</td><td>sujeto + can + verbo</td><td>She <b>can play</b> the piano.</td></tr>\n<tr><td>Negativa</td><td>sujeto + can't + verbo</td><td>I <b>can't swim</b>.</td></tr>\n<tr><td>Pregunta</td><td>Can + sujeto + verbo?</td><td><b>Can you sing?</b></td></tr>\n<tr><td>Respuesta corta</td><td>Yes, I can. / No, I can't.</td><td>—</td></tr></table>\n<div class=\"key\">🔑 <b>Clave:</b> <b>can</b> no cambia nunca (no existe “cans”), y el verbo que sigue no lleva <b>-s</b>, ni <b>-ing</b>, ni <b>to</b>.</div>\n<p><b>Errores comunes:</b><br>❌ She cans play ✅ She <b>can play</b><br>❌ She can plays ✅ She can <b>play</b><br>❌ I can't to swim ✅ I can't <b>swim</b><br>❌ He can swimming ✅ He can <b>swim</b><br>❌ You can sing? (para preguntar) ✅ <b>Can you sing?</b></p>"
     },
     "ingles-parcial1-s17-reglas": {
       "titulo": "my, your, his, her, its, our, their 👜",
@@ -696,7 +723,7 @@
       "titulo": "Mezcla final: ¡demuestra lo que sabes! 🌟",
       "etiqueta": "Ver explicación y reglas",
       "tipo": "html",
-      "html": "<div class=\"key\">🔑 Para cada oración piensa: 1) ¿Es pasado, presente o futuro? 2) ¿Quién es el sujeto (I, he, she, it, we, they)? 3) ¿Es positiva o negativa?</div>"
+      "html": "<p>Esta misión mezcla todo el parcial. Para cada oración sigue tres pasos: 1) ¿Es <b>pasado, presente o futuro</b>? 2) ¿Quién es el <b>sujeto</b> (I, he, she, it, we, they)? 3) ¿Es <b>positiva, negativa</b> o una <b>pregunta</b>?</p>\n<table><tr><th>Pista en la oración</th><th>Qué usar</th><th>Ejemplo</th></tr>\n<tr><td>yesterday · last… · ago</td><td>simple past (-ed / irregular)</td><td>Yesterday I <b>sent</b> an email.</td></tr>\n<tr><td>I think… · one day · maybe</td><td>will + verbo</td><td>I think people <b>will</b> live on Mars.</td></tr>\n<tr><td>Look! · ya tengo un plan</td><td>am / is / are + going to + verbo</td><td>Look! It <b>is going to</b> rain.</td></tr>\n<tr><td>at 8 o'clock · while</td><td>was / were + -ing</td><td>I <b>was playing</b> at 8 o'clock.</td></tr>\n<tr><td>no (en pasado / presente)</td><td>didn't · doesn't · don't + verbo normal</td><td>She <b>doesn't</b> like pizza.</td></tr>\n<tr><td>puede / no puede</td><td>can / can't + verbo normal</td><td>Penguins <b>can't</b> fly.</td></tr>\n<tr><td>de quién es</td><td>my · your · his · her · its · our · their</td><td>Vale has <b>her</b> tablet.</td></tr></table>\n<p><b>Recuerda:</b> con <b>I → am</b>, con <b>he / she / it → is</b>, con <b>we / you / they → are</b>. Y después de <b>didn't, doesn't, don't, won't, can't</b> el verbo va normal.</p>"
     },
     "ingles-parcial1-s2-partes": {
       "titulo": "Myths: partes del cuerpo 🦅",
@@ -713,8 +740,8 @@
       "objetivos": [
         "Practicar Technology: ¿qué es? 👀."
       ],
-      "explicacionHtml": "<p>Mira el dibujo y elige la palabra. Si no sabes, recuerda tu cuaderno de <b>Technology Vocabulary</b>:</p>\n<table><tr><th>Inglés</th><th>Español</th></tr><tr><td>screen</td><td>pantalla</td></tr><tr><td>headphones</td><td>audífonos</td></tr><tr><td>microphone</td><td>micrófono</td></tr><tr><td>file</td><td>archivo</td></tr><tr><td>email</td><td>correo electrónico</td></tr><tr><td>upload</td><td>subir un archivo</td></tr><tr><td>app</td><td>aplicación</td></tr><tr><td>video games</td><td>videojuegos</td></tr><tr><td>chat</td><td>chatear</td></tr><tr><td>competition</td><td>competencia / concurso</td></tr><tr><td>smart speaker</td><td>parlante inteligente</td></tr><tr><td>turn on / turn off</td><td>encender / apagar</td></tr></table>",
-      "ejemploHtml": "<p>Consulta la explicación y sus ejemplos antes de practicar.</p>",
+      "explicacionHtml": "<p>Estas son las palabras de <b>Technology</b>. En el examen las puedes ver en un dibujo, en una definición, en una oración o como traducción.</p>\n<table><tr><th>Inglés</th><th>Español</th><th>Ejemplo</th></tr>\n<tr><td>screen</td><td>pantalla</td><td>My tablet has a big screen.</td></tr>\n<tr><td>headphones</td><td>audífonos</td><td>I listen to music with my headphones.</td></tr>\n<tr><td>microphone</td><td>micrófono</td><td>She sings into the microphone.</td></tr>\n<tr><td>file</td><td>archivo</td><td>I saved my homework in a file.</td></tr>\n<tr><td>email</td><td>correo electrónico</td><td>I send an email to my teacher.</td></tr>\n<tr><td>upload</td><td>subir un archivo</td><td>I upload my photos to the internet.</td></tr>\n<tr><td>app</td><td>aplicación</td><td>This app helps me learn English.</td></tr>\n<tr><td>video games</td><td>videojuegos</td><td>My brother plays video games.</td></tr>\n<tr><td>chat</td><td>chatear</td><td>I chat with my friends on my phone.</td></tr>\n<tr><td>competition</td><td>competencia / concurso</td><td>I won the competition!</td></tr>\n<tr><td>smart speaker</td><td>parlante inteligente</td><td>The smart speaker plays music when I talk to it.</td></tr>\n<tr><td>turn on</td><td>encender</td><td>Please turn on the lights.</td></tr>\n<tr><td>turn off</td><td>apagar</td><td>Please turn off the TV.</td></tr></table>\n<div class=\"key\">🔑 <b>Claves:</b> <b>headphones</b> siempre lleva <b>s</b> (son dos auriculares). <b>video games</b> son dos palabras. <b>turn on</b> y <b>turn off</b> son verbos: <i>turn on the light</i> = encender la luz. <b>chat</b> también es un verbo: <i>we chat</i>.</div>\n<p><b>Errores comunes:</b><br>❌ headphone ✅ headphones<br>❌ videogames ✅ video games (dos palabras)<br>❌ I upload an email ✅ I <b>send</b> an email (upload es subir un archivo a internet)</p>",
+      "ejemploHtml": "<p><b>Ejemplo resuelto 1:</b> “I sing into the ___.” → cantas <i>en</i> algo para que te oigan → <b>microphone</b>. ✅</p>\n<p><b>Ejemplo resuelto 2:</b> “You wear them on your ears to listen to music.” → se usan en las orejas y sirven para escuchar música → <b>headphones</b>. ✅</p>\n<p><b>Ejemplo resuelto 3:</b> ¿Cómo se dice “apagar”? → es una acción: <b>turn off</b>. ✅</p>",
       "ayudas": [
         "ingles-parcial1-s1-reglas"
       ],
@@ -3976,13 +4003,13 @@
     {
       "id": "ingles-parcial1-s2",
       "nombre": "Myths y Space: ¿qué es? 🐉🚀",
-      "resumen": "Practica Myths y Space: ¿qué es? 🐉🚀 con los ejercicios de la guía.",
+      "resumen": "Los myths son historias antiguas con héroes y bestias que no son reales. Aprende cómo es cada criatura (griffin, dragon, centaur, unicorn, sirens, harpies y mermaids), sus partes del cuerpo y las palabras del espacio.",
       "objetivos": [
-        "Practicar Myths y Space: ¿qué es? 🐉🚀.",
+        "Describir a las criaturas de los myths y de qué animales tiene partes cada una.",
         "Conocer las partes del cuerpo de las criaturas y decidir si frases sobre ellas son verdaderas o falsas."
       ],
-      "explicacionHtml": "<p>Practica Myths y Space: ¿qué es? 🐉🚀 usando los dibujos y las palabras de la guía.</p>",
-      "ejemploHtml": "<p>Consulta la explicación y sus ejemplos antes de practicar.</p>",
+      "explicacionHtml": "<p>Los <b>myths</b> (mitos) son historias antiguas de muchos países. Algunas hablan de <b>heroes</b> (héroes) y de <b>beasts</b> (bestias) raras y emocionantes que no son reales.</p>\n<p><b>Lee el blog de Myths</b> (primero en inglés, luego en español):</p>\n<p>🦅 <b>Griffins</b><br><i>Griffins have the head, wings, front legs, and claws of an eagle and the body and back legs of a lion. They make nests from gold.</i><br>Los griffins tienen la cabeza, las alas, las patas delanteras y las garras de un águila, y el cuerpo y las patas traseras de un león. Hacen sus nidos de oro.</p>\n<p>🐉 <b>Dragons</b><br><i>A dragon is a beast that has the body of a lizard. Dragons don't have fur like a cat or feathers like a bird; they have scales like a fish. Some dragons have wings like a bat, and some can breathe fire.</i><br>Un dragon es una bestia con cuerpo de lagarto. No tiene pelo como un gato ni plumas como un ave: tiene escamas como un pez. Algunos tienen alas como un murciélago y algunos pueden echar fuego.</p>\n<p>🏹 <b>Centaurs</b><br><i>The centaur is part horse and part human. It has the head and top half of a man, and the body and legs of a horse.</i><br>El centaur es mitad caballo y mitad humano. Tiene la cabeza y la mitad de arriba de un hombre, y el cuerpo y las patas de un caballo.</p>\n<p>🦄 <b>Unicorns</b><br><i>A unicorn is a beautiful white horse with one long horn on its head. It has a goat's feet and beard, and a lion's tail.</i><br>Un unicorn es un hermoso caballo blanco con un cuerno largo en la cabeza. Tiene patas y barba de cabra, y cola de león.</p>\n<p>🪽 <b>Sirens y harpies</b><br><i>Sirens and harpies are both part bird, part woman, but they're different. Sirens live near water. They sing beautifully, but they're dangerous because people sail their boats into rocks to listen to them. Harpies can't sing, but they can fly. They live in nests and steal food from people.</i><br>Las sirens y las harpies son mitad pájaro, mitad mujer, pero son distintas. Las sirens viven cerca del agua. Cantan muy bonito, pero son peligrosas porque la gente lleva sus barcos contra las rocas para escucharlas. Las harpies no pueden cantar, pero sí pueden volar. Viven en nidos y roban comida a las personas.</p>\n<p>🧜‍♀️ <b>Mermaids</b><br><i>Sometimes people think mermaids are the same as sirens, but mermaids are half woman, half fish. They have beautiful long hair but they don't have legs. Instead they have a fish tail with scales.</i><br>A veces la gente cree que las mermaids son lo mismo que las sirens, pero las mermaids son mitad mujer, mitad pez. Tienen un pelo largo y hermoso, pero no tienen piernas. En su lugar tienen una cola de pez con escamas.</p>\n<div class=\"key\">🔑 <b>Clave:</b> las tres criaturas <b>mitad ave</b> son el <b>griffin</b> (águila + león), la <b>siren</b> y la <b>harpy</b> (mujer + pájaro). La <b>siren canta</b>; la <b>harpy no puede cantar</b> y roba comida. La <b>mermaid</b> no es mitad pájaro: es mitad <b>pez</b> y no tiene piernas.</div>\n<table><tr><th>Criatura</th><th>De qué animales viene</th></tr><tr><td>griffin</td><td>águila (cabeza, alas, garras, patas delanteras) + león (cuerpo, patas traseras, cola)</td></tr><tr><td>dragon</td><td>cuerpo de lagarto, escamas de pez, alas de murciélago</td></tr><tr><td>centaur</td><td>hombre (cabeza y mitad de arriba) + caballo (cuerpo y patas)</td></tr><tr><td>unicorn</td><td>caballo + cabra (patas y barba) + león (cola)</td></tr><tr><td>siren / harpy</td><td>mujer + pájaro</td></tr><tr><td>mermaid</td><td>mujer + pez (cola con escamas)</td></tr></table>\n<p><b>Palabras del espacio (Space):</b></p><table><tr><th>Inglés</th><th>Español</th></tr><tr><td>rocket</td><td>cohete</td></tr><tr><td>astronaut</td><td>astronauta</td></tr><tr><td>tourist</td><td>turista</td></tr><tr><td>moon</td><td>luna</td></tr><tr><td>Mars</td><td>Marte</td></tr><tr><td>Earth</td><td>Tierra</td></tr></table>\n<p><b>Errores comunes:</b><br>❌ “Griffins make their nests from feathers.” ✅ Los hacen de <b>gold</b> (oro).<br>❌ “Dragons have feathers.” ✅ Tienen <b>scales</b> (escamas), no plumas ni pelo.<br>❌ “A unicorn has two horns.” ✅ Tiene <b>one</b> long horn.<br>❌ “Harpies can sing.” ✅ Las <b>sirens</b> cantan; las harpies <b>can't</b>.<br>❌ “Mermaids have legs.” ✅ Tienen una <b>fish tail</b>.</p>",
+      "ejemploHtml": "<p><b>Ejemplo resuelto:</b> “How many of the beasts are part bird?” (¿cuántas bestias son en parte pájaro?) → griffin (águila) + siren + harpy → <b>3</b>. ✅</p>\n<p><b>Otro ejemplo:</b> “Centaurs have the legs of a horse.” → el centaur tiene el cuerpo y las patas de un caballo → <b>verdadero</b>. ✅</p>",
       "ayudas": [
         "ingles-parcial1-s2-reglas",
         "ingles-parcial1-s2-partes"
@@ -11007,8 +11034,8 @@
       "objetivos": [
         "Practicar Spell it! Escribe la palabra ✏️."
       ],
-      "explicacionHtml": "<p>Escribe la palabra completa. Fíjate bien en las letras.</p><div class=\"key\">🔑 Palabras difíciles: head<b>ph</b>ones (ph suena como f) · micro<b>ph</b>one · compe<b>ti</b>tion · up<b>loa</b>d · scr<b>ee</b>n (dos e) · Mar<b>s</b> · tour<b>ist</b></div>",
-      "ejemploHtml": "<p>Consulta la explicación y sus ejemplos antes de practicar.</p>",
+      "explicacionHtml": "<p>Aquí tienes que <b>escribir</b> la palabra en inglés. Para no equivocarte con las letras, di la palabra en voz alta, pártela en trozos y revisa cada trozo.</p>\n<table><tr><th>Palabra</th><th>Trucos para escribirla</th></tr>\n<tr><td>headphones</td><td>head + phones (la <b>ph</b> suena como f)</td></tr>\n<tr><td>microphone</td><td>micro + phone</td></tr>\n<tr><td>screen</td><td>s-c-r-e-e-n (dos e)</td></tr>\n<tr><td>competition</td><td>com-pe-ti-tion (termina en -tion)</td></tr>\n<tr><td>upload</td><td>up + load</td></tr>\n<tr><td>email</td><td>e + mail (también se acepta e-mail)</td></tr>\n<tr><td>tourist</td><td>tour + ist</td></tr>\n<tr><td>astronaut</td><td>astro + naut</td></tr>\n<tr><td>mermaid</td><td>mer + maid</td></tr>\n<tr><td>griffin</td><td>dos <b>f</b>: gri-ff-in</td></tr>\n<tr><td>centaur</td><td>cent + <b>au</b> + r</td></tr>\n<tr><td>feathers</td><td>f + <b>ea</b> + thers</td></tr></table>\n<div class=\"key\">🔑 <b>Clave:</b> <b>Mars</b> y <b>Earth</b> son nombres de planetas, por eso se escriben con letra <b>mayúscula</b> al empezar. Las demás palabras van con minúscula.</div>\n<p><b>Errores comunes:</b><br>❌ hedphones ✅ headphones<br>❌ competicion ✅ competition<br>❌ gryffin / grifin ✅ griffin<br>❌ centor ✅ centaur</p>",
+      "ejemploHtml": "<p><b>Ejemplo resuelto:</b> escribir “audífonos” en inglés → lo parto: <b>head</b> + <b>phones</b> → <b>headphones</b>. ✅</p>\n<p><b>Otro ejemplo:</b> “competencia” → termina en <b>-tion</b>, no en -cion → <b>competition</b>. ✅</p>",
       "ayudas": [
         "ingles-parcial1-s3-reglas"
       ],
@@ -12004,8 +12031,8 @@
       "objetivos": [
         "Practicar Completa con la palabra correcta 🧩."
       ],
-      "explicacionHtml": "<p>Lee toda la oración primero (usa el mouse para ver qué significa cada palabra). Luego piensa: ¿qué objeto o acción tiene sentido?</p>",
-      "ejemploHtml": "<p>Consulta la explicación y sus ejemplos antes de practicar.</p>",
+      "explicacionHtml": "<p>Aquí completas una oración con la palabra que tiene sentido. Lee <b>toda</b> la oración antes de elegir.</p>\n<p><b>Pasos:</b> 1) Lee la oración completa. 2) ¿El espacio necesita una <b>cosa</b> o una <b>acción</b>? 3) Mira las palabras de alrededor (pistas). 4) Prueba tu respuesta y comprueba que suene bien.</p>\n<table><tr><th>Pista en la oración</th><th>Qué necesita el espacio</th><th>Ejemplo</th></tr>\n<tr><td>my / the / a / an + ___</td><td>una <b>cosa</b> (sustantivo)</td><td>I sing into the <b>microphone</b>.</td></tr>\n<tr><td>Please ___ / I ___ (verbo)</td><td>una <b>acción</b> (verbo)</td><td>Please <b>turn off</b> the TV.</td></tr>\n<tr><td>an + ___</td><td>una palabra que empieza con <b>vocal</b></td><td>I send an <b>email</b>.</td></tr></table>\n<div class=\"key\">🔑 <b>Clave:</b> <b>a</b> va antes de sonido de consonante (a screen, a file) y <b>an</b> antes de sonido de vocal (an email, an app, an astronaut). Si la oración dice <i>an ___</i>, la respuesta empieza con vocal.</div>\n<p><b>Errores comunes:</b><br>❌ I send a email ✅ I send <b>an</b> email<br>❌ Please turn the TV ✅ Please turn <b>off</b> the TV (falta on / off para saber si es encender o apagar)</p>",
+      "ejemploHtml": "<p><b>Ejemplo resuelto 1:</b> “I send an ___ to my teacher.” → <b>an</b> + vocal y se “envía” a alguien → <b>email</b>. ✅</p>\n<p><b>Ejemplo resuelto 2:</b> “It's dark! Please ___ the lights.” → es una orden (acción) y hay oscuridad → hay que encenderlas → <b>turn on</b>. ✅</p>",
       "ayudas": [
         "ingles-parcial1-s4-reglas"
       ],
@@ -13534,7 +13561,7 @@
         "Practicar am / is / are + going to 🎯."
       ],
       "explicacionHtml": "<p><b>Going to</b> sirve para hablar de <b>planes</b> o de algo que <b>vemos que va a pasar</b>.</p>\n<div class=\"key\">🔑 Fórmula: <b>sujeto + verbo to be (am / is / are) + going to + verbo</b><br>Ej: <i>She is going to play the piano.</i></div>\n<table><tr><th>Sujeto</th><th>Verbo to be</th></tr><tr><td>I</td><td>am</td></tr><tr><td>he / she / it (una persona o cosa)</td><td>is</td></tr><tr><td>we / you / they (varias personas o cosas)</td><td>are</td></tr></table>\n<p>💡 Truco: si el sujeto es un nombre, cambia por un pronombre. <i>The dragon</i> = it → <b>is</b>. <i>The astronauts</i> = they → <b>are</b>. <i>Vale and I</i> = we → <b>are</b>.</p>",
-      "ejemploHtml": "<p>Consulta la explicación y sus ejemplos antes de practicar.</p>",
+      "ejemploHtml": "<p><b>Ejemplo resuelto:</b> “The dragon ___ going to breathe fire.” → <i>The dragon</i> se puede cambiar por <b>it</b> → con it va <b>is</b> → <b>The dragon is going to breathe fire.</b> ✅</p>\n<p><b>Otro ejemplo:</b> “The astronauts ___ going to float.” → astronauts = <b>they</b> → <b>are</b>. ✅</p>\n<p><b>Con I:</b> I <b>am</b> going to visit my grandma. ✅ (con I siempre va <b>am</b>)</p>",
       "ayudas": [
         "ingles-parcial1-s5-reglas"
       ],
@@ -13847,7 +13874,7 @@
         "Practicar will o going to? 🤔."
       ],
       "explicacionHtml": "<table><tr><th>WILL</th><th>GOING TO</th></tr>\n<tr><td>Predicción u opinión del futuro (lo que <b>creo</b>): <i>I think robots will work on Mars.</i></td><td><b>Plan</b> que ya decidí: <i>We are going to have a picnic tomorrow.</i></td></tr>\n<tr><td>Decisión en el momento / promesa: <i>I will help you!</i></td><td>Algo que <b>veo</b> que va a pasar: <i>Look at the clouds! It is going to rain.</i></td></tr>\n<tr><td>Fórmula: <b>will + verbo</b> (igual para todos)</td><td>Fórmula: <b>am/is/are + going to + verbo</b></td></tr></table>\n<div class=\"key\">🔑 Pistas: <b>I think…, maybe, in the future, one day</b> → casi siempre <b>will</b>.<br><b>Look!</b>, o hay una prueba (tengo la comida, compré el boleto) → <b>going to</b>.<br>⚠️ Si el sujeto es <b>I</b> usa <b>am going to</b>; si es he/she/it usa <b>is going to</b>; si es we/you/they usa <b>are going to</b>.</div>",
-      "ejemploHtml": "<p>Consulta la explicación y sus ejemplos antes de practicar.</p>",
+      "ejemploHtml": "<p><b>Ejemplo resuelto 1:</b> “Look at those black clouds! It ___ rain.” → dice <b>Look</b>: lo estoy viendo → <b>going to</b>; con it va <b>is</b> → <b>is going to</b>. ✅</p>\n<p><b>Ejemplo resuelto 2:</b> “I think robots ___ work on Mars one day.” → <b>I think</b> + futuro lejano → <b>will</b>. ✅</p>\n<p><b>Ejemplo resuelto 3:</b> “We have the food. We ___ have a picnic.” → ya tenemos la comida: es un plan → <b>are going to</b>. ✅</p>",
       "ayudas": [
         "ingles-parcial1-s6-reglas"
       ],
@@ -14274,7 +14301,7 @@
         "Practicar Escribe el verbo en pasado ✏️."
       ],
       "explicacionHtml": "<p>El <b>simple past</b> sirve para acciones que <b>ya terminaron</b>. Pistas en la oración: <b>yesterday</b> (ayer), <b>last week</b> (la semana pasada), <b>ago</b> (hace…), <b>in 1969</b>.</p>\n<p><b>✅ Verbos regulares: se agrega -ed</b></p>\n<table><tr><td>play → play<b>ed</b></td><td>watch → watch<b>ed</b></td></tr><tr><td>termina en e: dance → danc<b>ed</b> (solo -d)</td><td>consonante + y: study → stud<b>ied</b></td></tr><tr><td>corto con consonante-vocal-consonante: stop → sto<b>pped</b>, chat → cha<b>tted</b></td><td>upload → upload<b>ed</b></td></tr></table>\n<p><b>⚠️ Verbos irregulares: cambian completamente (hay que aprenderlos)</b></p>\n<table><tr><td>go → <b>went</b></td><td>eat → <b>ate</b></td><td>see → <b>saw</b></td><td>have → <b>had</b></td></tr><tr><td>win → <b>won</b></td><td>send → <b>sent</b></td><td>fly → <b>flew</b></td><td>swim → <b>swam</b></td></tr><tr><td>make → <b>made</b></td><td>take → <b>took</b></td><td>buy → <b>bought</b></td><td>write → <b>wrote</b></td></tr><tr><td>sing → <b>sang</b></td><td>run → <b>ran</b></td><td>come → <b>came</b></td><td>is/am → <b>was</b>, are → <b>were</b></td></tr></table>\n<div class=\"key\">🔑 En pasado el verbo es <b>igual para todos</b> (I played, she played, they played). ¡No se pone -s!</div>",
-      "ejemploHtml": "<p>Consulta la explicación y sus ejemplos antes de practicar.</p>",
+      "ejemploHtml": "<p><b>Ejemplo resuelto 1:</b> “watch → ___” → es regular → agrego <b>-ed</b> → <b>watched</b>. ✅</p>\n<p><b>Ejemplo resuelto 2:</b> “study → ___” → termina en consonante + y → cambio y por <b>ied</b> → <b>studied</b>. ✅</p>\n<p><b>Ejemplo resuelto 3:</b> “go → ___” → es irregular, hay que saberlo → <b>went</b>. ✅</p>",
       "ayudas": [
         "ingles-parcial1-s7-reglas"
       ],
@@ -14668,8 +14695,8 @@
       "objetivos": [
         "Practicar Completa la oración en pasado 📖."
       ],
-      "explicacionHtml": "<div class=\"key\">🔑 Busca la pista de tiempo: <b>yesterday, last…, ago</b> → pasado. Después decide si el verbo es regular (-ed) o irregular.</div>",
-      "ejemploHtml": "<p>Consulta la explicación y sus ejemplos antes de practicar.</p>",
+      "explicacionHtml": "<p>Aquí completas la oración con el verbo en <b>simple past</b> (pasado). Primero busca la pista de tiempo y luego decide cómo se forma el pasado.</p>\n<p><b>Pasos:</b> 1) Busca la pista: <b>yesterday</b> (ayer), <b>last</b> week / night / year (la semana / noche / año pasado), <b>ago</b> (hace…), <b>in</b> 1969. 2) ¿El verbo es regular o irregular? 3) Escríbelo en pasado; es igual para todos (I, he, they…).</p>\n<table><tr><th>Tipo</th><th>Cómo se forma</th><th>Ejemplo</th></tr>\n<tr><td>Regular</td><td>+ <b>ed</b> (dance → danced · study → studied · stop → stopped)</td><td>Yesterday I <b>played</b> video games.</td></tr>\n<tr><td>Irregular</td><td>cambia por completo</td><td>Last week we <b>went</b> to the beach.</td></tr></table>\n<p><b>Irregulares frecuentes:</b> go → went · eat → ate · see → saw · have → had · win → won · send → sent · fly → flew · swim → swam · make → made · take → took · buy → bought · write → wrote · sing → sang · run → ran · come → came.</p>\n<p><b>Errores comunes:</b><br>❌ I goed to the beach ✅ I <b>went</b> to the beach<br>❌ She sended an email ✅ She <b>sent</b> an email<br>❌ He plays yesterday ✅ He <b>played</b> yesterday</p>",
+      "ejemploHtml": "<p><b>Ejemplo resuelto:</b> “Last week we ___ to the beach. (go)” → <b>last week</b> = pasado → <b>go</b> es irregular → <b>went</b>. ✅</p>\n<p><b>Otro ejemplo:</b> “Yesterday I ___ video games. (play)” → <b>yesterday</b> = pasado → <b>play</b> es regular → <b>played</b>. ✅</p>",
       "ayudas": [
         "ingles-parcial1-s8-reglas"
       ],
@@ -14894,7 +14921,7 @@
         "Practicar was o were? 🎬."
       ],
       "explicacionHtml": "<p>El <b>past continuous</b> dice lo que <b>estaba pasando</b> en un momento del pasado (como una película en pausa ⏸️).</p>\n<div class=\"key\">🔑 Fórmula: <b>sujeto + was / were + verbo-ing</b><br>Ej: <i>I was playing video games.</i> = Yo estaba jugando videojuegos.</div>\n<table><tr><th>Sujeto</th><th>Verbo</th></tr><tr><td>I / he / she / it</td><td><b>was</b> + -ing</td></tr><tr><td>we / you / they</td><td><b>were</b> + -ing</td></tr></table>\n<p>💡 Es igual que el presente continuo pero en pasado: <b>am/is → was</b>, <b>are → were</b>.</p>\n<p>Cómo poner -ing: play → play<b>ing</b> · dance → danc<b>ing</b> (se va la e) · swim → swi<b>mming</b> · run → ru<b>nning</b> · chat → cha<b>tting</b></p>",
-      "ejemploHtml": "<p>Consulta la explicación y sus ejemplos antes de practicar.</p>",
+      "ejemploHtml": "<p><b>Ejemplo resuelto:</b> “We ___ watching a movie.” → <b>we</b> → <b>were</b> → <b>We were watching a movie.</b> ✅</p>\n<p><b>Otro ejemplo:</b> “My mom ___ cooking dinner.” → <i>my mom</i> = <b>she</b> → <b>was</b>. ✅</p>",
       "ayudas": [
         "ingles-parcial1-s9-reglas"
       ],
@@ -15174,8 +15201,8 @@
       "objetivos": [
         "Practicar Escribe el verbo con -ing ✏️."
       ],
-      "explicacionHtml": "<div class=\"key\">🔑 Reglas: la mayoría + ing · termina en e: quita la e (dance → dancing) · corto consonante-vocal-consonante: duplica (swim → swimming)</div>",
-      "ejemploHtml": "<p>Consulta la explicación y sus ejemplos antes de practicar.</p>",
+      "explicacionHtml": "<p>Después de <b>was / were</b> (y de <b>am / is / are</b>) el verbo lleva <b>-ing</b>. Hay tres reglas para escribirlo:</p>\n<table><tr><th>Regla</th><th>Ejemplos</th></tr>\n<tr><td>La mayoría: solo agrega <b>-ing</b></td><td>play → play<b>ing</b> · read → read<b>ing</b> · listen → listen<b>ing</b></td></tr>\n<tr><td>Termina en <b>e</b>: quita la e y agrega -ing</td><td>dance → danc<b>ing</b> · make → mak<b>ing</b> · write → writ<b>ing</b></td></tr>\n<tr><td>Corto, consonante + vocal + consonante: <b>duplica</b> la última letra</td><td>swim → swi<b>mm</b>ing · run → ru<b>nn</b>ing · chat → cha<b>tt</b>ing · stop → sto<b>pp</b>ing</td></tr></table>\n<p><b>Errores comunes:</b><br>❌ dancing con e: “danceing” ✅ dancing<br>❌ swiming ✅ swimming<br>❌ runing ✅ running</p>",
+      "ejemploHtml": "<p><b>Ejemplo resuelto 1:</b> “They were ___ in the pool. (swim)” → swim es corto y termina en consonante-vocal-consonante (<b>s-w-i-m</b>) → duplico la m → <b>swimming</b>. ✅</p>\n<p><b>Ejemplo resuelto 2:</b> “She was ___ at the party. (dance)” → termina en e → la quito → <b>dancing</b>. ✅</p>",
       "ayudas": [
         "ingles-parcial1-s10-reglas"
       ],
@@ -15354,7 +15381,7 @@
         "Practicar Past simple o past continuous? (when / while) ⚡."
       ],
       "explicacionHtml": "<p>Muchas veces se usan juntos: una acción <b>larga</b> (estaba pasando) y una acción <b>corta</b> que la interrumpe.</p>\n<div class=\"key\">🔑 <b>while</b> (mientras) → casi siempre va con <b>was/were + -ing</b> (acción larga).<br><b>when</b> (cuando) → casi siempre va con <b>simple past</b> (acción corta).<br>Ej: <i>I was playing video games when my mom called.</i></div>",
-      "ejemploHtml": "<p>Consulta la explicación y sus ejemplos antes de practicar.</p>",
+      "ejemploHtml": "<p><b>Ejemplo resuelto 1:</b> “I ___ video games when my mom called.” → la acción larga (jugar) fue interrumpida por una corta (llamar) → <b>was playing</b>. ✅</p>\n<p><b>Ejemplo resuelto 2:</b> “We were watching TV when the lights ___ off.” → después de <b>when</b> va la acción corta en simple past → <b>went</b>. ✅</p>\n<p><b>Ejemplo resuelto 3:</b> “While she ___ to music, her dog ate her sandwich.” → <b>while</b> + acción larga → <b>was listening</b>. ✅</p>",
       "ayudas": [
         "ingles-parcial1-s11-reglas"
       ],
@@ -15569,7 +15596,7 @@
         "Practicar Elige la forma negativa correcta 🚫."
       ],
       "explicacionHtml": "<p>Para decir NO, cada tiempo tiene su forma:</p>\n<table><tr><th>Positivo</th><th>Negativo</th><th>Ejemplo</th></tr>\n<tr><td>am</td><td>am not ('m not)</td><td><i>I am not tired.</i></td></tr>\n<tr><td>is / are</td><td>isn't / aren't</td><td><i>She isn't happy.</i></td></tr>\n<tr><td>presente (I play / she plays)</td><td>don't / doesn't + verbo</td><td><i>I don't play. She doesn't play.</i></td></tr>\n<tr><td>simple past (played / went)</td><td><b>didn't + verbo normal</b></td><td><i>I didn't play. She didn't go.</i></td></tr>\n<tr><td>was / were</td><td>wasn't / weren't</td><td><i>We weren't sleeping.</i></td></tr>\n<tr><td>will</td><td>won't</td><td><i>Robots won't work on the sun.</i></td></tr>\n<tr><td>going to</td><td>am not / isn't / aren't going to</td><td><i>He isn't going to sing.</i></td></tr>\n<tr><td>can</td><td>can't</td><td><i>Penguins can't fly.</i></td></tr></table>\n<div class=\"key\">🔑 ¡OJO! Con <b>didn't</b> y <b>doesn't</b> el verbo vuelve a su forma normal.<br>✅ <i>I didn't play</i> ❌ I didn't played · ✅ <i>She doesn't play</i> ❌ She doesn't plays.<br>🔑 <b>doesn't</b> solo con he / she / it. <b>don't</b> con I / you / we / they.</div>",
-      "ejemploHtml": "<p>Consulta la explicación y sus ejemplos antes de practicar.</p>",
+      "ejemploHtml": "<p><b>Ejemplo resuelto 1:</b> “I ___ go to school yesterday.” → <b>yesterday</b> es pasado → <b>didn't</b> + verbo normal → <b>I didn't go</b>. ✅</p>\n<p><b>Ejemplo resuelto 2:</b> “She ___ like video games.” (presente) → <b>she</b> → <b>doesn't</b> + verbo normal → <b>She doesn't like</b>. ✅</p>\n<p><b>Ejemplo resuelto 3:</b> “They ___ have a computer.” (presente) → <b>they</b> → <b>don't</b>. ✅</p>",
       "ayudas": [
         "ingles-parcial1-s12-reglas"
       ],
@@ -15955,8 +15982,8 @@
       "objetivos": [
         "Practicar ¿Cuál está bien escrita? ✅❌."
       ],
-      "explicacionHtml": "<div class=\"key\">🔑 Recuerda: después de <b>didn't / doesn't / don't / won't / can't</b> el verbo va <b>normal</b>: sin -ed, sin -s, sin -ing.</div>",
-      "ejemploHtml": "<p>Consulta la explicación y sus ejemplos antes de practicar.</p>",
+      "explicacionHtml": "<p>Aquí tienes que reconocer cuál oración está <b>bien escrita</b>. En las negativas hay una regla que no falla:</p>\n<div class=\"key\">🔑 <b>Regla:</b> después de <b>didn't / doesn't / don't / won't / can't</b> el verbo va en su forma <b>normal</b>: sin <b>-ed</b>, sin <b>-s</b>, sin <b>-ing</b> y sin <b>to</b>.</div>\n<table><tr><th>Palabra negativa</th><th>❌ Mal</th><th>✅ Bien</th></tr>\n<tr><td>didn't</td><td>I didn't played / went</td><td>I didn't <b>play</b> / <b>go</b></td></tr>\n<tr><td>doesn't</td><td>She doesn't likes pizza</td><td>She doesn't <b>like</b> pizza</td></tr>\n<tr><td>don't</td><td>They don't playing</td><td>They don't <b>play</b></td></tr>\n<tr><td>won't</td><td>He won't goes</td><td>He won't <b>go</b></td></tr>\n<tr><td>can't</td><td>I can't to swim</td><td>I can't <b>swim</b></td></tr></table>\n<p>¿Por qué? Porque <b>didn't</b> (o doesn't, don't…) ya lleva el pasado o la -s: el verbo no la repite.</p>",
+      "ejemploHtml": "<p><b>Ejemplo resuelto:</b> ¿Cuál es correcta? “She doesn't likes pizza.” o “She doesn't like pizza.” → <b>doesn't</b> ya lleva la -s → el verbo va normal → <b>She doesn't like pizza.</b> ✅</p>\n<p><b>Otro ejemplo:</b> “We didn't went” ❌ → <b>didn't</b> ya está en pasado → <b>We didn't go</b>. ✅</p>",
       "ayudas": [
         "ingles-parcial1-s13-reglas"
       ],
@@ -16164,8 +16191,8 @@
       "objetivos": [
         "Practicar Escribe la oración en negativo ✍️."
       ],
-      "explicacionHtml": "<p>Copia la oración y cámbiala a negativo.</p><div class=\"key\">🔑 Pasos: 1) ¿En qué tiempo está? 2) Busca su negativo en la tabla. 3) Si usas didn't/doesn't/don't, pon el verbo normal.</div>",
-      "ejemploHtml": "<p>Consulta la explicación y sus ejemplos antes de practicar.</p>",
+      "explicacionHtml": "<p>Aquí tienes que <b>escribir</b> la oración en negativo. Copia la oración y cámbiala.</p>\n<p><b>Pasos:</b> 1) ¿En qué tiempo está? 2) Busca su negativo en la tabla. 3) Si usas <b>didn't / doesn't / don't</b>, pon el verbo en su forma normal.</p>\n<table><tr><th>Oración positiva</th><th>Oración negativa</th></tr>\n<tr><td>I played video games.</td><td>I <b>didn't play</b> video games.</td></tr>\n<tr><td>She plays the piano.</td><td>She <b>doesn't play</b> the piano.</td></tr>\n<tr><td>They play soccer.</td><td>They <b>don't play</b> soccer.</td></tr>\n<tr><td>She is happy.</td><td>She <b>isn't</b> happy.</td></tr>\n<tr><td>We were sleeping.</td><td>We <b>weren't</b> sleeping.</td></tr>\n<tr><td>It will rain.</td><td>It <b>won't</b> rain.</td></tr>\n<tr><td>He is going to sing.</td><td>He <b>isn't going to</b> sing.</td></tr>\n<tr><td>Penguins can fly.</td><td>Penguins <b>can't</b> fly.</td></tr></table>\n<p><b>Errores comunes:</b><br>❌ I didn't played ✅ I didn't <b>play</b><br>❌ She doesn't plays ✅ She doesn't <b>play</b></p>",
+      "ejemploHtml": "<p><b>Ejemplo resuelto 1:</b> “I played video games.” → está en <b>pasado</b> → <b>didn't</b> + verbo normal (<i>play</i>) → <b>I didn't play video games.</b> ✅</p>\n<p><b>Ejemplo resuelto 2:</b> “She is happy.” → con <b>is</b> se agrega <b>not</b> → <b>She isn't happy.</b> ✅</p>",
       "ayudas": [
         "ingles-parcial1-s14-reglas"
       ],
@@ -16350,8 +16377,8 @@
       "objetivos": [
         "Practicar can o can't? 💪."
       ],
-      "explicacionHtml": "<p><b>can</b> = puede / sabe hacer algo. <b>can't</b> = no puede / no sabe.</p>\n<div class=\"key\">🔑 Fórmula: <b>sujeto + can / can't + verbo normal</b><br>✅ <i>She can swim.</i> ❌ She can swims. ❌ She can to swim.<br>Es igual para todos: I can, he can, they can.</div>\n<p>💡 Mira los dibujos: ✅ = can · ❌ = can't</p>",
-      "ejemploHtml": "<p>Consulta la explicación y sus ejemplos antes de practicar.</p>",
+      "explicacionHtml": "<p><b>can</b> = puede / sabe hacer algo. <b>can't</b> = no puede / no sabe.</p>\n<div class=\"key\">🔑 <b>Fórmula:</b> sujeto + <b>can / can't</b> + verbo normal.<br>✅ She can swim. ❌ She can swims. ❌ She can to swim.<br>Es igual para todos: I can, he can, they can.</div>\n<p><b>¿can o can't?</b> Lee la frase completa. Casi siempre te da una razón: ¿ese animal, persona o cosa <b>puede</b> hacerlo?</p>\n<table><tr><th>Pista</th><th>Ejemplo</th></tr>\n<tr><td><b>but</b> (pero) cambia la idea</td><td>Penguins are birds, <b>but</b> they <b>can't</b> fly.</td></tr>\n<tr><td>una razón: <b>so</b> (así que) / <b>because</b></td><td>Harpies have wings, <b>so</b> they <b>can</b> fly.</td></tr>\n<tr><td>una frase con “no tiene…”</td><td>Mermaids <b>can't</b> walk. They don't have legs.</td></tr></table>\n<p>Piensa en lo que ya sabes del tema: los <b>peces nadan</b>, los <b>bebés no manejan</b>, las <b>sirens cantan</b> pero las <b>harpies no</b>.</p>",
+      "ejemploHtml": "<p><b>Ejemplo resuelto 1:</b> “Penguins are birds, but they ___ fly.” → <b>but</b> marca un contraste: los pingüinos son aves, pero no vuelan → <b>can't</b>. ✅</p>\n<p><b>Ejemplo resuelto 2:</b> “Harpies have wings, so they ___ fly.” → tienen alas, <b>so</b> → pueden → <b>can</b>. ✅</p>",
       "ayudas": [
         "ingles-parcial1-s15-reglas"
       ],
@@ -16697,8 +16724,8 @@
       "objetivos": [
         "Practicar ¿Cuál está bien escrita? (can) ✅❌."
       ],
-      "explicacionHtml": "<p>Practica ¿Cuál está bien escrita? (can) ✅❌ usando los dibujos y las palabras de la guía.</p>",
-      "ejemploHtml": "<p>Consulta la explicación y sus ejemplos antes de practicar.</p>",
+      "explicacionHtml": "<p>Aquí eliges la oración con <b>can</b> bien escrita. Hay tres formas y todas siguen la misma regla: <b>can / can't + verbo normal</b>.</p>\n<table><tr><th>Forma</th><th>Fórmula</th><th>Ejemplo</th></tr>\n<tr><td>Afirmativa</td><td>sujeto + can + verbo</td><td>She <b>can play</b> the piano.</td></tr>\n<tr><td>Negativa</td><td>sujeto + can't + verbo</td><td>I <b>can't swim</b>.</td></tr>\n<tr><td>Pregunta</td><td>Can + sujeto + verbo?</td><td><b>Can you sing?</b></td></tr>\n<tr><td>Respuesta corta</td><td>Yes, I can. / No, I can't.</td><td>—</td></tr></table>\n<div class=\"key\">🔑 <b>Clave:</b> <b>can</b> no cambia nunca (no existe “cans”), y el verbo que sigue no lleva <b>-s</b>, ni <b>-ing</b>, ni <b>to</b>.</div>\n<p><b>Errores comunes:</b><br>❌ She cans play ✅ She <b>can play</b><br>❌ She can plays ✅ She can <b>play</b><br>❌ I can't to swim ✅ I can't <b>swim</b><br>❌ He can swimming ✅ He can <b>swim</b><br>❌ You can sing? (para preguntar) ✅ <b>Can you sing?</b></p>",
+      "ejemploHtml": "<p><b>Ejemplo resuelto 1:</b> “¿puedes cantar?” → es una pregunta: <b>Can</b> + you + verbo → <b>Can you sing?</b> ✅ (no “Can you to sing”)</p>\n<p><b>Ejemplo resuelto 2:</b> “yo no puedo nadar” → I + <b>can't</b> + verbo normal → <b>I can't swim.</b> ✅</p>",
       "ayudas": [
         "ingles-parcial1-s16-reglas"
       ],
@@ -16927,7 +16954,7 @@
         "Practicar my, your, his, her, its, our, their 👜."
       ],
       "explicacionHtml": "<p>Los <b>posesivos</b> dicen <b>de quién es</b> algo. Van <b>antes</b> de la cosa: <i>my tablet</i> = mi tablet.</p>\n<table><tr><th>Persona</th><th>Posesivo</th><th>Español</th><th>Ejemplo</th></tr>\n<tr><td>I</td><td><b>my</b></td><td>mi</td><td><i>my phone</i></td></tr>\n<tr><td>you</td><td><b>your</b></td><td>tu</td><td><i>your headphones</i></td></tr>\n<tr><td>he (un hombre/niño)</td><td><b>his</b></td><td>su (de él)</td><td><i>his computer</i></td></tr>\n<tr><td>she (una mujer/niña)</td><td><b>her</b></td><td>su (de ella)</td><td><i>her tablet</i></td></tr>\n<tr><td>it (cosa o animal)</td><td><b>its</b></td><td>su (de eso)</td><td><i>its wings</i></td></tr>\n<tr><td>we</td><td><b>our</b></td><td>nuestro</td><td><i>our house</i></td></tr>\n<tr><td>they</td><td><b>their</b></td><td>su (de ellos)</td><td><i>their rocket</i></td></tr></table>\n<div class=\"key\">🔑 La clave: en español \"su\" puede ser de él, de ella o de ellos. En inglés hay que pensar <b>¿de quién es?</b><br>👦 de un niño → <b>his</b> · 👧 de una niña → <b>her</b> · 🐉 de un animal/cosa → <b>its</b> · 👨‍👩‍👧 de varios → <b>their</b><br>⚠️ <b>its</b> (de eso) ≠ <b>it's</b> (it is = es)</div>",
-      "ejemploHtml": "<p>Consulta la explicación y sus ejemplos antes de practicar.</p>",
+      "ejemploHtml": "<p><b>Ejemplo resuelto 1:</b> “Vale has a tablet. It is ___ tablet.” → <b>Vale</b> es una niña (<b>she</b>) → <b>her</b> → <b>It is her tablet.</b> ✅</p>\n<p><b>Ejemplo resuelto 2:</b> “Tom has video games. They are ___ video games.” → Tom es un niño (<b>he</b>) → <b>his</b>. ✅</p>\n<p><b>Ejemplo resuelto 3:</b> “The dragon has wings. ___ wings are big.” → un animal (<b>it</b>) → <b>Its</b> wings. ✅</p>",
       "ayudas": [
         "ingles-parcial1-s17-reglas"
       ],
@@ -17574,8 +17601,8 @@
       "objetivos": [
         "Practicar Mezcla final: ¡demuestra lo que sabes! 🌟."
       ],
-      "explicacionHtml": "<div class=\"key\">🔑 Para cada oración piensa: 1) ¿Es pasado, presente o futuro? 2) ¿Quién es el sujeto (I, he, she, it, we, they)? 3) ¿Es positiva o negativa?</div>",
-      "ejemploHtml": "<p>Consulta la explicación y sus ejemplos antes de practicar.</p>",
+      "explicacionHtml": "<p>Esta misión mezcla todo el parcial. Para cada oración sigue tres pasos: 1) ¿Es <b>pasado, presente o futuro</b>? 2) ¿Quién es el <b>sujeto</b> (I, he, she, it, we, they)? 3) ¿Es <b>positiva, negativa</b> o una <b>pregunta</b>?</p>\n<table><tr><th>Pista en la oración</th><th>Qué usar</th><th>Ejemplo</th></tr>\n<tr><td>yesterday · last… · ago</td><td>simple past (-ed / irregular)</td><td>Yesterday I <b>sent</b> an email.</td></tr>\n<tr><td>I think… · one day · maybe</td><td>will + verbo</td><td>I think people <b>will</b> live on Mars.</td></tr>\n<tr><td>Look! · ya tengo un plan</td><td>am / is / are + going to + verbo</td><td>Look! It <b>is going to</b> rain.</td></tr>\n<tr><td>at 8 o'clock · while</td><td>was / were + -ing</td><td>I <b>was playing</b> at 8 o'clock.</td></tr>\n<tr><td>no (en pasado / presente)</td><td>didn't · doesn't · don't + verbo normal</td><td>She <b>doesn't</b> like pizza.</td></tr>\n<tr><td>puede / no puede</td><td>can / can't + verbo normal</td><td>Penguins <b>can't</b> fly.</td></tr>\n<tr><td>de quién es</td><td>my · your · his · her · its · our · their</td><td>Vale has <b>her</b> tablet.</td></tr></table>\n<p><b>Recuerda:</b> con <b>I → am</b>, con <b>he / she / it → is</b>, con <b>we / you / they → are</b>. Y después de <b>didn't, doesn't, don't, won't, can't</b> el verbo va normal.</p>",
+      "ejemploHtml": "<p><b>Ejemplo resuelto:</b> “Look! The rocket ___ going to fly.” → <b>Look</b> = lo veo → <b>going to</b>; <i>the rocket</i> = <b>it</b> → <b>is</b> → <b>The rocket is going to fly.</b> ✅</p>\n<p><b>Otro ejemplo:</b> “Yesterday I ___ an email.” → <b>yesterday</b> = pasado; send es irregular → <b>sent</b>. ✅</p>",
       "ayudas": [
         "ingles-parcial1-s18-reglas"
       ],

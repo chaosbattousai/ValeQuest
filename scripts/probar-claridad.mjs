@@ -58,13 +58,13 @@ test("«García Moreno inició el ___» acepta ferrocarril y observatorio y nomb
   assert.match(complementoDe(pregunta, "observatorio"), /ferrocarril/u);
 });
 
-test("las preguntas del mapa del cuaderno están en espera: fuera del juego, conservadas en su archivo", () => {
-  const enJuego = new Set(preguntas("sociales").map(p => p.id));
-  const espera = JSON.parse(readFileSync(new URL("../contenido/sociales/en-espera-mapa.json", import.meta.url), "utf8"));
-  assert.deepEqual(espera.preguntas.map(p => p.id), ["sociales-parcial1-plu1-09", "sociales-parcial1-plu1-17"]);
-  for (const pregunta of espera.preguntas) assert.equal(enJuego.has(pregunta.id), false, pregunta.id);
-  assert.equal(enJuego.size, 211);
-  assert.equal(preguntas("sociales").filter(p => /mapa del cuaderno/iu.test(`${p.enunciado} ${p.contexto ?? ""}`)).length, 0);
+test("ninguna pregunta depende de un mapa o recurso que el juego no muestra", () => {
+  const todas = preguntas("sociales");
+  assert.equal(todas.length, 213);
+  assert.deepEqual(todas.filter(p => /seg[uú]n el mapa|mapa del cuaderno/iu.test(`${p.enunciado} ${p.contexto ?? ""}`)).map(p => p.id), []);
+  const burguesia = todas.find(p => p.id === "sociales-parcial1-plu1-09");
+  assert.match(burguesia.enunciado, /comerciantes y empresarios con poder/u);
+  assert.equal(burguesia.opciones.find(o => o.id === burguesia.respuesta.opcionId).texto, "La burguesía comercial");
 });
 
 test("al acertar con una respuesta válida, Vale lee cuál era la otra", () => {

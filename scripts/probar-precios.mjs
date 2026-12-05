@@ -151,3 +151,27 @@ test("la tarjeta escapa nombres, muestra el cambio pendiente y habilita guardar"
 test("la tarjeta avisa cuando no hay catálogo", () => {
   assert.match(htmlPrecios({ articulos: [], base: new Map(), ajustes: new Map(), editados: new Map() }), /catálogo/u);
 });
+
+test("la tarjeta nombra cada campo y botón con su artículo y respeta el estado de guardado", () => {
+  const html = htmlPrecios({ articulos: articulosPanel, base: basePanel, ajustes: new Map(), editados: new Map([["b", 150]]) });
+  assert.match(html, /aria-label="Precio de Gorro B en cobre"/u);
+  assert.match(html, /aria-label="Restablecer Gorro B"/u);
+  assert.match(html, /data-id="b"[^>]*>Restablecer|aria-label="Restablecer Gorro B"[^>]*data-id="b"/u);
+  const guardando = htmlPrecios({ articulos: articulosPanel, base: basePanel, ajustes: new Map(), editados: new Map([["b", 150]]), guardando: true });
+  assert.match(guardando, /data-precios="guardar"[^>]*disabled/u, "no se puede guardar dos veces mientras se guarda");
+  assert.match(guardando, /Guardando/u);
+});
+
+test("restablecer está disponible para un artículo con cambio pendiente aunque aún iguale el original", () => {
+  const html = htmlPrecios({ articulos: articulosPanel, base: basePanel, ajustes: new Map(), editados: new Map([["b", 80]]) });
+  assert.doesNotMatch(html, /data-precios="restablecer"[^>]*data-id="b"[^>]*disabled|aria-label="Restablecer Gorro B"[^>]*disabled/u);
+});
+
+test("filtroIdsSeguros solo deja ids [a-z0-9-] y devuelve null si no queda ninguno", async () => {
+  const { filtroIdsSeguros } = await import("../juego/precios.mjs");
+  assert.equal(filtroIdsSeguros(["cabeza-a", "cuello-1"]), "in.(cabeza-a,cuello-1)");
+  assert.equal(filtroIdsSeguros(["a,b", "x)", 'y"', "A", "", 5, null]), null, "nada seguro");
+  assert.equal(filtroIdsSeguros(["ok", "mal,id"]), "in.(ok)");
+  assert.equal(filtroIdsSeguros([]), null);
+  assert.equal(filtroIdsSeguros("no es lista"), null);
+});

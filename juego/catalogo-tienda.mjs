@@ -121,7 +121,9 @@ export function crearCatalogoTienda({ nube, almacenamiento, espacio, url, raiz, 
     } catch (error) {
       if ([401, 403].includes(error.status)) {
         catalogo = [];
-        try { almacenamiento.removeItem(clave); } catch {}
+        base = [];
+        precios = [];
+        try { almacenamiento.removeItem(clave); almacenamiento.removeItem(clavePrecios); } catch {}
       }
       estado = "sin-conexion";
     }

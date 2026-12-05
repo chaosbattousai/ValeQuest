@@ -1,3 +1,4 @@
+import { filtroIdsSeguros } from "./precios.mjs";
 // La compilación elige el entorno (prod o dev) y lo incluye en los datos del juego.
 const entornoCompilado = (() => {
   try { return JSON.parse(globalThis.document?.querySelector("#datos-valequest")?.textContent ?? "null")?.supabase; } catch { return null; }
@@ -305,7 +306,7 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
     leerPrecios: () => api("/rest/v1/valequest_precios_tienda?select=id,precio&order=id"),
     guardarPrecios: filas => api("/rest/v1/valequest_precios_tienda?on_conflict=id", {
       method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify(filas) }),
-    borrarPrecios: ids => api(`/rest/v1/valequest_precios_tienda?id=in.(${ids.map(id => encodeURIComponent(id)).join(",")})`, { method: "DELETE" }),
+    borrarPrecios: ids => { const filtro = filtroIdsSeguros(ids); return filtro ? api(`/rest/v1/valequest_precios_tienda?id=${filtro}`, { method: "DELETE" }) : Promise.resolve(); },
     guardarAjustes: filas => api("/rest/v1/valequest_render_ajustes?on_conflict=clave", {
       method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify(filas) }),
     borrarAjuste: clave => api(`/rest/v1/valequest_render_ajustes?clave=eq.${encodeURIComponent(clave)}`, { method: "DELETE" }),

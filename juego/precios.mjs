@@ -43,3 +43,9 @@ export function fijarCategoria(catalogo, ranura, precio) {
   for (const articulo of catalogo) if (articulo.ranura === ranura && articulo.en_venta) nuevos.set(articulo.id, precio);
   return nuevos;
 }
+
+// Filtro `in.(...)` de PostgREST solo con ids seguros ([a-z0-9-]); `null` si no queda ninguno.
+export function filtroIdsSeguros(ids) {
+  const seguros = Array.isArray(ids) ? ids.filter(id => typeof id === "string" && /^[a-z0-9-]+$/u.test(id)) : [];
+  return seguros.length ? `in.(${seguros.join(",")})` : null;
+}

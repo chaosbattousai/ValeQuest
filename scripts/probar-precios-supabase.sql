@@ -34,7 +34,7 @@ insert into public.valequest_accesos (perfil_id, usuario_id, rol, editar_notas) 
 insert into public.valequest_catalogo_tienda (id, nombre, ranura, precio, imagen, capa) values
     ('prueba-precios-a', 'Sombrero de prueba', 'cabeza', 50, 'hats/prueba_a.png', 'hats/prueba_a.png');
 
--- El service_role (carga del catálogo) puede sembrar un ajuste.
+-- Siembra un ajuste (este script corre como propietario de la base).
 insert into public.valequest_precios_tienda (id, precio) values ('prueba-precios-a', 70);
 
 -- anon no ve nada.
@@ -56,6 +56,7 @@ reset role;
 set local role authenticated;
 set local request.jwt.claims = '{"sub":"00000000-0000-0000-0000-0000000000a3","role":"authenticated"}';
 select pg_temp.asegurar((select count(*) from public.valequest_precios_tienda) = 0, 'Una sesión sin acceso no debe ver precios');
+select pg_temp.rechazar($$insert into public.valequest_precios_tienda (id, precio) values ('prueba-precios-a', 10)$$);
 reset role;
 
 -- El adulto lee, cambia, borra e inserta; los límites del precio se respetan.
@@ -69,6 +70,10 @@ select pg_temp.rechazar($$update public.valequest_precios_tienda set precio = 10
 delete from public.valequest_precios_tienda where id = 'prueba-precios-a';
 select pg_temp.asegurar((select count(*) from public.valequest_precios_tienda) = 0, 'El adulto debe poder borrar un precio');
 insert into public.valequest_precios_tienda (id, precio) values ('prueba-precios-a', 1000000);
+-- El camino real del cliente es un upsert (POST con merge-duplicates).
+insert into public.valequest_precios_tienda (id, precio) values ('prueba-precios-a', 55)
+    on conflict (id) do update set precio = excluded.precio;
+select pg_temp.asegurar((select precio from public.valequest_precios_tienda where id = 'prueba-precios-a') = 55, 'El adulto debe poder hacer upsert de un precio');
 select pg_temp.rechazar($$insert into public.valequest_precios_tienda (id, precio) values ('no-existe', 10)$$, '23503');
 reset role;
 

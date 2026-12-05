@@ -211,3 +211,11 @@ test("el perfil acepta un gólem elegido válido y rechaza un temasElegidos que 
   assert.deepEqual(cargar(victoria({ temasElegidos: [elegidas[0].t.id] })), [], "un gólem elegido válido carga");
   for (const malo of ["x", 5, null, [1], [{}]]) assert.notDeepEqual(cargar(victoria({ temasElegidos: malo })), [], `temasElegidos ${JSON.stringify(malo)} debe rechazarse`);
 });
+
+test("la tarjeta del dragón explica que cubre todos los temas de los parciales elegidos", () => {
+  const entrada = { materia: { id: "m", nombre: "Materia", capitulos: [{ id: "p1" }] }, nombreDe: id => id, activo: false, arte: "", opciones: "<label>x</label>", maximoPreguntas: 60 };
+  const listo = htmlTarjetaDragon({ ...entrada, estado: { puede: true, faltan: [] } });
+  assert.match(listo, /todos los temas de los parciales que elijas/u);
+  assert.match(listo, /al menos una pregunta de cada uno/u);
+  assert.match(listo, /hasta 60 preguntas/u);
+});

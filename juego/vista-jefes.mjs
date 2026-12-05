@@ -31,7 +31,7 @@ export function htmlTarjetasGolem({ capitulo, estado, elegibles, oroCompleto, or
   return completo + elegido;
 }
 
-export function htmlTarjetaDragon({ materia, nombreDe, estado, activo, arte, opciones }) {
+export function htmlTarjetaDragon({ materia, nombreDe, estado, activo, arte, opciones, maximoPreguntas = 60 }) {
   const nombres = estado.faltan.map(id => `<li>${e(nombreDe(id))}</li>`).join("");
   const cuerpo = estado.puede
     ? (activo ? "" : `<fieldset class="desafio-parciales"><legend>Parciales a evaluar</legend>${opciones}</fieldset>
@@ -40,6 +40,7 @@ export function htmlTarjetaDragon({ materia, nombreDe, estado, activo, arte, opc
         <ul>${nombres}</ul></div>`;
   return `<section class="desafio-carta desafio-dragon"><div class="desafio-arte"><img src="${e(arte)}" alt=""></div>
     <div class="desafio-texto"><p class="rpg-antetitulo">${e(materia.nombre)} · SIMULACRO ACUMULATIVO</p><h2>Dragón Examen</h2>
-      <p>${materia.capitulos.length === 1 ? "Por ahora hay un solo parcial disponible." : "Combina temas de los parciales seleccionados."}</p>
+      <p>${materia.capitulos.length === 1 ? "Por ahora hay un solo parcial disponible." : "Combina temas de los parciales seleccionados."}
+        Cubre todos los temas de los parciales que elijas, con al menos una pregunta de cada uno, y hasta ${maximoPreguntas} preguntas (el tope sube solo si hay más de ${maximoPreguntas} temas).</p>
       ${cuerpo}</div></section>`;
 }

@@ -14,6 +14,17 @@ export function repartirPreguntas(grupos, limite) {
   return preguntas;
 }
 
+// Dragón: el tope de preguntas se mantiene (60), pero nunca deja un tema sin evaluar. Cada ronda toma una pregunta de cada tema,
+// así que con un tope menor que el número de temas se sube al número de temas.
+// `gruposPorCapitulo`: por parcial, una lista de temas y, por tema, sus fichas elegidas (cada ficha lleva `temaId`).
+export function repartirDragon(gruposPorCapitulo, config = configuracionJefe) {
+  const grupos = repartirPreguntas(gruposPorCapitulo, Infinity).filter(grupo => grupo.length);
+  const limite = Math.max(config.maximoPreguntas, grupos.length);
+  const preguntas = repartirPreguntas(grupos, limite);
+  return { preguntas, temas: grupos.length, cubiertos: new Set(preguntas.map(p => p.temaId)).size, limite,
+    reducida: preguntas.length < grupos.reduce((total, grupo) => total + grupo.length, 0) };
+}
+
 export function elegirPreguntasTema(banco, anteriores, tipoBuscado, minimo = configuracionJefe.minimoPorTema) {
   return [...new Map(banco.filter(p => p.aptaParaSimulacro !== false).map(p => [p.id, p])).values()]
     .sort((a, b) => Number(anteriores.has(a.id)) - Number(anteriores.has(b.id))

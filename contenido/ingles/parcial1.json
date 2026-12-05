@@ -13,6 +13,11 @@
       "id": "ingles-practica-propia",
       "titulo": "Práctica propia de vocabulario",
       "alcance": "Definiciones, traducciones y oraciones originales con el vocabulario de la guía de Inglés."
+    },
+    {
+      "id": "ingles-unidad1-myths",
+      "titulo": "Unidad 1 de Inglés: Myths (libro y quiz de clase)",
+      "alcance": "Hechos sobre criaturas y partes del cuerpo; las frases de práctica siguen el formato del quiz."
     }
   ],
   "conceptos": [
@@ -549,7 +554,33 @@
     "ms": "Sra. / Srta.",
     "beautifully": "de forma hermosa / muy bien",
     "steals": "roba",
-    "steal": "robar"
+    "steal": "robar",
+    "hard": "duro / dura",
+    "pointed": "puntiagudo / puntiaguda",
+    "mouth": "boca",
+    "beak": "pico (de ave)",
+    "paw": "pata (de gato, perro, león)",
+    "paws": "patas",
+    "above": "encima de",
+    "neck": "cuello",
+    "eyes": "ojos",
+    "claws": "garras",
+    "claw": "garra",
+    "nest": "nido",
+    "nests": "nidos",
+    "moves": "mueve",
+    "wing": "ala",
+    "sharp": "afilado / afilada",
+    "curved": "curvo / curva",
+    "nails": "uñas",
+    "foot": "pie / pata",
+    "back": "parte de atrás / espalda",
+    "animal's": "del animal",
+    "grows": "crece",
+    "lizard": "lagarto",
+    "eggs": "huevos",
+    "gold": "oro",
+    "horns": "cuernos"
   },
   "ayudas": {
     "ingles-parcial1-s1-reglas": {
@@ -659,6 +690,12 @@
       "etiqueta": "Ver explicación y reglas",
       "tipo": "html",
       "html": "<div class=\"key\">🔑 Para cada oración piensa: 1) ¿Es pasado, presente o futuro? 2) ¿Quién es el sujeto (I, he, she, it, we, they)? 3) ¿Es positiva o negativa?</div>"
+    },
+    "ingles-parcial1-s2-partes": {
+      "titulo": "Myths: partes del cuerpo 🦅",
+      "etiqueta": "Ver partes y datos de las criaturas",
+      "tipo": "html",
+      "html": "<table><tr><th>Inglés</th><th>Español</th></tr><tr><td>beak</td><td>pico</td></tr><tr><td>wing</td><td>ala</td></tr><tr><td>claws</td><td>garras</td></tr><tr><td>tail</td><td>cola</td></tr><tr><td>horn</td><td>cuerno</td></tr><tr><td>head</td><td>cabeza</td></tr><tr><td>paw</td><td>pata de animal</td></tr><tr><td>scales</td><td>escamas</td></tr><tr><td>nest</td><td>nido</td></tr><tr><td>feathers</td><td>plumas</td></tr></table><table><tr><th>Criatura</th><th>Datos</th></tr><tr><td>griffin</td><td>cabeza, alas y garras de águila; cuerpo de león; nido de oro</td></tr><tr><td>dragon</td><td>escamas como un pez; no tiene plumas ni pelo; echa fuego</td></tr><tr><td>centaur</td><td>mitad hombre, mitad caballo</td></tr><tr><td>unicorn</td><td>un solo cuerno largo</td></tr><tr><td>mermaid</td><td>mitad mujer, mitad pez; cola con escamas; sin piernas</td></tr><tr><td>siren</td><td>mitad mujer, mitad pájaro; vive cerca del agua; canta muy bonito</td></tr><tr><td>harpy</td><td>mitad mujer, mitad pájaro; vive en nidos; no canta; roba comida</td></tr></table>"
     }
   },
   "temas": [
@@ -3934,12 +3971,14 @@
       "nombre": "Myths y Space: ¿qué es? 🐉🚀",
       "resumen": "Practica Myths y Space: ¿qué es? 🐉🚀 con los ejercicios de la guía.",
       "objetivos": [
-        "Practicar Myths y Space: ¿qué es? 🐉🚀."
+        "Practicar Myths y Space: ¿qué es? 🐉🚀.",
+        "Conocer las partes del cuerpo de las criaturas y decidir si frases sobre ellas son verdaderas o falsas."
       ],
       "explicacionHtml": "<p>Practica Myths y Space: ¿qué es? 🐉🚀 usando los dibujos y las palabras de la guía.</p>",
       "ejemploHtml": "<p>Consulta la explicación y sus ejemplos antes de practicar.</p>",
       "ayudas": [
-        "ingles-parcial1-s2-reglas"
+        "ingles-parcial1-s2-reglas",
+        "ingles-parcial1-s2-partes"
       ],
       "preguntasPorSeccionOriginal": 12,
       "cantidadPreguntasMision": 12,
@@ -6342,6 +6381,1302 @@
           ],
           "respuesta": {
             "opcionId": "o2"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-m1",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "myths-quiz-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "“The hard, pointed part of a bird's mouth.”",
+          "instruccion": "Lee la definición y elige la parte del cuerpo en inglés.",
+          "pistas": [
+            "Empieza con «b» y tiene 4 letras.",
+            "La respuesta es: beak."
+          ],
+          "explicacion": "La definición describe «beak» (pico).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "beak"
+            },
+            {
+              "id": "o2",
+              "texto": "head"
+            },
+            {
+              "id": "o3",
+              "texto": "paw"
+            },
+            {
+              "id": "o4",
+              "texto": "horn"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o1"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-m2",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "myths-quiz-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "“The part of the body above the neck, with the eyes and the mouth.”",
+          "instruccion": "Lee la definición y elige la parte del cuerpo en inglés.",
+          "pistas": [
+            "Empieza con «h» y tiene 4 letras.",
+            "La respuesta es: head."
+          ],
+          "explicacion": "La definición describe «head» (cabeza).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "claws"
+            },
+            {
+              "id": "o2",
+              "texto": "head"
+            },
+            {
+              "id": "o3",
+              "texto": "horn"
+            },
+            {
+              "id": "o4",
+              "texto": "nest"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-m3",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "myths-quiz-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "“The part of a bird that it moves to fly.”",
+          "instruccion": "Lee la definición y elige la parte del cuerpo en inglés.",
+          "pistas": [
+            "Empieza con «w» y tiene 4 letras.",
+            "La respuesta es: wing."
+          ],
+          "explicacion": "La definición describe «wing» (ala).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "tail"
+            },
+            {
+              "id": "o2",
+              "texto": "nest"
+            },
+            {
+              "id": "o3",
+              "texto": "wing"
+            },
+            {
+              "id": "o4",
+              "texto": "head"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-m4",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "myths-quiz-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "“The sharp, curved nails of a bird or a big cat.”",
+          "instruccion": "Lee la definición y elige la parte del cuerpo en inglés.",
+          "pistas": [
+            "Empieza con «c» y tiene 5 letras.",
+            "La respuesta es: claws."
+          ],
+          "explicacion": "La definición describe «claws» (garras).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "scales"
+            },
+            {
+              "id": "o2",
+              "texto": "head"
+            },
+            {
+              "id": "o3",
+              "texto": "paw"
+            },
+            {
+              "id": "o4",
+              "texto": "claws"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o4"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-m5",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "myths-quiz-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "“The foot of an animal like a cat, a dog or a lion.”",
+          "instruccion": "Lee la definición y elige la parte del cuerpo en inglés.",
+          "pistas": [
+            "Empieza con «p» y tiene 3 letras.",
+            "La respuesta es: paw."
+          ],
+          "explicacion": "La definición describe «paw» (pata de animal (gato, perro, león)).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "paw"
+            },
+            {
+              "id": "o2",
+              "texto": "beak"
+            },
+            {
+              "id": "o3",
+              "texto": "claws"
+            },
+            {
+              "id": "o4",
+              "texto": "horn"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o1"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-m6",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "myths-quiz-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "“The long part at the back of an animal's body.”",
+          "instruccion": "Lee la definición y elige la parte del cuerpo en inglés.",
+          "pistas": [
+            "Empieza con «t» y tiene 4 letras.",
+            "La respuesta es: tail."
+          ],
+          "explicacion": "La definición describe «tail» (cola).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "wing"
+            },
+            {
+              "id": "o2",
+              "texto": "tail"
+            },
+            {
+              "id": "o3",
+              "texto": "horn"
+            },
+            {
+              "id": "o4",
+              "texto": "nest"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-m7",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "myths-quiz-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "“The hard, pointed part that grows on the head of some animals.”",
+          "instruccion": "Lee la definición y elige la parte del cuerpo en inglés.",
+          "pistas": [
+            "Empieza con «h» y tiene 4 letras.",
+            "La respuesta es: horn."
+          ],
+          "explicacion": "La definición describe «horn» (cuerno).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "paw"
+            },
+            {
+              "id": "o2",
+              "texto": "nest"
+            },
+            {
+              "id": "o3",
+              "texto": "horn"
+            },
+            {
+              "id": "o4",
+              "texto": "head"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-m8",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "myths-quiz-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "“The small, flat, hard parts that cover a fish or a lizard.”",
+          "instruccion": "Lee la definición y elige la parte del cuerpo en inglés.",
+          "pistas": [
+            "Empieza con «s» y tiene 6 letras.",
+            "La respuesta es: scales."
+          ],
+          "explicacion": "La definición describe «scales» (escamas).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "horn"
+            },
+            {
+              "id": "o2",
+              "texto": "head"
+            },
+            {
+              "id": "o3",
+              "texto": "claws"
+            },
+            {
+              "id": "o4",
+              "texto": "scales"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o4"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-m9",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "myths-quiz-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "“A home that a bird makes for its eggs.”",
+          "instruccion": "Lee la definición y elige la parte del cuerpo en inglés.",
+          "pistas": [
+            "Empieza con «n» y tiene 4 letras.",
+            "La respuesta es: nest."
+          ],
+          "explicacion": "La definición describe «nest» (nido).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "nest"
+            },
+            {
+              "id": "o2",
+              "texto": "beak"
+            },
+            {
+              "id": "o3",
+              "texto": "claws"
+            },
+            {
+              "id": "o4",
+              "texto": "tail"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o1"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-m10",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "myths-quiz-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "unir",
+          "enunciado": "Une cada criatura con su descripción.",
+          "instruccion": "Une cada criatura con lo que dice su descripción.",
+          "contexto": "Criaturas de los myths.",
+          "elementos": [
+            {
+              "id": "elemento-1",
+              "texto": "dragon"
+            },
+            {
+              "id": "elemento-2",
+              "texto": "mermaid"
+            },
+            {
+              "id": "elemento-3",
+              "texto": "griffin"
+            },
+            {
+              "id": "elemento-4",
+              "texto": "centaur"
+            },
+            {
+              "id": "elemento-5",
+              "texto": "unicorn"
+            }
+          ],
+          "opciones": [
+            {
+              "id": "opcion-1",
+              "texto": "It can breathe fire."
+            },
+            {
+              "id": "opcion-2",
+              "texto": "It is half woman and half fish."
+            },
+            {
+              "id": "opcion-3",
+              "texto": "It has the body of a lion and the wings of an eagle."
+            },
+            {
+              "id": "opcion-4",
+              "texto": "It is half man and half horse."
+            },
+            {
+              "id": "opcion-5",
+              "texto": "It has one long horn on its head."
+            }
+          ],
+          "respuesta": {
+            "asignaciones": {
+              "elemento-1": "opcion-1",
+              "elemento-2": "opcion-2",
+              "elemento-3": "opcion-3",
+              "elemento-4": "opcion-4",
+              "elemento-5": "opcion-5"
+            }
+          },
+          "pistas": [
+            "Busca primero las criaturas con una descripción muy clara, como la de medio hombre y medio caballo.",
+            "dragon = fuego · mermaid = mujer-pez · griffin = león + águila · centaur = hombre-caballo · unicorn = un cuerno."
+          ],
+          "explicacion": "dragon = fuego · mermaid = mujer-pez · griffin = león + águila · centaur = hombre-caballo · unicorn = un cuerno."
+        },
+        {
+          "id": "ingles-parcial1-s2-m11",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "myths-quiz-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "unir",
+          "enunciado": "Une cada parte del cuerpo con su significado.",
+          "instruccion": "Une cada palabra en inglés con su significado en español.",
+          "contexto": "Partes del cuerpo de las criaturas.",
+          "elementos": [
+            {
+              "id": "elemento-1",
+              "texto": "beak"
+            },
+            {
+              "id": "elemento-2",
+              "texto": "wing"
+            },
+            {
+              "id": "elemento-3",
+              "texto": "claws"
+            },
+            {
+              "id": "elemento-4",
+              "texto": "tail"
+            },
+            {
+              "id": "elemento-5",
+              "texto": "horn"
+            }
+          ],
+          "opciones": [
+            {
+              "id": "opcion-1",
+              "texto": "pico"
+            },
+            {
+              "id": "opcion-2",
+              "texto": "ala"
+            },
+            {
+              "id": "opcion-3",
+              "texto": "garras"
+            },
+            {
+              "id": "opcion-4",
+              "texto": "cola"
+            },
+            {
+              "id": "opcion-5",
+              "texto": "cuerno"
+            }
+          ],
+          "respuesta": {
+            "asignaciones": {
+              "elemento-1": "opcion-1",
+              "elemento-2": "opcion-2",
+              "elemento-3": "opcion-3",
+              "elemento-4": "opcion-4",
+              "elemento-5": "opcion-5"
+            }
+          },
+          "pistas": [
+            "Empieza por las palabras que ya conoces, como head o tail, y deja las demás para el final.",
+            "beak = pico · wing = ala · claws = garras · tail = cola · horn = cuerno"
+          ],
+          "explicacion": "beak = pico · wing = ala · claws = garras · tail = cola · horn = cuerno"
+        },
+        {
+          "id": "ingles-parcial1-s2-m12",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "myths-quiz-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "unir",
+          "enunciado": "Une cada parte del cuerpo con su significado.",
+          "instruccion": "Une cada palabra en inglés con su significado en español.",
+          "contexto": "Partes del cuerpo de las criaturas.",
+          "elementos": [
+            {
+              "id": "elemento-1",
+              "texto": "head"
+            },
+            {
+              "id": "elemento-2",
+              "texto": "paw"
+            },
+            {
+              "id": "elemento-3",
+              "texto": "scales"
+            },
+            {
+              "id": "elemento-4",
+              "texto": "nest"
+            },
+            {
+              "id": "elemento-5",
+              "texto": "feathers"
+            }
+          ],
+          "opciones": [
+            {
+              "id": "opcion-1",
+              "texto": "cabeza"
+            },
+            {
+              "id": "opcion-2",
+              "texto": "pata de animal"
+            },
+            {
+              "id": "opcion-3",
+              "texto": "escamas"
+            },
+            {
+              "id": "opcion-4",
+              "texto": "nido"
+            },
+            {
+              "id": "opcion-5",
+              "texto": "plumas"
+            }
+          ],
+          "respuesta": {
+            "asignaciones": {
+              "elemento-1": "opcion-1",
+              "elemento-2": "opcion-2",
+              "elemento-3": "opcion-3",
+              "elemento-4": "opcion-4",
+              "elemento-5": "opcion-5"
+            }
+          },
+          "pistas": [
+            "Empieza por las palabras que ya conoces, como head o tail, y deja las demás para el final.",
+            "head = cabeza · paw = pata de animal · scales = escamas · nest = nido · feathers = plumas"
+          ],
+          "explicacion": "head = cabeza · paw = pata de animal · scales = escamas · nest = nido · feathers = plumas"
+        },
+        {
+          "id": "ingles-parcial1-s2-m13",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "myths-quiz-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "clasificar",
+          "enunciado": "Las partes del griffin",
+          "instruccion": "Un griffin mezcla un águila y un león. Decide de cuál viene cada parte.",
+          "contexto": "El griffin tiene cabeza, alas y garras de águila, y cuerpo, patas traseras y cola de león.",
+          "elementos": [
+            {
+              "id": "e1",
+              "texto": "beak"
+            },
+            {
+              "id": "e2",
+              "texto": "head"
+            },
+            {
+              "id": "e3",
+              "texto": "wings"
+            },
+            {
+              "id": "e4",
+              "texto": "feathers"
+            },
+            {
+              "id": "e5",
+              "texto": "claws"
+            },
+            {
+              "id": "e6",
+              "texto": "paw"
+            },
+            {
+              "id": "e7",
+              "texto": "tail"
+            }
+          ],
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "Eagle (águila)"
+            },
+            {
+              "id": "o2",
+              "texto": "Lion (león)"
+            }
+          ],
+          "respuesta": {
+            "asignaciones": {
+              "e1": "o1",
+              "e2": "o1",
+              "e3": "o1",
+              "e4": "o1",
+              "e5": "o1",
+              "e6": "o2",
+              "e7": "o2"
+            }
+          },
+          "pistas": [
+            "Las partes de un ave (pico, plumas, alas) vienen del águila. Las de un felino grande vienen del león.",
+            "Eagle: beak, head, wings, feathers, claws. Lion: paw, tail."
+          ],
+          "explicacion": "Eagle: beak, head, wings, feathers, claws. Lion: paw, tail."
+        },
+        {
+          "id": "ingles-parcial1-s2-m14",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "myths-quiz-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "verdadero-falso",
+          "enunciado": "Griffins make their nests from feathers.",
+          "instruccion": "Decide si la oración es verdadera o falsa.",
+          "respuesta": {
+            "valor": false
+          },
+          "pistas": [
+            "Piensa en la criatura y en cómo se describe en el tema Myths.",
+            "No: los griffins hacen sus nidos de oro (gold), no de plumas."
+          ],
+          "explicacion": "No: los griffins hacen sus nidos de oro (gold), no de plumas."
+        },
+        {
+          "id": "ingles-parcial1-s2-m15",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "myths-quiz-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "verdadero-falso",
+          "enunciado": "Griffins make their nests from gold.",
+          "instruccion": "Decide si la oración es verdadera o falsa.",
+          "respuesta": {
+            "valor": true
+          },
+          "pistas": [
+            "Piensa en la criatura y en cómo se describe en el tema Myths.",
+            "Sí: los griffins hacen sus nidos de oro (gold)."
+          ],
+          "explicacion": "Sí: los griffins hacen sus nidos de oro (gold)."
+        },
+        {
+          "id": "ingles-parcial1-s2-m16",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "myths-quiz-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "verdadero-falso",
+          "enunciado": "A griffin has the head of a lion.",
+          "instruccion": "Decide si la oración es verdadera o falsa.",
+          "respuesta": {
+            "valor": false
+          },
+          "pistas": [
+            "Piensa en la criatura y en cómo se describe en el tema Myths.",
+            "No: la cabeza es de águila; el cuerpo es de león."
+          ],
+          "explicacion": "No: la cabeza es de águila; el cuerpo es de león."
+        },
+        {
+          "id": "ingles-parcial1-s2-m17",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "myths-quiz-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "verdadero-falso",
+          "enunciado": "Dragons have feathers.",
+          "instruccion": "Decide si la oración es verdadera o falsa.",
+          "respuesta": {
+            "valor": false
+          },
+          "pistas": [
+            "Piensa en la criatura y en cómo se describe en el tema Myths.",
+            "No: los dragones no tienen plumas ni pelo; tienen escamas."
+          ],
+          "explicacion": "No: los dragones no tienen plumas ni pelo; tienen escamas."
+        },
+        {
+          "id": "ingles-parcial1-s2-m18",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "myths-quiz-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "verdadero-falso",
+          "enunciado": "Dragons have scales like a fish.",
+          "instruccion": "Decide si la oración es verdadera o falsa.",
+          "respuesta": {
+            "valor": true
+          },
+          "pistas": [
+            "Piensa en la criatura y en cómo se describe en el tema Myths.",
+            "Sí: los dragones tienen escamas como un pez."
+          ],
+          "explicacion": "Sí: los dragones tienen escamas como un pez."
+        },
+        {
+          "id": "ingles-parcial1-s2-m19",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "myths-quiz-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "verdadero-falso",
+          "enunciado": "Centaurs have the legs of a horse.",
+          "instruccion": "Decide si la oración es verdadera o falsa.",
+          "respuesta": {
+            "valor": true
+          },
+          "pistas": [
+            "Piensa en la criatura y en cómo se describe en el tema Myths.",
+            "Sí: el centauro es mitad hombre y tiene el cuerpo y las patas de un caballo."
+          ],
+          "explicacion": "Sí: el centauro es mitad hombre y tiene el cuerpo y las patas de un caballo."
+        },
+        {
+          "id": "ingles-parcial1-s2-m20",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "myths-quiz-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "verdadero-falso",
+          "enunciado": "A unicorn has two horns.",
+          "instruccion": "Decide si la oración es verdadera o falsa.",
+          "respuesta": {
+            "valor": false
+          },
+          "pistas": [
+            "Piensa en la criatura y en cómo se describe en el tema Myths.",
+            "No: el unicornio tiene un solo cuerno largo."
+          ],
+          "explicacion": "No: el unicornio tiene un solo cuerno largo."
+        },
+        {
+          "id": "ingles-parcial1-s2-m21",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "myths-quiz-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "verdadero-falso",
+          "enunciado": "A unicorn has one long horn on its head.",
+          "instruccion": "Decide si la oración es verdadera o falsa.",
+          "respuesta": {
+            "valor": true
+          },
+          "pistas": [
+            "Piensa en la criatura y en cómo se describe en el tema Myths.",
+            "Sí: un solo cuerno largo en la cabeza."
+          ],
+          "explicacion": "Sí: un solo cuerno largo en la cabeza."
+        },
+        {
+          "id": "ingles-parcial1-s2-m22",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "myths-quiz-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "verdadero-falso",
+          "enunciado": "Sirens live near water.",
+          "instruccion": "Decide si la oración es verdadera o falsa.",
+          "respuesta": {
+            "valor": true
+          },
+          "pistas": [
+            "Piensa en la criatura y en cómo se describe en el tema Myths.",
+            "Sí: las sirens viven cerca del agua."
+          ],
+          "explicacion": "Sí: las sirens viven cerca del agua."
+        },
+        {
+          "id": "ingles-parcial1-s2-m23",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "myths-quiz-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "verdadero-falso",
+          "enunciado": "Harpies can't sing.",
+          "instruccion": "Decide si la oración es verdadera o falsa.",
+          "respuesta": {
+            "valor": true
+          },
+          "pistas": [
+            "Piensa en la criatura y en cómo se describe en el tema Myths.",
+            "Sí: las harpies no pueden cantar; las sirens sí."
+          ],
+          "explicacion": "Sí: las harpies no pueden cantar; las sirens sí."
+        },
+        {
+          "id": "ingles-parcial1-s2-m24",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "myths-quiz-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "verdadero-falso",
+          "enunciado": "Harpies live in nests.",
+          "instruccion": "Decide si la oración es verdadera o falsa.",
+          "respuesta": {
+            "valor": true
+          },
+          "pistas": [
+            "Piensa en la criatura y en cómo se describe en el tema Myths.",
+            "Sí: las harpies viven en nidos y roban comida."
+          ],
+          "explicacion": "Sí: las harpies viven en nidos y roban comida."
+        },
+        {
+          "id": "ingles-parcial1-s2-m25",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "myths-quiz-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "verdadero-falso",
+          "enunciado": "Mermaids have legs.",
+          "instruccion": "Decide si la oración es verdadera o falsa.",
+          "respuesta": {
+            "valor": false
+          },
+          "pistas": [
+            "Piensa en la criatura y en cómo se describe en el tema Myths.",
+            "No: las mermaids tienen una cola de pez con escamas."
+          ],
+          "explicacion": "No: las mermaids tienen una cola de pez con escamas."
+        },
+        {
+          "id": "ingles-parcial1-s2-m26",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "myths-quiz-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "verdadero-falso",
+          "enunciado": "Mermaids have a fish tail with scales.",
+          "instruccion": "Decide si la oración es verdadera o falsa.",
+          "respuesta": {
+            "valor": true
+          },
+          "pistas": [
+            "Piensa en la criatura y en cómo se describe en el tema Myths.",
+            "Sí: tienen una cola de pez con escamas."
+          ],
+          "explicacion": "Sí: tienen una cola de pez con escamas."
+        },
+        {
+          "id": "ingles-parcial1-s2-m27",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "myths-quiz-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "verdadero-falso",
+          "enunciado": "Sirens sing beautifully.",
+          "instruccion": "Decide si la oración es verdadera o falsa.",
+          "respuesta": {
+            "valor": true
+          },
+          "pistas": [
+            "Piensa en la criatura y en cómo se describe en el tema Myths.",
+            "Sí: las sirens cantan muy bonito, pero son peligrosas."
+          ],
+          "explicacion": "Sí: las sirens cantan muy bonito, pero son peligrosas."
+        },
+        {
+          "id": "ingles-parcial1-s2-m28",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "myths-quiz-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «pico» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «b» y tiene 4 letras.",
+            "Es: beak (b-e-a-k)"
+          ],
+          "explicacion": "Es: beak.",
+          "respuesta": {
+            "aceptadas": [
+              "beak"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-m29",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "myths-quiz-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «cabeza» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «h» y tiene 4 letras.",
+            "Es: head (h-e-a-d)"
+          ],
+          "explicacion": "Es: head.",
+          "respuesta": {
+            "aceptadas": [
+              "head"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-m30",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "myths-quiz-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «ala» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «w» y tiene 4 letras.",
+            "Es: wing (w-i-n-g)"
+          ],
+          "explicacion": "Es: wing.",
+          "respuesta": {
+            "aceptadas": [
+              "wing",
+              "wings"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-m31",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "myths-quiz-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «garras» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «c» y tiene 5 letras.",
+            "Es: claws (c-l-a-w-s)"
+          ],
+          "explicacion": "Es: claws.",
+          "respuesta": {
+            "aceptadas": [
+              "claws",
+              "claw"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-m32",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "myths-quiz-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «pata de animal (gato, perro, león)» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «p» y tiene 3 letras.",
+            "Es: paw (p-a-w)"
+          ],
+          "explicacion": "Es: paw.",
+          "respuesta": {
+            "aceptadas": [
+              "paw",
+              "paws"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-m33",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "myths-quiz-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «cola» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «t» y tiene 4 letras.",
+            "Es: tail (t-a-i-l)"
+          ],
+          "explicacion": "Es: tail.",
+          "respuesta": {
+            "aceptadas": [
+              "tail"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-m34",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "myths-quiz-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «cuerno» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «h» y tiene 4 letras.",
+            "Es: horn (h-o-r-n)"
+          ],
+          "explicacion": "Es: horn.",
+          "respuesta": {
+            "aceptadas": [
+              "horn",
+              "horns"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-m35",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "myths-quiz-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «escamas» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «s» y tiene 6 letras.",
+            "Es: scales (s-c-a-l-e-s)"
+          ],
+          "explicacion": "Es: scales.",
+          "respuesta": {
+            "aceptadas": [
+              "scales"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-m36",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "myths-quiz-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «nido» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «n» y tiene 4 letras.",
+            "Es: nest (n-e-s-t)"
+          ],
+          "explicacion": "Es: nest.",
+          "respuesta": {
+            "aceptadas": [
+              "nest",
+              "nests"
+            ],
+            "ignorarTildes": false
           }
         }
       ]

@@ -113,3 +113,41 @@ test("fijarPrecios actualiza en memoria y en la caché tras guardar en la nube",
   tienda.fijarPrecios([]);
   assert.deepEqual(precios(tienda), { a: 50, b: 80 }, "sin filas vuelve al precio original");
 });
+
+// --- Tarjeta del panel adulto ---
+import { htmlPrecios } from "../juego/panel-precios.mjs";
+
+const articulosPanel = [
+  { id: "a", nombre: "Gorro <b>A</b>", ranura: "cabeza", precio: 70, en_venta: true },
+  { id: "b", nombre: "Gorro B", ranura: "cabeza", precio: 80, en_venta: true },
+  { id: "m", nombre: "Medalla de logro", ranura: "medalla", precio: 20, en_venta: false },
+  { id: "c", nombre: "Medalla C", ranura: "medalla", precio: 20, en_venta: true }
+];
+const basePanel = new Map([["a", 50], ["b", 80], ["m", 20], ["c", 20]]);
+
+test("la tarjeta lista por categoría solo lo que está en venta y marca lo ajustado", () => {
+  const html = htmlPrecios({ articulos: articulosPanel, base: basePanel, ajustes: new Map([["a", 70]]), editados: new Map() });
+  assert.match(html, /data-ranura="cabeza"/u);
+  assert.match(html, /data-ranura="medalla"/u);
+  assert.doesNotMatch(html, /data-ranura="aura"/u);
+  assert.doesNotMatch(html, /data-id="m"/u, "la medalla de logro no se edita");
+  for (const id of ["a", "b", "c"]) assert.match(html, new RegExp(`data-precio="${id}"`, "u"));
+  assert.equal((html.match(/pp-ajustado/gu) ?? []).length, 1, "solo a está ajustado");
+  assert.match(html, /Guardar cambios \(0\)/u);
+  assert.match(html, /data-precios="guardar"[^>]*disabled/u);
+});
+
+test("la tarjeta escapa nombres, muestra el cambio pendiente y habilita guardar", () => {
+  const html = htmlPrecios({ articulos: articulosPanel, base: basePanel, ajustes: new Map([["a", 70]]), editados: new Map([["b", 150], ["a", null]]) });
+  assert.doesNotMatch(html, /<b>A<\/b>/u);
+  assert.match(html, /Gorro &lt;b&gt;A&lt;\/b&gt;/u);
+  assert.match(html, /data-precio="b"[^>]*value="150"/u);
+  assert.match(html, /= 1 moneda de oro y 5 de plata|1 moneda de oro y 5 de plata/u);
+  assert.match(html, /data-precio="a"[^>]*value="50"/u, "restablecer muestra el precio original");
+  assert.match(html, /Guardar cambios \(2\)/u);
+  assert.doesNotMatch(html, /data-precios="guardar"[^>]*disabled/u);
+});
+
+test("la tarjeta avisa cuando no hay catálogo", () => {
+  assert.match(htmlPrecios({ articulos: [], base: new Map(), ajustes: new Map(), editados: new Map() }), /catálogo/u);
+});

@@ -6,6 +6,7 @@ import { evaluarTema, compararEntrenamientos, prioridadEntrenamiento } from "./r
 import { saldoTienda } from "./compras.mjs";
 import { crearCatalogoTienda } from "./catalogo-tienda.mjs";
 import { montarEditorEquipo } from "./editor-equipo.mjs";
+import { montarPrecios } from "./panel-precios.mjs";
 import { analizarProgreso } from "./analisis-panel.mjs";
 import { vistaResumen, vistaAvance, vistaJuego } from "./panel-vistas.mjs";
 
@@ -116,6 +117,8 @@ export async function abrirPanelAdulto(raiz, nube, acceso, salir) {
           <div class="panel-juego"></div>
           <section class="pa-tarjeta"><details id="panel-editor-equipo"><summary><span><h2>Editor de equipamiento</h2><p>Ajusta cómo se ven los accesorios sobre Loki y Haru. Se guarda en Supabase y se refleja en todas las pantallas.</p></span></summary>
             <div class="eq-raiz"></div></details></section>
+          <section class="pa-tarjeta"><details id="panel-precios"><summary><span><h2>Precios de la tienda</h2><p>Cambia el precio de un artículo o de toda una categoría. Lo que Vale ya compró no cambia.</p></span></summary>
+            <div class="pp-raiz"></div></details></section>
           <section class="pa-tarjeta"><header class="pa-tarjeta-cab"><div><h2>Cuenta de Vale</h2><p>Usuario del juego <strong>Vale</strong></p></div></header>
           <div class="panel-gestion"><form id="panel-oro" class="adult-form"><h3>Reponer monedas</h3><p class="pa-nota">Hasta 10 000 de cobre (100 de oro) por ajuste.</p>
             <label>Cantidad <input name="cantidad" type="number" min="1" max="10000" required></label>
@@ -137,9 +140,10 @@ export async function abrirPanelAdulto(raiz, nube, acceso, salir) {
 
   const mascotas = { loki: sprites, haru };
   let editorEquipo = null;
+  let editorPrecios = null;
   const almacen = (() => { try { window.localStorage.getItem("valequest.editor"); return window.localStorage; } catch { return { getItem: () => null, setItem() {}, removeItem() {} }; } })();
   const catalogoTienda = crearCatalogoTienda({ nube, almacenamiento: almacen, espacio: `${supabase.entorno}:${nube.usuarioSesion()}:editor`,
-    url: supabase.url, raiz, actualizarVista: () => { editorEquipo?.refrescar(); pintarJuego(); } });
+    url: supabase.url, raiz, actualizarVista: () => { editorEquipo?.refrescar(); editorPrecios?.refrescar(); pintarJuego(); } });
   let analisis = null;
 
   function pintarJuego() {
@@ -249,6 +253,12 @@ export async function abrirPanelAdulto(raiz, nube, acceso, salir) {
   detallesEditor.addEventListener("toggle", () => {
     if (!detallesEditor.open || editorEquipo) return;
     editorEquipo = montarEditorEquipo(detallesEditor.querySelector(".eq-raiz"), { mascotas, catalogoTienda, nube, avisar: () => {} });
+    void catalogoTienda.actualizar();
+  });
+  const detallesPrecios = $("#panel-precios");
+  detallesPrecios.addEventListener("toggle", () => {
+    if (!detallesPrecios.open || editorPrecios) return;
+    editorPrecios = montarPrecios(detallesPrecios.querySelector(".pp-raiz"), { catalogoTienda, nube });
     void catalogoTienda.actualizar();
   });
   graficas();

@@ -6,7 +6,7 @@ import { marcadorMonedas, marcadorPrecio, textoMonedas } from "./monedas.mjs";
 import { capasDeAccesorio } from "./motor-equipo.mjs";
 
 export const indicadorTienda = cobre => `${bolsaOro(cobre)} <span class="saldo-monedas" data-cobre="${cobre}">Tienes ${marcadorMonedas(cobre)}</span>`;
-const categorias = {
+export const categorias = {
   cabeza: "Sombreros", cuello: "Pañuelos", mochila: "Mochilas",
   medalla: "Medallas", escudo: "Escudos", alas: "Alas", aura: "Auras"
 };

@@ -4,11 +4,12 @@ import { crearMision, restaurarMision, resultadoMision } from '../juego/misiones
 import { evaluar } from '../juego/ejercicios.mjs';
 const cap=JSON.parse(readFileSync(new URL('../contenido/ingles/parcial1.json',import.meta.url),'utf8'));
 assert.equal(cap.temas.length,18);
-assert.equal(cap.temas.reduce((n,t)=>n+t.preguntas.length,0),167);
+assert.equal(cap.temas.reduce((n,t)=>n+t.preguntas.length,0),254);
 for(const tema of cap.temas){
  const mision=crearMision(tema);
- assert.equal(resultadoMision(mision).total,tema.preguntas.length,tema.id);
- assert.equal(new Set([...mision.fases.practica,...mision.fases.reto]).size,tema.preguntas.length,tema.id);
+ const tam=Math.min(tema.cantidadPreguntasMision??8,tema.preguntas.length);
+ assert.equal(resultadoMision(mision).total,tam,tema.id);
+ assert.equal(new Set([...mision.fases.practica,...mision.fases.reto]).size,tam,tema.id);
  assert.ok(restaurarMision(tema,JSON.parse(JSON.stringify(mision))),tema.id);
  for(const p of tema.preguntas){
   const respuesta=p.tipo==='opcion-multiple'?p.respuesta.opcionId:p.respuesta.aceptadas[0];
@@ -16,4 +17,4 @@ for(const tema of cap.temas){
   if(p.tipo==='escrita') for(const variante of p.respuesta.aceptadas) assert.equal(evaluar(p,variante).estado,'correcta',p.id);
  }
 }
-console.log('Inglés: 167 preguntas, banco completo por misión, respuestas y restauración verificadas.');
+console.log('Inglés: 254 preguntas, misión del tamaño configurado, respuestas y restauración verificadas.');

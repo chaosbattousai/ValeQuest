@@ -8,6 +8,11 @@
     {
       "id": "guia-ingles",
       "titulo": "Guía de estudio de Inglés"
+    },
+    {
+      "id": "ingles-practica-propia",
+      "titulo": "Práctica propia de vocabulario",
+      "alcance": "Definiciones, traducciones y oraciones originales con el vocabulario de la guía de Inglés."
     }
   ],
   "conceptos": [
@@ -467,7 +472,81 @@
     "plays": "juega / reproduce",
     "lost": "perdió",
     "taking": "tomando",
-    "started": "comenzó"
+    "started": "comenzó",
+    "flat": "plano / plana",
+    "part": "parte",
+    "parts": "partes",
+    "wear": "llevar puesto",
+    "ears": "orejas",
+    "without": "sin",
+    "bothering": "molestando",
+    "other": "otro / otra",
+    "others": "los demás",
+    "hear": "oír / escuchar",
+    "voice": "voz",
+    "document": "documento",
+    "save": "guardar",
+    "saved": "guardé / guardado",
+    "message": "mensaje",
+    "messages": "mensajes",
+    "another": "otro / otra",
+    "device": "dispositivo",
+    "program": "programa",
+    "download": "descargar",
+    "use": "usar",
+    "console": "consola de videojuegos",
+    "short": "corto / corta",
+    "event": "evento",
+    "try": "intentar",
+    "prize": "premio",
+    "by": "por / con",
+    "something": "algo",
+    "better": "mejor",
+    "than": "que (comparación)",
+    "small": "pequeño / pequeña",
+    "answers": "responde / respuestas",
+    "questions": "preguntas",
+    "lamp": "lámpara",
+    "start": "empezar",
+    "starts": "empieza",
+    "working": "funcionando",
+    "fantasy": "de fantasía",
+    "animal": "animal",
+    "white": "blanco / blanca",
+    "long": "largo / larga",
+    "woman": "mujer",
+    "body": "cuerpo",
+    "lion": "león",
+    "eagle": "águila",
+    "creature": "criatura",
+    "half": "mitad",
+    "man": "hombre",
+    "vehicle": "vehículo",
+    "carries": "lleva",
+    "planet": "planeta",
+    "round": "redondo / redonda",
+    "object": "objeto",
+    "shines": "brilla",
+    "red": "rojo / roja",
+    "scientists": "científicos",
+    "place": "lugar",
+    "holiday": "vacaciones",
+    "interesting": "interesante",
+    "things": "cosas",
+    "cover": "cubrir / cubren",
+    "bird's": "del ave (de el pájaro)",
+    "late": "tarde",
+    "maps": "mapas",
+    "shows": "muestra",
+    "class": "clase",
+    "page": "página",
+    "touch": "tocar",
+    "dirty": "sucio / sucias",
+    "hands": "manos",
+    "beautiful": "hermoso / hermosa",
+    "say": "decir",
+    "only": "solo / solamente",
+    "ms": "Sra. / Srta."
   },
   "ayudas": {
     "ingles-parcial1-s1-reglas": {
@@ -1582,6 +1661,1098 @@
           "pistasReveladoras": [
             2
           ]
+        },
+        {
+          "id": "ingles-parcial1-s1-d1",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "“The flat part of a phone, tablet or TV where you see pictures and videos.”",
+          "instruccion": "Lee la definición y elige la palabra en inglés que describe.",
+          "pistas": [
+            "Empieza con «s» y tiene 6 letras.",
+            "La respuesta es: screen."
+          ],
+          "explicacion": "La definición describe «screen» (pantalla).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "screen"
+            },
+            {
+              "id": "o2",
+              "texto": "microphone"
+            },
+            {
+              "id": "o3",
+              "texto": "upload"
+            },
+            {
+              "id": "o4",
+              "texto": "chat"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o1"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s1-t1",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué significa «screen»?",
+          "instruccion": "Elige el significado en español de la palabra en inglés.",
+          "pistas": [
+            "Piensa en la definición: The flat part of a phone, tablet or TV where you see pictures and videos.",
+            "«screen» significa pantalla."
+          ],
+          "explicacion": "«screen» significa pantalla.",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "archivo"
+            },
+            {
+              "id": "o2",
+              "texto": "aplicación"
+            },
+            {
+              "id": "o3",
+              "texto": "pantalla"
+            },
+            {
+              "id": "o4",
+              "texto": "competencia / concurso"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s1-d2",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "“You wear them on your ears to listen to music without bothering other people.”",
+          "instruccion": "Lee la definición y elige la palabra en inglés que describe.",
+          "pistas": [
+            "Empieza con «h» y tiene 10 letras.",
+            "La respuesta es: headphones."
+          ],
+          "explicacion": "La definición describe «headphones» (audífonos).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "upload"
+            },
+            {
+              "id": "o2",
+              "texto": "headphones"
+            },
+            {
+              "id": "o3",
+              "texto": "chat"
+            },
+            {
+              "id": "o4",
+              "texto": "turn on"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s1-t2",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué significa «headphones»?",
+          "instruccion": "Elige el significado en español de la palabra en inglés.",
+          "pistas": [
+            "Piensa en la definición: You wear them on your ears to listen to music without bothering other people.",
+            "«headphones» significa audífonos."
+          ],
+          "explicacion": "«headphones» significa audífonos.",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "aplicación"
+            },
+            {
+              "id": "o2",
+              "texto": "competencia / concurso"
+            },
+            {
+              "id": "o3",
+              "texto": "apagar"
+            },
+            {
+              "id": "o4",
+              "texto": "audífonos"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o4"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s1-d3",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "“You speak or sing into it so people can hear your voice.”",
+          "instruccion": "Lee la definición y elige la palabra en inglés que describe.",
+          "pistas": [
+            "Empieza con «m» y tiene 10 letras.",
+            "La respuesta es: microphone."
+          ],
+          "explicacion": "La definición describe «microphone» (micrófono).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "chat"
+            },
+            {
+              "id": "o2",
+              "texto": "turn on"
+            },
+            {
+              "id": "o3",
+              "texto": "microphone"
+            },
+            {
+              "id": "o4",
+              "texto": "headphones"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s1-t3",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué significa «microphone»?",
+          "instruccion": "Elige el significado en español de la palabra en inglés.",
+          "pistas": [
+            "Piensa en la definición: You speak or sing into it so people can hear your voice.",
+            "«microphone» significa micrófono."
+          ],
+          "explicacion": "«microphone» significa micrófono.",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "micrófono"
+            },
+            {
+              "id": "o2",
+              "texto": "competencia / concurso"
+            },
+            {
+              "id": "o3",
+              "texto": "apagar"
+            },
+            {
+              "id": "o4",
+              "texto": "archivo"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o1"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s1-d4",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "“A document, photo or video that you save on a computer.”",
+          "instruccion": "Lee la definición y elige la palabra en inglés que describe.",
+          "pistas": [
+            "Empieza con «f» y tiene 4 letras.",
+            "La respuesta es: file."
+          ],
+          "explicacion": "La definición describe «file» (archivo).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "turn on"
+            },
+            {
+              "id": "o2",
+              "texto": "headphones"
+            },
+            {
+              "id": "o3",
+              "texto": "upload"
+            },
+            {
+              "id": "o4",
+              "texto": "file"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o4"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s1-t4",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué significa «file»?",
+          "instruccion": "Elige el significado en español de la palabra en inglés.",
+          "pistas": [
+            "Piensa en la definición: A document, photo or video that you save on a computer.",
+            "«file» significa archivo."
+          ],
+          "explicacion": "«file» significa archivo.",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "apagar"
+            },
+            {
+              "id": "o2",
+              "texto": "archivo"
+            },
+            {
+              "id": "o3",
+              "texto": "micrófono"
+            },
+            {
+              "id": "o4",
+              "texto": "aplicación"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s1-d5",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "“A message that you send to another person on the internet.”",
+          "instruccion": "Lee la definición y elige la palabra en inglés que describe.",
+          "pistas": [
+            "Empieza con «e» y tiene 5 letras.",
+            "La respuesta es: email."
+          ],
+          "explicacion": "La definición describe «email» (correo electrónico).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "email"
+            },
+            {
+              "id": "o2",
+              "texto": "headphones"
+            },
+            {
+              "id": "o3",
+              "texto": "upload"
+            },
+            {
+              "id": "o4",
+              "texto": "chat"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o1"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s1-t5",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué significa «email»?",
+          "instruccion": "Elige el significado en español de la palabra en inglés.",
+          "pistas": [
+            "Piensa en la definición: A message that you send to another person on the internet.",
+            "«email» significa correo electrónico."
+          ],
+          "explicacion": "«email» significa correo electrónico.",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "micrófono"
+            },
+            {
+              "id": "o2",
+              "texto": "aplicación"
+            },
+            {
+              "id": "o3",
+              "texto": "correo electrónico"
+            },
+            {
+              "id": "o4",
+              "texto": "competencia / concurso"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s1-d6",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "“To send a photo or a file from your device to the internet.”",
+          "instruccion": "Lee la definición y elige la palabra en inglés que describe.",
+          "pistas": [
+            "Empieza con «u» y tiene 6 letras.",
+            "La respuesta es: upload."
+          ],
+          "explicacion": "La definición describe «upload» (subir un archivo).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "email"
+            },
+            {
+              "id": "o2",
+              "texto": "upload"
+            },
+            {
+              "id": "o3",
+              "texto": "chat"
+            },
+            {
+              "id": "o4",
+              "texto": "turn on"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s1-t6",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué significa «upload»?",
+          "instruccion": "Elige el significado en español de la palabra en inglés.",
+          "pistas": [
+            "Piensa en la definición: To send a photo or a file from your device to the internet.",
+            "«upload» significa subir un archivo."
+          ],
+          "explicacion": "«upload» significa subir un archivo.",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "aplicación"
+            },
+            {
+              "id": "o2",
+              "texto": "competencia / concurso"
+            },
+            {
+              "id": "o3",
+              "texto": "apagar"
+            },
+            {
+              "id": "o4",
+              "texto": "subir un archivo"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o4"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s1-d7",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "“A program that you download and use on a phone or tablet.”",
+          "instruccion": "Lee la definición y elige la palabra en inglés que describe.",
+          "pistas": [
+            "Empieza con «a» y tiene 3 letras.",
+            "La respuesta es: app."
+          ],
+          "explicacion": "La definición describe «app» (aplicación).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "chat"
+            },
+            {
+              "id": "o2",
+              "texto": "turn on"
+            },
+            {
+              "id": "o3",
+              "texto": "app"
+            },
+            {
+              "id": "o4",
+              "texto": "headphones"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s1-t7",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué significa «app»?",
+          "instruccion": "Elige el significado en español de la palabra en inglés.",
+          "pistas": [
+            "Piensa en la definición: A program that you download and use on a phone or tablet.",
+            "«app» significa aplicación."
+          ],
+          "explicacion": "«app» significa aplicación.",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "aplicación"
+            },
+            {
+              "id": "o2",
+              "texto": "competencia / concurso"
+            },
+            {
+              "id": "o3",
+              "texto": "apagar"
+            },
+            {
+              "id": "o4",
+              "texto": "micrófono"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o1"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s1-d8",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "“Games that you play on a console, a computer or a phone.”",
+          "instruccion": "Lee la definición y elige la palabra en inglés que describe.",
+          "pistas": [
+            "Empieza con «v» y tiene 10 letras.",
+            "La respuesta es: video games."
+          ],
+          "explicacion": "La definición describe «video games» (videojuegos).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "turn on"
+            },
+            {
+              "id": "o2",
+              "texto": "headphones"
+            },
+            {
+              "id": "o3",
+              "texto": "email"
+            },
+            {
+              "id": "o4",
+              "texto": "video games"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o4"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s1-t8",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué significa «video games»?",
+          "instruccion": "Elige el significado en español de la palabra en inglés.",
+          "pistas": [
+            "Piensa en la definición: Games that you play on a console, a computer or a phone.",
+            "«video games» significa videojuegos."
+          ],
+          "explicacion": "«video games» significa videojuegos.",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "apagar"
+            },
+            {
+              "id": "o2",
+              "texto": "videojuegos"
+            },
+            {
+              "id": "o3",
+              "texto": "micrófono"
+            },
+            {
+              "id": "o4",
+              "texto": "subir un archivo"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s1-d9",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "“To write short messages to a friend, one after another, on a phone.”",
+          "instruccion": "Lee la definición y elige la palabra en inglés que describe.",
+          "pistas": [
+            "Empieza con «c» y tiene 4 letras.",
+            "La respuesta es: chat."
+          ],
+          "explicacion": "La definición describe «chat» (chatear).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "chat"
+            },
+            {
+              "id": "o2",
+              "texto": "headphones"
+            },
+            {
+              "id": "o3",
+              "texto": "email"
+            },
+            {
+              "id": "o4",
+              "texto": "video games"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o1"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s1-t9",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué significa «chat»?",
+          "instruccion": "Elige el significado en español de la palabra en inglés.",
+          "pistas": [
+            "Piensa en la definición: To write short messages to a friend, one after another, on a phone.",
+            "«chat» significa chatear."
+          ],
+          "explicacion": "«chat» significa chatear.",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "micrófono"
+            },
+            {
+              "id": "o2",
+              "texto": "subir un archivo"
+            },
+            {
+              "id": "o3",
+              "texto": "chatear"
+            },
+            {
+              "id": "o4",
+              "texto": "competencia / concurso"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s1-d10",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "“An event where people try to win a prize by doing something better than the others.”",
+          "instruccion": "Lee la definición y elige la palabra en inglés que describe.",
+          "pistas": [
+            "Empieza con «c» y tiene 11 letras.",
+            "La respuesta es: competition."
+          ],
+          "explicacion": "La definición describe «competition» (competencia / concurso).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "email"
+            },
+            {
+              "id": "o2",
+              "texto": "competition"
+            },
+            {
+              "id": "o3",
+              "texto": "video games"
+            },
+            {
+              "id": "o4",
+              "texto": "turn on"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s1-t10",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué significa «competition»?",
+          "instruccion": "Elige el significado en español de la palabra en inglés.",
+          "pistas": [
+            "Piensa en la definición: An event where people try to win a prize by doing something better than the others.",
+            "«competition» significa competencia / concurso."
+          ],
+          "explicacion": "«competition» significa competencia / concurso.",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "subir un archivo"
+            },
+            {
+              "id": "o2",
+              "texto": "chatear"
+            },
+            {
+              "id": "o3",
+              "texto": "apagar"
+            },
+            {
+              "id": "o4",
+              "texto": "competencia / concurso"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o4"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s1-d11",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "“A small device that plays music and answers your questions when you talk to it.”",
+          "instruccion": "Lee la definición y elige la palabra en inglés que describe.",
+          "pistas": [
+            "Empieza con «s» y tiene 12 letras.",
+            "La respuesta es: smart speaker."
+          ],
+          "explicacion": "La definición describe «smart speaker» (parlante inteligente).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "video games"
+            },
+            {
+              "id": "o2",
+              "texto": "turn on"
+            },
+            {
+              "id": "o3",
+              "texto": "smart speaker"
+            },
+            {
+              "id": "o4",
+              "texto": "headphones"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s1-t11",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué significa «smart speaker»?",
+          "instruccion": "Elige el significado en español de la palabra en inglés.",
+          "pistas": [
+            "Piensa en la definición: A small device that plays music and answers your questions when you talk to it.",
+            "«smart speaker» significa parlante inteligente."
+          ],
+          "explicacion": "«smart speaker» significa parlante inteligente.",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "parlante inteligente"
+            },
+            {
+              "id": "o2",
+              "texto": "chatear"
+            },
+            {
+              "id": "o3",
+              "texto": "apagar"
+            },
+            {
+              "id": "o4",
+              "texto": "micrófono"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o1"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s1-d12",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "“What you do to a lamp or a TV to make it start working.”",
+          "instruccion": "Lee la definición y elige la palabra en inglés que describe.",
+          "pistas": [
+            "Empieza con «t» y tiene 6 letras.",
+            "La respuesta es: turn on."
+          ],
+          "explicacion": "La definición describe «turn on» (encender).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "smart speaker"
+            },
+            {
+              "id": "o2",
+              "texto": "headphones"
+            },
+            {
+              "id": "o3",
+              "texto": "email"
+            },
+            {
+              "id": "o4",
+              "texto": "turn on"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o4"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s1-t12",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué significa «turn on»?",
+          "instruccion": "Elige el significado en español de la palabra en inglés.",
+          "pistas": [
+            "Piensa en la definición: What you do to a lamp or a TV to make it start working.",
+            "«turn on» significa encender."
+          ],
+          "explicacion": "«turn on» significa encender.",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "apagar"
+            },
+            {
+              "id": "o2",
+              "texto": "encender"
+            },
+            {
+              "id": "o3",
+              "texto": "micrófono"
+            },
+            {
+              "id": "o4",
+              "texto": "subir un archivo"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s1-d13",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "“What you do to a lamp or a TV to make it stop working.”",
+          "instruccion": "Lee la definición y elige la palabra en inglés que describe.",
+          "pistas": [
+            "Empieza con «t» y tiene 7 letras.",
+            "La respuesta es: turn off."
+          ],
+          "explicacion": "La definición describe «turn off» (apagar).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "turn off"
+            },
+            {
+              "id": "o2",
+              "texto": "headphones"
+            },
+            {
+              "id": "o3",
+              "texto": "email"
+            },
+            {
+              "id": "o4",
+              "texto": "video games"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o1"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s1-t13",
+          "conceptoId": "ingles-parcial1-s1-concepto",
+          "ayudas": [
+            "ingles-parcial1-s1-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué significa «turn off»?",
+          "instruccion": "Elige el significado en español de la palabra en inglés.",
+          "pistas": [
+            "Piensa en la definición: What you do to a lamp or a TV to make it stop working.",
+            "«turn off» significa apagar."
+          ],
+          "explicacion": "«turn off» significa apagar.",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "micrófono"
+            },
+            {
+              "id": "o2",
+              "texto": "subir un archivo"
+            },
+            {
+              "id": "o3",
+              "texto": "apagar"
+            },
+            {
+              "id": "o4",
+              "texto": "chatear"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          }
         }
       ]
     },
@@ -2463,6 +3634,1014 @@
           "pistasReveladoras": [
             2
           ]
+        },
+        {
+          "id": "ingles-parcial1-s2-d1",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "“A big fantasy animal with wings that can breathe fire.”",
+          "instruccion": "Lee la definición y elige la palabra en inglés que describe.",
+          "pistas": [
+            "Empieza con «d» y tiene 6 letras.",
+            "La respuesta es: dragon."
+          ],
+          "explicacion": "La definición describe «dragon» (dragón).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "dragon"
+            },
+            {
+              "id": "o2",
+              "texto": "mermaid"
+            },
+            {
+              "id": "o3",
+              "texto": "rocket"
+            },
+            {
+              "id": "o4",
+              "texto": "Mars"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o1"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-t1",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué significa «dragon»?",
+          "instruccion": "Elige el significado en español de la palabra en inglés.",
+          "pistas": [
+            "Piensa en la definición: A big fantasy animal with wings that can breathe fire.",
+            "«dragon» significa dragón."
+          ],
+          "explicacion": "«dragon» significa dragón.",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "grifo"
+            },
+            {
+              "id": "o2",
+              "texto": "astronauta"
+            },
+            {
+              "id": "o3",
+              "texto": "dragón"
+            },
+            {
+              "id": "o4",
+              "texto": "Tierra"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-d2",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "“A white fantasy horse with one long horn on its head.”",
+          "instruccion": "Lee la definición y elige la palabra en inglés que describe.",
+          "pistas": [
+            "Empieza con «u» y tiene 7 letras.",
+            "La respuesta es: unicorn."
+          ],
+          "explicacion": "La definición describe «unicorn» (unicornio).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "rocket"
+            },
+            {
+              "id": "o2",
+              "texto": "unicorn"
+            },
+            {
+              "id": "o3",
+              "texto": "Mars"
+            },
+            {
+              "id": "o4",
+              "texto": "feathers"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-t2",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué significa «unicorn»?",
+          "instruccion": "Elige el significado en español de la palabra en inglés.",
+          "pistas": [
+            "Piensa en la definición: A white fantasy horse with one long horn on its head.",
+            "«unicorn» significa unicornio."
+          ],
+          "explicacion": "«unicorn» significa unicornio.",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "astronauta"
+            },
+            {
+              "id": "o2",
+              "texto": "Tierra"
+            },
+            {
+              "id": "o3",
+              "texto": "dragón"
+            },
+            {
+              "id": "o4",
+              "texto": "unicornio"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o4"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-d3",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "“A fantasy woman with a fish tail who lives in the sea.”",
+          "instruccion": "Lee la definición y elige la palabra en inglés que describe.",
+          "pistas": [
+            "Empieza con «m» y tiene 7 letras.",
+            "La respuesta es: mermaid."
+          ],
+          "explicacion": "La definición describe «mermaid» (sirena).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "Mars"
+            },
+            {
+              "id": "o2",
+              "texto": "feathers"
+            },
+            {
+              "id": "o3",
+              "texto": "mermaid"
+            },
+            {
+              "id": "o4",
+              "texto": "griffin"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-t3",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué significa «mermaid»?",
+          "instruccion": "Elige el significado en español de la palabra en inglés.",
+          "pistas": [
+            "Piensa en la definición: A fantasy woman with a fish tail who lives in the sea.",
+            "«mermaid» significa sirena."
+          ],
+          "explicacion": "«mermaid» significa sirena.",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "sirena"
+            },
+            {
+              "id": "o2",
+              "texto": "Tierra"
+            },
+            {
+              "id": "o3",
+              "texto": "dragón"
+            },
+            {
+              "id": "o4",
+              "texto": "centauro"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o1"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-d4",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "“A fantasy animal with the body of a lion and the head and wings of an eagle.”",
+          "instruccion": "Lee la definición y elige la palabra en inglés que describe.",
+          "pistas": [
+            "Empieza con «g» y tiene 7 letras.",
+            "La respuesta es: griffin."
+          ],
+          "explicacion": "La definición describe «griffin» (grifo).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "feathers"
+            },
+            {
+              "id": "o2",
+              "texto": "mermaid"
+            },
+            {
+              "id": "o3",
+              "texto": "astronaut"
+            },
+            {
+              "id": "o4",
+              "texto": "griffin"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o4"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-t4",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué significa «griffin»?",
+          "instruccion": "Elige el significado en español de la palabra en inglés.",
+          "pistas": [
+            "Piensa en la definición: A fantasy animal with the body of a lion and the head and wings of an eagle.",
+            "«griffin» significa grifo."
+          ],
+          "explicacion": "«griffin» significa grifo.",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "dragón"
+            },
+            {
+              "id": "o2",
+              "texto": "grifo"
+            },
+            {
+              "id": "o3",
+              "texto": "centauro"
+            },
+            {
+              "id": "o4",
+              "texto": "luna"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-d5",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "“A fantasy creature that is half man and half horse.”",
+          "instruccion": "Lee la definición y elige la palabra en inglés que describe.",
+          "pistas": [
+            "Empieza con «c» y tiene 7 letras.",
+            "La respuesta es: centaur."
+          ],
+          "explicacion": "La definición describe «centaur» (centauro).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "centaur"
+            },
+            {
+              "id": "o2",
+              "texto": "mermaid"
+            },
+            {
+              "id": "o3",
+              "texto": "astronaut"
+            },
+            {
+              "id": "o4",
+              "texto": "Earth"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o1"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-t5",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué significa «centaur»?",
+          "instruccion": "Elige el significado en español de la palabra en inglés.",
+          "pistas": [
+            "Piensa en la definición: A fantasy creature that is half man and half horse.",
+            "«centaur» significa centauro."
+          ],
+          "explicacion": "«centaur» significa centauro.",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "grifo"
+            },
+            {
+              "id": "o2",
+              "texto": "luna"
+            },
+            {
+              "id": "o3",
+              "texto": "centauro"
+            },
+            {
+              "id": "o4",
+              "texto": "turista"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-d6",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "“A vehicle that carries astronauts from the planet into space.”",
+          "instruccion": "Lee la definición y elige la palabra en inglés que describe.",
+          "pistas": [
+            "Empieza con «r» y tiene 6 letras.",
+            "La respuesta es: rocket."
+          ],
+          "explicacion": "La definición describe «rocket» (cohete).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "astronaut"
+            },
+            {
+              "id": "o2",
+              "texto": "rocket"
+            },
+            {
+              "id": "o3",
+              "texto": "Earth"
+            },
+            {
+              "id": "o4",
+              "texto": "dragon"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-t6",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué significa «rocket»?",
+          "instruccion": "Elige el significado en español de la palabra en inglés.",
+          "pistas": [
+            "Piensa en la definición: A vehicle that carries astronauts from the planet into space.",
+            "«rocket» significa cohete."
+          ],
+          "explicacion": "«rocket» significa cohete.",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "luna"
+            },
+            {
+              "id": "o2",
+              "texto": "turista"
+            },
+            {
+              "id": "o3",
+              "texto": "unicornio"
+            },
+            {
+              "id": "o4",
+              "texto": "cohete"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o4"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-d7",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "“A person who travels and works in space.”",
+          "instruccion": "Lee la definición y elige la palabra en inglés que describe.",
+          "pistas": [
+            "Empieza con «a» y tiene 9 letras.",
+            "La respuesta es: astronaut."
+          ],
+          "explicacion": "La definición describe «astronaut» (astronauta).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "Earth"
+            },
+            {
+              "id": "o2",
+              "texto": "dragon"
+            },
+            {
+              "id": "o3",
+              "texto": "astronaut"
+            },
+            {
+              "id": "o4",
+              "texto": "griffin"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-t7",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué significa «astronaut»?",
+          "instruccion": "Elige el significado en español de la palabra en inglés.",
+          "pistas": [
+            "Piensa en la definición: A person who travels and works in space.",
+            "«astronaut» significa astronauta."
+          ],
+          "explicacion": "«astronaut» significa astronauta.",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "astronauta"
+            },
+            {
+              "id": "o2",
+              "texto": "turista"
+            },
+            {
+              "id": "o3",
+              "texto": "unicornio"
+            },
+            {
+              "id": "o4",
+              "texto": "centauro"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o1"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-d8",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "“The big round object that shines in the sky at night.”",
+          "instruccion": "Lee la definición y elige la palabra en inglés que describe.",
+          "pistas": [
+            "Empieza con «m» y tiene 4 letras.",
+            "La respuesta es: moon."
+          ],
+          "explicacion": "La definición describe «moon» (luna).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "dragon"
+            },
+            {
+              "id": "o2",
+              "texto": "griffin"
+            },
+            {
+              "id": "o3",
+              "texto": "astronaut"
+            },
+            {
+              "id": "o4",
+              "texto": "moon"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o4"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-t8",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué significa «moon»?",
+          "instruccion": "Elige el significado en español de la palabra en inglés.",
+          "pistas": [
+            "Piensa en la definición: The big round object that shines in the sky at night.",
+            "«moon» significa luna."
+          ],
+          "explicacion": "«moon» significa luna.",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "unicornio"
+            },
+            {
+              "id": "o2",
+              "texto": "luna"
+            },
+            {
+              "id": "o3",
+              "texto": "centauro"
+            },
+            {
+              "id": "o4",
+              "texto": "Marte"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-d9",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "“The red planet. Many scientists want to send people there.”",
+          "instruccion": "Lee la definición y elige la palabra en inglés que describe.",
+          "pistas": [
+            "Empieza con «m» y tiene 4 letras.",
+            "La respuesta es: Mars."
+          ],
+          "explicacion": "La definición describe «Mars» (Marte).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "Mars"
+            },
+            {
+              "id": "o2",
+              "texto": "griffin"
+            },
+            {
+              "id": "o3",
+              "texto": "astronaut"
+            },
+            {
+              "id": "o4",
+              "texto": "tourist"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o1"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-t9",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué significa «Mars»?",
+          "instruccion": "Elige el significado en español de la palabra en inglés.",
+          "pistas": [
+            "Piensa en la definición: The red planet. Many scientists want to send people there.",
+            "«Mars» significa Marte."
+          ],
+          "explicacion": "«Mars» significa Marte.",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "centauro"
+            },
+            {
+              "id": "o2",
+              "texto": "luna"
+            },
+            {
+              "id": "o3",
+              "texto": "Marte"
+            },
+            {
+              "id": "o4",
+              "texto": "plumas"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-d10",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "“The planet where we live.”",
+          "instruccion": "Lee la definición y elige la palabra en inglés que describe.",
+          "pistas": [
+            "Empieza con «e» y tiene 5 letras.",
+            "La respuesta es: Earth."
+          ],
+          "explicacion": "La definición describe «Earth» (Tierra).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "astronaut"
+            },
+            {
+              "id": "o2",
+              "texto": "Earth"
+            },
+            {
+              "id": "o3",
+              "texto": "tourist"
+            },
+            {
+              "id": "o4",
+              "texto": "unicorn"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-t10",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué significa «Earth»?",
+          "instruccion": "Elige el significado en español de la palabra en inglés.",
+          "pistas": [
+            "Piensa en la definición: The planet where we live.",
+            "«Earth» significa Tierra."
+          ],
+          "explicacion": "«Earth» significa Tierra.",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "luna"
+            },
+            {
+              "id": "o2",
+              "texto": "plumas"
+            },
+            {
+              "id": "o3",
+              "texto": "sirena"
+            },
+            {
+              "id": "o4",
+              "texto": "Tierra"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o4"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-d11",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "“A person who visits a place on holiday to see interesting things.”",
+          "instruccion": "Lee la definición y elige la palabra en inglés que describe.",
+          "pistas": [
+            "Empieza con «t» y tiene 7 letras.",
+            "La respuesta es: tourist."
+          ],
+          "explicacion": "La definición describe «tourist» (turista).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "Earth"
+            },
+            {
+              "id": "o2",
+              "texto": "unicorn"
+            },
+            {
+              "id": "o3",
+              "texto": "tourist"
+            },
+            {
+              "id": "o4",
+              "texto": "centaur"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-t11",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué significa «tourist»?",
+          "instruccion": "Elige el significado en español de la palabra en inglés.",
+          "pistas": [
+            "Piensa en la definición: A person who visits a place on holiday to see interesting things.",
+            "«tourist» significa turista."
+          ],
+          "explicacion": "«tourist» significa turista.",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "turista"
+            },
+            {
+              "id": "o2",
+              "texto": "plumas"
+            },
+            {
+              "id": "o3",
+              "texto": "sirena"
+            },
+            {
+              "id": "o4",
+              "texto": "cohete"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o1"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-d12",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "“Light parts that cover a bird's body and help it to fly.”",
+          "instruccion": "Lee la definición y elige la palabra en inglés que describe.",
+          "pistas": [
+            "Empieza con «f» y tiene 8 letras.",
+            "La respuesta es: feathers."
+          ],
+          "explicacion": "La definición describe «feathers» (plumas).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "unicorn"
+            },
+            {
+              "id": "o2",
+              "texto": "centaur"
+            },
+            {
+              "id": "o3",
+              "texto": "moon"
+            },
+            {
+              "id": "o4",
+              "texto": "feathers"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o4"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-t12",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué significa «feathers»?",
+          "instruccion": "Elige el significado en español de la palabra en inglés.",
+          "pistas": [
+            "Piensa en la definición: Light parts that cover a bird's body and help it to fly.",
+            "«feathers» significa plumas."
+          ],
+          "explicacion": "«feathers» significa plumas.",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "sirena"
+            },
+            {
+              "id": "o2",
+              "texto": "plumas"
+            },
+            {
+              "id": "o3",
+              "texto": "cohete"
+            },
+            {
+              "id": "o4",
+              "texto": "Marte"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          }
         }
       ]
     },
@@ -2730,6 +4909,682 @@
           "pistasReveladoras": [
             2
           ]
+        },
+        {
+          "id": "ingles-parcial1-s3-e1",
+          "conceptoId": "ingles-parcial1-s3-concepto",
+          "ayudas": [
+            "ingles-parcial1-s3-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «pantalla» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «s» y tiene 6 letras.",
+            "Es: screen (s-c-r-e-e-n)"
+          ],
+          "explicacion": "Es: screen.",
+          "respuesta": {
+            "aceptadas": [
+              "screen"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "id": "ingles-parcial1-s3-e2",
+          "conceptoId": "ingles-parcial1-s3-concepto",
+          "ayudas": [
+            "ingles-parcial1-s3-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «audífonos» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «h» y tiene 10 letras.",
+            "Es: headphones (h-e-a-d-p-h-o-n-e-s)"
+          ],
+          "explicacion": "Es: headphones.",
+          "respuesta": {
+            "aceptadas": [
+              "headphones"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "id": "ingles-parcial1-s3-e3",
+          "conceptoId": "ingles-parcial1-s3-concepto",
+          "ayudas": [
+            "ingles-parcial1-s3-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «micrófono» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «m» y tiene 10 letras.",
+            "Es: microphone (m-i-c-r-o-p-h-o-n-e)"
+          ],
+          "explicacion": "Es: microphone.",
+          "respuesta": {
+            "aceptadas": [
+              "microphone"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "id": "ingles-parcial1-s3-e4",
+          "conceptoId": "ingles-parcial1-s3-concepto",
+          "ayudas": [
+            "ingles-parcial1-s3-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «archivo» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «f» y tiene 4 letras.",
+            "Es: file (f-i-l-e)"
+          ],
+          "explicacion": "Es: file.",
+          "respuesta": {
+            "aceptadas": [
+              "file"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "id": "ingles-parcial1-s3-e5",
+          "conceptoId": "ingles-parcial1-s3-concepto",
+          "ayudas": [
+            "ingles-parcial1-s3-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «correo electrónico» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «e» y tiene 5 letras.",
+            "Es: email (e-m-a-i-l)"
+          ],
+          "explicacion": "Es: email.",
+          "respuesta": {
+            "aceptadas": [
+              "email",
+              "e-mail"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "id": "ingles-parcial1-s3-e6",
+          "conceptoId": "ingles-parcial1-s3-concepto",
+          "ayudas": [
+            "ingles-parcial1-s3-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «subir un archivo» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «u» y tiene 6 letras.",
+            "Es: upload (u-p-l-o-a-d)"
+          ],
+          "explicacion": "Es: upload.",
+          "respuesta": {
+            "aceptadas": [
+              "upload"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "id": "ingles-parcial1-s3-e7",
+          "conceptoId": "ingles-parcial1-s3-concepto",
+          "ayudas": [
+            "ingles-parcial1-s3-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «aplicación» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «a» y tiene 3 letras.",
+            "Es: app (a-p-p)"
+          ],
+          "explicacion": "Es: app.",
+          "respuesta": {
+            "aceptadas": [
+              "app"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "id": "ingles-parcial1-s3-e8",
+          "conceptoId": "ingles-parcial1-s3-concepto",
+          "ayudas": [
+            "ingles-parcial1-s3-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «videojuegos» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «v» y tiene 10 letras.",
+            "Es: video games (v-i-d-e-o-g-a-m-e-s)"
+          ],
+          "explicacion": "Es: video games.",
+          "respuesta": {
+            "aceptadas": [
+              "video games"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "id": "ingles-parcial1-s3-e9",
+          "conceptoId": "ingles-parcial1-s3-concepto",
+          "ayudas": [
+            "ingles-parcial1-s3-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «chatear» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «c» y tiene 4 letras.",
+            "Es: chat (c-h-a-t)"
+          ],
+          "explicacion": "Es: chat.",
+          "respuesta": {
+            "aceptadas": [
+              "chat"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "id": "ingles-parcial1-s3-e10",
+          "conceptoId": "ingles-parcial1-s3-concepto",
+          "ayudas": [
+            "ingles-parcial1-s3-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «competencia / concurso» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «c» y tiene 11 letras.",
+            "Es: competition (c-o-m-p-e-t-i-t-i-o-n)"
+          ],
+          "explicacion": "Es: competition.",
+          "respuesta": {
+            "aceptadas": [
+              "competition"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "id": "ingles-parcial1-s3-e11",
+          "conceptoId": "ingles-parcial1-s3-concepto",
+          "ayudas": [
+            "ingles-parcial1-s3-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «parlante inteligente» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «s» y tiene 12 letras.",
+            "Es: smart speaker (s-m-a-r-t-s-p-e-a-k-e-r)"
+          ],
+          "explicacion": "Es: smart speaker.",
+          "respuesta": {
+            "aceptadas": [
+              "smart speaker"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "id": "ingles-parcial1-s3-e12",
+          "conceptoId": "ingles-parcial1-s3-concepto",
+          "ayudas": [
+            "ingles-parcial1-s3-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «encender» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «t» y tiene 6 letras.",
+            "Es: turn on (t-u-r-n-o-n)"
+          ],
+          "explicacion": "Es: turn on.",
+          "respuesta": {
+            "aceptadas": [
+              "turn on"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "id": "ingles-parcial1-s3-e13",
+          "conceptoId": "ingles-parcial1-s3-concepto",
+          "ayudas": [
+            "ingles-parcial1-s3-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «apagar» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «t» y tiene 7 letras.",
+            "Es: turn off (t-u-r-n-o-f-f)"
+          ],
+          "explicacion": "Es: turn off.",
+          "respuesta": {
+            "aceptadas": [
+              "turn off"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "id": "ingles-parcial1-s3-e14",
+          "conceptoId": "ingles-parcial1-s3-concepto",
+          "ayudas": [
+            "ingles-parcial1-s3-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «dragón» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «d» y tiene 6 letras.",
+            "Es: dragon (d-r-a-g-o-n)"
+          ],
+          "explicacion": "Es: dragon.",
+          "respuesta": {
+            "aceptadas": [
+              "dragon"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "id": "ingles-parcial1-s3-e15",
+          "conceptoId": "ingles-parcial1-s3-concepto",
+          "ayudas": [
+            "ingles-parcial1-s3-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «unicornio» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «u» y tiene 7 letras.",
+            "Es: unicorn (u-n-i-c-o-r-n)"
+          ],
+          "explicacion": "Es: unicorn.",
+          "respuesta": {
+            "aceptadas": [
+              "unicorn"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "id": "ingles-parcial1-s3-e16",
+          "conceptoId": "ingles-parcial1-s3-concepto",
+          "ayudas": [
+            "ingles-parcial1-s3-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «sirena» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «m» y tiene 7 letras.",
+            "Es: mermaid (m-e-r-m-a-i-d)"
+          ],
+          "explicacion": "Es: mermaid.",
+          "respuesta": {
+            "aceptadas": [
+              "mermaid"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "id": "ingles-parcial1-s3-e17",
+          "conceptoId": "ingles-parcial1-s3-concepto",
+          "ayudas": [
+            "ingles-parcial1-s3-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «grifo» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «g» y tiene 7 letras.",
+            "Es: griffin (g-r-i-f-f-i-n)"
+          ],
+          "explicacion": "Es: griffin.",
+          "respuesta": {
+            "aceptadas": [
+              "griffin"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "id": "ingles-parcial1-s3-e18",
+          "conceptoId": "ingles-parcial1-s3-concepto",
+          "ayudas": [
+            "ingles-parcial1-s3-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «centauro» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «c» y tiene 7 letras.",
+            "Es: centaur (c-e-n-t-a-u-r)"
+          ],
+          "explicacion": "Es: centaur.",
+          "respuesta": {
+            "aceptadas": [
+              "centaur"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "id": "ingles-parcial1-s3-e19",
+          "conceptoId": "ingles-parcial1-s3-concepto",
+          "ayudas": [
+            "ingles-parcial1-s3-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «cohete» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «r» y tiene 6 letras.",
+            "Es: rocket (r-o-c-k-e-t)"
+          ],
+          "explicacion": "Es: rocket.",
+          "respuesta": {
+            "aceptadas": [
+              "rocket"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "id": "ingles-parcial1-s3-e20",
+          "conceptoId": "ingles-parcial1-s3-concepto",
+          "ayudas": [
+            "ingles-parcial1-s3-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «astronauta» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «a» y tiene 9 letras.",
+            "Es: astronaut (a-s-t-r-o-n-a-u-t)"
+          ],
+          "explicacion": "Es: astronaut.",
+          "respuesta": {
+            "aceptadas": [
+              "astronaut"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "id": "ingles-parcial1-s3-e21",
+          "conceptoId": "ingles-parcial1-s3-concepto",
+          "ayudas": [
+            "ingles-parcial1-s3-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «luna» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «m» y tiene 4 letras.",
+            "Es: moon (m-o-o-n)"
+          ],
+          "explicacion": "Es: moon.",
+          "respuesta": {
+            "aceptadas": [
+              "moon"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "id": "ingles-parcial1-s3-e22",
+          "conceptoId": "ingles-parcial1-s3-concepto",
+          "ayudas": [
+            "ingles-parcial1-s3-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «Marte» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «m» y tiene 4 letras.",
+            "Es: Mars (M-a-r-s)"
+          ],
+          "explicacion": "Es: Mars.",
+          "respuesta": {
+            "aceptadas": [
+              "Mars"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "id": "ingles-parcial1-s3-e23",
+          "conceptoId": "ingles-parcial1-s3-concepto",
+          "ayudas": [
+            "ingles-parcial1-s3-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «Tierra» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «e» y tiene 5 letras.",
+            "Es: Earth (E-a-r-t-h)"
+          ],
+          "explicacion": "Es: Earth.",
+          "respuesta": {
+            "aceptadas": [
+              "Earth"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "id": "ingles-parcial1-s3-e24",
+          "conceptoId": "ingles-parcial1-s3-concepto",
+          "ayudas": [
+            "ingles-parcial1-s3-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «turista» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «t» y tiene 7 letras.",
+            "Es: tourist (t-o-u-r-i-s-t)"
+          ],
+          "explicacion": "Es: tourist.",
+          "respuesta": {
+            "aceptadas": [
+              "tourist"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "id": "ingles-parcial1-s3-e25",
+          "conceptoId": "ingles-parcial1-s3-concepto",
+          "ayudas": [
+            "ingles-parcial1-s3-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «plumas» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «f» y tiene 8 letras.",
+            "Es: feathers (f-e-a-t-h-e-r-s)"
+          ],
+          "explicacion": "Es: feathers.",
+          "respuesta": {
+            "aceptadas": [
+              "feathers"
+            ],
+            "ignorarTildes": false
+          }
         }
       ]
     },
@@ -3671,6 +6526,510 @@
           "pistasReveladoras": [
             2
           ]
+        },
+        {
+          "id": "ingles-parcial1-s4-c1",
+          "conceptoId": "ingles-parcial1-s4-concepto",
+          "ayudas": [
+            "ingles-parcial1-s4-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "Astronauts travel to the moon in a ___.",
+          "instruccion": "Elige la palabra que completa la oración.",
+          "pistas": [
+            "Piensa en el vehículo que sale de la Tierra hacia el espacio.",
+            "La respuesta es: rocket."
+          ],
+          "explicacion": "La oración se completa con «rocket».",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "rocket"
+            },
+            {
+              "id": "o2",
+              "texto": "screen"
+            },
+            {
+              "id": "o3",
+              "texto": "unicorn"
+            },
+            {
+              "id": "o4",
+              "texto": "tourist"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o1"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s4-c2",
+          "conceptoId": "ingles-parcial1-s4-concepto",
+          "ayudas": [
+            "ingles-parcial1-s4-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "It's very late. Please ___ the computer and go to bed.",
+          "instruccion": "Elige la palabra que completa la oración.",
+          "pistas": [
+            "Es tarde y vas a dormir: la computadora deja de funcionar.",
+            "La respuesta es: turn off."
+          ],
+          "explicacion": "La oración se completa con «turn off».",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "turn on"
+            },
+            {
+              "id": "o2",
+              "texto": "turn off"
+            },
+            {
+              "id": "o3",
+              "texto": "upload"
+            },
+            {
+              "id": "o4",
+              "texto": "chat"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s4-c3",
+          "conceptoId": "ingles-parcial1-s4-concepto",
+          "ayudas": [
+            "ingles-parcial1-s4-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "The video starts when I ___ the tablet.",
+          "instruccion": "Elige la palabra que completa la oración.",
+          "pistas": [
+            "El video empieza cuando la tablet empieza a funcionar.",
+            "La respuesta es: turn on."
+          ],
+          "explicacion": "La oración se completa con «turn on».",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "turn off"
+            },
+            {
+              "id": "o2",
+              "texto": "email"
+            },
+            {
+              "id": "o3",
+              "texto": "turn on"
+            },
+            {
+              "id": "o4",
+              "texto": "file"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s4-c4",
+          "conceptoId": "ingles-parcial1-s4-concepto",
+          "ayudas": [
+            "ingles-parcial1-s4-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "This ___ has maps and shows me where my school is.",
+          "instruccion": "Elige la palabra que completa la oración.",
+          "pistas": [
+            "Es un programa que usas en el teléfono.",
+            "La respuesta es: app."
+          ],
+          "explicacion": "La oración se completa con «app».",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "file"
+            },
+            {
+              "id": "o2",
+              "texto": "microphone"
+            },
+            {
+              "id": "o3",
+              "texto": "headphones"
+            },
+            {
+              "id": "o4",
+              "texto": "app"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o4"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s4-c5",
+          "conceptoId": "ingles-parcial1-s4-concepto",
+          "ayudas": [
+            "ingles-parcial1-s4-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "My cousin and I ___ every night. We send short messages.",
+          "instruccion": "Elige la palabra que completa la oración.",
+          "pistas": [
+            "Mensajes cortos, uno tras otro, con tu primo.",
+            "La respuesta es: chat."
+          ],
+          "explicacion": "La oración se completa con «chat».",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "chat"
+            },
+            {
+              "id": "o2",
+              "texto": "upload"
+            },
+            {
+              "id": "o3",
+              "texto": "turn off"
+            },
+            {
+              "id": "o4",
+              "texto": "email"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o1"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s4-c6",
+          "conceptoId": "ingles-parcial1-s4-concepto",
+          "ayudas": [
+            "ingles-parcial1-s4-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "She trains every day for the swimming ___ on Saturday.",
+          "instruccion": "Elige la palabra que completa la oración.",
+          "pistas": [
+            "Un evento donde la gente compite por un premio.",
+            "La respuesta es: competition."
+          ],
+          "explicacion": "La oración se completa con «competition».",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "screen"
+            },
+            {
+              "id": "o2",
+              "texto": "competition"
+            },
+            {
+              "id": "o3",
+              "texto": "file"
+            },
+            {
+              "id": "o4",
+              "texto": "app"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s4-c7",
+          "conceptoId": "ingles-parcial1-s4-concepto",
+          "ayudas": [
+            "ingles-parcial1-s4-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "I saved my homework in a ___ on the computer.",
+          "instruccion": "Elige la palabra que completa la oración.",
+          "pistas": [
+            "Es un documento que guardas en la computadora.",
+            "La respuesta es: file."
+          ],
+          "explicacion": "La oración se completa con «file».",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "competition"
+            },
+            {
+              "id": "o2",
+              "texto": "chat"
+            },
+            {
+              "id": "o3",
+              "texto": "file"
+            },
+            {
+              "id": "o4",
+              "texto": "microphone"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s4-c8",
+          "conceptoId": "ingles-parcial1-s4-concepto",
+          "ayudas": [
+            "ingles-parcial1-s4-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "First I take the photo, and then I ___ it to my class page.",
+          "instruccion": "Elige la palabra que completa la oración.",
+          "pistas": [
+            "Envías la foto desde tu dispositivo a internet.",
+            "La respuesta es: upload."
+          ],
+          "explicacion": "La oración se completa con «upload».",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "turn off"
+            },
+            {
+              "id": "o2",
+              "texto": "chat"
+            },
+            {
+              "id": "o3",
+              "texto": "screen"
+            },
+            {
+              "id": "o4",
+              "texto": "upload"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o4"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s4-c9",
+          "conceptoId": "ingles-parcial1-s4-concepto",
+          "ayudas": [
+            "ingles-parcial1-s4-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "Don't touch the ___ with dirty hands!",
+          "instruccion": "Elige la palabra que completa la oración.",
+          "pistas": [
+            "Es la parte plana del teléfono donde ves las imágenes.",
+            "La respuesta es: screen."
+          ],
+          "explicacion": "La oración se completa con «screen».",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "screen"
+            },
+            {
+              "id": "o2",
+              "texto": "headphones"
+            },
+            {
+              "id": "o3",
+              "texto": "email"
+            },
+            {
+              "id": "o4",
+              "texto": "dragon"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o1"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s4-c10",
+          "conceptoId": "ingles-parcial1-s4-concepto",
+          "ayudas": [
+            "ingles-parcial1-s4-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "A ___ takes photos of the castle on holiday.",
+          "instruccion": "Elige la palabra que completa la oración.",
+          "pistas": [
+            "Es una persona que visita un lugar de vacaciones.",
+            "La respuesta es: tourist."
+          ],
+          "explicacion": "La oración se completa con «tourist».",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "astronaut"
+            },
+            {
+              "id": "o2",
+              "texto": "tourist"
+            },
+            {
+              "id": "o3",
+              "texto": "centaur"
+            },
+            {
+              "id": "o4",
+              "texto": "app"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s4-c11",
+          "conceptoId": "ingles-parcial1-s4-concepto",
+          "ayudas": [
+            "ingles-parcial1-s4-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "In the story, the ___ has a long horn and runs in the forest.",
+          "instruccion": "Elige la palabra que completa la oración.",
+          "pistas": [
+            "Un caballo fantástico con un cuerno.",
+            "La respuesta es: unicorn."
+          ],
+          "explicacion": "La oración se completa con «unicorn».",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "mermaid"
+            },
+            {
+              "id": "o2",
+              "texto": "rocket"
+            },
+            {
+              "id": "o3",
+              "texto": "unicorn"
+            },
+            {
+              "id": "o4",
+              "texto": "Mars"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s4-c12",
+          "conceptoId": "ingles-parcial1-s4-concepto",
+          "ayudas": [
+            "ingles-parcial1-s4-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "auditoria-emojis-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "The ___ lives in the sea and has a fish tail.",
+          "instruccion": "Elige la palabra que completa la oración.",
+          "pistas": [
+            "Una criatura fantástica que vive en el mar.",
+            "La respuesta es: mermaid."
+          ],
+          "explicacion": "La oración se completa con «mermaid».",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "dragon"
+            },
+            {
+              "id": "o2",
+              "texto": "griffin"
+            },
+            {
+              "id": "o3",
+              "texto": "centaur"
+            },
+            {
+              "id": "o4",
+              "texto": "mermaid"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o4"
+          }
         }
       ]
     },
@@ -6510,13 +9869,13 @@
           "id": "ingles-parcial1-s15-p1",
           "conceptoId": "ingles-parcial1-s15-concepto",
           "dificultad": 1,
-          "enunciado": "🐟✅ Fish ___ swim.",
+          "enunciado": "Fish live in the sea. They ___ swim.",
           "instruccion": "Elige can o can't para completar la oración.",
           "pistas": [
             "Lee la habilidad y decide si el sujeto puede realizarla en la situación indicada por la oración o el dibujo.",
-            "✅ → can"
+            "La respuesta es: can."
           ],
-          "explicacion": "✅ → can",
+          "explicacion": "Los peces viven en el agua y nadan: can.",
           "ayudas": [
             "ingles-parcial1-s15-reglas"
           ],
@@ -6543,13 +9902,13 @@
           "id": "ingles-parcial1-s15-p2",
           "conceptoId": "ingles-parcial1-s15-concepto",
           "dificultad": 1,
-          "enunciado": "🐧❌ Penguins ___ fly.",
+          "enunciado": "Penguins are birds, but they ___ fly.",
           "instruccion": "Elige can o can't para completar la oración.",
           "pistas": [
             "Lee la habilidad y decide si el sujeto puede realizarla en la situación indicada por la oración o el dibujo.",
-            "❌ → can't"
+            "La respuesta es: can't."
           ],
-          "explicacion": "❌ → can't",
+          "explicacion": "Los pingüinos son aves, pero no vuelan: can't.",
           "ayudas": [
             "ingles-parcial1-s15-reglas"
           ],
@@ -6576,13 +9935,13 @@
           "id": "ingles-parcial1-s15-p3",
           "conceptoId": "ingles-parcial1-s15-concepto",
           "dificultad": 1,
-          "enunciado": "🐦👩❌🎵 Harpies ___ sing.",
+          "enunciado": "Sirens sing beautiful songs, but harpies ___ sing.",
           "instruccion": "Elige can o can't para completar la oración.",
           "pistas": [
             "Lee la habilidad y decide si el sujeto puede realizarla en la situación indicada por la oración o el dibujo.",
-            "En el libro: harpies can't sing."
+            "La respuesta es: can't."
           ],
-          "explicacion": "En el libro: harpies can't sing.",
+          "explicacion": "La frase contrasta con las sirenas: las arpías no cantan, can't.",
           "ayudas": [
             "ingles-parcial1-s15-reglas"
           ],
@@ -6609,13 +9968,13 @@
           "id": "ingles-parcial1-s15-p4",
           "conceptoId": "ingles-parcial1-s15-concepto",
           "dificultad": 1,
-          "enunciado": "🐦👩✅🪽 Harpies ___ fly.",
+          "enunciado": "Harpies have wings, so they ___ fly.",
           "instruccion": "Elige can o can't para completar la oración.",
           "pistas": [
             "Lee la habilidad y decide si el sujeto puede realizarla en la situación indicada por la oración o el dibujo.",
-            "En el libro: they can fly."
+            "La respuesta es: can."
           ],
-          "explicacion": "En el libro: they can fly.",
+          "explicacion": "Tienen alas, así que vuelan: can.",
           "ayudas": [
             "ingles-parcial1-s15-reglas"
           ],
@@ -6642,13 +10001,13 @@
           "id": "ingles-parcial1-s15-p5",
           "conceptoId": "ingles-parcial1-s15-concepto",
           "dificultad": 1,
-          "enunciado": "🧜‍♀️❌🚶‍♀️ Mermaids ___ walk. They don't have legs.",
+          "enunciado": "Mermaids ___ walk. They don't have legs.",
           "instruccion": "Elige can o can't para completar la oración.",
           "pistas": [
             "Lee la habilidad y decide si el sujeto puede realizarla en la situación indicada por la oración o el dibujo.",
-            "No tienen piernas → can't."
+            "La respuesta es: can't."
           ],
-          "explicacion": "No tienen piernas → can't.",
+          "explicacion": "No tienen piernas, así que no caminan: can't.",
           "ayudas": [
             "ingles-parcial1-s15-reglas"
           ],
@@ -6675,13 +10034,13 @@
           "id": "ingles-parcial1-s15-p6",
           "conceptoId": "ingles-parcial1-s15-concepto",
           "dificultad": 1,
-          "enunciado": "🔊✅🎵 A smart speaker ___ play music.",
+          "enunciado": "You say “play a song” and a smart speaker ___ play music.",
           "instruccion": "Elige can o can't para completar la oración.",
           "pistas": [
             "Lee la habilidad y decide si el sujeto puede realizarla en la situación indicada por la oración o el dibujo.",
-            "✅ → can"
+            "La respuesta es: can."
           ],
-          "explicacion": "✅ → can",
+          "explicacion": "El parlante inteligente sí reproduce música: can.",
           "ayudas": [
             "ingles-parcial1-s15-reglas"
           ],
@@ -6708,13 +10067,13 @@
           "id": "ingles-parcial1-s15-p7",
           "conceptoId": "ingles-parcial1-s15-concepto",
           "dificultad": 1,
-          "enunciado": "🎧❌🗣️ My headphones ___ talk.",
+          "enunciado": "My headphones ___ talk. They only play music.",
           "instruccion": "Elige can o can't para completar la oración.",
           "pistas": [
             "Lee la habilidad y decide si el sujeto puede realizarla en la situación indicada por la oración o el dibujo.",
-            "Los audífonos no hablan → can't"
+            "La respuesta es: can't."
           ],
-          "explicacion": "Los audífonos no hablan → can't",
+          "explicacion": "Solo reproducen música, no hablan: can't.",
           "ayudas": [
             "ingles-parcial1-s15-reglas"
           ],
@@ -6741,13 +10100,13 @@
           "id": "ingles-parcial1-s15-p8",
           "conceptoId": "ingles-parcial1-s15-concepto",
           "dificultad": 1,
-          "enunciado": "🐉✅🔥 Some dragons ___ breathe fire.",
+          "enunciado": "In the story, some dragons ___ breathe fire.",
           "instruccion": "Elige can o can't para completar la oración.",
           "pistas": [
             "Lee la habilidad y decide si el sujeto puede realizarla en la situación indicada por la oración o el dibujo.",
-            "✅ → can"
+            "La respuesta es: can."
           ],
-          "explicacion": "✅ → can",
+          "explicacion": "En el cuento, algunos dragones sí echan fuego: can.",
           "ayudas": [
             "ingles-parcial1-s15-reglas"
           ],
@@ -6774,13 +10133,13 @@
           "id": "ingles-parcial1-s15-p9",
           "conceptoId": "ingles-parcial1-s15-concepto",
           "dificultad": 1,
-          "enunciado": "👨‍🚀✅ Astronauts ___ float in space.",
+          "enunciado": "In the space station, astronauts ___ float.",
           "instruccion": "Elige can o can't para completar la oración.",
           "pistas": [
             "Lee la habilidad y decide si el sujeto puede realizarla en la situación indicada por la oración o el dibujo.",
-            "✅ → can"
+            "La respuesta es: can."
           ],
-          "explicacion": "✅ → can",
+          "explicacion": "En la estación espacial flotan: can.",
           "ayudas": [
             "ingles-parcial1-s15-reglas"
           ],
@@ -6807,13 +10166,13 @@
           "id": "ingles-parcial1-s15-p10",
           "conceptoId": "ingles-parcial1-s15-concepto",
           "dificultad": 1,
-          "enunciado": "👶❌🚗 Babies ___ drive a car.",
+          "enunciado": "Babies ___ drive a car. They are too small.",
           "instruccion": "Elige can o can't para completar la oración.",
           "pistas": [
             "Lee la habilidad y decide si el sujeto puede realizarla en la situación indicada por la oración o el dibujo.",
-            "Los bebés no pueden manejar → can't"
+            "La respuesta es: can't."
           ],
-          "explicacion": "Los bebés no pueden manejar → can't",
+          "explicacion": "Son muy pequeños para manejar: can't.",
           "ayudas": [
             "ingles-parcial1-s15-reglas"
           ],
@@ -7456,13 +10815,13 @@
           "id": "ingles-parcial1-s17-p8",
           "conceptoId": "ingles-parcial1-s17-concepto",
           "dificultad": 1,
-          "enunciado": "👩‍🏫📧 The teacher sent ___ email.",
+          "enunciado": "Ms. López is a teacher. She sent ___ email.",
           "instruccion": "Elige la palabra posesiva correcta para completar la oración.",
           "pistas": [
             "Busca quién posee el objeto. El posesivo se decide por esa persona o grupo, no por el objeto.",
-            "La profesora es mujer → her"
+            "She = ella → su de ella: her."
           ],
-          "explicacion": "La profesora es mujer → her",
+          "explicacion": "She = ella → su de ella: her.",
           "ayudas": [
             "ingles-parcial1-s17-reglas"
           ],

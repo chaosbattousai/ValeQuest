@@ -74,12 +74,18 @@ export function premiarGolemElegido(datos, capituloId, temasElegidos, totalTemas
 }
 
 // Recorre en orden las victorias contra el Gólem de un parcial y devuelve los premios nuevos. Repetirlo no duplica.
-export function premiarGolems(datos, capituloId, totalTemas, simulacros, ahora = Date.now()) {
+// `temas` es la lista de ids de tema del parcial (o solo cuántos son); con la lista, los temas elegidos que no son del parcial no pagan.
+export function premiarGolems(datos, capituloId, temas, simulacros, ahora = Date.now()) {
+  const ids = Array.isArray(temas) ? temas : null;
+  const totalTemas = ids ? ids.length : temas;
   const antes = (datos.premios ?? []).length;
   for (const intento of simulacros ?? []) {
     if (!intento.combate || !intento.seleccion?.includes(capituloId) || !resultadoJefe(intento).victoria) continue;
-    if (Array.isArray(intento.temasElegidos)) premiarGolemElegido(datos, capituloId, intento.temasElegidos, totalTemas, ahora);
-    else premiarGolem(datos, capituloId, ahora);
+    if (intento.temasElegidos === undefined) premiarGolem(datos, capituloId, ahora);
+    else if (Array.isArray(intento.temasElegidos)) {
+      const propios = ids ? intento.temasElegidos.filter(id => ids.includes(id)) : intento.temasElegidos;
+      premiarGolemElegido(datos, capituloId, [...new Set(propios)], totalTemas, ahora);
+    }
   }
   return (datos.premios ?? []).slice(antes).map(({ id, cantidad }) => ({ id, cantidad }));
 }

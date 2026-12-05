@@ -73,3 +73,8 @@ test("sin parciales no rompe y con muchos reparte los nodos", () => {
   assert.equal((html.match(/class="mapa-nodo /gu) ?? []).length, 10);
   assert.ok([...html.matchAll(/--nodo-x:([\d.]+)%;--nodo-y:([\d.]+)%/gu)].every(([, x, y]) => x > 0 && x < 100 && y > 0 && y < 100));
 });
+
+test("el título del mapa global puede recibir el foco al abrirlo", () => {
+  const html = htmlMapaMateria({ ...base, parciales: [parcial("a")], puntos: puntosMateria(1) });
+  assert.match(html, /<h1 id="mapa-titulo" tabindex="-1">/u);
+});

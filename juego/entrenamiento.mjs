@@ -109,7 +109,7 @@ function reclamarPremios() {
       if (superado(t.id) && premiarMision(guardado.datos, t.id)) nuevos.push({ id: `premio:mision:${t.id}`, icono: "moneda", etiqueta: "Premio",
         nombre: `Misión superada: ${t.nombre}`, contexto: `+${textoMonedas(bonificaciones.mision)}` });
     }
-    for (const premio of premiarGolems(guardado.datos, parcial.id, datosParcial.temas.length, guardado.datos.simulacros ?? [])) {
+    for (const premio of premiarGolems(guardado.datos, parcial.id, datosParcial.temas.map(t => t.id), guardado.datos.simulacros ?? [])) {
       const elegido = premio.id.startsWith("golem-tema:");
       nuevos.push({ id: `premio:${premio.id}`, icono: "moneda", etiqueta: "Premio",
         nombre: `${elegido ? "Gólem de temas elegidos" : "Gólem derrotado"}: ${datosParcial.nombre}`, contexto: `+${textoMonedas(premio.cantidad)}` });
@@ -376,6 +376,7 @@ function entrarMateria(id) {
   materiaMapa = materia;
   capituloMapa = capitulo;
   document.querySelectorAll("[data-requiere-mundo]").forEach(boton => { boton.hidden = false; });
+  seleccionMateria = null;
   renderizarMapaMateria(materiaMapa);
 }
 
@@ -625,10 +626,11 @@ function renderizarMapaMateria(m, seleccionado, desplazar = true) {
   vistaMapa.hidden = false;
   $("#aventura-global").hidden = true;
   $("#inicio-global").hidden = true;
-  if (desplazar) scroll.scrollTop = 0;
+  if (desplazar) { scroll.scrollTop = 0; $("#mapa-titulo")?.focus({ preventScroll: true }); }
 }
 
 function textoEstadoGolem(parcial) {
+  if (!parcial.temas.length) return "Sin misiones todavía";
   const estado = estadoGolem(parcial, superado, guardado.datos.simulacros);
   if (estado.vencido) return "Superado · volver a desafiar";
   if (estado.puede) return "Desafío disponible";
@@ -824,8 +826,8 @@ function iniciarSimulacro(tipo, seleccionFija = null, temasElegidos = null) {
     const permitido = temasElegidos
       ? temasElegidos.length > 0 && temasElegidos.every(id => elegibles.has(id))
       : estadoGolem(capituloDesafio, superado, guardado.datos.simulacros).puede;
-    if (!permitido) return;
-  } else if (!estadoDragon(materiaDesafio, guardado.datos.simulacros, materiaDeSimulacro).puede) return;
+    if (!permitido) return false;
+  } else if (!estadoDragon(materiaDesafio, guardado.datos.simulacros, materiaDeSimulacro).puede) return false;
   const seleccion = seleccionFija ?? (tipo === "jefe" ? [capituloDesafio.id] : [...pantallaRpg.querySelectorAll('[name="parcial-examen"]:checked')].map(el => el.value));
   if (!seleccion.length) {
     $("#aviso-seleccion").textContent = "Elige al menos un parcial.";
@@ -921,6 +923,7 @@ function reanudarSimulacro() {
 function mostrarSimulacro() {
   const intento = guardado.datos.simulacroActivo;
   if (!intento) return;
+  modoDesafio = intento.tipo === "dragon" ? "dragon" : "golem";
   const ficha = intento.preguntas[intento.indice];
   const pregunta = preguntaSimulacro(ficha);
   if (!pregunta) return;
@@ -1130,6 +1133,7 @@ const criaturaDe = intento => batalla.criaturas[intento.tipo === "dragon" ? "dra
 const estrellasHtml = n => `<span class="estrellas-cierre" role="img" aria-label="${n} de 3 estrellas">${[1, 2, 3].map(i => `<i data-llena="${i <= n}">★</i>`).join("")}</span>`;
 
 function mostrarVictoria(intento) {
+  modoDesafio = intento.tipo === "dragon" ? "dragon" : "golem";
   const resultado = intento.combate ? resultadoJefe(intento) : null;
   const aciertos = resultado?.correctas ?? intento.preguntas.filter(p => p.correcta).length;
   const total = resultado?.total ?? intento.previstas ?? intento.preguntas.length;
@@ -1151,6 +1155,7 @@ function mostrarVictoria(intento) {
 }
 
 function mostrarContinuar(intento) {
+  modoDesafio = intento.tipo === "dragon" ? "dragon" : "golem";
   const criatura = criaturaDe(intento);
   const temasFallados = [...new Set(intento.preguntas.filter(p => !p.correcta).map(p => p.temaId))];
   mostrarPantallaRpg("resultado", `<header class="rpg-hero desafios-portada hero-compacto"><div class="shell encabezado-rpg">
@@ -1170,10 +1175,16 @@ function mostrarContinuar(intento) {
     </section></div>`, null);
 }
 
-function reintentarCombate() {
+function reintentarCombate(origen) {
   const intento = guardado.datos.simulacros?.at(-1);
   if (!intento || guardado.datos.simulacroActivo) return;
-  conAvisoLogros(() => iniciarSimulacro(intento.tipo, intento.seleccion));
+  let iniciado;
+  conAvisoLogros(() => { iniciado = iniciarSimulacro(intento.tipo, intento.seleccion, Array.isArray(intento.temasElegidos) ? intento.temasElegidos : null); });
+  if (iniciado === false) {
+    ventana.mostrar("Todavía no se puede repetir", intento.tipo === "dragon"
+      ? "<p>El Dragón se desbloquea al vencer el gólem completo de cada parcial. Vuelve al mapa y sigue por ahí.</p>"
+      : "<p>El gólem completo se desbloquea al superar todas las misiones del parcial. Vuelve al mapa y practica las que faltan, o prueba el gólem de temas elegidos.</p>", origen);
+  }
 }
 
 function estudiarTrasCaida() {
@@ -1238,6 +1249,7 @@ function ordenarExamen(origen, agregar) {
 
 function mostrarResultadoSimulacro(intento, recienTerminado = false) {
   if (!intento) return;
+  modoDesafio = intento.tipo === "dragon" ? "dragon" : "golem";
   const entrada = temas.get(intento.preguntas[0].temaId);
   materiaDesafio = entrada.materia;
   capituloDesafio = capitulos[intento.seleccion[0]] ?? entrada.capitulo;
@@ -1251,7 +1263,7 @@ function mostrarResultadoSimulacro(intento, recienTerminado = false) {
   const conceptos = [...new Set(pendientes.map(p =>
     capitulos[p.capituloId].conceptos.find(c => c.id === preguntaSimulacro(p)?.conceptoId)?.nombre).filter(Boolean))];
   const temasRepaso = [...new Set(pendientes.map(p => p.temaId))];
-  const mejores = intento.combate ? (guardado.datos.simulacros ?? []).filter(i => i.combate && i.seleccion[0] === intento.seleccion[0])
+  const mejores = intento.combate ? (guardado.datos.simulacros ?? []).filter(i => i.combate && i.seleccion[0] === intento.seleccion[0] && Boolean(i.temasElegidos) === Boolean(intento.temasElegidos))
     .map(i => resultadoJefe(i)).sort((a, b) => b.estrellas - a.estrellas || b.proporcion - a.proporcion) : [];
   const mejor = mejores[0] ?? resultado;
   const soluciones = intento.preguntas.map(ficha => {

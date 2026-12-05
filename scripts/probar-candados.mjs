@@ -170,3 +170,44 @@ test("dragón bloqueado nombra los parciales que faltan; habilitado deja iniciar
   const enPausa = htmlTarjetaDragon({ ...entrada, activo: true, estado: { puede: true, faltan: [] } });
   assert.doesNotMatch(enPausa, /iniciar-dragon/u);
 });
+
+test("un temasElegidos que no es lista no cuenta como completo ni paga", () => {
+  const raro = { ...intento(), temasElegidos: "x" };
+  assert.equal(golemCompletoVencido([raro], "p1"), false);
+  assert.deepEqual(premiarGolems({}, "p1", 12, [raro]), []);
+});
+
+test("el gólem elegido solo paga temas del parcial, sin repetir", () => {
+  const datos = {};
+  const nuevos = premiarGolems(datos, "p1", ["a", "b", "c"], [intento({ temasElegidos: ["a", "zz", "a", "otro"] })]);
+  assert.deepEqual(nuevos.map(p => p.id), ["golem-tema:p1:a"]);
+  assert.equal(nuevos[0].cantidad, oroPorTema(3));
+});
+
+// --- Perfil: un respaldo no debe traer un temasElegidos inválido ---
+import { readFileSync } from "node:fs";
+import { abrirPerfil, clavePerfil } from "../juego/perfil.mjs";
+import { secuenciaDeOpciones } from "../juego/ejercicios.mjs";
+
+test("el perfil acepta un gólem elegido válido y rechaza un temasElegidos que no es lista de textos", () => {
+  const sociales = JSON.parse(readFileSync(new URL("../contenido/sociales/parcial1.json", import.meta.url), "utf8"));
+  const correctaDe = p => p.tipo === "opcion-multiple" ? p.respuesta.opcionId : p.tipo === "seleccion-multiple" ? p.respuesta.opcionesIds
+    : p.tipo === "verdadero-falso" ? p.respuesta.valor : p.tipo === "escrita" ? p.respuesta.aceptadas[0]
+      : p.tipo === "ordenar" ? p.respuesta.orden : p.respuesta.asignaciones;
+  const elegidas = sociales.temas.flatMap(t => t.preguntas.slice(0, 1).map(p => ({ p, t }))).slice(0, 5);
+  const victoria = extra => ({ id: "v", materiaId: "sociales", tipo: "jefe", seleccion: [sociales.id], indice: 5, combate: true, fecha: "2026-12-01T10:00:00.000Z",
+    preguntas: elegidas.map(({ p, t }) => { const o = secuenciaDeOpciones(p);
+      return { id: p.id, capituloId: sociales.id, temaId: t.id, opciones: o.opciones, elementos: o.elementos, borrador: null, respuesta: correctaDe(p), correcta: true }; }), ...extra });
+  const cargar = simulacro => {
+    const valores = new Map(); const avisos = [];
+    const almacenamiento = () => ({ getItem: k => valores.get(k) ?? null, setItem: (k, v) => valores.set(k, v) });
+    const opciones = { almacenamiento, temas: new Map(sociales.temas.map(t => [t.id, t])), informar: m => avisos.push(m) };
+    const inicial = abrirPerfil(opciones);
+    valores.set(clavePerfil, JSON.stringify({ ...inicial.datos, simulacros: [simulacro] }));
+    abrirPerfil({ ...opciones, informar: m => avisos.push(m) });
+    return avisos;
+  };
+  assert.deepEqual(cargar(victoria({})), [], "sin temasElegidos (los antiguos) carga");
+  assert.deepEqual(cargar(victoria({ temasElegidos: [elegidas[0].t.id] })), [], "un gólem elegido válido carga");
+  for (const malo of ["x", 5, null, [1], [{}]]) assert.notDeepEqual(cargar(victoria({ temasElegidos: malo })), [], `temasElegidos ${JSON.stringify(malo)} debe rechazarse`);
+});

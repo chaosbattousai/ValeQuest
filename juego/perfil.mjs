@@ -54,6 +54,7 @@ function validarPerfil(perfil, temas) {
     && Array.isArray(intento.preguntas) && intento.preguntas.length > 0
     && Number.isInteger(intento.indice) && (activo ? intento.indice >= 0 && intento.indice < intento.preguntas.length : intento.indice === intento.preguntas.length)
     && (activo || typeof intento.fecha === "string")
+    && (intento.temasElegidos === undefined || (Array.isArray(intento.temasElegidos) && intento.temasElegidos.every(id => typeof id === "string")))
     && intento.preguntas.every((ficha, i) => {
       const entrada = preguntas.get(ficha?.id);
       if (!entrada || entrada.temaId !== ficha.temaId || typeof ficha.capituloId !== "string" || !Array.isArray(ficha.opciones)) return false;

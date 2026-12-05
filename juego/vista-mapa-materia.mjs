@@ -43,7 +43,7 @@ export function htmlMapaMateria({ materia, parciales, dragon, seleccionado, punt
 
   const sitioCompaneros = parcial ? puntos[indice] : null;
   return `<div class="shell campana"><header class="campana-cabecera">
-    <div class="campana-titulo"><p class="chapter">${e(materia.nombre)}</p><h1 id="mapa-titulo">Camino de la materia</h1>
+    <div class="campana-titulo"><p class="chapter">${e(materia.nombre)}</p><h1 id="mapa-titulo" tabindex="-1">Camino de la materia</h1>
       <p>Elige un parcial para entrar a su mapa. Al final del camino te espera el Dragón.</p></div>
     <div class="campana-progreso"><div><b>Gólems vencidos</b><span>${vencidos} de ${total} ${plural(total, "parcial", "parciales")}</span></div>
       <progress max="${total || 1}" value="${vencidos}" aria-label="Gólems vencidos de ${e(materia.nombre)}"></progress>

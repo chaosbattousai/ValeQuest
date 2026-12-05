@@ -4,7 +4,7 @@ import { resultadoJefe } from "./jefes.mjs";
 export { oroPorTema } from "./premios.mjs";
 
 export const golemCompletoVencido = (simulacros, capituloId) => (simulacros ?? []).some(intento =>
-  intento.combate && intento.seleccion?.includes(capituloId) && !intento.temasElegidos && resultadoJefe(intento).victoria);
+  intento.combate && intento.seleccion?.includes(capituloId) && intento.temasElegidos === undefined && resultadoJefe(intento).victoria);
 
 // Quien ya ganó un Dragón de la materia puede volver a desafiarlo, aunque le falten gólems: lo ya ganado se respeta.
 export const dragonVencido = (simulacros, materiaId, materiaDe = intento => intento.materiaId) => (simulacros ?? []).some(intento =>

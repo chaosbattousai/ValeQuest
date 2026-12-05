@@ -546,7 +546,10 @@
     "beautiful": "hermoso / hermosa",
     "say": "decir",
     "only": "solo / solamente",
-    "ms": "Sra. / Srta."
+    "ms": "Sra. / Srta.",
+    "beautifully": "de forma hermosa / muy bien",
+    "steals": "roba",
+    "steal": "robar"
   },
   "ayudas": {
     "ingles-parcial1-s1-reglas": {
@@ -6172,6 +6175,174 @@
           "pistasReveladoras": [
             2
           ]
+        },
+        {
+          "id": "ingles-parcial1-s2-d13",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "libro-myths-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "“A fantasy creature that is half woman and half bird and sings beautifully near the water.”",
+          "instruccion": "Lee la definición y elige la palabra en inglés que describe.",
+          "pistas": [
+            "Empieza con «s» y tiene 5 letras.",
+            "La respuesta es: siren."
+          ],
+          "explicacion": "La definición describe «siren» (sirena (mitad pájaro)).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "dragon"
+            },
+            {
+              "id": "o2",
+              "texto": "siren"
+            },
+            {
+              "id": "o3",
+              "texto": "feathers"
+            },
+            {
+              "id": "o4",
+              "texto": "centaur"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-t13",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "libro-myths-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué significa «siren»?",
+          "instruccion": "Elige el significado en español de la palabra en inglés.",
+          "pistas": [
+            "Piensa en la definición: A fantasy creature that is half woman and half bird and sings beautifully near the water.",
+            "«siren» significa sirena (mitad pájaro)."
+          ],
+          "explicacion": "«siren» significa sirena (mitad pájaro).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "dragón"
+            },
+            {
+              "id": "o2",
+              "texto": "luna"
+            },
+            {
+              "id": "o3",
+              "texto": "sirena (mitad pájaro)"
+            },
+            {
+              "id": "o4",
+              "texto": "plumas"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-d14",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "libro-myths-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "“A fantasy creature that is half woman and half bird. It cannot sing, and it steals food from people.”",
+          "instruccion": "Lee la definición y elige la palabra en inglés que describe.",
+          "pistas": [
+            "Empieza con «h» y tiene 5 letras.",
+            "La respuesta es: harpy."
+          ],
+          "explicacion": "La definición describe «harpy» (arpía).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "unicorn"
+            },
+            {
+              "id": "o2",
+              "texto": "tourist"
+            },
+            {
+              "id": "o3",
+              "texto": "harpy"
+            },
+            {
+              "id": "o4",
+              "texto": "griffin"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-t14",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "libro-myths-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué significa «harpy»?",
+          "instruccion": "Elige el significado en español de la palabra en inglés.",
+          "pistas": [
+            "Piensa en la definición: A fantasy creature that is half woman and half bird. It cannot sing, and it steals food from people.",
+            "«harpy» significa arpía."
+          ],
+          "explicacion": "«harpy» significa arpía.",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "grifo"
+            },
+            {
+              "id": "o2",
+              "texto": "arpía"
+            },
+            {
+              "id": "o3",
+              "texto": "Marte"
+            },
+            {
+              "id": "o4",
+              "texto": "turista"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          }
         }
       ]
     },
@@ -7112,6 +7283,60 @@
           "respuesta": {
             "aceptadas": [
               "feathers"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "id": "ingles-parcial1-s3-e26",
+          "conceptoId": "ingles-parcial1-s3-concepto",
+          "ayudas": [
+            "ingles-parcial1-s3-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "libro-myths-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «sirena (mitad mujer, mitad pájaro)» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «s» y tiene 5 letras.",
+            "Es: siren (s-i-r-e-n)"
+          ],
+          "explicacion": "Es: siren.",
+          "respuesta": {
+            "aceptadas": [
+              "siren"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "id": "ingles-parcial1-s3-e27",
+          "conceptoId": "ingles-parcial1-s3-concepto",
+          "ayudas": [
+            "ingles-parcial1-s3-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "libro-myths-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «arpía» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «h» y tiene 5 letras.",
+            "Es: harpy (h-a-r-p-y)"
+          ],
+          "explicacion": "Es: harpy.",
+          "respuesta": {
+            "aceptadas": [
+              "harpy"
             ],
             "ignorarTildes": false
           }
@@ -8559,6 +8784,90 @@
           ],
           "respuesta": {
             "opcionId": "o4"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s4-c13",
+          "conceptoId": "ingles-parcial1-s4-concepto",
+          "ayudas": [
+            "ingles-parcial1-s4-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "libro-myths-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "The ___ is half woman and half bird, and it sings beautifully near the sea.",
+          "instruccion": "Elige la palabra que completa la oración.",
+          "pistas": [
+            "Es mitad mujer y mitad pájaro, y canta muy bien.",
+            "La respuesta es: siren."
+          ],
+          "explicacion": "La oración se completa con «siren».",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "mermaid"
+            },
+            {
+              "id": "o2",
+              "texto": "siren"
+            },
+            {
+              "id": "o3",
+              "texto": "centaur"
+            },
+            {
+              "id": "o4",
+              "texto": "dragon"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          }
+        },
+        {
+          "id": "ingles-parcial1-s4-c14",
+          "conceptoId": "ingles-parcial1-s4-concepto",
+          "ayudas": [
+            "ingles-parcial1-s4-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "libro-myths-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "The ___ cannot sing, but it steals food from people.",
+          "instruccion": "Elige la palabra que completa la oración.",
+          "pistas": [
+            "Es mitad mujer y mitad pájaro, pero no canta.",
+            "La respuesta es: harpy."
+          ],
+          "explicacion": "La oración se completa con «harpy».",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "siren"
+            },
+            {
+              "id": "o2",
+              "texto": "unicorn"
+            },
+            {
+              "id": "o3",
+              "texto": "harpy"
+            },
+            {
+              "id": "o4",
+              "texto": "mermaid"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
           }
         }
       ]

@@ -1,5 +1,5 @@
 import { escapar as e } from "./ayudas.mjs";
-import { solucion } from "./ejercicios.mjs";
+import { complementoDe, solucion } from "./ejercicios.mjs";
 import { traduccion, textoOpcion } from "./idiomas.mjs";
 import { mostrarVisuales } from "./visuales.mjs";
 import { textoMonedas } from "./monedas.mjs";
@@ -153,11 +153,11 @@ export function textoSolucionTraducido(pregunta) {
     ? `<div class="traduccion" lang="es">${claves.length ? `<b>${claves.map(e).join(" · ")}</b>` : ""}${traduccion(pregunta)?.explicacion ? `<p>${e(traduccion(pregunta).explicacion)}</p>` : ""}</div>` : "";
 }
 
-export function retroalimentacion(pregunta, estado, traducir = false) {
+export function retroalimentacion(pregunta, estado, traducir = false, respuesta = null) {
   const mensajes = {
     vacia: ["Falta responder", "Elige o escribe una respuesta y vuelve a revisar."],
     incompleta: ["Faltan elementos", "Completa las fichas o las filas que quedan."],
-    correcta: ["¡Bien hecho!", pregunta.explicacion],
+    correcta: ["¡Bien hecho!", complementoDe(pregunta, respuesta) ?? pregunta.explicacion],
     incorrecta: ["Vamos a revisarlo", pregunta.pistas[0]]
   };
   const [titulo, detalle] = mensajes[estado];

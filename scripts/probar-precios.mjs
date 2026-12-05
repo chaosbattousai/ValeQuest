@@ -55,3 +55,61 @@ test("fijarCategoria no toca artículos fuera de venta ni de otras categorías",
   assert.deepEqual([...fijarCategoria(catalogo, "inexistente", 60)], []);
   assert.deepEqual([...fijarCategoria(catalogo, "cabeza", 0)], [], "precio inválido no cambia nada");
 });
+
+// --- El catálogo de la tienda usa los precios del adulto ---
+import { crearCatalogoTienda } from "../juego/catalogo-tienda.mjs";
+
+globalThis.MutationObserver ??= class { observe() {} };
+const filaCatalogo = (id, precio) => ({ id, nombre: `Artículo ${id}`, ranura: "cabeza", precio, imagen: `hats/${id}.png`, capa: `hats/${id}.png`, en_venta: true });
+const baseTienda = [filaCatalogo("a", 50), filaCatalogo("b", 80)];
+const almacen = () => { const m = new Map(); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, v), removeItem: k => m.delete(k) }; };
+const nubeCon = (precios, { falla = false } = {}) => ({
+  leerTienda: async () => { if (falla) throw new Error("sin red"); return baseTienda; },
+  leerRender: async () => [], leerAjustes: async () => [],
+  leerPrecios: async () => { if (precios instanceof Error) throw precios; return precios; }
+});
+const crear = (nube, almacenamiento = almacen()) => crearCatalogoTienda({ nube, almacenamiento, espacio: "dev:t", url: "https://x.supabase.co",
+  raiz: { querySelectorAll: () => [] }, actualizarVista: () => {} });
+const precios = tienda => Object.fromEntries(tienda.articulos().map(a => [a.id, a.precio]));
+
+test("sin ajustes la tienda muestra los precios del catálogo", async () => {
+  const tienda = crear(nubeCon([]));
+  await tienda.actualizar();
+  assert.deepEqual(precios(tienda), { a: 50, b: 80 });
+  assert.equal(tienda.estado(), "listo");
+});
+
+test("un ajuste válido prevalece; preciosBase conserva el original; los inválidos se ignoran", async () => {
+  const tienda = crear(nubeCon([{ id: "a", precio: 99 }, { id: "b", precio: 0 }, { id: "zz", precio: 5 }, { id: "a2", precio: "x" }]));
+  await tienda.actualizar();
+  assert.deepEqual(precios(tienda), { a: 99, b: 80 });
+  assert.deepEqual([...tienda.preciosBase()], [["a", 50], ["b", 80]]);
+  assert.deepEqual([...tienda.ajustesPrecio()], [["a", 99]]);
+});
+
+test("si falla la lectura de precios la tienda sigue con los del catálogo", async () => {
+  const tienda = crear(nubeCon(new Error("sin permiso")));
+  await tienda.actualizar();
+  assert.equal(tienda.estado(), "listo");
+  assert.deepEqual(precios(tienda), { a: 50, b: 80 });
+});
+
+test("sin conexión se restauran el catálogo y los precios guardados en la caché", async () => {
+  const almacenamiento = almacen();
+  await crear(nubeCon([{ id: "b", precio: 120 }]), almacenamiento).actualizar();
+  const sinRed = crear(nubeCon([], { falla: true }), almacenamiento);
+  assert.deepEqual(precios(sinRed), { a: 50, b: 120 }, "antes de pedir nada, ya muestra lo guardado");
+  await sinRed.actualizar();
+  assert.deepEqual(precios(sinRed), { a: 50, b: 120 });
+});
+
+test("fijarPrecios actualiza en memoria y en la caché tras guardar en la nube", async () => {
+  const almacenamiento = almacen();
+  const tienda = crear(nubeCon([]), almacenamiento);
+  await tienda.actualizar();
+  tienda.fijarPrecios([{ id: "a", precio: 70 }]);
+  assert.deepEqual(precios(tienda), { a: 70, b: 80 });
+  assert.deepEqual(precios(crear(nubeCon([], { falla: true }), almacenamiento)), { a: 70, b: 80 });
+  tienda.fijarPrecios([]);
+  assert.deepEqual(precios(tienda), { a: 50, b: 80 }, "sin filas vuelve al precio original");
+});

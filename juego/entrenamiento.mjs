@@ -5,7 +5,7 @@ import { ayudasUtiles } from "./ayudas-loki.mjs";
 import { barajar, evaluar, secuenciaDeOpciones, solucion } from "./ejercicios.mjs";
 import { conceptosParaRepaso, dominio } from "./dominio.mjs";
 import { evaluarTema, prioridadEntrenamiento, compararEntrenamientos } from "./recomendaciones.mjs";
-import { configuracionJefe, elegirPreguntasTema, proteccionJefe, repartirPreguntas, seleccionarJefe, programarRefuerzo, resultadoJefe,
+import { configuracionJefe, elegirPreguntasTema, proteccionJefe, repartirDragon, seleccionarJefe, programarRefuerzo, resultadoJefe,
   vidasIniciales, vidasRestantes, cerrarPorCaida, cerrarPorVictoria, victoriaAsegurada } from "./jefes.mjs";
 import { crearLoki } from "./loki.mjs";
 import { anotarAyuda, contarRespondidas, crearMision, cuentaParaCampana, idIntento, pendientesDe, prepararRefuerzo, registrarRevision, resultadoMision, temaSuperado } from "./misiones.mjs";
@@ -801,7 +801,7 @@ function abrirJefes(origen, modo) {
       <div class="desafios-grid">
         ${modoDesafio === "dragon"
           ? htmlTarjetaDragon({ materia: materiaDesafio, nombreDe: id => capitulos[id].nombre, estado: estadoDragon(materiaDesafio, guardado.datos.simulacros, materiaDeSimulacro),
-            activo: Boolean(activo), arte: dragon, opciones })
+            activo: Boolean(activo), arte: dragon, opciones, maximoPreguntas: configuracionJefe.maximoPreguntas })
           : htmlTarjetasGolem({ capitulo: capituloDesafio, estado: estadoGolem(capituloDesafio, superado, guardado.datos.simulacros),
             elegibles: temasElegibles(capituloDesafio, superado), oroCompleto: bonificaciones.golem, oroPorTema: oroPorTema(capituloDesafio.temas.length),
             maximoPreguntas: configuracionJefe.maximoPreguntas, temasEvaluados, activo: Boolean(activo), arte: golem })}
@@ -873,15 +873,14 @@ function iniciarSimulacro(tipo, seleccionFija = null, temasElegidos = null) {
     }
     gruposPorCapitulo.push(grupos);
   }
-  const grupos = repartirPreguntas(gruposPorCapitulo, Infinity);
-  preguntas.push(...repartirPreguntas(grupos, configuracionJefe.maximoPreguntas)
-    .sort((a, b) => seleccion.indexOf(a.capituloId) - seleccion.indexOf(b.capituloId)));
-  const coberturaReducida = preguntas.length < grupos.reduce((total, grupo) => total + grupo.length, 0);
+  const reparto = repartirDragon(gruposPorCapitulo);
+  preguntas.push(...reparto.preguntas.sort((a, b) => seleccion.indexOf(a.capituloId) - seleccion.indexOf(b.capituloId)));
+  const coberturaReducida = reparto.reducida;
   if (seleccion.length > 1) {
     const usados = new Set(preguntas.map(p => p.id));
     const conceptos = new Set();
     for (const id of seleccion) {
-      if (preguntas.length >= configuracionJefe.maximoPreguntas) break;
+      if (preguntas.length >= reparto.limite) break;
       const candidatas = barajar(capituloPreguntas(id).filter(({ pregunta }) =>
         pregunta.aptaParaSimulacro !== false && !usados.has(pregunta.id) && !conceptos.has(pregunta.conceptoId)));
       const elegida = candidatas[0];
@@ -896,7 +895,7 @@ function iniciarSimulacro(tipo, seleccionFija = null, temasElegidos = null) {
   }
   if (!preguntas.length) return;
   guardado.datos.simulacroActivo = { id: idIntento(), materiaId: materiaDesafio.id, tipo, seleccion, preguntas, indice: 0,
-    coberturaReducida, vidas: vidasIniciales(preguntas) };
+    coberturaReducida, cobertura: { temas: reparto.temas, cubiertos: reparto.cubiertos }, vidas: vidasIniciales(preguntas) };
   registrarEncuentro(guardado.datos, guardado.datos.simulacroActivo, materiaDesafio.id);
   guardado.guardar();
   mostrarSimulacro();
@@ -1294,7 +1293,8 @@ function mostrarResultadoSimulacro(intento, recienTerminado = false) {
         <ul>${resultado.porTema.map(t => `<li>${e(temas.get(t.id)?.tema.nombre ?? t.id)}: ${t.correctas} de ${t.total} correctas en preguntas iniciales</li>`).join("")}</ul>
         ${intento.insuficientes?.length ? `<p>Faltan preguntas en: ${intento.insuficientes.map(t => `${e(temas.get(t.temaId)?.tema.nombre ?? t.temaId)} (${t.disponibles} disponibles)`).join(" · ")}.</p>` : ""}
         <p>Mejor resultado: ${Math.round(mejor.proporcion * 100)} % · ${mejor.estrellas} estrellas</p></section>` : ""}
-      ${intento.coberturaReducida ? `<p>El límite de ${configuracionJefe.maximoPreguntas} preguntas redujo la cobertura. Se evaluaron
+      ${intento.cobertura ? `<p>Temas cubiertos: ${intento.cobertura.cubiertos} de ${intento.cobertura.temas}.${intento.coberturaReducida ? ` Por el límite de preguntas no entraron todas las de cada tema.` : ""}</p>`
+        : intento.coberturaReducida ? `<p>El límite de ${configuracionJefe.maximoPreguntas} preguntas redujo la cobertura. Se evaluaron
         ${new Set(intento.preguntas.map(p => p.temaId)).size} de ${intento.seleccion.reduce((n, id) => n + (capitulos[id]?.temas.length ?? 0), 0)} temas.</p>` : ""}
       <section class="resultado-repaso"><h2>Conceptos para reforzar</h2>
         <p>${conceptos.length ? conceptos.map(e).join(" · ") : "Ninguno en este intento."}</p>

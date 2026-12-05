@@ -126,3 +126,21 @@ test("la Ficha muestra las estrellas de cada tema con texto accesible", () => {
   assert.match(html, /aria-label="2 de 3 estrellas"/u);
   assert.ok(html.includes('estrella-llena">★★</span><span class="estrella-vacia">☆</span>'));
 });
+
+// --- Mensajes ---
+import { mensajeFaltan, mensajeGanada } from "../juego/estrellas.mjs";
+
+test("el aviso de Loki dice cuántas estrellas se ganaron", () => {
+  assert.equal(mensajeGanada("Tema", 0, 1), "¡Ganaste una estrella en Tema!");
+  assert.equal(mensajeGanada("Tema", 1, 2), "¡Ganaste una estrella en Tema!");
+  assert.equal(mensajeGanada("Tema", 0, 3), "¡Ganaste 3 estrellas en Tema!");
+  assert.equal(mensajeGanada("Tema", 0, 2), "¡Ganaste 2 estrellas en Tema!");
+});
+
+test("mensajeFaltan no miente: banco vacío, 3 estrellas con banco ampliado y tema completo", () => {
+  assert.equal(mensajeFaltan({ exitos: 14, total: 16, faltan: 2 }), "Te faltan 2 preguntas nuevas para la siguiente estrella.");
+  assert.equal(mensajeFaltan({ exitos: 15, total: 16, faltan: 1 }), "Te falta 1 pregunta nueva para la siguiente estrella.");
+  assert.equal(mensajeFaltan({ exitos: 16, total: 16, faltan: null }), "¡Ya acertaste todas las preguntas de este tema!");
+  assert.equal(mensajeFaltan({ exitos: 16, total: 20, faltan: null }), "Tienes las 3 estrellas de este tema.", "banco ampliado tras ganar 3");
+  assert.equal(mensajeFaltan({ exitos: 0, total: 0, faltan: null }), "Este tema todavía no tiene preguntas.");
+});

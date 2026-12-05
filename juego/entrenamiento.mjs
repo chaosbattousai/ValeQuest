@@ -20,7 +20,7 @@ import { traduccion, permiteTraduccion } from "./idiomas.mjs";
 import { mostrarVisuales } from "./visuales.mjs";
 import { fichaAventurera, arteColeccion, crearAvisosLogros, tituloDesafio } from "./pantallas-rpg.mjs";
 import { alternarLucida, normalizarLucidas } from "./medallero.mjs";
-import { estrellasDeTema, etiquetaEstrellas, htmlEstrellas, registrarEstrellas } from "./estrellas.mjs";
+import { estrellasDeTema, etiquetaEstrellas, htmlEstrellas, mensajeFaltan, mensajeGanada, registrarEstrellas } from "./estrellas.mjs";
 import { confirmarAccesorio, indicadorTienda, listaTienda, mochilaTienda, pantallaTienda, probadorAccesorio, actualizarProbador } from "./tienda.mjs";
 import { accesorioEquipable, capasMascota, equipoMascota, piezasMedallero, repisaMedallas, retratoMascota, vitrinaMedallas } from "./accesorios.mjs";
 import { crearCatalogoTienda } from "./catalogo-tienda.mjs";
@@ -206,6 +206,7 @@ function iniciarXP() {
   guardado.guardar();
 }
 iniciarXP();
+sincronizarEstrellas();
 
 ayudasLoki.innerHTML = [
   boton("pista", "Dame una pista", "secondary", "bulb"),
@@ -530,8 +531,8 @@ function navegar(direccion) {
   }
   renderizar();
   if (mision.etapa === "resumen") {
-    const gana = sincronizarEstrellas().some(subida => subida.temaId === tema.id);
-    if (gana) loki.reaccionar("celebrate", `¡Ganaste una estrella en ${tema.nombre}!`);
+    const gana = sincronizarEstrellas().find(subida => subida.temaId === tema.id);
+    if (gana) loki.reaccionar("celebrate", mensajeGanada(tema.nombre, gana.desde, gana.hasta));
     else loki.reaccionar(resultadoMision(mision).superada ? "celebrate" : "encourage");
   }
 }
@@ -580,10 +581,8 @@ function sincronizarEstrellas() {
 }
 
 function bloqueEstrellas(parada) {
-  const { estrellas, faltan } = estrellasDeTema(guardado.datos, parada);
-  const mensaje = faltan === null ? "¡Ya acertaste todas las preguntas de este tema!"
-    : `Te ${faltan === 1 ? "falta 1 pregunta nueva" : `faltan ${faltan} preguntas nuevas`} para la siguiente estrella.`;
-  return `<div class="mapa-estrellas"><small>Estrellas</small><b>${htmlEstrellas(estrellas)}</b><span>${mensaje}</span></div>`;
+  const info = estrellasDeTema(guardado.datos, parada);
+  return `<div class="mapa-estrellas"><small>Estrellas</small><b>${htmlEstrellas(info.estrellas)}</b><span>${mensajeFaltan(info)}</span></div>`;
 }
 
 function renderizarMapa(idSeleccionado = tema.id) {
@@ -2190,6 +2189,7 @@ function cargarPartidaNube(datos, perfil, { fusion = false } = {}) {
   const premiada = reclamarPremios();
   if (datos.economia !== VERSION_ECONOMIA || premiada) setTimeout(() => { marcado = null; guardado.guardar(); }, 0);
   iniciarXP();
+  sincronizarEstrellas();
   restaurarPreferenciaLoki();
   cargarTema(temas.get(guardado.datos.temaActivo) ?? temas.values().next().value, true);
   mostrarInicio();

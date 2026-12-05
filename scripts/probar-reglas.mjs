@@ -57,14 +57,19 @@ assert.equal(new Set(jefeLargo.preguntas.map(p => p.temaId)).size, 58);
 assert.equal(jefeLargo.coberturaReducida, true);
 assert.deepEqual(repartirPreguntas([[1, 3], [2, 4]], 3), [1, 2, 3]);
 
-const conSolucion = tema.preguntas.find(p => p.pistasReveladoras?.includes(2));
-const intentoConAyuda = crearMision({ ...tema, preguntas: [conSolucion] });
-const fichaConAyuda = intentoConAyuda.preguntas[conSolucion.id];
-fichaConAyuda.ayudas.push("pista-2");
-fichaConAyuda.borrador = correcta(conSolucion);
-registrarRevision(intentoConAyuda, conSolucion, fichaConAyuda, evaluar(conSolucion, fichaConAyuda.borrador));
-assert.equal(fichaConAyuda.acertada, false, "Consultar una pista que revela la clave deja pendiente la comprobación");
-assert.ok(fichaConAyuda.revisiones[0].ayudas.includes("solucion"));
+const conAyuda = tema.preguntas[0];
+const intentoConAyuda = crearMision({ ...tema, preguntas: [conAyuda] });
+const fichaConAyuda = intentoConAyuda.preguntas[conAyuda.id];
+fichaConAyuda.ayudas.push("pista-1", "pista-2");
+fichaConAyuda.borrador = correcta(conAyuda);
+registrarRevision(intentoConAyuda, conAyuda, fichaConAyuda, evaluar(conAyuda, fichaConAyuda.borrador));
+assert.equal(fichaConAyuda.acertada, true, "Las pistas guían y no impiden acertar");
+const intentoConSolucion = crearMision({ ...tema, preguntas: [conAyuda] });
+const fichaConSolucion = intentoConSolucion.preguntas[conAyuda.id];
+fichaConSolucion.ayudas.push("solucion");
+fichaConSolucion.borrador = correcta(conAyuda);
+registrarRevision(intentoConSolucion, conAyuda, fichaConSolucion, evaluar(conAyuda, fichaConSolucion.borrador));
+assert.equal(fichaConSolucion.acertada, false, "Ver la solución deja pendiente la comprobación");
 
 // Oro: límite diario para repasos y semanal por materia para el Dragón.
 const lunes = new Date(2026, 10, 30, 12).getTime(), dia = 86400000;

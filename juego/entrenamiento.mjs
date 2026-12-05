@@ -1,6 +1,7 @@
 import { espacioPartida } from "./espacio-partida.mjs";
 import { evidenciasDe } from "./evidencias.mjs";
 import { crearDialogo, crearGlosario, escapar as e, prepararTablas } from "./ayudas.mjs";
+import { ayudasUtiles } from "./ayudas-loki.mjs";
 import { barajar, evaluar, secuenciaDeOpciones, solucion } from "./ejercicios.mjs";
 import { conceptosParaRepaso, dominio } from "./dominio.mjs";
 import { evaluarTema, prioridadEntrenamiento, compararEntrenamientos } from "./recomendaciones.mjs";
@@ -470,6 +471,7 @@ function renderizar(enfocar = true) {
 function actualizarAyudas(actual) {
   ayudasLoki.querySelector("[data-action='pista']").hidden = !actual;
   ayudasLoki.querySelector("[data-action='solucion']").hidden = !actual?.ficha.revision;
+  ayudasLoki.querySelector("[data-action='tablas']").hidden = !ayudasUtiles(capitulo, tema, actual?.pregunta).length;
   ajustarEspacioLoki();
 }
 
@@ -1447,14 +1449,11 @@ function abrirPista(origen, avanzar = false) {
   const { ficha, pregunta } = actual;
   if (!ficha.pistasVistas || avanzar) ficha.pistasVistas = Math.min(pregunta.pistas.length, ficha.pistasVistas + 1);
   const numero = ficha.pistasVistas;
-  const revela = pregunta.pistasReveladoras?.includes(numero);
-  const siguienteRevela = pregunta.pistasReveladoras?.includes(numero + 1);
-  const otra = numero < pregunta.pistas.length
-    ? boton("otra-pista", siguienteRevela ? "Ver solución" : "Dame otra pista", "secondary", "bulb") : "";
+  const otra = numero < pregunta.pistas.length ? boton("otra-pista", "Dame otra pista", "secondary", "bulb") : "";
   const pistaTraducida = permiteTraduccion(capitulo, "practica") && guardado.datos.preferencias.idiomas?.[capitulo.id] ? traduccion(pregunta)?.pistas?.[numero - 1] : null;
-  abrirAyuda(revela ? "Solución razonada" : `Pista ${numero} de ${pregunta.pistas.length}`,
+  abrirAyuda(`Pista ${numero} de ${pregunta.pistas.length}`,
     `<p>${e(pregunta.pistas[numero - 1])}</p>${pistaTraducida ? `<p class="traduccion" lang="es">${e(pistaTraducida)}</p>` : ""}${mostrarVisuales(pregunta.visualesPistas?.[numero - 1], capitulo.recursosVisuales, Boolean(pistaTraducida))}${otra}`, origen,
-    { pista: !revela, tipo: revela ? "solucion" : `pista-${numero}` });
+    { pista: true, tipo: `pista-${numero}` });
 }
 
 function abrirConcepto(origen) {
@@ -1485,17 +1484,17 @@ function abrirEjemplo(origen) {
   abrirAyuda("Ejemplo resuelto", html, origen, { tipo: "ejemplo" });
 }
 
-function enlacesAyudas(ids) {
-  return [...new Set(ids)].map(id => {
-    const ayuda = capitulo.ayudas[id];
-    return `<button type="button" class="secondary" data-action="consulta" data-id="${e(id)}">${e(ayuda.etiqueta)}</button>`;
-  }).join("");
-}
-
 function abrirTablas(origen) {
-  const ids = activa()?.pregunta.ayudas ?? tema.ayudas;
-  abrirAyuda("Reglas y tablas", `<div class="dialog-actions">${boton("concepto", "Ver cuadros del tema", "secondary", "table")}
-    ${enlacesAyudas(ids)}</div>`, origen);
+  const ids = ayudasUtiles(capitulo, tema, activa()?.pregunta);
+  if (ids.length === 1) return abrirConsulta(ids[0], origen);
+  const traducir = traduccionActiva(capitulo);
+  const secciones = ids.map(id => {
+    const ayuda = capitulo.ayudas[id];
+    const t = traducir ? traduccion(ayuda) : null;
+    guardarAyuda(`tabla-${id}`);
+    return `<section><h3>${e(ayuda.titulo)}</h3>${ayuda.html}${t?.html ? bloqueTraducido(t.html) : ""}${mostrarVisuales(ayuda.visuales, capitulo.recursosVisuales, Boolean(t))}</section>`;
+  }).join("");
+  abrirAyuda("Reglas y tablas", secciones, origen);
 }
 
 function abrirBiblioteca(origen) {
@@ -2005,7 +2004,6 @@ const acciones = {
     const actual = activa();
     if (actual?.ficha.revision) abrirAyuda("Solución razonada", textoSolucion(actual.pregunta, traduccionActiva(capitulo, "practica"), capitulo.recursosVisuales), origen, { tipo: "solucion" });
   },
-  consulta: origen => abrirConsulta(origen.dataset.id, origen),
   "agregar-ficha": origen => ordenarFicha(origen, true),
   "quitar-ficha": origen => ordenarFicha(origen, false),
   "cambiar-tema": origen => {

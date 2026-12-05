@@ -122,6 +122,7 @@ export function validarCapitulo(modulo, entrada, materiaId) {
   }
   const validarVisuales = (registro, donde) => {
     if (registro.visuales !== undefined) referencias(registro.visuales, idsVisuales, donde);
+    if (registro.ilustraciones !== undefined) referencias(registro.ilustraciones, idsVisuales, donde);
     if (registro.visualesExplicacion !== undefined) referencias(registro.visualesExplicacion, idsVisuales, donde);
     if (registro.visualesPistas !== undefined) {
       assert.ok(Array.isArray(registro.visualesPistas) && registro.visualesPistas.length === registro.pistas?.length, `${donde}: imágenes de pistas inválidas`);
@@ -188,6 +189,14 @@ export function validarCapitulo(modulo, entrada, materiaId) {
       referencias(pregunta.ayudas, ayudas, id);
       validarRespuesta(pregunta);
       if (pregunta.contexto !== undefined) assert.ok(texto(pregunta.contexto), `${id}: contexto vacío`);
+      if (pregunta.respuesta?.complementos !== undefined) {
+        const aceptadas = new Set(pregunta.respuesta.aceptadas?.map(normalizar));
+        assert.ok(pregunta.tipo === "escrita" && lista(pregunta.respuesta.complementos), `${id}: complementos solo en preguntas escritas`);
+        for (const complemento of pregunta.respuesta.complementos) {
+          assert.ok(listaDeTextos(complemento.respuestas) && complemento.respuestas.every(r => aceptadas.has(normalizar(r))) && texto(complemento.nota),
+            `${id}: cada complemento debe apuntar a respuestas aceptadas y tener nota`);
+        }
+      }
       if (pregunta.instruccion !== undefined) assert.ok(texto(pregunta.instruccion) && pregunta.instruccion.length <= 160, `${id}: instrucción vacía o demasiado larga`);
       if (pregunta.aptaParaSimulacro !== undefined) assert.equal(typeof pregunta.aptaParaSimulacro, "boolean", id);
       if (pregunta.aptaParaSimulacro === false) {

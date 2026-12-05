@@ -478,7 +478,7 @@ function pintarRevision({ pregunta, ficha }, aviso) {
   const estado = aviso ?? (coincideBorrador ? ficha.revision.estado : null);
   const retro = $("#retroalimentacion");
   const traducir = permiteTraduccion(capitulo, "practica") && Boolean(guardado.datos.preferencias.idiomas?.[capitulo.id]);
-  retro.innerHTML = estado ? retroalimentacion(pregunta, estado, traducir) + ((estado === "correcta" || estado === "incorrecta") ? mostrarVisuales(pregunta.visualesExplicacion, capitulo.recursosVisuales, traducir) : "") : "";
+  retro.innerHTML = estado ? retroalimentacion(pregunta, estado, traducir, ficha.borrador) + ((estado === "correcta" || estado === "incorrecta") ? mostrarVisuales(pregunta.visualesExplicacion, capitulo.recursosVisuales, traducir) : "") : "";
   if (estado === "correcta" && !ficha.acertada) {
     const nota = document.createElement("p");
     nota.textContent = "Podrás confirmar lo aprendido con otra pregunta en el refuerzo.";

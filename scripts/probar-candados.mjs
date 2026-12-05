@@ -110,3 +110,63 @@ test("premiarGolems procesa los intentos en orden y no duplica", () => {
   assert.equal(total(b), 100);
   assert.deepEqual(premiarGolems({}, "p1", 12, [intento({ victoria: false }), intento({ seleccion: ["p2"] })]), [], "derrotas y otros parciales no pagan");
 });
+
+// --- Tarjetas de la sala de desafíos ---
+import { htmlTarjetaDragon, htmlTarjetasGolem } from "../juego/vista-jefes.mjs";
+
+const baseGolem = { capitulo: { id: "p1", nombre: "Primer parcial", temas: [{ id: "a" }, { id: "b" }, { id: "c" }] }, oroCompleto: 100, oroPorTema: 6,
+  maximoPreguntas: 60, temasEvaluados: 3, activo: false, arte: "" };
+
+test("gólem bloqueado: avisa cuántas misiones faltan, las enlaza y no ofrece iniciar", () => {
+  const html = htmlTarjetasGolem({ ...baseGolem, estado: { puede: false, vencido: false, pendientes: [{ id: "b", nombre: "Tema <B>" }, { id: "c", nombre: "Tema C" }] }, elegibles: [{ id: "a", nombre: "Tema A" }] });
+  assert.match(html, /Te faltan 2 misiones/u);
+  assert.match(html, /data-action="cambiar-tema" data-id="b"/u);
+  assert.match(html, /Tema &lt;B&gt;/u, "nombres escapados");
+  assert.doesNotMatch(html, /data-action="iniciar-jefe"/u);
+  assert.match(html, /name="tema-elegido" value="a"/u, "el elegido sí se ofrece con los temas superados");
+  assert.doesNotMatch(html, /value="b"/u);
+  assert.match(html, /data-action="iniciar-jefe-elegido"/u);
+});
+
+test("gólem con una sola misión pendiente usa el singular", () => {
+  const html = htmlTarjetasGolem({ ...baseGolem, estado: { puede: false, vencido: false, pendientes: [{ id: "c", nombre: "Tema C" }] }, elegibles: [] });
+  assert.match(html, /Te falta 1 misión/u);
+});
+
+test("gólem habilitado o ya vencido muestra el botón y el resto de la información", () => {
+  const listo = htmlTarjetasGolem({ ...baseGolem, estado: { puede: true, vencido: false, pendientes: [] }, elegibles: [{ id: "a", nombre: "A" }] });
+  assert.match(listo, /data-action="iniciar-jefe"[^>]*>[^<]*(<[^>]+>)*Desafiar al jefe/u);
+  assert.doesNotMatch(listo, /Te falt/u);
+  const vencido = htmlTarjetasGolem({ ...baseGolem, estado: { puede: true, vencido: true, pendientes: [{ id: "b", nombre: "B" }] }, elegibles: [] });
+  assert.match(vencido, /Volver a desafiar/u);
+  assert.match(vencido, /data-action="iniciar-jefe"/u, "lo ya vencido se puede repetir aunque falten misiones");
+});
+
+test("el gólem de temas elegidos explica el oro y qué falta cuando no hay temas superados", () => {
+  const sin = htmlTarjetasGolem({ ...baseGolem, estado: { puede: false, vencido: false, pendientes: [{ id: "a", nombre: "A" }] }, elegibles: [] });
+  assert.match(sin, /Supera la misión de al menos un tema/u);
+  assert.doesNotMatch(sin, /data-action="iniciar-jefe-elegido"/u);
+  const con = htmlTarjetasGolem({ ...baseGolem, estado: { puede: false, vencido: false, pendientes: [] }, elegibles: [{ id: "a", nombre: "A" }] });
+  assert.match(con, /6 monedas de cobre/u, "muestra lo que paga cada tema nuevo");
+  assert.match(con, /no desbloquea al Dragón/u);
+});
+
+test("la sala sin temas evaluables no ofrece desafiar", () => {
+  const html = htmlTarjetasGolem({ ...baseGolem, temasEvaluados: 0, estado: { puede: true, vencido: false, pendientes: [] }, elegibles: [] });
+  assert.doesNotMatch(html, /data-action="iniciar-jefe"/u);
+});
+
+test("dragón bloqueado nombra los parciales que faltan; habilitado deja iniciar", () => {
+  const entrada = { materia: { id: "m", nombre: "Materia", capitulos: [{ id: "p1" }, { id: "p2" }] }, nombreDe: id => ({ p1: "Primer parcial", p2: "Segundo <parcial>" })[id],
+    activo: false, arte: "", opciones: "<label>opciones</label>" };
+  const bloqueado = htmlTarjetaDragon({ ...entrada, estado: { puede: false, faltan: ["p2"] } });
+  assert.match(bloqueado, /Segundo &lt;parcial&gt;/u);
+  assert.match(bloqueado, /gólem completo/u);
+  assert.doesNotMatch(bloqueado, /iniciar-dragon/u);
+  assert.doesNotMatch(bloqueado, /opciones/u);
+  const listo = htmlTarjetaDragon({ ...entrada, estado: { puede: true, faltan: [] } });
+  assert.match(listo, /data-action="iniciar-dragon"/u);
+  assert.match(listo, /opciones/u);
+  const enPausa = htmlTarjetaDragon({ ...entrada, activo: true, estado: { puede: true, faltan: [] } });
+  assert.doesNotMatch(enPausa, /iniciar-dragon/u);
+});

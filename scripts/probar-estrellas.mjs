@@ -72,3 +72,35 @@ test("registrarEstrellas ignora basura previa y no inventa temas", () => {
   assert.deepEqual(registrarEstrellas(vacio, [{ id: "n", preguntas: [] }]), []);
   assert.equal(vacio.estrellasTema, undefined, "sin cambios no se crea el campo");
 });
+
+// --- Fusión entre dispositivos y validación del perfil ---
+import { readFileSync } from "node:fs";
+import { fusionarPartidas } from "../juego/fusion.mjs";
+import { abrirPerfil, clavePerfil } from "../juego/perfil.mjs";
+
+const base = { version: 2, xpIds: [], premios: [], misiones: {}, historial: {}, simulacros: [] };
+
+test("la fusión conserva el máximo de estrellas por tema", () => {
+  const unida = fusionarPartidas({ ...base, estrellasTema: { a: 1, b: 3 } }, { ...base, estrellasTema: { a: 2, c: 1 } });
+  assert.deepEqual(unida.estrellasTema, { a: 2, b: 3, c: 1 });
+  assert.equal(Object.hasOwn(fusionarPartidas(base, base), "estrellasTema"), false, "sin el campo en ningún lado no se inventa");
+  assert.deepEqual(fusionarPartidas({ ...base, estrellasTema: { a: 3 } }, base).estrellasTema, { a: 3 });
+  assert.deepEqual(fusionarPartidas(base, { ...base, estrellasTema: { a: 2 } }).estrellasTema, { a: 2 });
+  assert.deepEqual(fusionarPartidas({ ...base, estrellasTema: { a: 9, b: "x" } }, { ...base, estrellasTema: { a: 1 } }).estrellasTema, { a: 1 }, "valores inválidos no ganan");
+});
+
+test("el perfil acepta estrellasTema como objeto y rechaza otra forma", () => {
+  const { temas } = JSON.parse(readFileSync(new URL("../contenido/sociales/parcial1.json", import.meta.url), "utf8"));
+  const cargar = estrellasTema => {
+    const valores = new Map();
+    const avisos = [];
+    const almacenamiento = () => ({ getItem: k => valores.get(k) ?? null, setItem: (k, v) => valores.set(k, v) });
+    const opciones = { almacenamiento, temas: new Map(temas.map(t => [t.id, t])), informar: m => avisos.push(m) };
+    const inicial = abrirPerfil(opciones);
+    valores.set(clavePerfil, JSON.stringify({ ...inicial.datos, estrellasTema }));
+    const abierto = abrirPerfil({ ...opciones, informar: m => avisos.push(m) });
+    return { avisos, datos: abierto.datos };
+  };
+  for (const bueno of [undefined, {}, { a: 3 }, { a: 9 }]) assert.deepEqual(cargar(bueno).avisos, [], `forma ${JSON.stringify(bueno)} debe cargar`);
+  for (const malo of [[], "x", 5, null]) assert.notDeepEqual(cargar(malo).avisos, [], `forma ${JSON.stringify(malo)} debe rechazarse`);
+});

@@ -4992,7 +4992,7 @@
             "Empieza con «m» y tiene 7 letras.",
             "La respuesta es: mermaid."
           ],
-          "explicacion": "La definición describe «mermaid» (sirena).",
+          "explicacion": "La definición describe «mermaid» (sirena mitad pez).",
           "opciones": [
             {
               "id": "o1",
@@ -5032,13 +5032,13 @@
           "instruccion": "Elige el significado en español de la palabra en inglés.",
           "pistas": [
             "Piensa en la definición: A fantasy woman with a fish tail who lives in the sea.",
-            "«mermaid» significa sirena."
+            "«mermaid» significa sirena (mitad pez)."
           ],
-          "explicacion": "«mermaid» significa sirena.",
+          "explicacion": "«mermaid» significa sirena (mitad pez).",
           "opciones": [
             {
               "id": "o1",
-              "texto": "sirena"
+              "texto": "sirena (mitad pez)"
             },
             {
               "id": "o2",
@@ -5634,7 +5634,7 @@
             },
             {
               "id": "o3",
-              "texto": "sirena"
+              "texto": "sirena (mitad pez)"
             },
             {
               "id": "o4",
@@ -5718,7 +5718,7 @@
             },
             {
               "id": "o3",
-              "texto": "sirena"
+              "texto": "sirena (mitad pez)"
             },
             {
               "id": "o4",
@@ -5794,7 +5794,7 @@
           "opciones": [
             {
               "id": "o1",
-              "texto": "sirena"
+              "texto": "sirena (mitad pez)"
             },
             {
               "id": "o2",
@@ -6859,13 +6859,13 @@
           ],
           "dificultad": 3,
           "tipo": "escrita",
-          "enunciado": "¿Cómo se dice «sirena» en inglés?",
+          "enunciado": "¿Cómo se dice «sirena» (mitad mujer, mitad pez) en inglés?",
           "instruccion": "Escribe la palabra en inglés.",
           "pistas": [
             "Empieza con «m» y tiene 7 letras.",
             "Es: mermaid (m-e-r-m-a-i-d)"
           ],
-          "explicacion": "Es: mermaid.",
+          "explicacion": "Es: mermaid (sirena mitad pez). La sirena mitad pájaro es siren.",
           "respuesta": {
             "aceptadas": [
               "mermaid"

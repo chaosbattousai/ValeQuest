@@ -336,7 +336,7 @@ function mostrarInicio() {
         <span class="inicio-xp"><span class="inicio-xp-detalle"><b>Experiencia global</b><span>${xp % 100} / 100 XP</span></span><progress max="100" value="${xp % 100}" aria-label="Experiencia global del nivel"></progress></span>
       </div></div>
       <div class="inicio-companeros" aria-label="${e(nombreJugador)} y Loki, listos para la aventura">
-        ${nombreJugador === "Vale" ? `<figure class="inicio-personaje inicio-vale"><img src="${avatar}" alt=""><figcaption>${e(nombreJugador)}</figcaption></figure>` : ""}
+        ${nombreJugador === "Vale" ? `<figure class="inicio-personaje inicio-vale"><img src="${avatar}" alt="">${htmlRepisa()}<figcaption>${e(nombreJugador)}</figcaption></figure>` : ""}
         <figure class="inicio-personaje inicio-loki">${retratoLokiEquipado("idle", { alt: "Loki, compañero husky" })}<figcaption>Loki</figcaption></figure>
       </div></div></header>
     <main class="shell inicio-contenido">

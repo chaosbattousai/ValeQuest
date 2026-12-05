@@ -69,9 +69,6 @@ export function anotarAyuda(destino, ayuda, ahora = Date.now()) {
 export function registrarRevision(mision, pregunta, ficha, acierto, baseId, ahora = Date.now()) {
   const respuesta = ficha.borrador;
   const ayudas = [...ficha.ayudas];
-  if (pregunta.pistasReveladoras?.some(numero => ayudas.includes(`pista-${numero}`)) && !ayudas.includes("solucion")) {
-    ayudas.push("solucion");
-  }
   const anterior = ficha.revisiones.at(-1);
   ficha.revision = { ...acierto, respuesta };
   if (acierto.estado === "correcta") {

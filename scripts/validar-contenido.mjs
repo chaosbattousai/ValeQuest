@@ -182,10 +182,7 @@ export function validarCapitulo(modulo, entrada, materiaId) {
       assert.ok(tipos.has(tipo) && enteroEnRango(dificultad, 1, 4), `${id}: tipo o dificultad inválidos`);
       assert.ok(texto(enunciado) && texto(explicacion), `${id}: falta el enunciado o la explicación`);
       assert.ok(listaDeTextos(pistas) && pistas.length === 2 && unicos(pistas.map(normalizar)), `${id}: se necesitan dos pistas distintas`);
-      if (pregunta.pistasReveladoras !== undefined) {
-        assert.ok(lista(pregunta.pistasReveladoras) && unicos(pregunta.pistasReveladoras)
-          && pregunta.pistasReveladoras.every(n => enteroEnRango(n, 1, pistas.length)), `${id}: índices de soluciones inválidos`);
-      }
+      assert.ok(pregunta.pistasReveladoras === undefined, `${id}: las pistas guían y no revelan; usa «Ver solución»`);
       referencias(pregunta.ayudas, ayudas, id);
       validarRespuesta(pregunta);
       if (pregunta.contexto !== undefined) assert.ok(texto(pregunta.contexto), `${id}: contexto vacío`);

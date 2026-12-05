@@ -1981,7 +1981,7 @@
       ],
       "resumen": "Gabriel García Moreno fue presidente del Ecuador dos veces. Modernizó el país, pero gobernó de forma autoritaria y muy unido a la Iglesia católica.",
       "explicacionHtml": "<p><b>Gabriel García Moreno</b> fue presidente del Ecuador dos veces. Modernizó el país, pero gobernó de forma <b>autoritaria</b> y muy unido a la Iglesia católica.</p>\n<table><tr><th>Dato</th><th>Respuesta</th></tr>\n<tr><td>Nació</td><td>24 de diciembre de 1821, en Guayaquil</td></tr>\n<tr><td>Murió</td><td>6 de agosto de 1875, en Quito, cerca del Palacio de Gobierno, por opositores políticos</td></tr>\n<tr><td>Familia</td><td>Aristocrática, de propietarios latifundistas</td></tr>\n<tr><td>Estudios</td><td>Beca de Vicente Rocafuerte → Universidad de Quito; abogado y doctor en jurisprudencia</td></tr>\n<tr><td>Apoyo</td><td>Terratenientes andinos e Iglesia católica</td></tr>\n<tr><td>1.er período</td><td>1861 – 1865</td></tr>\n<tr><td>2.º período</td><td>1869 – 1875</td></tr>\n<tr><td>Ley famosa</td><td>Elaboró la <b>Carta Negra</b> (Constitución muy dura)</td></tr></table>\n<div class=\"key\">🔑 <b>Clave:</b> García Moreno = <b>dos</b> períodos + <b>Iglesia</b> + <b>Carta Negra</b> + régimen <b>autocrático</b>. Participó en la Revolución Marcista para sacar a Flores.</div>\n<p>❌ “Nació en Quito.” ✅ Nació en <b>Guayaquil</b> y murió en Quito.<br>❌ “Era liberal y separó la Iglesia del Estado.” ✅ Al contrario: estaba muy <b>ligado a la Iglesia</b>.</p>\n<p><b>Ejemplo resuelto:</b> “¿Cuántos períodos gobernó?” → 1861–1865 y 1869–1875 → <b>dos</b>. ✅</p>",
-      "ejemploHtml": "<p><b>Ejemplo resuelto:</b> “¿Cuántos períodos gobernó?” → 1861–1865 y 1869–1875 → <b>dos</b>. ✅</p>",
+      "ejemploHtml": "<p><b>Ejemplo resuelto:</b> “¿Cuántos períodos gobernó?” → 1861–1865 y 1869–1875 → <b>dos</b>. ✅</p>\n<p><b>Otro ejemplo:</b> “¿Dónde nació y dónde murió?” → nació en <b>Guayaquil</b> (1821) y murió en <b>Quito</b> (1875), no al revés. ✅</p>",
       "ayudas": [
         "linea",
         "personajes"
@@ -3186,19 +3186,35 @@
           "icono": "🚂",
           "respuesta": {
             "aceptadas": [
-             "ferrocarril",
-             "el ferrocarril",
-             "tren",
-             "el tren",
-             "observatorio",
-             "el observatorio",
-             "observatorio astronómico",
-             "el observatorio astronómico"
+              "ferrocarril",
+              "el ferrocarril",
+              "tren",
+              "el tren",
+              "observatorio",
+              "el observatorio",
+              "observatorio astronómico",
+              "el observatorio astronómico"
             ],
             "ignorarTildes": true,
             "complementos": [
-             { "respuestas": ["ferrocarril", "el ferrocarril", "tren", "el tren"], "nota": "Correcto: inició el ferrocarril. ¡También inició el observatorio astronómico!" },
-             { "respuestas": ["observatorio", "el observatorio", "observatorio astronómico", "el observatorio astronómico"], "nota": "Correcto: inició el observatorio astronómico. ¡También inició el ferrocarril!" }
+              {
+                "respuestas": [
+                  "ferrocarril",
+                  "el ferrocarril",
+                  "tren",
+                  "el tren"
+                ],
+                "nota": "Correcto: inició el ferrocarril. ¡También inició el observatorio astronómico!"
+              },
+              {
+                "respuestas": [
+                  "observatorio",
+                  "el observatorio",
+                  "observatorio astronómico",
+                  "el observatorio astronómico"
+                ],
+                "nota": "Correcto: inició el observatorio astronómico. ¡También inició el ferrocarril!"
+              }
             ]
           },
           "mostrarSolucionAlFallar": true,
@@ -3422,7 +3438,7 @@
       ],
       "resumen": "Durante el auge cacaotero, el cacao fue el principal producto de exportación y tuvo especial importancia en la Costa. El cuaderno ubica el auge entre 1875 y 1895 y el inicio de la crisis en 1914.",
       "explicacionHtml": "<p>El <b>auge cacaotero</b> fue una época en que el <b>cacao</b> tuvo gran importancia en el Ecuador, sobre todo en la <b>Costa</b>. Pasó entre <b>1875 y 1895</b> y siguió hasta inicios del siglo XX. El cacao fue el <b>principal producto de exportación</b>.</p>\n<table><tr><th>Causas 🌱</th><th>Beneficios 👍</th><th>Consecuencias negativas 👎</th></tr>\n<tr><td>Tierras fértiles y buen clima</td><td>Más ganancias por la exportación</td><td>Grandes propietarios concentraron extensas tierras</td></tr>\n<tr><td>Aumentó la demanda de cacao en el mundo</td><td>Mejoró la infraestructura de las ciudades</td><td>Muchos trabajadores fueron explotados</td></tr>\n<tr><td>Crecieron las exportaciones y el comercio exterior</td><td>Se generaron empleos</td><td>La economía dependía solo del cacao</td></tr></table>\n<p><b>Crisis cacaotera:</b> en <b>1914</b>, la Primera Guerra Mundial redujo la compra de cacao en Europa; además otros países produjeron cacao más barato. Cayeron las exportaciones.</p>\n<div class=\"key\">🔑 <b>Clave:</b> pregunta “¿es bueno o malo?”. Ganancias, empleos, ciudades → <b>beneficio</b>. Tierras para pocos, explotación, depender de un producto → <b>negativo</b>. Hoy el Ecuador exporta sobre todo <b>camarón, banano y cacao</b>.</div>\n<p>❌ “La crisis fue porque se acabó la lluvia.” ✅ Fue por la <b>Primera Guerra Mundial (1914)</b> y la competencia de otros países.</p>\n<p><b>Ejemplo resuelto:</b> “Se generaron empleos” → ¿bueno o malo? → bueno → <b>beneficio</b>. ✅</p>",
-      "ejemploHtml": "<p><b>Ejemplo resuelto:</b> “Se generaron empleos” → ¿bueno o malo? → bueno → <b>beneficio</b>. ✅</p>",
+      "ejemploHtml": "<p><b>Ejemplo resuelto:</b> “Se generaron empleos” → ¿bueno o malo? → bueno → <b>beneficio</b>. ✅</p>\n<p><b>Otro ejemplo:</b> “¿Por qué cayeron las exportaciones de cacao en 1914?” → la <b>Primera Guerra Mundial</b> redujo la compra en Europa y otros países produjeron cacao más barato → crisis cacaotera. ✅</p><p><b>Y este:</b> “La economía dependía solo del cacao” → ¿bueno o malo? → malo → consecuencia <b>negativa</b>. ✅</p>",
       "ayudas": [
         "linea"
       ],
@@ -4186,7 +4202,7 @@
       ],
       "resumen": "Los intelectuales del siglo XIX fueron escritores e historiadores. Sus ideas fortalecieron la identidad nacional, el Estado laico y la modernización del Ecuador.",
       "explicacionHtml": "<p>Los <b>intelectuales</b> del siglo XIX fueron escritores e historiadores. Sus ideas fortalecieron la <b>identidad nacional</b>, el <b>Estado laico</b> y la <b>modernización</b> del Ecuador.</p>\n<table><tr><th>Intelectual</th><th>Datos</th><th>Idea</th></tr>\n<tr><td>✒️ Juan Montalvo</td><td>Nació en Ambato (1832). Estudió Derecho. Ensayista y novelista. Obra: <i>Las Catilinarias</i></td><td>Liberal</td></tr>\n<tr><td>🎵 Juan León Mera</td><td>Nació en Ambato (1832). Ensayista, novelista y pintor. Escribió la letra del <b>Himno del Ecuador</b></td><td>Conservador</td></tr>\n<tr><td>📚 Federico González Suárez</td><td>Sacerdote, arqueólogo e historiador. Escribió la <i>Historia General de la República del Ecuador</i></td><td></td></tr>\n<tr><td>👩 Marietta de Veintimilla</td><td>Nació en Guayaquil. Política y escritora. La llamaban “<b>la Generalita</b>”</td><td></td></tr></table>\n<div class=\"key\">🔑 <b>Clave:</b> Los dos Juan nacieron en <b>Ambato</b> en 1832. <b>M</b>ontalvo = <b>M</b>ás libertad (liberal). <b>Mera</b> = <b>M</b>úsica del himno (conservador). La única mujer = “la Generalita”.</div>\n<p>❌ “Montalvo escribió el Himno.” ✅ El Himno lo escribió <b>Juan León Mera</b>; Montalvo escribió <i>Las Catilinarias</i>.</p>\n<p><b>Ejemplo resuelto:</b> “¿Quién era sacerdote e historiador?” → Federico González Suárez. ✅</p>",
-      "ejemploHtml": "<p><b>Ejemplo resuelto:</b> “¿Quién era sacerdote e historiador?” → Federico González Suárez. ✅</p>",
+      "ejemploHtml": "<p><b>Ejemplo resuelto:</b> “¿Quién era sacerdote e historiador?” → Federico González Suárez. ✅</p>\n<p><b>Otro ejemplo:</b> “¿Quién escribió la letra del Himno del Ecuador?” → <b>Juan León Mera</b> (M de Mera = Música del himno). ✅</p><p><b>Y este:</b> “¿Quién escribió Las Catilinarias?” → <b>Juan Montalvo</b>. ✅</p>",
       "ayudas": [
         "personajes"
       ],
@@ -4951,7 +4967,7 @@
       ],
       "resumen": "El laicismo es la separación entre el Estado y la Iglesia en la política, la educación, la cultura y la forma de pensar.",
       "explicacionHtml": "<p>El <b>laicismo</b> es la <b>separación entre el Estado y la Iglesia</b> en la política, la educación, la cultura y la forma de pensar.</p>\n<p><b>Eloy Alfaro</b> implantó el laicismo en el Ecuador. Su principio era: tolerancia, respeto, libertad educativa, espíritu crítico y científico, y libertad de culto.</p>\n<table><tr><th>Cambios del Estado laico (según tu cuaderno)</th></tr>\n<tr><td>📚 Educación <b>laica y gratuita</b></td></tr>\n<tr><td>🗣️ Libertad de expresión y de pensamiento</td></tr>\n<tr><td>🎓 Se fomentó el derecho a la educación</td></tr>\n<tr><td>👩 Leyes a favor de la mujer</td></tr>\n<tr><td>📜 Códigos civiles basados en la división de poderes</td></tr>\n<tr><td>⚔️ También hubo enfrentamientos, protestas y nuevos caudillos militares</td></tr></table>\n<div class=\"key\">🔑 <b>Clave:</b> LAICO = <b>sin religión en el gobierno</b>. Si ves “separación Iglesia–Estado”, “libertad de culto” o “educación laica” → piensa en <b>Alfaro</b>.</div>\n<p>❌ “Laico significa que se prohíbe la religión.” ✅ Significa que el gobierno está <b>separado</b> de la Iglesia y hay <b>libertad de culto</b>.</p>\n<p><b>Ejemplo resuelto:</b> “¿Quién implantó el laicismo?” → Eloy Alfaro. ✅</p>",
-      "ejemploHtml": "<p><b>Ejemplo resuelto:</b> “¿Quién implantó el laicismo?” → Eloy Alfaro. ✅</p>",
+      "ejemploHtml": "<p><b>Ejemplo resuelto:</b> “¿Quién implantó el laicismo?” → Eloy Alfaro. ✅</p>\n<p><b>Otro ejemplo:</b> “Educación laica y gratuita” → ¿de qué época es? → es un cambio del <b>Estado laico</b>, el de <b>Eloy Alfaro</b>. ✅</p><p><b>Y este:</b> “Laico significa que se prohíbe la religión” ❌ → significa que el gobierno está <b>separado de la Iglesia</b> y hay libertad de culto. ✅</p>",
       "ayudas": [
         "personajes",
         "glos"
@@ -5339,13 +5355,23 @@
           "icono": "📚",
           "respuesta": {
             "aceptadas": [
-             "gratuita",
-             "obligatoria"
+              "gratuita",
+              "obligatoria"
             ],
             "ignorarTildes": true,
             "complementos": [
-             { "respuestas": ["gratuita"], "nota": "Correcto: laica y gratuita. ¡También era obligatoria!" },
-             { "respuestas": ["obligatoria"], "nota": "Correcto: laica y obligatoria. ¡También era gratuita!" }
+              {
+                "respuestas": [
+                  "gratuita"
+                ],
+                "nota": "Correcto: laica y gratuita. ¡También era obligatoria!"
+              },
+              {
+                "respuestas": [
+                  "obligatoria"
+                ],
+                "nota": "Correcto: laica y obligatoria. ¡También era gratuita!"
+              }
             ]
           },
           "mostrarSolucionAlFallar": true,
@@ -5569,7 +5595,7 @@
       ],
       "resumen": "Entre 1900 y 1930, el liberalismo y la modernización cambiaron la sociedad.",
       "explicacionHtml": "<p>Entre <b>1900 y 1930</b>, el liberalismo y la modernización cambiaron la sociedad.</p>\n<table><tr><th>Área</th><th>Cambios</th></tr>\n<tr><td>🧠 Libertad de conciencia</td><td>Libertad de pensamiento. La Iglesia dejó de censurar las publicaciones y de decidir qué libros se usaban en la educación y en las bibliotecas.</td></tr>\n<tr><td>📰 Medios de comunicación</td><td>Nuevos periódicos: <b>1906 diario El Comercio</b>, <b>1921 diario El Universo</b>. Se expandieron el teléfono y la radio.</td></tr>\n<tr><td>🎨 Arte y cultura</td><td>Nuevas expresiones literarias. Poetas: <b>Medardo Ángel Silva, Arturo Borja y Humberto Fierro</b>.</td></tr>\n<tr><td>🏙️ Ciudades</td><td>Quito adoptó características de ciudades extranjeras; Guayaquil recibió más población; se modernizó la vida urbana.</td></tr></table>\n<div class=\"key\">🔑 <b>Clave:</b> Periódicos: <b>C</b>omercio va <b>antes</b> (1906) que <b>U</b>niverso (1921) — como en el abecedario C antes que U.</div>\n<p>❌ “El Universo se fundó en 1906.” ✅ En 1906 fue <b>El Comercio</b>; El Universo en <b>1921</b>.</p>\n<p><b>Ejemplo resuelto:</b> “Medardo Ángel Silva fue…” → un poeta (arte y cultura). ✅</p>",
-      "ejemploHtml": "<p><b>Ejemplo resuelto:</b> “Medardo Ángel Silva fue…” → un poeta (arte y cultura). ✅</p>",
+      "ejemploHtml": "<p><b>Ejemplo resuelto:</b> “Medardo Ángel Silva fue…” → un poeta (arte y cultura). ✅</p>\n<p><b>Otro ejemplo:</b> “¿Qué periódico se fundó primero: El Comercio o El Universo?” → C va antes que U → <b>El Comercio</b> (1906); El Universo es de 1921. ✅</p>",
       "ayudas": [
         "personajes",
         "glos"
@@ -8224,7 +8250,7 @@
       ],
       "resumen": "Quito, Guayaquil y Cuenca se distinguen por su historia y su actividad. El comercio puede realizarse en mercados, tiendas o por internet, y la identidad montubia tiene su propia celebración y gastronomía.",
       "explicacionHtml": "<p><b>Ciudades del Ecuador:</b></p>\n<table><tr><th>Ciudad</th><th>Característica</th></tr>\n<tr><td>🏛️ Quito</td><td>Capital del Ecuador, conocida por su centro histórico y su cultura</td></tr>\n<tr><td>⚓ Guayaquil</td><td>Ciudad puerto, comercial, muy importante del país</td></tr>\n<tr><td>⛪ Cuenca</td><td>Famosa por su arquitectura colonial</td></tr></table>\n<p><b>Comercio:</b></p>\n<table><tr><th>Lugar</th><th>¿Qué se hace?</th></tr>\n<tr><td>🥭 Mercados</td><td>Se venden frutas, alimentos y artesanías</td></tr>\n<tr><td>👕 Tiendas</td><td>Se compra ropa, juguetes y productos para el hogar</td></tr>\n<tr><td>📶 Comercio electrónico</td><td>Forma moderna de comprar y vender por internet</td></tr></table>\n<p><b>Ventajas del comercio:</b> permite acceder a muchos productos y genera empleo para las personas.</p>\n<p>🌾 <b>Día de la Identidad Montubia:</b> 1 de octubre. Platos típicos: seco de gallina, corviche, tostado y otros.</p>\n<div class=\"key\">🔑 <b>Clave:</b> Quito = <b>capital</b>; Guayaquil = <b>puerto</b>; Cuenca = <b>colonial</b>. Internet = comercio <b>electrónico</b>.</div>\n<p>❌ “Guayaquil es la capital.” ✅ La capital es <b>Quito</b>; Guayaquil es la ciudad puerto.</p>\n<p><b>Ejemplo resuelto:</b> “Compro zapatos por una app” → comercio electrónico. ✅</p>",
-      "ejemploHtml": "<p><b>Ejemplo resuelto:</b> “Compro zapatos por una app” → comercio electrónico. ✅</p>",
+      "ejemploHtml": "<p><b>Ejemplo resuelto:</b> “Compro zapatos por una app” → comercio electrónico. ✅</p>\n<p><b>Otro ejemplo:</b> “¿Qué ciudad es el puerto principal?” → <b>Guayaquil</b>. “¿Cuál es famosa por su arquitectura colonial?” → <b>Cuenca</b>. ✅</p>",
       "ayudas": [
         "glos"
       ],

@@ -76,3 +76,30 @@ export function repisaMedallas(piezas, lucidas) {
   return `<ul class="repisa-medallas" aria-label="Medallas que luce Vale">${elegidas.map(({ medalla, numero }) =>
     `<li>${miniaturaAccesorio(medalla, numero)}<span class="sr-only">${e(medalla.nombre)}</span></li>`).join("")}</ul>`;
 }
+
+
+export function capasMascota(mascota, pose, equipo, catalogo, fondo = false, opciones = {}) {
+  const capas = capasRender(mascota, pose, equipo, catalogo, { ...opciones, ranuras: ranurasVestibles });
+  return pintarCapas(capas, fondo);
+}
+
+export function retratoMascota(mascota, pose, equipo, catalogo, { alt = "", clase = "", id = "", alineacion = "xMidYMid", ajustes } = {}) {
+  const { width, height } = mascota;
+  const motor = ajustes ? { ajustes } : {};
+  const capas = capasRender(mascota, pose, equipo, catalogo, { ...motor, ranuras: ranurasVestibles });
+  return `<svg ${id ? `id="${id}"` : ""} class="retrato-mascota ${clase}" viewBox="0 0 ${width} ${height}" preserveAspectRatio="${alineacion} meet"
+    data-mascota="${mascota.character}" data-pose-mascota="${pose}"
+    ${alt ? `role="img" aria-label="${e(alt)}"` : 'aria-hidden="true"'}>
+    <g class="capas-mascota-fondo">${pintarCapas(capas, true)}</g>
+    <image class="sprite-mascota" href="${mascota.states[pose].src}" width="${width}" height="${height}"/>
+    <g class="capas-mascota">${pintarCapas(capas, false)}</g>
+  </svg>`;
+}
+
+export function equipoMascota(datos, animal) {
+  const preferencias = datos.preferencias.equipoTienda;
+  return Object.fromEntries(ranurasAccesorios.map(ranura => {
+    const id = preferencias?.[`${animal}-${ranura}`]?.id;
+    return [ranura, tieneAccesorio(datos, id) ? id : null];
+  }));
+}

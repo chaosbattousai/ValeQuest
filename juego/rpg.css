@@ -190,9 +190,6 @@
 .objeto-detalle p { margin: 2px 0 4px; color: #f1e6fb; }
 .objeto-detalle small { color: #e9d7f4; }
 .objeto-detalle button { margin-top: 4px; }
-.insignia-equipada { position: absolute; bottom: 12px; right: 12%; background: #473155; border: 1px solid #d7b378; border-radius: 50%; animation: entrar-insignia .22s ease both; }
-.insignia-equipada svg { width: 36px; height: 36px; }
-@keyframes entrar-insignia { from { transform: scale(.85); opacity: .5; } }
 .ficha-contenido { display: grid; gap: 20px; min-width: 0; }
 .ficha-atributo, .galeria-logros article, .ficha-repaso, .resultado-repaso, .resultado-soluciones, .reto-rpg { border: 1px solid #d6bd97; border-radius: 13px; background: #fffaf0; box-shadow: 0 5px 17px #5038660c; }
 .ficha-atributo { padding: 15px 18px; }
@@ -427,7 +424,7 @@
   .ficha-repaso .retrato-mascota { width: 65px; height: 65px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .loki-festejo, .insignia-equipada { animation: none; }
+  .loki-festejo { animation: none; }
 }
 .encuentro-arte[data-fase="1"] img { filter: brightness(1.12) saturate(1.18); }
 .encuentro-arte[data-fase="2"] img { filter: brightness(1.25) saturate(1.4) drop-shadow(0 0 14px #d78eff); }

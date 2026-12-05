@@ -66,3 +66,25 @@ test("repisa: miniaturas en el orden elegido y vacía sin elegidas", () => {
   assert.equal(repisaMedallas(piezas, []), "");
   assert.equal(repisaMedallas(piezas, ["no-existe"]), "");
 });
+
+// --- Ficha y mochila sin las insignias de Loki ---
+import { fichaAventurera } from "../juego/pantallas-rpg.mjs";
+import { mochilaTienda } from "../juego/tienda.mjs";
+
+test("la ficha usa el medallero de Vale y ya no tiene insignias de Loki", () => {
+  const html = fichaAventurera({ catalogo: { materias: [] }, capitulos: {}, evidencias: [], xpIds: new Set(), oro: 0, avatar: "",
+    sprites: { width: 10, height: 10, character: "loki", states: { idle: { src: "x.png" } } }, equipoLoki: {}, accesorios: [], mochilaCompras: "", superado: () => false, errores: () => 0,
+    logros: { generales: [], mundos: [] }, repaso: false, recomendaciones: [],
+    medallero: '<p id="m">medallero</p>', repisa: '<ul id="r"></ul>' });
+  assert.match(html, /id="m"/u);
+  assert.match(html, /id="r"/u);
+  assert.doesNotMatch(html, /Insignias de Loki|insignia-equipada-rpg|mochila-rpg/u);
+});
+
+test("la mochila de accesorios ya no destaca medallas ni incluye la vitrina", () => {
+  const medalla = { id: "m1", nombre: "Estrella", ranura: "medalla", imagen: "medals/shop/m1.png", capa: true };
+  const sombrero = { id: "s1", nombre: "Gorro", ranura: "cabeza", capa: true };
+  const datos = { compras: [{ id: "m1" }, { id: "s1" }] };
+  const html = mochilaTienda("loki", { loki: { states: {} }, haru: { states: {} } }, { loki: {}, haru: {} }, [medalla, sombrero], datos, []);
+  assert.doesNotMatch(html, /Destacar|vitrina-medallas|Estrella/u);
+});

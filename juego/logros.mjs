@@ -16,6 +16,28 @@ export function registrarEncuentro(datos, intento, materiaId) {
   }
 }
 
+// Logros del Dragón: enfrentarlo varias veces y haber visto todo su banco. Los hitos usan el prefijo `enfrentar-dragon:`
+// que ya acepta el validador del perfil, y se guardan para no perderse si el banco crece.
+export const VECES_DRAGON = [3, 10];
+
+export function progresoDragon(materia, capitulos, simulacros, materiaDeIntento) {
+  const dragones = (simulacros ?? []).filter(intento => intento.tipo === "dragon" && materiaDeIntento(intento) === materia.id);
+  const banco = new Set(materia.capitulos.flatMap(({ id }) => capitulos[id].temas.flatMap(tema =>
+    tema.preguntas.filter(pregunta => pregunta.aptaParaSimulacro !== false).map(pregunta => pregunta.id))));
+  const vistas = new Set(dragones.flatMap(intento => intento.preguntas.map(pregunta => pregunta.id)).filter(id => banco.has(id)));
+  return { veces: dragones.length, bancoTotal: banco.size, bancoVisto: vistas.size };
+}
+
+export function registrarLogrosDragon(datos, materia, capitulos, materiaDeIntento) {
+  const { veces, bancoTotal, bancoVisto } = progresoDragon(materia, capitulos, datos.simulacros, materiaDeIntento);
+  let cambio = false;
+  for (const meta of VECES_DRAGON) {
+    if (veces >= meta && registrarHito(datos, `enfrentar-dragon:veces${meta}-${materia.id}`)) cambio = true;
+  }
+  if (bancoTotal > 0 && bancoVisto >= bancoTotal && registrarHito(datos, `enfrentar-dragon:banco-${materia.id}`)) cambio = true;
+  return cambio;
+}
+
 function avanceCapitulo(capitulo, superado) {
   const total = capitulo.temas.length;
   const completadas = capitulo.temas.filter(tema => superado(tema.id)).length;
@@ -55,12 +77,19 @@ export function galeriaDeLogros({ catalogo, capitulos, datos, superado, materiaD
     const idMundo = `mundo:${materia.id}`;
     const dragones = intentos.filter(i => i.tipo === "dragon" && materiaDeIntento(i) === materia.id);
     const idDragon = `enfrentar-dragon:${materia.id}`;
+    const progresoMateria = progresoDragon(materia, capitulos, terminados, materiaDeIntento);
     const principales = [
       logro(idMundo, "castillo", "Mundo superado", "Supera todas las misiones del mundo.", hitos.has(idMundo) || mundoSuperado(materia, capitulos, superado)),
       logro(idDragon, "dragon", "Cara a cara con el Dragón", "Inicia un desafío contra el Dragón Examen.", hitos.has(idDragon) || dragones.length > 0),
       logro(`vencer-dragon:${materia.id}`, "trofeo", "Dragón superado", "Termina el desafío con al menos 80 % de aciertos.", dragones.some(i =>
         i.preguntas.length > 0 && i.indice === i.preguntas.length
-        && i.preguntas.filter(p => p.correcta).length / i.preguntas.length >= bonificaciones.aprobadoDragon))
+        && i.preguntas.filter(p => p.correcta).length / i.preguntas.length >= bonificaciones.aprobadoDragon)),
+      logro(`dragon-veces:3:${materia.id}`, "dragon", "Aprendiz de dragones", `Enfrenta al Dragón 3 veces. Llevas ${Math.min(progresoMateria.veces, 3)} de 3.`,
+        hitos.has(`enfrentar-dragon:veces3-${materia.id}`) || progresoMateria.veces >= 3),
+      logro(`dragon-veces:10:${materia.id}`, "trofeo", "Cazadora de dragones", `Enfrenta al Dragón 10 veces. Llevas ${Math.min(progresoMateria.veces, 10)} de 10.`,
+        hitos.has(`enfrentar-dragon:veces10-${materia.id}`) || progresoMateria.veces >= 10),
+      logro(`dragon-banco:${materia.id}`, "libro", "Memoria de dragón", `Ve todas las preguntas del banco del Dragón. Has visto ${progresoMateria.bancoVisto} de ${progresoMateria.bancoTotal} preguntas.`,
+        hitos.has(`enfrentar-dragon:banco-${materia.id}`) || (progresoMateria.bancoTotal > 0 && progresoMateria.bancoVisto >= progresoMateria.bancoTotal))
     ];
     const parciales = materia.capitulos.map(({ id }) => {
       const capitulo = capitulos[id];

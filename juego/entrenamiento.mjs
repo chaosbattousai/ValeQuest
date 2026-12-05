@@ -27,7 +27,7 @@ import { estrellasDeTema, etiquetaEstrellas, htmlEstrellas, mensajeFaltan, mensa
 import { confirmarAccesorio, indicadorTienda, listaTienda, mochilaTienda, pantallaTienda, probadorAccesorio, actualizarProbador } from "./tienda.mjs";
 import { accesorioEquipable, capasMascota, equipoMascota, piezasMedallero, repisaMedallas, retratoMascota, vitrinaMedallas } from "./accesorios.mjs";
 import { crearCatalogoTienda } from "./catalogo-tienda.mjs";
-import { galeriaDeLogros, logrosObtenidos, medallasDeLogro, registrarAvanceLogros, registrarEncuentro } from "./logros.mjs";
+import { galeriaDeLogros, logrosObtenidos, medallasDeLogro, registrarAvanceLogros, registrarEncuentro, registrarLogrosDragon } from "./logros.mjs";
 import { compraPara, comprasValidas, saldoTienda, tieneAccesorio } from "./compras.mjs";
 import { textoMonedas } from "./monedas.mjs";
 import {
@@ -1106,6 +1106,7 @@ function finalizarIntento(intento) {
   }
   premiarRepeticiones(guardado.datos, intento);
   (guardado.datos.simulacros ??= []).push(intento);
+  if (intento.tipo === "dragon") registrarLogrosDragon(guardado.datos, temas.get(intento.preguntas[0].temaId).materia, capitulos, materiaDeSimulacro);
   guardado.datos.simulacroActivo = null;
   guardado.guardar();
   mostrarCierreCombate(intento);
@@ -1370,6 +1371,7 @@ function abrirFicha(origen) {
   let cambioLogros = false;
   for (const mundo of catalogo.materias) {
     if (registrarAvanceLogros(guardado.datos, mundo, capitulos, superado)) cambioLogros = true;
+    if (registrarLogrosDragon(guardado.datos, mundo, capitulos, materiaDeSimulacro)) cambioLogros = true;
   }
   if (cambioLogros) guardado.guardar();
   sincronizarEstrellas();

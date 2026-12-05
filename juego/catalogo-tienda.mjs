@@ -1,5 +1,6 @@
 import { ranurasEquipo } from "./compras.mjs";
 import { definirAjustesRender } from "./motor-equipo.mjs";
+import { aplicarPrecios, precioValido } from "./precios.mjs";
 
 const selectorImagen = "[data-imagen-tienda]:not([href])";
 const rutaValida = ruta => typeof ruta === "string" && /^[a-z0-9_/-]+\.png$/u.test(ruta);
@@ -49,7 +50,16 @@ export function crearCatalogoTienda({ nube, almacenamiento, espacio, url, raiz, 
     ajustes = validarAjustes(guardado.ajustes);
   } catch { renders = new Map(); ajustes = new Map(); }
   const unir = lista => lista.map(accesorio => renders.has(accesorio.id) ? { ...accesorio, render: renders.get(accesorio.id) } : accesorio);
-  catalogo = unir(catalogo);
+  // Precios fijados por el adulto: prevalecen sobre los del catálogo base y se guardan en caché para trabajar sin conexión.
+  const clavePrecios = `valequest.precios:${espacio}`;
+  let base = catalogo;
+  let precios = [];
+  try {
+    const guardados = JSON.parse(almacenamiento.getItem(clavePrecios));
+    if (Array.isArray(guardados)) precios = guardados.filter(fila => fila && typeof fila.id === "string" && precioValido(fila.precio));
+  } catch {}
+  const recalcular = () => { catalogo = aplicarPrecios(unir(base), precios); };
+  recalcular();
   definirAjustesRender(ajustes);
   let estado = catalogo.length ? "listo" : "cargando";
   let peticion;
@@ -91,23 +101,29 @@ export function crearCatalogoTienda({ nube, almacenamiento, espacio, url, raiz, 
 
   async function cargar() {
     try {
-      const base = validarCatalogo(await nube.leerTienda());
+      base = validarCatalogo(await nube.leerTienda());
       // La definición gráfica es opcional: sin ella cada accesorio usa su imagen única de respaldo.
-      const [definiciones, filas] = await Promise.all([nube.leerRender().catch(() => null), nube.leerAjustes().catch(() => null)]);
+      const [definiciones, filas, filasPrecios] = await Promise.all([nube.leerRender().catch(() => null), nube.leerAjustes().catch(() => null),
+        nube.leerPrecios?.().catch(() => null)]);
+      // Los precios del adulto son opcionales: si no se pueden leer se conservan los últimos conocidos.
+      if (Array.isArray(filasPrecios)) precios = filasPrecios.filter(fila => fila && typeof fila.id === "string" && precioValido(fila.precio));
       try { if (definiciones) renders = validarRender(definiciones); } catch {}
       try { if (filas) ajustes = validarAjustes(filas); } catch {}
       definirAjustesRender(ajustes);
-      catalogo = unir(base);
+      recalcular();
       estado = "listo";
       try {
         almacenamiento.setItem(clave, JSON.stringify(base));
+        if (Array.isArray(filasPrecios)) almacenamiento.setItem(clavePrecios, JSON.stringify(precios));
         almacenamiento.setItem(claveRender, JSON.stringify({ render: [...renders.values()],
           ajustes: [...ajustes].map(([clave, valores]) => ({ clave, valores })) }));
       } catch {}
     } catch (error) {
       if ([401, 403].includes(error.status)) {
         catalogo = [];
-        try { almacenamiento.removeItem(clave); } catch {}
+        base = [];
+        precios = [];
+        try { almacenamiento.removeItem(clave); almacenamiento.removeItem(clavePrecios); } catch {}
       }
       estado = "sin-conexion";
     }
@@ -118,6 +134,16 @@ export function crearCatalogoTienda({ nube, almacenamiento, espacio, url, raiz, 
   return {
     articulos: () => catalogo,
     ajustes: () => ajustes,
+    // Precios originales del catálogo y ajustes del adulto, para el panel.
+    preciosBase: () => new Map(base.map(articulo => [articulo.id, articulo.precio])),
+    ajustesPrecio: () => new Map(precios.filter(fila => base.some(articulo => articulo.id === fila.id)).map(fila => [fila.id, fila.precio])),
+    // Reemplaza los ajustes tras guardarlos en la nube y los conserva en la caché.
+    fijarPrecios(filas) {
+      precios = Array.isArray(filas) ? filas.filter(fila => fila && typeof fila.id === "string" && precioValido(fila.precio)) : [];
+      recalcular();
+      try { almacenamiento.setItem(clavePrecios, JSON.stringify(precios)); } catch {}
+      actualizarVista();
+    },
     // Dirección ya descargada de una imagen, para repintar sin parpadeo.
     imagenResuelta: ruta => resueltas.get(ruta),
     // El editor guarda ajustes ya confirmados en Supabase para verlos en todas las pantallas.

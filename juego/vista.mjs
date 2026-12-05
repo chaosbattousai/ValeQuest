@@ -1,7 +1,7 @@
 import { escapar as e } from "./ayudas.mjs";
 import { complementoDe, solucion } from "./ejercicios.mjs";
 import { traduccion, textoOpcion } from "./idiomas.mjs";
-import { mostrarVisuales } from "./visuales.mjs";
+import { mostrarIlustraciones, mostrarVisuales } from "./visuales.mjs";
 import { textoMonedas } from "./monedas.mjs";
 
 export const icono = nombre => `<svg class="icon" aria-hidden="true"><use href="#i-${nombre}"/></svg>`;
@@ -60,6 +60,7 @@ export function pantallaPregunta({ pregunta, ficha, etapa, indice, ids, mision, 
       ${pregunta.contexto ? `<p class="question-context" id="contexto-pregunta">${e(pregunta.contexto)}</p>` : ""}
       <h2 id="titulo-escena" tabindex="-1" ${pregunta.instruccion || pregunta.contexto ? `aria-describedby="${[pregunta.instruccion && "instruccion-pregunta", pregunta.contexto && "contexto-pregunta"].filter(Boolean).join(" ")}"` : ""}>${e(pregunta.enunciado)}</h2>
       ${enEspanol(traducir ? traduccion(pregunta)?.enunciado : null)}
+      ${mostrarIlustraciones(pregunta.ilustraciones, recursos)}
       ${mostrarVisuales(pregunta.visuales, recursos, traducir)}
     </div>
     <form id="ejercicio" class="exercise" aria-labelledby="titulo-escena">

@@ -715,3 +715,5 @@ body:has(#consulta[open] .dialog-loki:not([hidden])) #loki { visibility: hidden;
 
 /* Instrucción de la pregunta: qué hay que hacer, siempre visible encima del enunciado. */
 .question-instruction { margin: 0 0 6px; padding-left: 9px; border-left: 3px solid #b99ad6; color: #4a2d6c; font-size: .98rem; font-weight: 700; line-height: 1.35; }
+.ilustracion-pregunta { margin: 10px auto; max-width: 240px; }
+.ilustracion-pregunta .visual-ampliar img { border-radius: 14px; }

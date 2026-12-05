@@ -122,6 +122,7 @@ export function validarCapitulo(modulo, entrada, materiaId) {
   }
   const validarVisuales = (registro, donde) => {
     if (registro.visuales !== undefined) referencias(registro.visuales, idsVisuales, donde);
+    if (registro.ilustraciones !== undefined) referencias(registro.ilustraciones, idsVisuales, donde);
     if (registro.visualesExplicacion !== undefined) referencias(registro.visualesExplicacion, idsVisuales, donde);
     if (registro.visualesPistas !== undefined) {
       assert.ok(Array.isArray(registro.visualesPistas) && registro.visualesPistas.length === registro.pistas?.length, `${donde}: imágenes de pistas inválidas`);

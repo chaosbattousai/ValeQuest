@@ -180,16 +180,6 @@
 .ficha-mochila h3 { color: #ffe5aa; }
 .arte-coleccion { display: block; width: 45px; height: 45px; fill: #d8a752; stroke: #ffe5aa; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .arte-coleccion .figura-linea { fill: none; stroke-width: 2.5; }
-.ranuras-coleccion { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
-.ranura-objeto { display: grid; place-items: center; align-content: center; width: 77px; min-height: 74px; padding: 3px; border: 1px solid #987e9d; border-radius: 9px; background: #3e2d55; color: #fff3d8; }
-.ranura-objeto small { font-size: .67rem; }
-.ranura-objeto:hover, .ranura-objeto[aria-pressed="true"] { border-color: #ffdc98; background: #60437a; }
-.ranura-objeto[data-bloqueado="true"] svg { filter: saturate(.4); opacity: .71; }
-.ranura-objeto:focus-visible { outline-color: #ffe1a3; }
-.objeto-detalle { min-height: 79px; font-size: .85rem; }
-.objeto-detalle p { margin: 2px 0 4px; color: #f1e6fb; }
-.objeto-detalle small { color: #e9d7f4; }
-.objeto-detalle button { margin-top: 4px; }
 .ficha-contenido { display: grid; gap: 20px; min-width: 0; }
 .ficha-atributo, .galeria-logros article, .ficha-repaso, .resultado-repaso, .resultado-soluciones, .reto-rpg { border: 1px solid #d6bd97; border-radius: 13px; background: #fffaf0; box-shadow: 0 5px 17px #5038660c; }
 .ficha-atributo { padding: 15px 18px; }

@@ -1,8 +1,8 @@
 // Medallas que Vale elige lucir (hasta 3). Solo reglas puras: guardar y pintar viven en otros módulos.
 export const MAX_LUCIDAS = 3;
 
-// Clave estable de una medalla: `id`, o `id#n` cuando se repite por parcial.
-export const claveMedalla = (id, numero) => numero ? `${id}#${numero}` : id;
+// Clave estable de una medalla: `id`, `id#n` si se repite por parcial, o `id#mundo:n` si además depende de la materia (Gólem).
+export const claveMedalla = (id, numero, mundo) => numero ? (mundo ? `${id}#${mundo}:${numero}` : `${id}#${numero}`) : id;
 
 // Deja solo las medallas que se poseen, sin repetir, en el orden elegido y hasta el máximo.
 export function normalizarLucidas(lista, poseidas) {

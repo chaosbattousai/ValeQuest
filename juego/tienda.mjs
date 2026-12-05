@@ -145,7 +145,7 @@ export function actualizarProbador(probador, accesorio, mascotas, equipo, catalo
 // Las medallas no se visten: viven en el medallero de la Ficha.
 export function mochilaTienda(animal, mascotas, equipo, catalogo, datos) {
   const adquiridos = catalogo.filter(accesorio => accesorio.ranura !== "medalla" && accesorioEquipable(accesorio) && tieneAccesorio(datos, accesorio.id));
-  if (!adquiridos.length) return `<p>Los accesorios que compres aparecerán aquí.</p>${boton("tienda", "Ir a la tienda", "secondary", "tienda")}`;
+  if (!adquiridos.length) return `<p>Los accesorios que compres aparecerán aquí. Las medallas se eligen en el medallero.</p>${boton("tienda", "Ir a la tienda", "secondary", "tienda")}`;
   return `<div class="probador-opciones" role="group" aria-label="Mascota para equipar">
     ${Object.entries(nombresMascotas).map(([id, nombre]) => `<button type="button" class="secondary"
       data-action="elegir-mascota-equipo" data-id="${id}" aria-pressed="${animal === id}">${nombre}</button>`).join("")}

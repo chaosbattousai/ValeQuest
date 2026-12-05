@@ -36,10 +36,10 @@ export function piezasMedallero(compradas, logros = [], catalogo = []) {
     // Una comprada antes de que dejaran de venderse se conserva aunque aún no se haya ganado.
     if (!medalla || (logro.veces === 0 && compradas.some(c => c.id === logro.id))) return [];
     // Sin ningún parcial ganado se muestra la primera, en gris.
-    if (logro.ganadas) return (logro.ganadas.length ? logro.ganadas : [{ numero: 1 }]).map(({ numero, texto }) => ({ medalla, logro, numero, texto }));
+    if (logro.ganadas) return (logro.ganadas.length ? logro.ganadas : [{ numero: 1 }]).map(({ numero, texto, mundo }) => ({ medalla, logro, numero, texto, mundo }));
     return [{ medalla, logro }];
   });
-  const pieza = base => ({ ...base, clave: claveMedalla(base.medalla.id, base.numero), poseida: !base.logro || base.logro.veces > 0 });
+  const pieza = base => ({ ...base, clave: claveMedalla(base.medalla.id, base.numero, base.mundo), poseida: !base.logro || base.logro.veces > 0 });
   return [...compradas.filter(c => !deLogro.some(x => x.medalla.id === c.id)).map(medalla => ({ medalla })), ...deLogro].map(pieza);
 }
 
@@ -73,10 +73,9 @@ export function vitrinaMedallas(compradas, destacada, logros = [], catalogo = []
 export function repisaMedallas(piezas, lucidas) {
   const elegidas = lucidas.map(clave => piezas.find(p => p.clave === clave && p.poseida)).filter(Boolean).slice(0, MAX_LUCIDAS);
   if (!elegidas.length) return "";
-  return `<ul class="repisa-medallas" aria-label="Medallas que luce Vale">${elegidas.map(({ medalla, numero }) =>
+  return `<ul class="repisa-medallas" aria-label="Medallas elegidas">${elegidas.map(({ medalla, numero }) =>
     `<li>${miniaturaAccesorio(medalla, numero)}<span class="sr-only">${e(medalla.nombre)}</span></li>`).join("")}</ul>`;
 }
-
 
 export function capasMascota(mascota, pose, equipo, catalogo, fondo = false, opciones = {}) {
   const capas = capasRender(mascota, pose, equipo, catalogo, { ...opciones, ranuras: ranurasVestibles });

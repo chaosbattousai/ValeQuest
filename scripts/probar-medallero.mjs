@@ -88,3 +88,14 @@ test("la mochila de accesorios ya no destaca medallas ni incluye la vitrina", ()
   const html = mochilaTienda("loki", { loki: { states: {} }, haru: { states: {} } }, { loki: {}, haru: {} }, [medalla, sombrero], datos, []);
   assert.doesNotMatch(html, /Destacar|vitrina-medallas|Estrella/u);
 });
+
+test("las medallas del Gólem de dos materias con el mismo parcial tienen claves distintas", () => {
+  assert.equal(claveMedalla("medals-boss-victory", 1, "ingles"), "medals-boss-victory#ingles:1");
+  const cat = [{ id: "medals-boss-victory", nombre: "Gólem", ranura: "medalla", imagen: "medals/boss/medal_boss_victory.png" }];
+  const lg = [{ id: "medals-boss-victory", veces: 2, requisito: "x", unidad: ["v", "v"],
+    ganadas: [{ numero: 1, texto: "Inglés, parcial 1", mundo: "ingles" }, { numero: 1, texto: "Science, parcial 1", mundo: "science" }] }];
+  const claves = piezasMedallero([], lg, cat).map(p => p.clave);
+  assert.deepEqual(claves, ["medals-boss-victory#ingles:1", "medals-boss-victory#science:1"]);
+  const html = vitrinaMedallas([], undefined, lg, cat, { lucidas: [claves[0]], interactivo: true });
+  assert.equal((html.match(/aria-pressed="true"/gu) ?? []).length, 1, "solo debe estar elegida una");
+});

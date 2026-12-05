@@ -1958,8 +1958,12 @@ const acciones = {
     }
     $("#medallero-rpg").innerHTML = htmlMedallero();
     $("#repisa-rpg").innerHTML = htmlRepisa();
-    $("#aviso-medallero").textContent = lleno ? "Ya luces 3 medallas; quita una para elegir otra."
-      : lista.includes(clave) ? "Medalla elegida." : "Medalla quitada.";
+    const aviso = $("#aviso-medallero");
+    aviso.textContent = ""; // vaciar antes permite que el lector repita un aviso idéntico
+    requestAnimationFrame(() => {
+      aviso.textContent = lleno ? "Ya luces 3 medallas; quita una para elegir otra."
+        : lista.includes(clave) ? "Medalla elegida." : "Medalla quitada.";
+    });
     $(`#medallero-rpg [data-clave="${CSS.escape(clave)}"]`)?.focus({ preventScroll: true });
   },
   "repaso-espaciado": iniciarRepasoEspaciado,

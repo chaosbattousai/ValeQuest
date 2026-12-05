@@ -99,7 +99,7 @@ export function medallasDeLogro({ mundos }) {
   const academicas = mundos.filter(mundo => medallaDeMateria[mundo.id]).map(mundo => porParcial(medallaDeMateria[mundo.id],
     ganadas(mundo, "parcial").map(numero => ({ numero, texto: `parcial ${numero}` })), `Completa el parcial 1 de ${mundo.nombre}.`));
   const golem = porParcial("medals-boss-victory", mundos.flatMap(mundo =>
-    ganadas(mundo, "vencer-jefe").map(numero => ({ numero, texto: `${mundo.nombre}, parcial ${numero}` }))), "Vence al jefe de un parcial.");
+    ganadas(mundo, "vencer-jefe").map(numero => ({ numero, mundo: mundo.id, texto: `${mundo.nombre}, parcial ${numero}` }))), "Vence al jefe de un parcial.");
   return [...academicas, golem,
     // El Dragón es del año completo: una sola medalla.
     { id: "medals-dragon-victory", veces: cuantos(mundos.flatMap(m => m.principales), "vencer-dragon:"),

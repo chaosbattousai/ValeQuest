@@ -13,14 +13,15 @@ import { bonificaciones, oroPorTema, premiarDragon, premiarGolems, premiarMision
 import { fusionarPartidas } from "./fusion.mjs";
 import { abrirPerfil, clavePerfil } from "./perfil.mjs";
 import { crearNube } from "./nube.mjs";
-import { puntosDeRuta, svgDeRuta } from "./mapa.mjs";
+import { puntosDeRuta, puntosMateria, svgDeRuta } from "./mapa.mjs";
+import { htmlMapaMateria } from "./vista-mapa-materia.mjs";
 import { mundoVisual } from "./mundos.mjs";
 import { escenaHtml, jugarTurno, cancelarTurno, posesEnReposo, quienAtaca } from "./escena-batalla.mjs";
 import { traduccion, permiteTraduccion } from "./idiomas.mjs";
 import { mostrarVisuales } from "./visuales.mjs";
 import { fichaAventurera, arteColeccion, crearAvisosLogros, tituloDesafio } from "./pantallas-rpg.mjs";
 import { alternarLucida, normalizarLucidas } from "./medallero.mjs";
-import { estadoDragon, estadoGolem, temasElegibles } from "./candados.mjs";
+import { estadoDragon, estadoGolem, golemCompletoVencido, temasElegibles } from "./candados.mjs";
 import { htmlTarjetaDragon, htmlTarjetasGolem } from "./vista-jefes.mjs";
 import { estrellasDeTema, etiquetaEstrellas, htmlEstrellas, mensajeFaltan, mensajeGanada, registrarEstrellas } from "./estrellas.mjs";
 import { confirmarAccesorio, indicadorTienda, listaTienda, mochilaTienda, pantallaTienda, probadorAccesorio, actualizarProbador } from "./tienda.mjs";
@@ -135,6 +136,7 @@ let capituloMapa;
 let regresoRpg;
 let regresoTienda;
 let materiaDesafio, capituloDesafio;
+let seleccionMateria = null; // parcial (o "dragon") elegido en el mapa global
 let modoDesafio = "golem"; // sala del parcial (gólem completo y de temas elegidos) o del Dragón
 let bibliotecaActiva;
 
@@ -374,7 +376,16 @@ function entrarMateria(id) {
   materiaMapa = materia;
   capituloMapa = capitulo;
   document.querySelectorAll("[data-requiere-mundo]").forEach(boton => { boton.hidden = false; });
-  renderizarMapa(entrada.tema.id);
+  renderizarMapaMateria(materiaMapa);
+}
+
+// Del mapa global al mapa de un parcial (el de siempre).
+function entrarParcial(capituloId) {
+  const cap = capitulos[capituloId];
+  if (!cap || !materiaMapa) return;
+  const recordada = guardado.datos.preferencias.sesionesMateria?.[materiaMapa.id]?.temaId;
+  capituloMapa = cap;
+  renderizarMapa(cap.temas.some(t => t.id === recordada) ? recordada : cap.temas[0]?.id);
 }
 
 function continuarMateria(id) {
@@ -590,6 +601,33 @@ function bloqueEstrellas(parada) {
   return `<div class="mapa-estrellas"><small>Estrellas</small><b>${htmlEstrellas(info.estrellas)}</b><span>${mensajeFaltan(info)}</span></div>`;
 }
 
+function renderizarMapaMateria(m, seleccionado, desplazar = true) {
+  if (!m) return;
+  sincronizarEstrellas();
+  const simulacros = guardado.datos.simulacros ?? [];
+  const parciales = m.capitulos.map(({ id }) => {
+    const cap = capitulos[id];
+    return { id, nombre: cap.nombre, total: cap.temas.length, superadas: cap.temas.filter(t => superado(t.id)).length,
+      estrellas: cap.temas.reduce((suma, t) => suma + estrellasDeTema(guardado.datos, t).estrellas, 0), estrellasMax: cap.temas.length * 3,
+      golemVencido: golemCompletoVencido(simulacros, id), golemTexto: textoEstadoGolem(cap) };
+  });
+  const dragonEstado = estadoDragon(m, simulacros, materiaDeSimulacro);
+  const dragonNombres = dragonEstado.faltan.map(id => capitulos[id].nombre);
+  seleccionMateria = seleccionado ?? seleccionMateria;
+  if (seleccionMateria !== "dragon" && !parciales.some(p => p.id === seleccionMateria)) {
+    seleccionMateria = (parciales.find(p => !p.golemVencido) ?? parciales[0])?.id ?? "dragon";
+  }
+  vistaMapa.innerHTML = htmlMapaMateria({ materia: m, parciales, dragon: { puede: dragonEstado.puede, faltan: dragonEstado.faltan, nombres: dragonNombres },
+    seleccionado: seleccionMateria, puntos: puntosMateria(parciales.length), dibujo: dibujoHito, candado: iconoCandado(),
+    companeros: `<img src="${avatar}" alt="">${retratoLokiEquipado("idle")}` });
+  materiaMapa = m;
+  enMapa = true;
+  vistaMapa.hidden = false;
+  $("#aventura-global").hidden = true;
+  $("#inicio-global").hidden = true;
+  if (desplazar) scroll.scrollTop = 0;
+}
+
 function textoEstadoGolem(parcial) {
   const estado = estadoGolem(parcial, superado, guardado.datos.simulacros);
   if (estado.vencido) return "Superado · volver a desafiar";
@@ -685,7 +723,7 @@ function renderizarMapa(idSeleccionado = tema.id) {
       <p>Elige la misión que quieras estudiar y avanza a tu ritmo.</p></div>
     <div class="campana-progreso"><div><b>Ruta del parcial</b><span>${terminadas} de ${paradas.length} misiones superadas</span></div>
       <progress max="${paradas.length || 1}" value="${terminadas}" aria-label="Misiones superadas de ${e(capituloMapa.nombre)}"></progress>
-      ${selector}<button type="button" class="primary" data-action="continuar-materia" data-id="${e(materiaMapa.id)}">Continuar aventura</button></div></header>
+      ${selector}<button type="button" class="secondary" data-action="mapa-materia">Mapa de la materia</button><button type="button" class="primary" data-action="continuar-materia" data-id="${e(materiaMapa.id)}">Continuar aventura</button></div></header>
     <div class="mapa-aviso-entrenamientos"><span aria-hidden="true">${icono("spark")}</span><span>${recomendados.length ? `<b>${recomendados.length}</b> ${recomendados.length === 1 ? "entrenamiento recomendado" : "entrenamientos recomendados"}` : "Sin entrenamientos recomendados por ahora"}</span><button type="button" class="plain" data-action="ir-tablon">Ver tablón ${icono("arrow")}</button></div>
     <div class="campana-layout"><section class="mapa-marco" aria-label="Mapa del capítulo"><div class="mapa-lienzo" role="group" aria-label="Ruta con ${paradas.length} misiones y el guardián del parcial">
       <svg class="mapa-ruta-svg" viewBox="0 0 1000 667" preserveAspectRatio="none" aria-hidden="true"><path class="mapa-ruta-sombra" d="${ruta}"/><path class="mapa-ruta-trazo" d="${ruta}"/></svg>
@@ -1279,6 +1317,7 @@ function mapaDesdeDesafio() {
   materiaMapa = materiaDesafio;
   if (!conservarParcial) capituloMapa = capituloDesafio;
   document.querySelectorAll("[data-requiere-mundo]").forEach(boton => { boton.hidden = false; });
+  if (modoDesafio === "dragon") { renderizarMapaMateria(materiaMapa, "dragon"); return; }
   renderizarMapa(tema.id);
   $("[data-action='mapa']").setAttribute("aria-current", "page");
   $("[data-action='volver-aventura']")?.focus({ preventScroll: true });
@@ -1916,6 +1955,16 @@ const acciones = {
   "mapa-desafio": mapaDesdeDesafio,
   "volver-rpg": () => cerrarPantallaRpg(true),
   "volver-aventura": volverAventura,
+  "mapa-materia": () => renderizarMapaMateria(materiaMapa, capituloMapa?.id),
+  "seleccionar-parcial": origen => {
+    renderizarMapaMateria(materiaMapa, origen.dataset.id, false);
+    vistaMapa.querySelector(`[data-action="seleccionar-parcial"][data-id="${CSS.escape(origen.dataset.id)}"]`)?.focus({ preventScroll: true });
+  },
+  "entrar-parcial": origen => entrarParcial(origen.dataset.id),
+  "ir-golem": origen => {
+    capituloMapa = capitulos[origen.dataset.id];
+    abrirJefes(origen, "golem");
+  },
   "seleccionar-parada": origen => {
     const id = origen.dataset.id;
     renderizarMapa(id);

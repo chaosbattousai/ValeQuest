@@ -746,12 +746,12 @@ function materiaDeSimulacro(intento) {
   return intento.materiaId ?? temas.get(intento.preguntas[0]?.temaId)?.materia.id;
 }
 
-function iniciarSimulacro(tipo) {
+function iniciarSimulacro(tipo, seleccionFija = null) {
   if (guardado.datos.simulacroActivo) {
     mostrarSimulacro();
     return;
   }
-  const seleccion = tipo === "jefe" ? [capituloDesafio.id] : [...pantallaRpg.querySelectorAll('[name="parcial-examen"]:checked')].map(el => el.value);
+  const seleccion = seleccionFija ?? (tipo === "jefe" ? [capituloDesafio.id] : [...pantallaRpg.querySelectorAll('[name="parcial-examen"]:checked')].map(el => el.value));
   if (!seleccion.length) {
     $("#aviso-seleccion").textContent = "Elige al menos un parcial.";
     return;
@@ -1029,7 +1029,7 @@ function finalizarIntento(intento) {
   (guardado.datos.simulacros ??= []).push(intento);
   guardado.datos.simulacroActivo = null;
   guardado.guardar();
-  mostrarResultadoSimulacro(intento, true);
+  mostrarCierreCombate(intento);
 }
 
 // La jugadora termina el combate al asegurar el 80 %; solo cuenta lo respondido.
@@ -1038,6 +1038,75 @@ function terminarCombateAnticipado() {
   if (!intento || !victoriaAsegurada(intento)) return;
   cerrarPorVictoria(intento);
   finalizarIntento(intento);
+}
+
+// Al cerrar un combate con corazones: victoria o «¿Continuar?»; después, el resultado de siempre.
+function mostrarCierreCombate(intento) {
+  if (!(intento.vidas > 0)) { mostrarResultadoSimulacro(intento, true); return; }
+  const entrada = temas.get(intento.preguntas[0].temaId);
+  materiaDesafio = entrada.materia;
+  capituloDesafio = capitulos[intento.seleccion[0]] ?? entrada.capitulo;
+  if (intento.caido) mostrarContinuar(intento); else mostrarVictoria(intento);
+}
+
+const criaturaDe = intento => batalla.criaturas[intento.tipo === "dragon" ? "dragon" : "golem"];
+const estrellasHtml = n => `<span class="estrellas-cierre" role="img" aria-label="${n} de 3 estrellas">${[1, 2, 3].map(i => `<i data-llena="${i <= n}">★</i>`).join("")}</span>`;
+
+function mostrarVictoria(intento) {
+  const resultado = intento.combate ? resultadoJefe(intento) : null;
+  const aciertos = resultado?.correctas ?? intento.preguntas.filter(p => p.correcta).length;
+  const total = resultado?.total ?? intento.previstas ?? intento.preguntas.length;
+  const criatura = criaturaDe(intento);
+  const cobre = (intento.xpGanada ?? 0) / 10 + (intento.cobreRepetido ?? 0) + (intento.oroBono ?? 0);
+  const premioGolem = (guardado.datos.premios ?? []).find(p => p.id === `golem:${intento.seleccion[0]}` && p.momento >= Date.parse(intento.fecha));
+  const premios = [intento.xpGanada ? `${intento.xpGanada} XP` : "", cobre ? `Monedas del combate: ${textoMonedas(cobre)}` : "",
+    premioGolem ? `Premio por derrotar al ${criatura.nombre} por primera vez: ${textoMonedas(premioGolem.cantidad)}` : ""].filter(Boolean);
+  mostrarPantallaRpg("resultado", `<header class="rpg-hero desafios-portada hero-compacto"><div class="shell encabezado-rpg">
+    <div><p class="chapter">${e(criatura.nombre)} · ${e(materiaDesafio.nombre)}</p><h1 id="titulo-rpg" tabindex="-1">¡Victoria!</h1></div></div></header>
+    <div class="shell cierre-cuerpo"><section class="cierre-combate" data-cierre="victoria">
+      <div class="grupo-escena" data-grupo="victory" role="img" aria-label="Vale, Loki y Haru celebran juntos"></div>
+      <div class="cierre-texto"><h2>¡Derrotaron al ${e(criatura.nombre)}!</h2>
+        <p>${aciertos} de ${total} aciertos${resultado ? ` ${estrellasHtml(resultado.estrellas)}` : ""}</p>
+        ${intento.anticipado ? "<p>Terminaste al asegurar el 80 %. Si pelean hasta el final, pueden ganar más estrellas.</p>" : ""}
+        ${premios.length ? `<ul class="cierre-premios">${premios.map(texto => `<li>${e(texto)}</li>`).join("")}</ul>` : ""}
+        <div class="backup-actions">${boton("ver-resultado-cierre", "Ver mi resultado", "primary", "arrow")}${boton("mapa-desafio", "Volver al mapa", "secondary", "back")}</div></div>
+    </section></div>`, null);
+}
+
+function mostrarContinuar(intento) {
+  const criatura = criaturaDe(intento);
+  const temasFallados = [...new Set(intento.preguntas.filter(p => !p.correcta).map(p => p.temaId))];
+  mostrarPantallaRpg("resultado", `<header class="rpg-hero desafios-portada hero-compacto"><div class="shell encabezado-rpg">
+    <div><p class="chapter">${e(criatura.nombre)} · ${e(materiaDesafio.nombre)}</p><h1 id="titulo-rpg" tabindex="-1">Descansemos un momento</h1></div></div></header>
+    <div class="shell cierre-cuerpo"><section class="cierre-combate" data-cierre="caida">
+      <div class="grupo-escena" data-grupo="defeat" role="img" aria-label="Vale, Loki y Haru descansan agotados"></div>
+      <div class="cierre-texto"><h2>El ${e(criatura.nombre)} ganó esta ronda</h2>
+        <p>Respondiste ${intento.indice} preguntas. Todo lo que ganaste se queda contigo, y lo que falló te dice qué reforzar.</p>
+        <p class="cierre-pregunta">¿Qué hacemos ahora?</p></div>
+      <div class="cierre-opciones">
+        <article class="cierre-opcion"><div class="grupo-escena" data-grupo="continue" role="img" aria-label="El equipo se prepara para otra ronda"></div>
+          <h3>¡Sí, otra vez!</h3><p>Los tres se recuperan y empiezas con preguntas nuevas.</p>${boton("otra-vez-combate", "¡Sí, otra vez!", "primary", "flag")}</article>
+        <article class="cierre-opcion"><div class="grupo-escena" data-grupo="retreat" role="img" aria-label="El equipo se va a estudiar con sus libros"></div>
+          <h3>Primero voy a estudiar</h3><p>Loki te lleva a repasar ${temasFallados.length === 1 ? "el tema que falló" : "los temas que fallaron"}.</p>${boton("estudiar-tras-combate", "Primero voy a estudiar", "secondary", "book")}</article>
+      </div>
+      <p class="cierre-enlace">${boton("ver-resultado-cierre", "Ver mi resultado", "plain", "arrow")}</p>
+    </section></div>`, null);
+}
+
+function reintentarCombate() {
+  const intento = guardado.datos.simulacros?.at(-1);
+  if (!intento || guardado.datos.simulacroActivo) return;
+  conAvisoLogros(() => iniciarSimulacro(intento.tipo, intento.seleccion));
+}
+
+function estudiarTrasCaida() {
+  const intento = guardado.datos.simulacros?.at(-1);
+  const entrada = temas.get(intento?.preguntas.find(p => !p.correcta)?.temaId);
+  if (!entrada) { if (intento) mostrarResultadoSimulacro(intento, true); return; }
+  ventana.cerrar(false);
+  cargarTema(entrada, true);
+  loki.cambiarContexto("tras-combate", "Repasemos juntos lo que falló y volvemos más fuertes.");
+  loki.reaccionar("celebrate", "¡Muy buena decisión! Repasemos juntos lo que falló.");
 }
 
 function seguirCombate() {
@@ -1819,6 +1888,9 @@ const acciones = {
   "iniciar-dragon": () => conAvisoLogros(() => iniciarSimulacro("dragon")),
   "terminar-combate": () => conAvisoLogros(terminarCombateAnticipado),
   "seguir-combate": seguirCombate,
+  "ver-resultado-cierre": () => mostrarResultadoSimulacro(guardado.datos.simulacros?.at(-1), true),
+  "otra-vez-combate": reintentarCombate,
+  "estudiar-tras-combate": estudiarTrasCaida,
   "reanudar-simulacro": reanudarSimulacro,
   "reanudar-alternativo": origen => {
     if (guardado.datos.simulacroActivo) return;

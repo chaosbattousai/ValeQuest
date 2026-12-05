@@ -2,6 +2,7 @@ import { escapar as e } from "./ayudas.mjs";
 import { ranurasEquipo, tieneAccesorio } from "./compras.mjs";
 import { arteAccesorio } from "./arte-legado.mjs";
 import { capasRender, pintarCapas } from "./motor-equipo.mjs";
+import { MAX_LUCIDAS, claveMedalla } from "./medallero.mjs";
 
 export { arteAccesorio };
 
@@ -27,55 +28,51 @@ export function miniaturaAccesorio(accesorio, numero) {
 
 const gruposMedallas = [["shop", "Colección"], ["academic", "Académicas"], ["boss", "Logros especiales"]];
 
-// Vitrina: medallas compradas y medallas de logro (ganadas o por ganar), separadas por origen.
-export function vitrinaMedallas(compradas, destacada, logros = [], catalogo = []) {
-  const grupoDe = medalla => medalla.imagen?.split("/")[1] ?? "shop";
+// Piezas del medallero: medallas compradas y medallas de logro (ganadas o por ganar).
+// Las de parcial se repiten por cada parcial ganado; cada pieza lleva una clave estable (`id` o `id#parcial`).
+export function piezasMedallero(compradas, logros = [], catalogo = []) {
   const deLogro = logros.flatMap(logro => {
     const medalla = catalogo.find(m => m.id === logro.id);
     // Una comprada antes de que dejaran de venderse se conserva aunque aún no se haya ganado.
     if (!medalla || (logro.veces === 0 && compradas.some(c => c.id === logro.id))) return [];
-    // Las de parcial se repiten por cada uno ganado; sin ninguno se muestra la primera, en gris.
+    // Sin ningún parcial ganado se muestra la primera, en gris.
     if (logro.ganadas) return (logro.ganadas.length ? logro.ganadas : [{ numero: 1 }]).map(({ numero, texto }) => ({ medalla, logro, numero, texto }));
     return [{ medalla, logro }];
   });
-  const piezas = [...compradas.filter(c => !deLogro.some(x => x.medalla.id === c.id)).map(medalla => ({ medalla })), ...deLogro];
+  const pieza = base => ({ ...base, clave: claveMedalla(base.medalla.id, base.numero), poseida: !base.logro || base.logro.veces > 0 });
+  return [...compradas.filter(c => !deLogro.some(x => x.medalla.id === c.id)).map(medalla => ({ medalla })), ...deLogro].map(pieza);
+}
+
+const carpetaDe = medalla => medalla.imagen?.split("/")[1] ?? "shop";
+
+// Vitrina de medallas separadas por origen. Con `interactivo`, las poseídas son botones para lucirlas o quitarlas.
+export function vitrinaMedallas(compradas, destacada, logros = [], catalogo = [], { lucidas = [], interactivo = false } = {}) {
+  const piezas = piezasMedallero(compradas, logros, catalogo);
   if (!piezas.length) return "";
   const grupos = gruposMedallas.map(([carpeta, titulo]) => {
-    const lista = piezas.filter(({ medalla }) => grupoDe(medalla) === carpeta);
-    return lista.length ? `<div class="vitrina-grupo"><h4>${titulo}</h4><ul>${lista.map(({ medalla: m, logro, numero, texto }) => {
+    const lista = piezas.filter(({ medalla }) => carpetaDe(medalla) === carpeta);
+    return lista.length ? `<div class="vitrina-grupo"><h4>${titulo}</h4><ul>${lista.map(({ medalla: m, logro, numero, texto, clave, poseida }) => {
       const bloqueada = logro && logro.veces === 0;
-      const clases = [bloqueada && "vitrina-bloqueada", m.id === destacada && "vitrina-destacada"].filter(Boolean).join(" ");
+      const lucida = lucidas.includes(clave);
+      const clases = [bloqueada && "vitrina-bloqueada", (m.id === destacada || lucida) && "vitrina-destacada"].filter(Boolean).join(" ");
+      const atributoClase = clases ? ` class="${clases}"` : "";
       const detalle = !logro ? (m.id === destacada ? "Destacada" : "")
         : bloqueada ? logro.requisito : texto ? `Ganada · ${texto}`
           : `Ganada · ${logro.veces} ${logro.unidad[logro.veces === 1 ? 0 : 1]}`;
-      return `<li data-medalla="${e(m.id)}"${clases ? ` class="${clases}"` : ""}>${miniaturaAccesorio(m, numero)}<span>${e(m.nombre)}</span>${detalle ? `<small>${e(detalle)}</small>` : ""}</li>`;
+      const contenido = `${miniaturaAccesorio(m, numero)}<span>${e(m.nombre)}</span>${detalle ? `<small>${e(detalle)}</small>` : ""}`;
+      if (interactivo && poseida) {
+        return `<li data-medalla="${e(m.id)}"${atributoClase}><button type="button" class="medalla-lucir" data-action="lucir-medalla" data-clave="${e(clave)}" aria-pressed="${lucida}">${contenido}<small class="medalla-accion">${lucida ? "Quitar" : "Lucir"}</small></button></li>`;
+      }
+      return `<li data-medalla="${e(m.id)}"${atributoClase}>${contenido}</li>`;
     }).join("")}</ul></div>` : "";
   }).join("");
   return `<section class="vitrina-medallas" aria-label="Vitrina de medallas">${grupos}</section>`;
 }
 
-export function capasMascota(mascota, pose, equipo, catalogo, fondo = false, opciones = {}) {
-  const capas = capasRender(mascota, pose, equipo, catalogo, { ...opciones, ranuras: ranurasVestibles });
-  return pintarCapas(capas, fondo);
-}
-
-export function retratoMascota(mascota, pose, equipo, catalogo, { alt = "", clase = "", id = "", alineacion = "xMidYMid", ajustes } = {}) {
-  const { width, height } = mascota;
-  const motor = ajustes ? { ajustes } : {};
-  const capas = capasRender(mascota, pose, equipo, catalogo, { ...motor, ranuras: ranurasVestibles });
-  return `<svg ${id ? `id="${id}"` : ""} class="retrato-mascota ${clase}" viewBox="0 0 ${width} ${height}" preserveAspectRatio="${alineacion} meet"
-    data-mascota="${mascota.character}" data-pose-mascota="${pose}"
-    ${alt ? `role="img" aria-label="${e(alt)}"` : 'aria-hidden="true"'}>
-    <g class="capas-mascota-fondo">${pintarCapas(capas, true)}</g>
-    <image class="sprite-mascota" href="${mascota.states[pose].src}" width="${width}" height="${height}"/>
-    <g class="capas-mascota">${pintarCapas(capas, false)}</g>
-  </svg>`;
-}
-
-export function equipoMascota(datos, animal) {
-  const preferencias = datos.preferencias.equipoTienda;
-  return Object.fromEntries(ranurasAccesorios.map(ranura => {
-    const id = preferencias?.[`${animal}-${ranura}`]?.id;
-    return [ranura, tieneAccesorio(datos, id) ? id : null];
-  }));
+// Repisa con las medallas que Vale eligió lucir, en el orden elegido (máximo MAX_LUCIDAS).
+export function repisaMedallas(piezas, lucidas) {
+  const elegidas = lucidas.map(clave => piezas.find(p => p.clave === clave && p.poseida)).filter(Boolean).slice(0, MAX_LUCIDAS);
+  if (!elegidas.length) return "";
+  return `<ul class="repisa-medallas" aria-label="Medallas que luce Vale">${elegidas.map(({ medalla, numero }) =>
+    `<li>${miniaturaAccesorio(medalla, numero)}<span class="sr-only">${e(medalla.nombre)}</span></li>`).join("")}</ul>`;
 }

@@ -593,3 +593,15 @@
 @media (max-width: 700px) { .cierre-opciones { grid-template-columns: minmax(0, 1fr); } }
 .hero-compacto .encabezado-rpg { min-height: 104px; padding-block: 14px; }
 .hero-compacto .encabezado-rpg h1 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
+
+/* Medallero de Vale: botones en la vitrina y repisa con las medallas elegidas */
+.vitrina-grupo li .medalla-lucir { display: grid; justify-items: center; gap: 2px; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; line-height: inherit; cursor: pointer; border-radius: 8px; }
+.vitrina-grupo li .medalla-lucir:focus-visible { outline: 3px solid #fff2c6; outline-offset: 2px; }
+.vitrina-grupo li .medalla-accion { padding: 1px 8px; border: 1px solid #f1c67b; border-radius: 10px; font-weight: bold; color: #fff5e3; }
+.vitrina-grupo li .medalla-lucir[aria-pressed="true"] .medalla-accion { background: #f1c67b; color: #3b2559; }
+.repisa-medallas { display: flex; gap: 6px; margin: 0; padding: 4px 8px; list-style: none; border: 1px solid #d7b378; border-radius: 12px; background: #473155d9; }
+.repisa-medallas li { display: grid; place-items: center; }
+.repisa-medallas svg { width: 44px; height: 44px; }
+.ficha-retratos .repisa-medallas { position: absolute; bottom: 10px; left: 10px; }
+.inicio-vale .repisa-medallas { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); z-index: 1; padding: 2px 6px; }
+.inicio-vale .repisa-medallas svg { width: 34px; height: 34px; }

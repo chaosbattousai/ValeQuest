@@ -4,9 +4,9 @@ import { crearMision, restaurarMision, resultadoMision } from '../juego/misiones
 import { evaluar } from '../juego/ejercicios.mjs';
 const cap=JSON.parse(readFileSync(new URL('../contenido/ingles/parcial1.json',import.meta.url),'utf8'));
 assert.equal(cap.temas.length,18);
-for(const [id,r] of Object.entries(cap.recursosVisuales)){assert.ok(existsSync(new URL('../'+r.archivo,import.meta.url)),id);assert.ok(r.alt.length>20,id);assert.ok(!/[A-Za-z]{3,}/.test(r.titulo.replace(/Ilustración de vocabulario/,'')),id);}
+for(const [id,r] of Object.entries(cap.recursosVisuales)){assert.ok(existsSync(new URL('../'+r.archivo,import.meta.url)),id);assert.ok(r.alt.length>20,id);assert.ok(['Ilustración de vocabulario','Ilustración con partes numeradas'].includes(r.titulo),id);}
 for(const p of cap.temas.flatMap(t=>t.preguntas).filter(p=>p.ilustraciones))assert.ok(p.ilustraciones.every(i=>cap.recursosVisuales[i]),p.id);
-assert.equal(cap.temas.reduce((n,t)=>n+t.preguntas.length,0),353);
+assert.equal(cap.temas.reduce((n,t)=>n+t.preguntas.length,0),403);
 for(const tema of cap.temas){
  const mision=crearMision(tema);
  const tam=Math.min(tema.cantidadPreguntasMision??8,tema.preguntas.length);
@@ -19,4 +19,4 @@ for(const tema of cap.temas){
   if(p.tipo==='escrita') for(const variante of p.respuesta.aceptadas) assert.equal(evaluar(p,variante).estado,'correcta',p.id);
  }
 }
-console.log('Inglés: 353 preguntas, misión del tamaño configurado, respuestas y restauración verificadas.');
+console.log('Inglés: 403 preguntas, misión del tamaño configurado, respuestas y restauración verificadas.');

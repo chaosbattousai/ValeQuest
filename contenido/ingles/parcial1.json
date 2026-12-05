@@ -580,7 +580,14 @@
     "lizard": "lagarto",
     "eggs": "huevos",
     "gold": "oro",
-    "horns": "cuernos"
+    "horns": "cuernos",
+    "hair": "pelo",
+    "feet": "pies / patas",
+    "goat": "cabra",
+    "beard": "barba",
+    "bat": "murciélago",
+    "top": "parte de arriba",
+    "fur": "pelaje"
   },
   "ayudas": {
     "ingles-parcial1-s1-reglas": {
@@ -695,7 +702,7 @@
       "titulo": "Myths: partes del cuerpo 🦅",
       "etiqueta": "Ver partes y datos de las criaturas",
       "tipo": "html",
-      "html": "<table><tr><th>Inglés</th><th>Español</th></tr><tr><td>beak</td><td>pico</td></tr><tr><td>wing</td><td>ala</td></tr><tr><td>claws</td><td>garras</td></tr><tr><td>tail</td><td>cola</td></tr><tr><td>horn</td><td>cuerno</td></tr><tr><td>head</td><td>cabeza</td></tr><tr><td>paw</td><td>pata de animal</td></tr><tr><td>scales</td><td>escamas</td></tr><tr><td>nest</td><td>nido</td></tr><tr><td>feathers</td><td>plumas</td></tr></table><table><tr><th>Criatura</th><th>Datos</th></tr><tr><td>griffin</td><td>cabeza, alas y garras de águila; cuerpo de león; nido de oro</td></tr><tr><td>dragon</td><td>escamas como un pez; no tiene plumas ni pelo; echa fuego</td></tr><tr><td>centaur</td><td>mitad hombre, mitad caballo</td></tr><tr><td>unicorn</td><td>un solo cuerno largo</td></tr><tr><td>mermaid</td><td>mitad mujer, mitad pez; cola con escamas; sin piernas</td></tr><tr><td>siren</td><td>mitad mujer, mitad pájaro; vive cerca del agua; canta muy bonito</td></tr><tr><td>harpy</td><td>mitad mujer, mitad pájaro; vive en nidos; no canta; roba comida</td></tr></table>"
+      "html": "<table><tr><th>Inglés</th><th>Español</th></tr><tr><td>beak</td><td>pico</td></tr><tr><td>wing</td><td>ala</td></tr><tr><td>claws</td><td>garras</td></tr><tr><td>tail</td><td>cola</td></tr><tr><td>horn</td><td>cuerno</td></tr><tr><td>head</td><td>cabeza</td></tr><tr><td>paw</td><td>pata de animal</td></tr><tr><td>scales</td><td>escamas</td></tr><tr><td>nest</td><td>nido</td></tr><tr><td>feathers</td><td>plumas</td></tr></table><table><tr><th>Criatura</th><th>Datos</th></tr><tr><td>griffin</td><td>cabeza, alas y garras de águila; cuerpo de león; nido de oro</td></tr><tr><td>dragon</td><td>escamas como un pez; no tiene plumas ni pelo; echa fuego</td></tr><tr><td>centaur</td><td>mitad hombre, mitad caballo</td></tr><tr><td>unicorn</td><td>un solo cuerno largo</td></tr><tr><td>mermaid</td><td>mitad mujer, mitad pez; cola con escamas; sin piernas</td></tr><tr><td>siren</td><td>mitad mujer, mitad pájaro; vive cerca del agua; canta muy bonito</td></tr><tr><td>harpy</td><td>mitad mujer, mitad pájaro; vive en nidos; no canta; roba comida</td></tr></table><table><tr><th>Inglés</th><th>Español</th></tr><tr><td>body</td><td>cuerpo</td></tr><tr><td>legs</td><td>patas / piernas</td></tr><tr><td>feet</td><td>pies (patas)</td></tr><tr><td>hair</td><td>pelo</td></tr><tr><td>beard</td><td>barba</td></tr><tr><td>fur</td><td>pelaje</td></tr><tr><td>lizard</td><td>lagarto</td></tr><tr><td>goat</td><td>cabra</td></tr><tr><td>bat</td><td>murciélago</td></tr></table><table><tr><th>Criatura</th><th>De qué animales viene</th></tr><tr><td>centaur</td><td>cabeza y mitad de arriba de hombre; cuerpo y patas de caballo</td></tr><tr><td>unicorn</td><td>caballo blanco con un cuerno; patas y barba de cabra; cola de león</td></tr><tr><td>dragon</td><td>cuerpo de lagarto; escamas como un pez; algunos con alas de murciélago</td></tr></table>"
     }
   },
   "temas": [
@@ -8623,6 +8630,2373 @@
           "pistasReveladoras": [
             2
           ]
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-a1",
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Cómo se llama la parte señalada con el número 1?",
+          "instruccion": "Mira dónde termina la línea del número y elige la palabra en inglés.",
+          "ilustraciones": [
+            "ingles-visual-griffin-anatomia"
+          ],
+          "pistas": [
+            "La parte dura y puntiaguda de la boca de un ave.",
+            "La respuesta es: beak."
+          ],
+          "explicacion": "La parte número 1 es «beak» (pico).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "head"
+            },
+            {
+              "id": "o2",
+              "texto": "beak"
+            },
+            {
+              "id": "o3",
+              "texto": "claws"
+            },
+            {
+              "id": "o4",
+              "texto": "horn"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          }
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-a2",
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Cómo se llama la parte señalada con el número 2?",
+          "instruccion": "Mira dónde termina la línea del número y elige la palabra en inglés.",
+          "ilustraciones": [
+            "ingles-visual-griffin-anatomia"
+          ],
+          "pistas": [
+            "La parte del cuerpo donde están los ojos y la boca.",
+            "La respuesta es: head."
+          ],
+          "explicacion": "La parte número 2 es «head» (cabeza).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "feathers"
+            },
+            {
+              "id": "o2",
+              "texto": "tail"
+            },
+            {
+              "id": "o3",
+              "texto": "head"
+            },
+            {
+              "id": "o4",
+              "texto": "hair"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          }
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-a3",
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Cómo se llama la parte señalada con el número 3?",
+          "instruccion": "Mira dónde termina la línea del número y elige la palabra en inglés.",
+          "ilustraciones": [
+            "ingles-visual-griffin-anatomia"
+          ],
+          "pistas": [
+            "La parte con la que un ave vuela.",
+            "La respuesta es: wing."
+          ],
+          "explicacion": "La parte número 3 es «wing» (ala).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "paw"
+            },
+            {
+              "id": "o2",
+              "texto": "scales"
+            },
+            {
+              "id": "o3",
+              "texto": "head"
+            },
+            {
+              "id": "o4",
+              "texto": "wing"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o4"
+          }
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-a4",
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Cómo se llama la parte señalada con el número 4?",
+          "instruccion": "Mira dónde termina la línea del número y elige la palabra en inglés.",
+          "ilustraciones": [
+            "ingles-visual-griffin-anatomia"
+          ],
+          "pistas": [
+            "Lo que cubre el cuerpo de un ave.",
+            "La respuesta es: feathers."
+          ],
+          "explicacion": "La parte número 4 es «feathers» (plumas).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "feathers"
+            },
+            {
+              "id": "o2",
+              "texto": "horn"
+            },
+            {
+              "id": "o3",
+              "texto": "beak"
+            },
+            {
+              "id": "o4",
+              "texto": "claws"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o1"
+          }
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-a5",
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Cómo se llama la parte señalada con el número 5?",
+          "instruccion": "Mira dónde termina la línea del número y elige la palabra en inglés.",
+          "ilustraciones": [
+            "ingles-visual-griffin-anatomia"
+          ],
+          "pistas": [
+            "Las uñas afiladas y curvas de un ave.",
+            "La respuesta es: claws."
+          ],
+          "explicacion": "La parte número 5 es «claws» (garras).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "hair"
+            },
+            {
+              "id": "o2",
+              "texto": "claws"
+            },
+            {
+              "id": "o3",
+              "texto": "wing"
+            },
+            {
+              "id": "o4",
+              "texto": "tail"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          }
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-a6",
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Cómo se llama la parte señalada con el número 6?",
+          "instruccion": "Mira dónde termina la línea del número y elige la palabra en inglés.",
+          "ilustraciones": [
+            "ingles-visual-griffin-anatomia"
+          ],
+          "pistas": [
+            "El pie de un animal como el león.",
+            "La respuesta es: paw."
+          ],
+          "explicacion": "La parte número 6 es «paw» (pata de animal (como la del león)).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "head"
+            },
+            {
+              "id": "o2",
+              "texto": "claws"
+            },
+            {
+              "id": "o3",
+              "texto": "paw"
+            },
+            {
+              "id": "o4",
+              "texto": "scales"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          }
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-a7",
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Cómo se llama la parte señalada con el número 7?",
+          "instruccion": "Mira dónde termina la línea del número y elige la palabra en inglés.",
+          "ilustraciones": [
+            "ingles-visual-griffin-anatomia"
+          ],
+          "pistas": [
+            "La parte larga que está detrás del cuerpo de un animal.",
+            "La respuesta es: tail."
+          ],
+          "explicacion": "La parte número 7 es «tail» (cola).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "feathers"
+            },
+            {
+              "id": "o2",
+              "texto": "horn"
+            },
+            {
+              "id": "o3",
+              "texto": "beak"
+            },
+            {
+              "id": "o4",
+              "texto": "tail"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o4"
+          }
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-au1",
+          "dificultad": 3,
+          "tipo": "unir",
+          "enunciado": "Une cada número con la parte del cuerpo.",
+          "instruccion": "Une cada número del dibujo con su nombre en inglés.",
+          "contexto": "Partes del griffin.",
+          "ilustraciones": [
+            "ingles-visual-griffin-anatomia"
+          ],
+          "elementos": [
+            {
+              "id": "elemento-1",
+              "texto": "Número 1"
+            },
+            {
+              "id": "elemento-2",
+              "texto": "Número 2"
+            },
+            {
+              "id": "elemento-3",
+              "texto": "Número 3"
+            },
+            {
+              "id": "elemento-4",
+              "texto": "Número 4"
+            },
+            {
+              "id": "elemento-5",
+              "texto": "Número 5"
+            },
+            {
+              "id": "elemento-6",
+              "texto": "Número 6"
+            },
+            {
+              "id": "elemento-7",
+              "texto": "Número 7"
+            }
+          ],
+          "opciones": [
+            {
+              "id": "opcion-1",
+              "texto": "beak"
+            },
+            {
+              "id": "opcion-2",
+              "texto": "head"
+            },
+            {
+              "id": "opcion-3",
+              "texto": "wing"
+            },
+            {
+              "id": "opcion-4",
+              "texto": "feathers"
+            },
+            {
+              "id": "opcion-5",
+              "texto": "claws"
+            },
+            {
+              "id": "opcion-6",
+              "texto": "paw"
+            },
+            {
+              "id": "opcion-7",
+              "texto": "tail"
+            }
+          ],
+          "respuesta": {
+            "asignaciones": {
+              "elemento-1": "opcion-1",
+              "elemento-2": "opcion-2",
+              "elemento-3": "opcion-3",
+              "elemento-4": "opcion-4",
+              "elemento-5": "opcion-5",
+              "elemento-6": "opcion-6",
+              "elemento-7": "opcion-7"
+            }
+          },
+          "pistas": [
+            "Empieza por los números que ya sabes nombrar y deja los difíciles para el final.",
+            "1 = beak · 2 = head · 3 = wing · 4 = feathers · 5 = claws · 6 = paw · 7 = tail"
+          ],
+          "explicacion": "1 = beak (pico) · 2 = head (cabeza) · 3 = wing (ala) · 4 = feathers (plumas) · 5 = claws (garras) · 6 = paw (pata de animal (como la del león)) · 7 = tail (cola)"
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-a8",
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Cómo se llama la parte señalada con el número 1?",
+          "instruccion": "Mira dónde termina la línea del número y elige la palabra en inglés.",
+          "ilustraciones": [
+            "ingles-visual-dragon-anatomia"
+          ],
+          "pistas": [
+            "La parte dura y puntiaguda que crece en la cabeza.",
+            "La respuesta es: horn."
+          ],
+          "explicacion": "La parte número 1 es «horn» (cuerno).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "wing"
+            },
+            {
+              "id": "o2",
+              "texto": "horn"
+            },
+            {
+              "id": "o3",
+              "texto": "claws"
+            },
+            {
+              "id": "o4",
+              "texto": "head"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          }
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-a9",
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Cómo se llama la parte señalada con el número 2?",
+          "instruccion": "Mira dónde termina la línea del número y elige la palabra en inglés.",
+          "ilustraciones": [
+            "ingles-visual-dragon-anatomia"
+          ],
+          "pistas": [
+            "La parte con la que un ave vuela.",
+            "La respuesta es: wing."
+          ],
+          "explicacion": "La parte número 2 es «wing» (ala).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "tail"
+            },
+            {
+              "id": "o2",
+              "texto": "beak"
+            },
+            {
+              "id": "o3",
+              "texto": "wing"
+            },
+            {
+              "id": "o4",
+              "texto": "scales"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          }
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-a10",
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Cómo se llama la parte señalada con el número 3?",
+          "instruccion": "Mira dónde termina la línea del número y elige la palabra en inglés.",
+          "ilustraciones": [
+            "ingles-visual-dragon-anatomia"
+          ],
+          "pistas": [
+            "Las piezas pequeñas, planas y duras que cubren a un pez.",
+            "La respuesta es: scales."
+          ],
+          "explicacion": "La parte número 3 es «scales» (escamas).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "hair"
+            },
+            {
+              "id": "o2",
+              "texto": "horn"
+            },
+            {
+              "id": "o3",
+              "texto": "claws"
+            },
+            {
+              "id": "o4",
+              "texto": "scales"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o4"
+          }
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-a11",
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Cómo se llama la parte señalada con el número 4?",
+          "instruccion": "Mira dónde termina la línea del número y elige la palabra en inglés.",
+          "ilustraciones": [
+            "ingles-visual-dragon-anatomia"
+          ],
+          "pistas": [
+            "La parte larga que está detrás del cuerpo de un animal.",
+            "La respuesta es: tail."
+          ],
+          "explicacion": "La parte número 4 es «tail» (cola).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "tail"
+            },
+            {
+              "id": "o2",
+              "texto": "head"
+            },
+            {
+              "id": "o3",
+              "texto": "scales"
+            },
+            {
+              "id": "o4",
+              "texto": "beak"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o1"
+          }
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-a12",
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Cómo se llama la parte señalada con el número 5?",
+          "instruccion": "Mira dónde termina la línea del número y elige la palabra en inglés.",
+          "ilustraciones": [
+            "ingles-visual-dragon-anatomia"
+          ],
+          "pistas": [
+            "Las uñas afiladas y curvas de un ave.",
+            "La respuesta es: claws."
+          ],
+          "explicacion": "La parte número 5 es «claws» (garras).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "wing"
+            },
+            {
+              "id": "o2",
+              "texto": "claws"
+            },
+            {
+              "id": "o3",
+              "texto": "hair"
+            },
+            {
+              "id": "o4",
+              "texto": "horn"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          }
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-au2",
+          "dificultad": 3,
+          "tipo": "unir",
+          "enunciado": "Une cada número con la parte del cuerpo.",
+          "instruccion": "Une cada número del dibujo con su nombre en inglés.",
+          "contexto": "Partes del dragon.",
+          "ilustraciones": [
+            "ingles-visual-dragon-anatomia"
+          ],
+          "elementos": [
+            {
+              "id": "elemento-1",
+              "texto": "Número 1"
+            },
+            {
+              "id": "elemento-2",
+              "texto": "Número 2"
+            },
+            {
+              "id": "elemento-3",
+              "texto": "Número 3"
+            },
+            {
+              "id": "elemento-4",
+              "texto": "Número 4"
+            },
+            {
+              "id": "elemento-5",
+              "texto": "Número 5"
+            }
+          ],
+          "opciones": [
+            {
+              "id": "opcion-1",
+              "texto": "horn"
+            },
+            {
+              "id": "opcion-2",
+              "texto": "wing"
+            },
+            {
+              "id": "opcion-3",
+              "texto": "scales"
+            },
+            {
+              "id": "opcion-4",
+              "texto": "tail"
+            },
+            {
+              "id": "opcion-5",
+              "texto": "claws"
+            }
+          ],
+          "respuesta": {
+            "asignaciones": {
+              "elemento-1": "opcion-1",
+              "elemento-2": "opcion-2",
+              "elemento-3": "opcion-3",
+              "elemento-4": "opcion-4",
+              "elemento-5": "opcion-5"
+            }
+          },
+          "pistas": [
+            "Empieza por los números que ya sabes nombrar y deja los difíciles para el final.",
+            "1 = horn · 2 = wing · 3 = scales · 4 = tail · 5 = claws"
+          ],
+          "explicacion": "1 = horn (cuerno) · 2 = wing (ala) · 3 = scales (escamas) · 4 = tail (cola) · 5 = claws (garras)"
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-a13",
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Cómo se llama la parte señalada con el número 1?",
+          "instruccion": "Mira dónde termina la línea del número y elige la palabra en inglés.",
+          "ilustraciones": [
+            "ingles-visual-centaur-anatomia"
+          ],
+          "pistas": [
+            "La parte del cuerpo donde están los ojos y la boca.",
+            "La respuesta es: head."
+          ],
+          "explicacion": "La parte número 1 es «head» (cabeza).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "body"
+            },
+            {
+              "id": "o2",
+              "texto": "head"
+            },
+            {
+              "id": "o3",
+              "texto": "horn"
+            },
+            {
+              "id": "o4",
+              "texto": "beak"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          }
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-a14",
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Cómo se llama la parte señalada con el número 2?",
+          "instruccion": "Mira dónde termina la línea del número y elige la palabra en inglés.",
+          "ilustraciones": [
+            "ingles-visual-centaur-anatomia"
+          ],
+          "pistas": [
+            "El cuerpo, sin la cabeza ni la cola.",
+            "La respuesta es: body."
+          ],
+          "explicacion": "La parte número 2 es «body» (cuerpo).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "tail"
+            },
+            {
+              "id": "o2",
+              "texto": "hair"
+            },
+            {
+              "id": "o3",
+              "texto": "body"
+            },
+            {
+              "id": "o4",
+              "texto": "head"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          }
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-a15",
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Cómo se llama la parte señalada con el número 3?",
+          "instruccion": "Mira dónde termina la línea del número y elige la palabra en inglés.",
+          "ilustraciones": [
+            "ingles-visual-centaur-anatomia"
+          ],
+          "pistas": [
+            "Con ellas camina un animal.",
+            "La respuesta es: legs."
+          ],
+          "explicacion": "La parte número 3 es «legs» (patas).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "scales"
+            },
+            {
+              "id": "o2",
+              "texto": "wing"
+            },
+            {
+              "id": "o3",
+              "texto": "tail"
+            },
+            {
+              "id": "o4",
+              "texto": "legs"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o4"
+          }
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-a16",
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Cómo se llama la parte señalada con el número 4?",
+          "instruccion": "Mira dónde termina la línea del número y elige la palabra en inglés.",
+          "ilustraciones": [
+            "ingles-visual-centaur-anatomia"
+          ],
+          "pistas": [
+            "La parte larga que está detrás del cuerpo de un animal.",
+            "La respuesta es: tail."
+          ],
+          "explicacion": "La parte número 4 es «tail» (cola).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "tail"
+            },
+            {
+              "id": "o2",
+              "texto": "beak"
+            },
+            {
+              "id": "o3",
+              "texto": "body"
+            },
+            {
+              "id": "o4",
+              "texto": "scales"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o1"
+          }
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-au3",
+          "dificultad": 3,
+          "tipo": "unir",
+          "enunciado": "Une cada número con la parte del cuerpo.",
+          "instruccion": "Une cada número del dibujo con su nombre en inglés.",
+          "contexto": "Partes del centaur.",
+          "ilustraciones": [
+            "ingles-visual-centaur-anatomia"
+          ],
+          "elementos": [
+            {
+              "id": "elemento-1",
+              "texto": "Número 1"
+            },
+            {
+              "id": "elemento-2",
+              "texto": "Número 2"
+            },
+            {
+              "id": "elemento-3",
+              "texto": "Número 3"
+            },
+            {
+              "id": "elemento-4",
+              "texto": "Número 4"
+            }
+          ],
+          "opciones": [
+            {
+              "id": "opcion-1",
+              "texto": "head"
+            },
+            {
+              "id": "opcion-2",
+              "texto": "body"
+            },
+            {
+              "id": "opcion-3",
+              "texto": "legs"
+            },
+            {
+              "id": "opcion-4",
+              "texto": "tail"
+            }
+          ],
+          "respuesta": {
+            "asignaciones": {
+              "elemento-1": "opcion-1",
+              "elemento-2": "opcion-2",
+              "elemento-3": "opcion-3",
+              "elemento-4": "opcion-4"
+            }
+          },
+          "pistas": [
+            "Empieza por los números que ya sabes nombrar y deja los difíciles para el final.",
+            "1 = head · 2 = body · 3 = legs · 4 = tail"
+          ],
+          "explicacion": "1 = head (cabeza) · 2 = body (cuerpo) · 3 = legs (patas) · 4 = tail (cola)"
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-a17",
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Cómo se llama la parte señalada con el número 1?",
+          "instruccion": "Mira dónde termina la línea del número y elige la palabra en inglés.",
+          "ilustraciones": [
+            "ingles-visual-unicorn-anatomia"
+          ],
+          "pistas": [
+            "La parte dura y puntiaguda que crece en la cabeza.",
+            "La respuesta es: horn."
+          ],
+          "explicacion": "La parte número 1 es «horn» (cuerno).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "tail"
+            },
+            {
+              "id": "o2",
+              "texto": "horn"
+            },
+            {
+              "id": "o3",
+              "texto": "hair"
+            },
+            {
+              "id": "o4",
+              "texto": "head"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          }
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-a18",
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Cómo se llama la parte señalada con el número 2?",
+          "instruccion": "Mira dónde termina la línea del número y elige la palabra en inglés.",
+          "ilustraciones": [
+            "ingles-visual-unicorn-anatomia"
+          ],
+          "pistas": [
+            "La parte larga que está detrás del cuerpo de un animal.",
+            "La respuesta es: tail."
+          ],
+          "explicacion": "La parte número 2 es «tail» (cola).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "scales"
+            },
+            {
+              "id": "o2",
+              "texto": "wing"
+            },
+            {
+              "id": "o3",
+              "texto": "tail"
+            },
+            {
+              "id": "o4",
+              "texto": "feet"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          }
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-a19",
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Cómo se llama la parte señalada con el número 3?",
+          "instruccion": "Mira dónde termina la línea del número y elige la palabra en inglés.",
+          "ilustraciones": [
+            "ingles-visual-unicorn-anatomia"
+          ],
+          "pistas": [
+            "Con ellos el animal pisa el suelo.",
+            "La respuesta es: feet."
+          ],
+          "explicacion": "La parte número 3 es «feet» (pies (patas)).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "beak"
+            },
+            {
+              "id": "o2",
+              "texto": "horn"
+            },
+            {
+              "id": "o3",
+              "texto": "hair"
+            },
+            {
+              "id": "o4",
+              "texto": "feet"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o4"
+          }
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-au4",
+          "dificultad": 3,
+          "tipo": "unir",
+          "enunciado": "Une cada número con la parte del cuerpo.",
+          "instruccion": "Une cada número del dibujo con su nombre en inglés.",
+          "contexto": "Partes del unicorn.",
+          "ilustraciones": [
+            "ingles-visual-unicorn-anatomia"
+          ],
+          "elementos": [
+            {
+              "id": "elemento-1",
+              "texto": "Número 1"
+            },
+            {
+              "id": "elemento-2",
+              "texto": "Número 2"
+            },
+            {
+              "id": "elemento-3",
+              "texto": "Número 3"
+            }
+          ],
+          "opciones": [
+            {
+              "id": "opcion-1",
+              "texto": "horn"
+            },
+            {
+              "id": "opcion-2",
+              "texto": "tail"
+            },
+            {
+              "id": "opcion-3",
+              "texto": "feet"
+            }
+          ],
+          "respuesta": {
+            "asignaciones": {
+              "elemento-1": "opcion-1",
+              "elemento-2": "opcion-2",
+              "elemento-3": "opcion-3"
+            }
+          },
+          "pistas": [
+            "Empieza por los números que ya sabes nombrar y deja los difíciles para el final.",
+            "1 = horn · 2 = tail · 3 = feet"
+          ],
+          "explicacion": "1 = horn (cuerno) · 2 = tail (cola) · 3 = feet (pies (patas))"
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-a20",
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Cómo se llama la parte señalada con el número 1?",
+          "instruccion": "Mira dónde termina la línea del número y elige la palabra en inglés.",
+          "ilustraciones": [
+            "ingles-visual-harpy-anatomia"
+          ],
+          "pistas": [
+            "La parte con la que un ave vuela.",
+            "La respuesta es: wing."
+          ],
+          "explicacion": "La parte número 1 es «wing» (ala).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "hair"
+            },
+            {
+              "id": "o2",
+              "texto": "wing"
+            },
+            {
+              "id": "o3",
+              "texto": "horn"
+            },
+            {
+              "id": "o4",
+              "texto": "tail"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          }
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-a21",
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Cómo se llama la parte señalada con el número 2?",
+          "instruccion": "Mira dónde termina la línea del número y elige la palabra en inglés.",
+          "ilustraciones": [
+            "ingles-visual-harpy-anatomia"
+          ],
+          "pistas": [
+            "Lo que crece en la cabeza de una persona.",
+            "La respuesta es: hair."
+          ],
+          "explicacion": "La parte número 2 es «hair» (pelo).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "feathers"
+            },
+            {
+              "id": "o2",
+              "texto": "beak"
+            },
+            {
+              "id": "o3",
+              "texto": "hair"
+            },
+            {
+              "id": "o4",
+              "texto": "wing"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          }
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-a22",
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Cómo se llama la parte señalada con el número 3?",
+          "instruccion": "Mira dónde termina la línea del número y elige la palabra en inglés.",
+          "ilustraciones": [
+            "ingles-visual-harpy-anatomia"
+          ],
+          "pistas": [
+            "Las uñas afiladas y curvas de un ave.",
+            "La respuesta es: claws."
+          ],
+          "explicacion": "La parte número 3 es «claws» (garras).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "scales"
+            },
+            {
+              "id": "o2",
+              "texto": "head"
+            },
+            {
+              "id": "o3",
+              "texto": "feathers"
+            },
+            {
+              "id": "o4",
+              "texto": "claws"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o4"
+          }
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-a23",
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Cómo se llama la parte señalada con el número 4?",
+          "instruccion": "Mira dónde termina la línea del número y elige la palabra en inglés.",
+          "ilustraciones": [
+            "ingles-visual-harpy-anatomia"
+          ],
+          "pistas": [
+            "Lo que cubre el cuerpo de un ave.",
+            "La respuesta es: feathers."
+          ],
+          "explicacion": "La parte número 4 es «feathers» (plumas).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "feathers"
+            },
+            {
+              "id": "o2",
+              "texto": "tail"
+            },
+            {
+              "id": "o3",
+              "texto": "hair"
+            },
+            {
+              "id": "o4",
+              "texto": "scales"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o1"
+          }
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-au5",
+          "dificultad": 3,
+          "tipo": "unir",
+          "enunciado": "Une cada número con la parte del cuerpo.",
+          "instruccion": "Une cada número del dibujo con su nombre en inglés.",
+          "contexto": "Partes del harpy.",
+          "ilustraciones": [
+            "ingles-visual-harpy-anatomia"
+          ],
+          "elementos": [
+            {
+              "id": "elemento-1",
+              "texto": "Número 1"
+            },
+            {
+              "id": "elemento-2",
+              "texto": "Número 2"
+            },
+            {
+              "id": "elemento-3",
+              "texto": "Número 3"
+            },
+            {
+              "id": "elemento-4",
+              "texto": "Número 4"
+            }
+          ],
+          "opciones": [
+            {
+              "id": "opcion-1",
+              "texto": "wing"
+            },
+            {
+              "id": "opcion-2",
+              "texto": "hair"
+            },
+            {
+              "id": "opcion-3",
+              "texto": "claws"
+            },
+            {
+              "id": "opcion-4",
+              "texto": "feathers"
+            }
+          ],
+          "respuesta": {
+            "asignaciones": {
+              "elemento-1": "opcion-1",
+              "elemento-2": "opcion-2",
+              "elemento-3": "opcion-3",
+              "elemento-4": "opcion-4"
+            }
+          },
+          "pistas": [
+            "Empieza por los números que ya sabes nombrar y deja los difíciles para el final.",
+            "1 = wing · 2 = hair · 3 = claws · 4 = feathers"
+          ],
+          "explicacion": "1 = wing (ala) · 2 = hair (pelo) · 3 = claws (garras) · 4 = feathers (plumas)"
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-a24",
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Cómo se llama la parte señalada con el número 1?",
+          "instruccion": "Mira dónde termina la línea del número y elige la palabra en inglés.",
+          "ilustraciones": [
+            "ingles-visual-siren-anatomia"
+          ],
+          "pistas": [
+            "Lo que crece en la cabeza de una persona.",
+            "La respuesta es: hair."
+          ],
+          "explicacion": "La parte número 1 es «hair» (pelo).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "wing"
+            },
+            {
+              "id": "o2",
+              "texto": "hair"
+            },
+            {
+              "id": "o3",
+              "texto": "horn"
+            },
+            {
+              "id": "o4",
+              "texto": "tail"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          }
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-a25",
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Cómo se llama la parte señalada con el número 2?",
+          "instruccion": "Mira dónde termina la línea del número y elige la palabra en inglés.",
+          "ilustraciones": [
+            "ingles-visual-siren-anatomia"
+          ],
+          "pistas": [
+            "La parte con la que un ave vuela.",
+            "La respuesta es: wing."
+          ],
+          "explicacion": "La parte número 2 es «wing» (ala).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "claws"
+            },
+            {
+              "id": "o2",
+              "texto": "beak"
+            },
+            {
+              "id": "o3",
+              "texto": "wing"
+            },
+            {
+              "id": "o4",
+              "texto": "hair"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          }
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-a26",
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Cómo se llama la parte señalada con el número 3?",
+          "instruccion": "Mira dónde termina la línea del número y elige la palabra en inglés.",
+          "ilustraciones": [
+            "ingles-visual-siren-anatomia"
+          ],
+          "pistas": [
+            "Lo que cubre el cuerpo de un ave.",
+            "La respuesta es: feathers."
+          ],
+          "explicacion": "La parte número 3 es «feathers» (plumas).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "scales"
+            },
+            {
+              "id": "o2",
+              "texto": "head"
+            },
+            {
+              "id": "o3",
+              "texto": "claws"
+            },
+            {
+              "id": "o4",
+              "texto": "feathers"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o4"
+          }
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-a27",
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Cómo se llama la parte señalada con el número 4?",
+          "instruccion": "Mira dónde termina la línea del número y elige la palabra en inglés.",
+          "ilustraciones": [
+            "ingles-visual-siren-anatomia"
+          ],
+          "pistas": [
+            "Las uñas afiladas y curvas de un ave.",
+            "La respuesta es: claws."
+          ],
+          "explicacion": "La parte número 4 es «claws» (garras).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "claws"
+            },
+            {
+              "id": "o2",
+              "texto": "tail"
+            },
+            {
+              "id": "o3",
+              "texto": "wing"
+            },
+            {
+              "id": "o4",
+              "texto": "scales"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o1"
+          }
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-au6",
+          "dificultad": 3,
+          "tipo": "unir",
+          "enunciado": "Une cada número con la parte del cuerpo.",
+          "instruccion": "Une cada número del dibujo con su nombre en inglés.",
+          "contexto": "Partes del siren.",
+          "ilustraciones": [
+            "ingles-visual-siren-anatomia"
+          ],
+          "elementos": [
+            {
+              "id": "elemento-1",
+              "texto": "Número 1"
+            },
+            {
+              "id": "elemento-2",
+              "texto": "Número 2"
+            },
+            {
+              "id": "elemento-3",
+              "texto": "Número 3"
+            },
+            {
+              "id": "elemento-4",
+              "texto": "Número 4"
+            }
+          ],
+          "opciones": [
+            {
+              "id": "opcion-1",
+              "texto": "hair"
+            },
+            {
+              "id": "opcion-2",
+              "texto": "wing"
+            },
+            {
+              "id": "opcion-3",
+              "texto": "feathers"
+            },
+            {
+              "id": "opcion-4",
+              "texto": "claws"
+            }
+          ],
+          "respuesta": {
+            "asignaciones": {
+              "elemento-1": "opcion-1",
+              "elemento-2": "opcion-2",
+              "elemento-3": "opcion-3",
+              "elemento-4": "opcion-4"
+            }
+          },
+          "pistas": [
+            "Empieza por los números que ya sabes nombrar y deja los difíciles para el final.",
+            "1 = hair · 2 = wing · 3 = feathers · 4 = claws"
+          ],
+          "explicacion": "1 = hair (pelo) · 2 = wing (ala) · 3 = feathers (plumas) · 4 = claws (garras)"
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-a28",
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Cómo se llama la parte señalada con el número 1?",
+          "instruccion": "Mira dónde termina la línea del número y elige la palabra en inglés.",
+          "ilustraciones": [
+            "ingles-visual-mermaid-anatomia"
+          ],
+          "pistas": [
+            "Lo que crece en la cabeza de una persona.",
+            "La respuesta es: hair."
+          ],
+          "explicacion": "La parte número 1 es «hair» (pelo).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "tail"
+            },
+            {
+              "id": "o2",
+              "texto": "hair"
+            },
+            {
+              "id": "o3",
+              "texto": "scales"
+            },
+            {
+              "id": "o4",
+              "texto": "horn"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          }
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-a29",
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Cómo se llama la parte señalada con el número 2?",
+          "instruccion": "Mira dónde termina la línea del número y elige la palabra en inglés.",
+          "ilustraciones": [
+            "ingles-visual-mermaid-anatomia"
+          ],
+          "pistas": [
+            "La parte larga que está detrás del cuerpo de un animal.",
+            "La respuesta es: tail."
+          ],
+          "explicacion": "La parte número 2 es «tail» (cola).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "hair"
+            },
+            {
+              "id": "o2",
+              "texto": "scales"
+            },
+            {
+              "id": "o3",
+              "texto": "tail"
+            },
+            {
+              "id": "o4",
+              "texto": "horn"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          }
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-a30",
+          "dificultad": 2,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Cómo se llama la parte señalada con el número 3?",
+          "instruccion": "Mira dónde termina la línea del número y elige la palabra en inglés.",
+          "ilustraciones": [
+            "ingles-visual-mermaid-anatomia"
+          ],
+          "pistas": [
+            "Las piezas pequeñas, planas y duras que cubren a un pez.",
+            "La respuesta es: scales."
+          ],
+          "explicacion": "La parte número 3 es «scales» (escamas).",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "hair"
+            },
+            {
+              "id": "o2",
+              "texto": "tail"
+            },
+            {
+              "id": "o3",
+              "texto": "horn"
+            },
+            {
+              "id": "o4",
+              "texto": "scales"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o4"
+          }
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-au7",
+          "dificultad": 3,
+          "tipo": "unir",
+          "enunciado": "Une cada número con la parte del cuerpo.",
+          "instruccion": "Une cada número del dibujo con su nombre en inglés.",
+          "contexto": "Partes del mermaid.",
+          "ilustraciones": [
+            "ingles-visual-mermaid-anatomia"
+          ],
+          "elementos": [
+            {
+              "id": "elemento-1",
+              "texto": "Número 1"
+            },
+            {
+              "id": "elemento-2",
+              "texto": "Número 2"
+            },
+            {
+              "id": "elemento-3",
+              "texto": "Número 3"
+            }
+          ],
+          "opciones": [
+            {
+              "id": "opcion-1",
+              "texto": "hair"
+            },
+            {
+              "id": "opcion-2",
+              "texto": "tail"
+            },
+            {
+              "id": "opcion-3",
+              "texto": "scales"
+            }
+          ],
+          "respuesta": {
+            "asignaciones": {
+              "elemento-1": "opcion-1",
+              "elemento-2": "opcion-2",
+              "elemento-3": "opcion-3"
+            }
+          },
+          "pistas": [
+            "Empieza por los números que ya sabes nombrar y deja los difíciles para el final.",
+            "1 = hair · 2 = tail · 3 = scales"
+          ],
+          "explicacion": "1 = hair (pelo) · 2 = tail (cola) · 3 = scales (escamas)"
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-l1",
+          "dificultad": 2,
+          "tipo": "clasificar",
+          "enunciado": "Las partes del centaur",
+          "instruccion": "Decide si cada parte del centaur es de hombre (man) o de caballo (horse).",
+          "contexto": "El centaur es mitad hombre y mitad caballo.",
+          "elementos": [
+            {
+              "id": "e1",
+              "texto": "head"
+            },
+            {
+              "id": "e2",
+              "texto": "top half"
+            },
+            {
+              "id": "e3",
+              "texto": "body"
+            },
+            {
+              "id": "e4",
+              "texto": "legs"
+            }
+          ],
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "Man (hombre)"
+            },
+            {
+              "id": "o2",
+              "texto": "Horse (caballo)"
+            }
+          ],
+          "respuesta": {
+            "asignaciones": {
+              "e1": "o1",
+              "e2": "o1",
+              "e3": "o2",
+              "e4": "o2"
+            }
+          },
+          "pistas": [
+            "Piensa en cómo se describe esta criatura en el tema Myths.",
+            "Man: head y top half (cabeza y mitad de arriba). Horse: body y legs (cuerpo y patas)."
+          ],
+          "explicacion": "Man: head y top half (cabeza y mitad de arriba). Horse: body y legs (cuerpo y patas)."
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-l2",
+          "dificultad": 2,
+          "tipo": "clasificar",
+          "enunciado": "Las partes del unicorn",
+          "instruccion": "Un unicorn mezcla varios animales. Decide de cuál viene cada parte.",
+          "contexto": "Un unicorn es un caballo blanco, con patas y barba de cabra, y cola de león.",
+          "elementos": [
+            {
+              "id": "e1",
+              "texto": "body"
+            },
+            {
+              "id": "e2",
+              "texto": "feet"
+            },
+            {
+              "id": "e3",
+              "texto": "beard"
+            },
+            {
+              "id": "e4",
+              "texto": "tail"
+            }
+          ],
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "Horse (caballo)"
+            },
+            {
+              "id": "o2",
+              "texto": "Goat (cabra)"
+            },
+            {
+              "id": "o3",
+              "texto": "Lion (león)"
+            }
+          ],
+          "respuesta": {
+            "asignaciones": {
+              "e1": "o1",
+              "e2": "o2",
+              "e3": "o2",
+              "e4": "o3"
+            }
+          },
+          "pistas": [
+            "Piensa en cómo se describe esta criatura en el tema Myths.",
+            "Horse: body. Goat: feet y beard. Lion: tail."
+          ],
+          "explicacion": "Horse: body. Goat: feet y beard. Lion: tail."
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-l3",
+          "dificultad": 2,
+          "tipo": "unir",
+          "enunciado": "Une cada parte del dragon con el animal al que se parece.",
+          "instruccion": "Une cada parte del dragon con el animal al que se parece.",
+          "contexto": "Los dragons se parecen a otros animales.",
+          "elementos": [
+            {
+              "id": "elemento-1",
+              "texto": "Its body is like a..."
+            },
+            {
+              "id": "elemento-2",
+              "texto": "Its scales are like a..."
+            },
+            {
+              "id": "elemento-3",
+              "texto": "Some of its wings are like a..."
+            }
+          ],
+          "opciones": [
+            {
+              "id": "opcion-1",
+              "texto": "lizard (lagarto)"
+            },
+            {
+              "id": "opcion-2",
+              "texto": "fish (pez)"
+            },
+            {
+              "id": "opcion-3",
+              "texto": "bat (murciélago)"
+            }
+          ],
+          "respuesta": {
+            "asignaciones": {
+              "elemento-1": "opcion-1",
+              "elemento-2": "opcion-2",
+              "elemento-3": "opcion-3"
+            }
+          },
+          "pistas": [
+            "Las escamas son lo que cubre a un pez, y un murciélago tiene alas.",
+            "body = lizard · scales = fish · wings = bat"
+          ],
+          "explicacion": "body = lizard (lagarto) · scales = fish (pez) · wings = bat (murciélago)"
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-v1",
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «cuerpo» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «b» y tiene 4 letras.",
+            "Es: body (b-o-d-y)"
+          ],
+          "explicacion": "Es: body.",
+          "respuesta": {
+            "aceptadas": [
+              "body"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-v2",
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «patas / piernas» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «l» y tiene 4 letras.",
+            "Es: legs (l-e-g-s)"
+          ],
+          "explicacion": "Es: legs.",
+          "respuesta": {
+            "aceptadas": [
+              "legs",
+              "leg"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-v3",
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «pies / patas» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «f» y tiene 4 letras.",
+            "Es: feet (f-e-e-t)"
+          ],
+          "explicacion": "Es: feet.",
+          "respuesta": {
+            "aceptadas": [
+              "feet",
+              "foot"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-v4",
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «pelo» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «h» y tiene 4 letras.",
+            "Es: hair (h-a-i-r)"
+          ],
+          "explicacion": "Es: hair.",
+          "respuesta": {
+            "aceptadas": [
+              "hair"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-v5",
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «barba» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «b» y tiene 5 letras.",
+            "Es: beard (b-e-a-r-d)"
+          ],
+          "explicacion": "Es: beard.",
+          "respuesta": {
+            "aceptadas": [
+              "beard"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-v6",
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «pelaje» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «f» y tiene 3 letras.",
+            "Es: fur (f-u-r)"
+          ],
+          "explicacion": "Es: fur.",
+          "respuesta": {
+            "aceptadas": [
+              "fur"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-v7",
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «lagarto» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «l» y tiene 6 letras.",
+            "Es: lizard (l-i-z-a-r-d)"
+          ],
+          "explicacion": "Es: lizard.",
+          "respuesta": {
+            "aceptadas": [
+              "lizard"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-v8",
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «cabra» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «g» y tiene 4 letras.",
+            "Es: goat (g-o-a-t)"
+          ],
+          "explicacion": "Es: goat.",
+          "respuesta": {
+            "aceptadas": [
+              "goat"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas",
+            "ingles-parcial1-s2-partes"
+          ],
+          "fuenteId": "ingles-unidad1-myths",
+          "origen": "libro-myths-anatomia-2026-12",
+          "pistasReveladoras": [
+            2
+          ],
+          "id": "ingles-parcial1-s2-v9",
+          "dificultad": 3,
+          "tipo": "escrita",
+          "enunciado": "¿Cómo se dice «murciélago» en inglés?",
+          "instruccion": "Escribe la palabra en inglés.",
+          "pistas": [
+            "Empieza con «b» y tiene 3 letras.",
+            "Es: bat (b-a-t)"
+          ],
+          "explicacion": "Es: bat.",
+          "respuesta": {
+            "aceptadas": [
+              "bat"
+            ],
+            "ignorarTildes": false
+          }
+        },
+        {
+          "id": "ingles-parcial1-s2-i30",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-feathers-1"
+          ],
+          "pistas": [
+            "Es lo que cubre el cuerpo de un ave. Fíjate: aquí hay una sola, pero en inglés la palabra del tema está en plural.",
+            "La respuesta es: feathers."
+          ],
+          "explicacion": "El dibujo muestra una pluma; la palabra del tema es «feathers» (plumas).",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "libro-myths-anatomia-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "horn"
+            },
+            {
+              "id": "o2",
+              "texto": "feathers"
+            },
+            {
+              "id": "o3",
+              "texto": "claws"
+            },
+            {
+              "id": "o4",
+              "texto": "scales"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          },
+          "pistasReveladoras": [
+            2
+          ]
         }
       ]
     },
@@ -16028,6 +18402,62 @@
       "titulo": "Ilustración de vocabulario",
       "descripcion": "Dibujo para practicar palabras en inglés",
       "alt": "Un caballo blanco con melena arcoíris y un cuerno dorado levantando una pata sobre el pasto."
+    },
+    "ingles-visual-griffin-anatomia": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/griffin-anatomia.svg",
+      "titulo": "Ilustración con partes numeradas",
+      "descripcion": "Cada número señala una parte del cuerpo",
+      "alt": "Una criatura con cabeza y alas de águila y cuerpo de león, con siete números en círculos oscuros unidos por líneas a distintas partes de su cuerpo."
+    },
+    "ingles-visual-dragon-anatomia": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/dragon-anatomia.svg",
+      "titulo": "Ilustración con partes numeradas",
+      "descripcion": "Cada número señala una parte del cuerpo",
+      "alt": "Un dragón rojo con alas anaranjadas, con cinco números en círculos oscuros unidos por líneas a distintas partes de su cuerpo."
+    },
+    "ingles-visual-centaur-anatomia": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/centaur-anatomia.svg",
+      "titulo": "Ilustración con partes numeradas",
+      "descripcion": "Cada número señala una parte del cuerpo",
+      "alt": "Una criatura con torso de joven con arco y cuerpo de caballo, con cuatro números en círculos oscuros unidos por líneas a distintas partes de su cuerpo."
+    },
+    "ingles-visual-unicorn-anatomia": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/unicorn-anatomia.svg",
+      "titulo": "Ilustración con partes numeradas",
+      "descripcion": "Cada número señala una parte del cuerpo",
+      "alt": "Un caballo blanco con melena arcoíris y un cuerno dorado, con tres números en círculos oscuros unidos por líneas a distintas partes de su cuerpo."
+    },
+    "ingles-visual-harpy-anatomia": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/harpy-anatomia.svg",
+      "titulo": "Ilustración con partes numeradas",
+      "descripcion": "Cada número señala una parte del cuerpo",
+      "alt": "Una mujer con alas y patas de ave oscuras que agarra un pan, con cuatro números en círculos oscuros unidos por líneas a distintas partes de su cuerpo."
+    },
+    "ingles-visual-siren-anatomia": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/siren-anatomia.svg",
+      "titulo": "Ilustración con partes numeradas",
+      "descripcion": "Cada número señala una parte del cuerpo",
+      "alt": "Una mujer con cuerpo y alas de ave azules y blancas, posada en una roca junto al mar, con cuatro números en círculos oscuros unidos por líneas a distintas partes de su cuerpo."
+    },
+    "ingles-visual-mermaid-anatomia": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/mermaid-anatomia.svg",
+      "titulo": "Ilustración con partes numeradas",
+      "descripcion": "Cada número señala una parte del cuerpo",
+      "alt": "Una mujer de cabello rojo con cola de pez verde, con tres números en círculos oscuros unidos por líneas a distintas partes de su cuerpo."
+    },
+    "ingles-visual-feathers-1": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/feather-1.webp",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Una pluma azul y crema, sola, sobre un fondo celeste."
     }
   }
 }

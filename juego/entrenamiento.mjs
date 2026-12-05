@@ -18,9 +18,10 @@ import { mundoVisual } from "./mundos.mjs";
 import { escenaHtml, jugarTurno, cancelarTurno, posesEnReposo, quienAtaca } from "./escena-batalla.mjs";
 import { traduccion, permiteTraduccion } from "./idiomas.mjs";
 import { mostrarVisuales } from "./visuales.mjs";
-import { fichaAventurera, arteColeccion, crearAvisosLogros, mochilaLoki, puedeEquipar, tituloDesafio } from "./pantallas-rpg.mjs";
+import { fichaAventurera, arteColeccion, crearAvisosLogros, tituloDesafio } from "./pantallas-rpg.mjs";
+import { alternarLucida, normalizarLucidas } from "./medallero.mjs";
 import { confirmarAccesorio, indicadorTienda, listaTienda, mochilaTienda, pantallaTienda, probadorAccesorio, actualizarProbador } from "./tienda.mjs";
-import { accesorioEquipable, capasMascota, equipoMascota, retratoMascota } from "./accesorios.mjs";
+import { accesorioEquipable, capasMascota, equipoMascota, piezasMedallero, repisaMedallas, retratoMascota, vitrinaMedallas } from "./accesorios.mjs";
 import { crearCatalogoTienda } from "./catalogo-tienda.mjs";
 import { galeriaDeLogros, logrosObtenidos, medallasDeLogro, registrarAvanceLogros, registrarEncuentro } from "./logros.mjs";
 import { compraPara, comprasValidas, saldoTienda, tieneAccesorio } from "./compras.mjs";
@@ -128,7 +129,6 @@ let materiaMapa;
 let capituloMapa;
 let regresoRpg;
 let regresoTienda;
-let objetoSeleccionado = "";
 let materiaDesafio, capituloDesafio;
 let bibliotecaActiva;
 
@@ -243,7 +243,6 @@ for (const evento of ["pointerdown", "focusin", "keydown"]) {
 function cargarTema(entrada, enfocar = false) {
   cerrarPantallaRpg();
   pintarCapasLoki(panelLoki.dataset.pose);
-  panelLoki.dataset.accesorio = guardado.datos.preferencias.accesorioLoki ?? "";
   enInicio = false;
   enMapa = false;
   vistaMapa.hidden = true;
@@ -337,7 +336,7 @@ function mostrarInicio() {
         <span class="inicio-xp"><span class="inicio-xp-detalle"><b>Experiencia global</b><span>${xp % 100} / 100 XP</span></span><progress max="100" value="${xp % 100}" aria-label="Experiencia global del nivel"></progress></span>
       </div></div>
       <div class="inicio-companeros" aria-label="${e(nombreJugador)} y Loki, listos para la aventura">
-        ${nombreJugador === "Vale" ? `<figure class="inicio-personaje inicio-vale"><img src="${avatar}" alt=""><figcaption>${e(nombreJugador)}</figcaption></figure>` : ""}
+        ${nombreJugador === "Vale" ? `<figure class="inicio-personaje inicio-vale"><img src="${avatar}" alt="">${htmlRepisa()}<figcaption>${e(nombreJugador)}</figcaption></figure>` : ""}
         <figure class="inicio-personaje inicio-loki">${retratoLokiEquipado("idle", { alt: "Loki, compañero husky" })}<figcaption>Loki</figcaption></figure>
       </div></div></header>
     <main class="shell inicio-contenido">
@@ -1268,8 +1267,16 @@ function conAvisoLogros(accion) {
   anunciarLogrosNuevos(anteriores);
 }
 
-const htmlMochila = () => mochilaTienda(mascotaMochila, mascotas, equiposTienda(), accesorios, guardado.datos,
-  medallasDeLogro(leerLogros()));
+const htmlMochila = () => mochilaTienda(mascotaMochila, mascotas, equiposTienda(), accesorios, guardado.datos);
+
+// Medallero de Vale: compradas y ganadas; ella elige hasta 3 para lucirlas en la Ficha y en el inicio.
+const medallasCompradas = () => accesorios.filter(a => a.ranura === "medalla" && accesorioEquipable(a) && tieneAccesorio(guardado.datos, a.id));
+const piezasDeMedallas = () => piezasMedallero(medallasCompradas(), medallasDeLogro(leerLogros()), accesorios);
+const clavesPoseidas = piezas => new Set(piezas.filter(p => p.poseida).map(p => p.clave));
+const leerLucidas = (piezas = piezasDeMedallas()) => normalizarLucidas(guardado.datos.preferencias.medallasLucidas, clavesPoseidas(piezas));
+const htmlMedallero = () => vitrinaMedallas(medallasCompradas(), undefined, medallasDeLogro(leerLogros()), accesorios,
+  { lucidas: leerLucidas(), interactivo: true });
+const htmlRepisa = () => { const piezas = piezasDeMedallas(); return repisaMedallas(piezas, leerLucidas(piezas)); };
 
 function abrirFicha(origen) {
   let cambioLogros = false;
@@ -1278,8 +1285,6 @@ function abrirFicha(origen) {
   }
   if (cambioLogros) guardado.guardar();
   const datos = evidencias();
-  const equipado = guardado.datos.preferencias.accesorioLoki ?? "";
-  objetoSeleccionado = equipado;
   const recomendaciones = [...temas.values()].filter(({ tema: t }) => {
     const intento = guardado.datos.misiones[t.id];
     const falladas = intento ? pendientesDe(intento).filter(id => intento.preguntas[id]?.revisiones.some(r => r.estado === "incorrecta")).length : 0;
@@ -1289,7 +1294,7 @@ function abrirFicha(origen) {
   mostrarPantallaRpg("ficha", fichaAventurera({
     nombreJugador,
     catalogo, capitulos, evidencias: datos, xpIds: new Set(guardado.datos.xpIds),
-    equipado, oro: saldoTienda(guardado.datos), elegido: objetoSeleccionado, avatar, sprites, superado, repaso, recomendaciones,
+    oro: saldoTienda(guardado.datos), medallero: htmlMedallero(), repisa: htmlRepisa(), avatar, sprites, superado, repaso, recomendaciones,
     equipoLoki: equipoActual("loki"), accesorios,
     mochilaCompras: htmlMochila(),
     logros: leerLogros(),
@@ -1943,14 +1948,25 @@ const acciones = {
       }
     }
   },
-  "ver-accesorio": origen => {
-    objetoSeleccionado = origen.dataset.id;
-    actualizarMochila();
+  "lucir-medalla": origen => {
+    const clave = origen.dataset.clave;
+    const poseidas = clavesPoseidas(piezasDeMedallas());
+    const { lista, lleno } = alternarLucida(guardado.datos.preferencias.medallasLucidas, clave, poseidas);
+    if (!lleno) {
+      guardado.datos.preferencias.medallasLucidas = lista;
+      guardado.guardar();
+    }
+    $("#medallero-rpg").innerHTML = htmlMedallero();
+    $("#repisa-rpg").innerHTML = htmlRepisa();
+    const aviso = $("#aviso-medallero");
+    aviso.textContent = ""; // vaciar antes permite que el lector repita un aviso idéntico
+    requestAnimationFrame(() => {
+      aviso.textContent = lleno ? "Ya luces 3 medallas; quita una para elegir otra."
+        : lista.includes(clave) ? "Medalla elegida." : "Medalla quitada.";
+    });
+    $(`#medallero-rpg [data-clave="${CSS.escape(clave)}"]`)?.focus({ preventScroll: true });
   },
   "repaso-espaciado": iniciarRepasoEspaciado,
-  "accesorio-ninguno": () => cambiarAccesorio(""),
-  "accesorio-estrella": () => cambiarAccesorio("estrella"),
-  "accesorio-laurel": () => cambiarAccesorio("laurel"),
   "cuenta-nube": abrirCuentaNube,
   "exportar-antes-acceso": () => {
     const copia = espacioNube.getItem("valequest.perfil.antes-del-acceso");
@@ -2041,25 +2057,6 @@ function refrescarMochilaTienda(origen) {
   mochila.querySelector(`[data-action="${CSS.escape(origen.dataset.action)}"][data-id="${CSS.escape(origen.dataset.id)}"]`)?.focus({ preventScroll: true });
 }
 
-function actualizarMochila(mensaje = "") {
-  const equipado = guardado.datos.preferencias.accesorioLoki ?? "";
-  $("#mochila-rpg").innerHTML = mochilaLoki(guardado.datos.xpIds.length * 10, equipado, objetoSeleccionado);
-  $("#mochila-rpg [aria-pressed='true']")?.focus({ preventScroll: true });
-  const insignia = $("#insignia-equipada-rpg");
-  insignia.hidden = !equipado;
-  insignia.innerHTML = equipado ? arteColeccion(equipado) : "";
-  $("#aviso-mochila").textContent = mensaje;
-}
-
-function cambiarAccesorio(nombre) {
-  const xp = guardado.datos.xpIds.length * 10;
-  if (!puedeEquipar(nombre, xp)) return;
-  guardado.datos.preferencias.accesorioLoki = nombre;
-  panelLoki.dataset.accesorio = nombre;
-  guardado.guardar();
-  actualizarMochila(nombre ? "Insignia equipada." : "Accesorio retirado.");
-}
-
 const accionesEncuentro = new Set(["pausar-simulacro", "reanudar-simulacro", "simulacro-inicio",
   "confirmar-abandono", "abandonar-simulacro", "examen-agregar-ficha", "examen-quitar-ficha", "exportar", "terminar-combate", "seguir-combate"]);
 document.addEventListener("error", evento => {
@@ -2097,7 +2094,6 @@ document.addEventListener("change", evento => {
   renderizarMapa(seleccion);
 });
 
-panelLoki.dataset.accesorio = guardado.datos.preferencias.accesorioLoki ?? "";
 const habiaSesion = Boolean(guardado.datos.temaActivo);
 const sesionesPrevias = guardado.datos.preferencias.sesionesMateria ??= {};
 for (const materiaCatalogo of catalogo.materias) {

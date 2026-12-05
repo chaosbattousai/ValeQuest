@@ -180,19 +180,6 @@
 .ficha-mochila h3 { color: #ffe5aa; }
 .arte-coleccion { display: block; width: 45px; height: 45px; fill: #d8a752; stroke: #ffe5aa; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .arte-coleccion .figura-linea { fill: none; stroke-width: 2.5; }
-.ranuras-coleccion { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
-.ranura-objeto { display: grid; place-items: center; align-content: center; width: 77px; min-height: 74px; padding: 3px; border: 1px solid #987e9d; border-radius: 9px; background: #3e2d55; color: #fff3d8; }
-.ranura-objeto small { font-size: .67rem; }
-.ranura-objeto:hover, .ranura-objeto[aria-pressed="true"] { border-color: #ffdc98; background: #60437a; }
-.ranura-objeto[data-bloqueado="true"] svg { filter: saturate(.4); opacity: .71; }
-.ranura-objeto:focus-visible { outline-color: #ffe1a3; }
-.objeto-detalle { min-height: 79px; font-size: .85rem; }
-.objeto-detalle p { margin: 2px 0 4px; color: #f1e6fb; }
-.objeto-detalle small { color: #e9d7f4; }
-.objeto-detalle button { margin-top: 4px; }
-.insignia-equipada { position: absolute; bottom: 12px; right: 12%; background: #473155; border: 1px solid #d7b378; border-radius: 50%; animation: entrar-insignia .22s ease both; }
-.insignia-equipada svg { width: 36px; height: 36px; }
-@keyframes entrar-insignia { from { transform: scale(.85); opacity: .5; } }
 .ficha-contenido { display: grid; gap: 20px; min-width: 0; }
 .ficha-atributo, .galeria-logros article, .ficha-repaso, .resultado-repaso, .resultado-soluciones, .reto-rpg { border: 1px solid #d6bd97; border-radius: 13px; background: #fffaf0; box-shadow: 0 5px 17px #5038660c; }
 .ficha-atributo { padding: 15px 18px; }
@@ -427,7 +414,7 @@
   .ficha-repaso .retrato-mascota { width: 65px; height: 65px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .loki-festejo, .insignia-equipada { animation: none; }
+  .loki-festejo { animation: none; }
 }
 .encuentro-arte[data-fase="1"] img { filter: brightness(1.12) saturate(1.18); }
 .encuentro-arte[data-fase="2"] img { filter: brightness(1.25) saturate(1.4) drop-shadow(0 0 14px #d78eff); }
@@ -593,3 +580,16 @@
 @media (max-width: 700px) { .cierre-opciones { grid-template-columns: minmax(0, 1fr); } }
 .hero-compacto .encabezado-rpg { min-height: 104px; padding-block: 14px; }
 .hero-compacto .encabezado-rpg h1 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
+
+/* Medallero de Vale: botones en la vitrina y repisa con las medallas elegidas */
+.vitrina-grupo li .medalla-lucir { display: grid; justify-items: center; gap: 2px; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; line-height: inherit; cursor: pointer; border-radius: 8px; }
+.vitrina-grupo li .medalla-lucir:focus-visible { outline: 3px solid #fff2c6; outline-offset: 2px; }
+.vitrina-grupo li .medalla-accion { padding: 1px 8px; border: 1px solid #f1c67b; border-radius: 10px; font-weight: bold; color: #fff5e3; }
+.vitrina-grupo li .medalla-lucir[aria-pressed="true"] .medalla-accion { background: #f1c67b; color: #3b2559; }
+.repisa-medallas { display: flex; gap: 6px; margin: 0; padding: 4px 8px; list-style: none; border: 1px solid #d7b378; border-radius: 12px; background: #473155d9; }
+.repisa-medallas li { display: grid; place-items: center; }
+.repisa-medallas svg { width: 38px; height: 38px; }
+.ficha-retratos .repisa-medallas { position: absolute; bottom: 10px; left: 10px; }
+.inicio-vale .repisa-medallas { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); z-index: 1; padding: 2px 6px; }
+.inicio-vale .repisa-medallas svg { width: 32px; height: 32px; }
+@media (max-width: 700px) { .inicio-vale .repisa-medallas { bottom: 20px; gap: 3px; padding: 1px 4px; } .inicio-vale .repisa-medallas svg { width: 24px; height: 24px; } }

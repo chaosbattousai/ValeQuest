@@ -142,10 +142,10 @@ export function actualizarProbador(probador, accesorio, mascotas, equipo, catalo
     : visible ? "" : "En esta pose el accesorio se oculta, pero sigue equipado.";
 }
 
-export function mochilaTienda(animal, mascotas, equipo, catalogo, datos, logros = []) {
-  const adquiridos = catalogo.filter(accesorio => accesorioEquipable(accesorio) && tieneAccesorio(datos, accesorio.id));
-  const vitrina = vitrinaMedallas(adquiridos.filter(a => a.ranura === "medalla"), equipo[animal].medalla, logros, catalogo);
-  if (!adquiridos.length) return `<p>Los accesorios que compres aparecerán aquí.</p>${boton("tienda", "Ir a la tienda", "secondary", "tienda")}${vitrina}`;
+// Las medallas no se visten: viven en el medallero de la Ficha.
+export function mochilaTienda(animal, mascotas, equipo, catalogo, datos) {
+  const adquiridos = catalogo.filter(accesorio => accesorio.ranura !== "medalla" && accesorioEquipable(accesorio) && tieneAccesorio(datos, accesorio.id));
+  if (!adquiridos.length) return `<p>Los accesorios que compres aparecerán aquí. Las medallas se eligen en el medallero.</p>${boton("tienda", "Ir a la tienda", "secondary", "tienda")}`;
   return `<div class="probador-opciones" role="group" aria-label="Mascota para equipar">
     ${Object.entries(nombresMascotas).map(([id, nombre]) => `<button type="button" class="secondary"
       data-action="elegir-mascota-equipo" data-id="${id}" aria-pressed="${animal === id}">${nombre}</button>`).join("")}
@@ -158,9 +158,8 @@ export function mochilaTienda(animal, mascotas, equipo, catalogo, datos, logros 
       return `<li><button type="button" class="secondary equipo-prueba-objeto" data-action="alternar-accesorio-tienda" data-id="${e(id)}"
         aria-pressed="${puesto}">
         ${miniaturaAccesorio(accesorio)}
-        <span><b>${e(nombre)}</b><small>${puesto ? "Quitar" : ranura === "medalla" ? "Destacar" : "Equipar"}</small></span>
+        <span><b>${e(nombre)}</b><small>${puesto ? "Quitar" : "Equipar"}</small></span>
       </button></li>`;
     }).join("")}</ul>
-  </div>
-  ${vitrina}`;
+  </div>`;
 }

@@ -14,6 +14,17 @@ export function repartirPreguntas(grupos, limite) {
   return preguntas;
 }
 
+// Dragón: el tope de preguntas se mantiene (60), pero nunca deja un tema sin evaluar. Cada ronda toma una pregunta de cada tema,
+// así que con un tope menor que el número de temas se sube al número de temas.
+// `gruposPorCapitulo`: por parcial, una lista de temas y, por tema, sus fichas elegidas (cada ficha lleva `temaId`).
+export function repartirDragon(gruposPorCapitulo, config = configuracionJefe) {
+  const grupos = repartirPreguntas(gruposPorCapitulo, Infinity).filter(grupo => grupo.length);
+  const limite = Math.max(config.maximoPreguntas, grupos.length);
+  const preguntas = repartirPreguntas(grupos, limite);
+  return { preguntas, temas: grupos.length, cubiertos: new Set(preguntas.map(p => p.temaId)).size, limite,
+    reducida: preguntas.length < grupos.reduce((total, grupo) => total + grupo.length, 0) };
+}
+
 export function elegirPreguntasTema(banco, anteriores, tipoBuscado, minimo = configuracionJefe.minimoPorTema) {
   return [...new Map(banco.filter(p => p.aptaParaSimulacro !== false).map(p => [p.id, p])).values()]
     .sort((a, b) => Number(anteriores.has(a.id)) - Number(anteriores.has(b.id))
@@ -60,23 +71,51 @@ export function programarRefuerzo(intento, tema, preparar, barajar, config = con
 // La protección llega a cero justo cuando los aciertos iniciales bastan para vencer.
 export function proteccionJefe(intento, config = configuracionJefe) {
   const originales = intento.preguntas.filter(p => !p.refuerzo);
-  const total = Math.max(1, Math.ceil(originales.length * config.victoria - 1e-9));
+  const total = Math.max(1, Math.ceil((intento.previstas ?? originales.length) * config.victoria - 1e-9));
   return { total, restante: Math.max(0, total - originales.filter(p => p.correcta).length) };
+}
+
+// Corazones: los errores que aún permiten ganar, más uno. Se cae justo cuando la victoria ya es imposible.
+// Las preguntas de refuerzo no cuestan corazones: equivocarse al reforzar es parte de aprender.
+export function vidasIniciales(preguntas, config = configuracionJefe) {
+  const total = preguntas.filter(p => !p.refuerzo).length;
+  return total - Math.ceil(total * config.victoria - 1e-9) + 1;
+}
+
+export const vidasRestantes = intento => Math.max(0,
+  intento.vidas - intento.preguntas.filter(p => !p.refuerzo && p.correcta === false).length);
+
+// Al caer se conservan solo las preguntas respondidas, como exige el guardado, y cuántas había previstas.
+export function cerrarPorCaida(intento) {
+  intento.caido = true;
+  intento.previstas = intento.preguntas.filter(p => !p.refuerzo).length;
+  intento.preguntas = intento.preguntas.slice(0, intento.indice);
+}
+
+// Con la vida del jefe en 0 ya hay al menos 80 % de aciertos: los corazones alcanzan, así que la victoria no se puede perder.
+export const victoriaAsegurada = intento => intento.vidas > 0 && !intento.caido && proteccionJefe(intento).restante === 0;
+
+// Terminar el combate al asegurar la victoria: igual que al caer, se conservan solo las respondidas y cuántas había previstas.
+export function cerrarPorVictoria(intento) {
+  intento.anticipado = true;
+  intento.previstas = intento.preguntas.filter(p => !p.refuerzo).length;
+  intento.preguntas = intento.preguntas.slice(0, intento.indice);
 }
 
 export function resultadoJefe(intento, config = configuracionJefe) {
   const originales = intento.preguntas.filter(p => !p.refuerzo);
   const correctas = originales.filter(p => p.correcta).length;
-  const proporcion = originales.length ? correctas / originales.length : 0;
+  const total = intento.previstas ?? originales.length;
+  const proporcion = total ? correctas / total : 0;
   const porTema = [...new Set(originales.map(p => p.temaId))].map(id => {
     const fichas = originales.filter(p => p.temaId === id);
     return { id, total: fichas.length, correctas: fichas.filter(p => p.correcta).length };
   });
-  const victoria = proporcion >= config.victoria && intento.indice === intento.preguntas.length;
+  const victoria = !intento.caido && proporcion >= config.victoria && intento.indice === intento.preguntas.length;
   const completo = !(intento.insuficientes?.length || intento.coberturaReducida);
   const dosEstrellas = intento.reglasEstrellas === 2 ? config.dosEstrellas : config.victoria;
   const estrellas = !victoria ? 0 : proporcion < dosEstrellas ? 1
     : proporcion >= config.tresEstrellas && completo && porTema.every(t => t.correctas / t.total >= config.minimoTema) ? 3 : 2;
-  return { correctas, total: originales.length, proporcion, porTema, victoria, estrellas,
+  return { correctas, total, proporcion, porTema, victoria, estrellas,
     refuerzosCorrectos: intento.preguntas.filter(p => p.refuerzo && p.correcta).length };
 }

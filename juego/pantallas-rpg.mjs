@@ -1,6 +1,8 @@
 import { escapar as e } from "./ayudas.mjs";
+import { htmlEstrellas } from "./estrellas.mjs";
 import { dominio } from "./dominio.mjs";
 import { bolsaOro, boton, icono } from "./vista.mjs";
+import { marcadorMonedas } from "./monedas.mjs";
 import { retratoMascota } from "./accesorios.mjs";
 
 const figuras = {
@@ -32,11 +34,11 @@ export function crearAvisosLogros(banner, anuncio) {
     tarjeta.className = "aviso-logro-tarjeta";
     tarjeta.style.setProperty("--duracion-aviso", `${duracion}ms`);
     tarjeta.innerHTML = `<span class="insignia-rpg">${arteColeccion(logro.icono)}</span>
-      <div class="aviso-logro-texto"><span>Logro conseguido</span><strong>${e(logro.nombre)}</strong>
+      <div class="aviso-logro-texto"><span>${e(logro.etiqueta ?? "Logro conseguido")}</span><strong>${e(logro.nombre)}</strong>
       ${logro.contexto ? `<small>${e(logro.contexto)}</small>` : ""}</div>`;
     banner.replaceChildren(tarjeta);
     banner.hidden = false;
-    anuncio.textContent = ["Logro conseguido", logro.nombre, logro.contexto].filter(Boolean).join(". ");
+    anuncio.textContent = [logro.etiqueta ?? "Logro conseguido", logro.nombre, logro.contexto].filter(Boolean).join(". ");
     setTimeout(() => {
       banner.hidden = true;
       banner.replaceChildren();
@@ -57,34 +59,7 @@ export function crearAvisosLogros(banner, anuncio) {
 
 export const tituloDesafio = tipo => tipo === "dragon" ? "Dragón Examen" : "Jefe del parcial";
 
-const objetos = [
-  { id: "", nombre: "Sin insignia", xp: 0, descripcion: "" },
-  { id: "estrella", nombre: "Insignia de estrella", xp: 100, descripcion: "Una estrella dorada para la mochila de Loki." },
-  { id: "laurel", nombre: "Insignia de laurel", xp: 200, descripcion: "Un laurel dorado para la mochila de Loki." }
-];
-
-export function puedeEquipar(id, xp) {
-  return objetos.some(objeto => objeto.id === id && xp >= objeto.xp);
-}
-
-export function mochilaLoki(xp, equipado, elegido) {
-  const objeto = objetos.find(o => o.id === elegido) ?? objetos[0];
-  const ranuras = objetos.map(o => {
-    const estado = o.id === equipado ? o.id ? "Equipado" : "Activo" : xp >= o.xp ? "Disponible" : `${o.xp} XP`;
-    return `<button type="button" class="ranura-objeto" data-action="ver-accesorio" data-id="${o.id}" aria-pressed="${o === objeto}"
-      aria-label="${o.nombre} · ${estado}" data-bloqueado="${xp < o.xp}">
-      ${arteColeccion(o.id || "ninguno")}<small>${estado}</small></button>`;
-  }).join("");
-  const puesta = objeto.id === equipado;
-  const bloqueada = xp < objeto.xp;
-  const accion = bloqueada ? `<small>Se desbloquea con ${objeto.xp} XP globales.</small>`
-    : puesta && !objeto.id ? ""
-      : boton(`accesorio-${puesta || !objeto.id ? "ninguno" : objeto.id}`, puesta || !objeto.id ? "Quitar insignia" : "Equipar", "secondary");
-  return `<div class="ranuras-coleccion">${ranuras}</div><div class="objeto-detalle">
-    <b>${objeto.nombre}</b>${objeto.descripcion ? `<p>${objeto.descripcion}</p>` : ""}${accion}</div>`;
-}
-
-function atributo(materia, capitulos, evidencias, xpIds, superado, errores) {
+function atributo(materia, capitulos, evidencias, xpIds, superado, errores, estrellasDe) {
   const modulos = materia.capitulos.map(c => capitulos[c.id]);
   const temas = modulos.flatMap(c => c.temas);
   const muestras = evidencias.filter(d => d.materiaId === materia.id);
@@ -99,7 +74,7 @@ function atributo(materia, capitulos, evidencias, xpIds, superado, errores) {
       const pendientes = errores(t.id);
       const conceptos = [...new Set(t.preguntas.map(p => p.conceptoId))].map(id =>
         `<li>${e(c.conceptos.find(concepto => concepto.id === id).nombre)} · ${dominio(datosTema.filter(d => d.conceptoId === id))}</li>`).join("");
-      return `<details><summary>${e(t.nombre)} <small>${dominio(datosTema)}</small></summary>
+      return `<details><summary>${e(t.nombre)} ${htmlEstrellas(estrellasDe(t.id))} <small>${dominio(datosTema)}</small></summary>
         <p>${superado(t.id) ? "Misión superada" : "Misión por superar"} · ${datosTema.length} de ${t.preguntas.length} preguntas evaluadas${pendientes ? ` · ${pendientes} por reforzar` : ""}</p><ul>${conceptos}</ul></details>`;
     }).join("");
     return `<details class="ficha-parcial"><summary>${e(c.nombre)} <small>${avance} de ${c.temas.length} misiones superadas</small></summary>
@@ -147,8 +122,8 @@ function mostrarLogros({ generales, mundos }) {
   </section>`;
 }
 
-export function fichaAventurera({ catalogo, capitulos, evidencias, xpIds, equipado, oro, elegido, avatar, sprites,
-  equipoLoki, accesorios, mochilaCompras, superado, errores, logros, repaso, recomendaciones, nombreJugador = "Vale" }) {
+export function fichaAventurera({ catalogo, capitulos, evidencias, xpIds, oro, avatar, sprites,
+  equipoLoki, accesorios, mochilaCompras, superado, errores, logros, repaso, recomendaciones, medallero, repisa, estrellasDe = () => 0, nombreJugador = "Vale" }) {
   const xp = xpIds.size * 10;
   const nivel = Math.floor(xp / 100) + 1;
   return `<header class="rpg-hero ficha-portada"><div class="shell encabezado-rpg">
@@ -158,14 +133,15 @@ export function fichaAventurera({ catalogo, capitulos, evidencias, xpIds, equipa
     <aside class="ficha-identidad"><div class="ficha-retratos">
       ${nombreJugador === "Vale" ? `<div class="marco-vale-rpg"><img class="retrato-vale-rpg" src="${avatar}" alt=""></div>` : ""}
       ${retratoMascota(sprites, "idle", equipoLoki, accesorios, { alt: "Loki, compañero husky", clase: "retrato-loki-rpg", alineacion: "xMidYMax" })}
-      <span id="insignia-equipada-rpg" class="insignia-equipada" ${equipado ? "" : "hidden"}>${equipado ? arteColeccion(equipado) : ""}</span>
+      <div id="repisa-rpg">${repisa}</div>
     </div><div class="ficha-identidad-texto">
       <div class="ficha-nivel"><span class="emblema-nivel">${nivel}</span><div><h2>${e(nombreJugador)}</h2><small>Nivel ${nivel} · ${xp} XP globales</small></div></div>
-      <p class="ficha-oro">${bolsaOro(oro)} <span>Oro disponible</span> <strong>${oro}</strong></p>
+      <p class="ficha-oro">${bolsaOro(oro)} <span class="saldo-monedas" data-cobre="${oro}">Tienes ${marcadorMonedas(oro)}</span></p>
       <label class="medidor-rpg global-rpg"><span>XP para el siguiente nivel <b>${xp % 100} / 100</b></span>
         <progress max="100" value="${xp % 100}"></progress></label>
-      <section class="ficha-mochila" aria-labelledby="titulo-mochila"><h3 id="titulo-mochila">Insignias de Loki</h3>
-        <div id="mochila-rpg">${mochilaLoki(xp, equipado, elegido)}</div><p role="status" class="sr-only" id="aviso-mochila"></p></section>
+      <section class="ficha-mochila" aria-labelledby="titulo-medallero"><h3 id="titulo-medallero">Medallero de ${e(nombreJugador)}</h3>
+        <p class="medallero-ayuda">Elige hasta 3 medallas para lucirlas junto a tu retrato y en la página principal.</p>
+        <div id="medallero-rpg">${medallero}</div><p role="status" class="aviso-medallero" id="aviso-medallero"></p></section>
     </div></aside>
     <div class="ficha-contenido">
       <section class="ficha-atributo" aria-labelledby="titulo-equipo-tienda">
@@ -173,7 +149,7 @@ export function fichaAventurera({ catalogo, capitulos, evidencias, xpIds, equipa
         <div id="mochila-tienda">${mochilaCompras}</div>
       </section>
       ${mostrarLogros(logros)}
-      <section><h2>Atributos por asignatura</h2>${catalogo.materias.map(m => atributo(m, capitulos, evidencias, xpIds, superado, errores)).join("")}
+      <section><h2>Atributos por asignatura</h2>${catalogo.materias.map(m => atributo(m, capitulos, evidencias, xpIds, superado, errores, estrellasDe)).join("")}
         <details class="dominio-nota"><summary>Cómo se calcula el dominio</summary><p>Requiere tres preguntas distintas. Se ponderan hasta doce respuestas, con mayor peso para las más recientes. Un acierto sin ayuda vale un punto y un acierto con ayuda vale medio.</p></details></section>
       <section class="ficha-repaso">${retratoMascota(sprites, "idle", equipoLoki, accesorios)}<div><h2>Loki recomienda</h2>
         <p>${recomendaciones.length ? "Puedes volver a practicar estos temas." : "Cuando practiques, aquí podrás encontrar temas para repasar."}</p>

@@ -872,8 +872,8 @@
         "o4": "Reproducción asexual"
       },
       "pistas": [
-        "Cuenta los progenitores y revisa si deben unirse células.",
-        "No hay unión de células sexuales; por eso la cría se parece mucho a su único progenitor."
+        "¿Cuántos progenitores menciona la pregunta? ¿Tienen que unirse algunas células?",
+        "Un solo progenitor y ninguna unión de células significa que no participan células sexuales. ¿Qué opción nombra la reproducción sin ellas?"
       ],
       "explicacion": "Reproducción sin unión de gametos. Por lo general, las crías son genéticamente muy parecidas al progenitor."
     },
@@ -886,8 +886,8 @@
         "o4": "Por fecundación externa"
       },
       "pistas": [
-        "Cuenta los progenitores y revisa si deben unirse células.",
-        "No hay unión de células sexuales; por eso la cría se parece mucho a su único progenitor."
+        "Cuenta los progenitores de la oración. ¿Se unieron células sexuales?",
+        "Las opciones terminan en «-mente»: dicen CÓMO se produjeron las crías. ¿Cuál significa sin células sexuales?"
       ],
       "explicacion": "La reproducción asexual necesita un progenitor y no hay unión de gametos."
     },
@@ -900,8 +900,8 @@
         "o4": "Gemación"
       },
       "pistas": [
-        "Fíjate dónde crece el nuevo individuo.",
-        "Empieza como un bultito en el cuerpo del progenitor, como en la hidra."
+        "¿En qué parte del cuerpo del progenitor empieza a crecer el nuevo individuo?",
+        "Una hidra hace un pequeño bulto en su propio cuerpo, como el brote de la rama de una planta. ¿Qué opción se parece a eso?"
       ],
       "explicacion": "Un nuevo individuo crece como una yema en el cuerpo del progenitor."
     },
@@ -914,8 +914,8 @@
         "o4": "Fecundación"
       },
       "pistas": [
-        "Fíjate dónde crece el nuevo individuo.",
-        "Empieza como un bultito en el cuerpo del progenitor, como en la hidra."
+        "¿Dónde empieza a crecer el nuevo individuo y qué hace cuando está listo?",
+        "Piensa en el brote de una planta: crece sobre el progenitor y luego se separa. ¿Qué opción nombra ese proceso?"
       ],
       "explicacion": "En la gemación, un nuevo individuo crece como una yema en el cuerpo del progenitor."
     },
@@ -928,8 +928,8 @@
         "o4": "Gemación"
       },
       "pistas": [
-        "Piensa en animales capaces de reconstruir partes del cuerpo.",
-        "Una parte separada forma todo lo que le falta hasta ser un animal completo."
+        "¿Qué le pasa a la parte separada del animal? ¿Se queda como un pedazo o se vuelve algo más?",
+        "Piensa en una estrella de mar o en la cola de una lagartija: pueden volver a construir lo que perdieron. ¿Qué opción nombra esa capacidad?"
       ],
       "explicacion": "En ciertos animales, un nuevo individuo puede desarrollarse a partir de una parte separada del progenitor."
     },
@@ -942,8 +942,8 @@
         "o4": "Regeneración"
       },
       "pistas": [
-        "Piensa en animales capaces de reconstruir partes del cuerpo.",
-        "Una parte separada forma todo lo que le falta hasta ser un animal completo."
+        "La pregunta dice que se reconstruye todo el cuerpo a partir de una parte. ¿Qué palabra habla de reconstruir?",
+        "«Re-» significa «otra vez». ¿Qué opción suena a hacer un cuerpo de nuevo después de perder una parte?"
       ],
       "explicacion": "La regeneración permite que una parte separada forme un nuevo individuo en ciertos animales."
     },
@@ -956,8 +956,8 @@
         "o4": "Fragmentación"
       },
       "pistas": [
-        "Recuerda el ejemplo de la estrella de mar de la hoja de trabajo.",
-        "El nombre viene de la palabra que significa pedazo roto."
+        "La pregunta pide un NOMBRE. ¿Qué pasa con el cuerpo del progenitor en esta reproducción: le crece un bulto o se desprende un pedazo?",
+        "Tacha las opciones del bulto (el brote) y de la unión de células (la fecundación). De los otros nombres, ¿cuál viene de la palabra «fragmento», un pedacito roto?"
       ],
       "explicacion": "Un fragmento del progenitor se separa y puede formar otro organismo, como en el ejemplo de la estrella de mar del material."
     },
@@ -970,8 +970,8 @@
         "o4": "Fecundación"
       },
       "pistas": [
-        "Recuerda el ejemplo de la estrella de mar de la hoja de trabajo.",
-        "El nombre viene de la palabra que significa pedazo roto."
+        "Mira qué le pasa a la estrella de mar: se parte en pedazos. ¿Le crece un bulto o se está separando?",
+        "Una estrella de mar no hace un brote y no hay ningún óvulo fecundado. ¿Qué opción comparte raíz con «fragmento» (un pedacito roto)?"
       ],
       "explicacion": "En la fragmentación, un pedazo del progenitor se desprende y puede formar un nuevo organismo."
     },
@@ -984,8 +984,8 @@
         "o4": "Regeneración"
       },
       "pistas": [
-        "Pregúntate si participó un espermatozoide.",
-        "El óvulo se desarrolla solo, como ocurre con los zánganos."
+        "La abeja macho sale de un óvulo, pero la pregunta dice «no fecundado». ¿Qué te dice eso sobre el espermatozoide?",
+        "Tacha las opciones que necesitan un espermatozoide. Entre las demás, una necesita que una parte del cuerpo vuelva a crecer o que salga un bulto. ¿Qué nombre queda para «un óvulo que se desarrolla solo»? Pista: «partheno-» significa virgen."
       ],
       "explicacion": "Desarrollo de un individuo a partir de un óvulo que no ha sido fecundado."
     },
@@ -998,8 +998,8 @@
         "o4": "Fecundación"
       },
       "pistas": [
-        "Pregúntate si participó un espermatozoide.",
-        "El óvulo se desarrolla solo, como ocurre con los zánganos."
+        "El óvulo «nunca fue fecundado». ¿Qué NO recibió el óvulo? Y aun así crece. ¿Qué proceso es ese?",
+        "La fecundación se descarta porque el óvulo no fue fecundado. El brote y la reconstrucción necesitan una parte del cuerpo, no un óvulo. ¿Qué nombre habla de un óvulo que se desarrolla solo?"
       ],
       "explicacion": "La partenogénesis es el desarrollo a partir de un óvulo no fecundado."
     },
@@ -1012,8 +1012,8 @@
         "o4": "Los gametos deben unirse"
       },
       "pistas": [
-        "Piensa en lo que ahorra un organismo que no necesita pareja.",
-        "Prueba cada idea: ¿un organismo sin pareja podría tener de verdad esa ventaja?"
+        "La pregunta pide algo BUENO (una ventaja) de esta reproducción. ¿Cuántos progenitores necesita?",
+        "Revisa cada opción: ¿necesita pareja, dos progenitores o que se unan gametos? Eso describe la reproducción con células sexuales. ¿Qué opción es un beneficio de no necesitarlos?"
       ],
       "explicacion": "La reproducción asexual necesita un solo progenitor, puede producir muchos individuos rápidamente y suele requerir menos energía; las crías pueden estar adaptadas al ambiente."
     },
@@ -1026,8 +1026,8 @@
         "o4": "Primero deben unirse muchos gametos"
       },
       "pistas": [
-        "Piensa en lo que ahorra un organismo que no necesita pareja.",
-        "Prueba cada idea: ¿un organismo sin pareja podría tener de verdad esa ventaja?"
+        "La pregunta pide POR QUÉ la población crece rápido. ¿Qué NO tiene que hacer un organismo que se reproduce solo?",
+        "Imagina un animal solo en una isla. ¿Qué opción le permite tener muchas crías sin esperar a nadie? Descarta las opciones de dos progenitores o de células que deben unirse primero."
       ],
       "explicacion": "Necesita un solo progenitor, es rápida y por lo general gasta menos energía."
     },
@@ -1040,8 +1040,8 @@
         "o4": "Requiere menos energía que la reproducción sexual"
       },
       "pistas": [
-        "Piensa en lo que ahorra un organismo que no necesita pareja.",
-        "Prueba cada idea: ¿un organismo sin pareja podría tener de verdad esa ventaja?"
+        "Debes elegir TRES cosas buenas. Piensa en qué necesita esta reproducción: ¿cuántos organismos y cuánta energía?",
+        "Las crías de este tipo tienen casi los mismos genes que el progenitor. Entonces una opción sobre «mucha variedad» no encaja. Elige las otras tres: un organismo, poca energía y crías que ya se ajustan a su hogar."
       ],
       "explicacion": "La reproducción asexual necesita un solo progenitor, puede producir muchos individuos rápidamente y suele requerir menos energía; las crías pueden estar adaptadas al ambiente."
     },
@@ -1054,8 +1054,8 @@
         "o4": "Genéticamente idénticas al progenitor"
       },
       "pistas": [
-        "Cuenta los progenitores y revisa si deben unirse células.",
-        "No hay unión de células sexuales; por eso la cría se parece mucho a su único progenitor."
+        "La pregunta habla de las crías de UN progenitor que se reproduce sin unir células. ¿De quién reciben los genes las crías?",
+        "Tacha las opciones que hablan de gametos o de fecundación: son de la reproducción con dos progenitores. Luego decide entre «diferentes entre sí» y una palabra sobre copiar al progenitor."
       ],
       "explicacion": "Con un solo progenitor y sin unión de gametos, las crías heredan sus genes. La lección dice «muy parecidas» y la hoja de trabajo, «idénticas»."
     },
@@ -1068,8 +1068,8 @@
         "o4": "Gemación"
       },
       "pistas": [
-        "Recuerda el ejemplo de la estrella de mar de la hoja de trabajo.",
-        "El nombre viene de la palabra que significa pedazo roto."
+        "Lee el proceso de la pregunta: un pedazo se desprende de un progenitor y forma un organismo nuevo. ¿Qué le pasa al cuerpo del progenitor?",
+        "Tacha «fertilization» (se unen células) y «budding» (crece un bulto). «Fission» es partirse en dos partes iguales. ¿Qué nombre habla de un pedazo roto, como el brazo de una estrella de mar?"
       ],
       "explicacion": "Un fragmento del progenitor se separa y puede formar otro organismo, como en el ejemplo de la estrella de mar del material."
     },
@@ -1082,8 +1082,8 @@
         "o4": "Necesita un progenitor cuyo óvulo debe ser fecundado por un espermatozoide."
       },
       "pistas": [
-        "La población tiene dos condiciones: un progenitor y rapidez.",
-        "Elige la explicación que cumpla las dos condiciones."
+        "La pregunta da DOS condiciones: un solo progenitor y reproducción rápida. ¿Qué tipo de reproducción necesita solo un progenitor?",
+        "Compara cada opción con las dos condiciones. Descarta las que necesitan dos progenitores, un espermatozoide, o dicen que las crías son muy distintas. ¿Cuál queda?"
       ],
       "explicacion": "La reproducción asexual necesita un progenitor y puede producir muchas crías rápidamente."
     },
@@ -1096,8 +1096,8 @@
         "o4": "Esporas"
       },
       "pistas": [
-        "Piensa en una palabra que incluya a espermatozoides y óvulos.",
-        "Es el nombre general de las células reproductoras masculinas y femeninas."
+        "La pregunta pide UN nombre de grupo que cubra espermatozoides y óvulos. ¿Qué tienen en común?",
+        "Tacha lo que no son células para reproducirse: el polen es solo de las plantas, las esporas no son espermatozoides ni óvulos, y «offspring» significa las crías. ¿Qué nombre queda para las células sexuales masculinas y femeninas?"
       ],
       "explicacion": "Las células reproductoras masculinas y femeninas reciben el nombre de gametos."
     },
@@ -1110,8 +1110,8 @@
         "o4": "Gametos"
       },
       "pistas": [
-        "Piensa en una palabra que incluya a espermatozoides y óvulos.",
-        "Es el nombre general de las células reproductoras masculinas y femeninas."
+        "La pregunta pide qué células vienen del padre (macho) y de la madre (hembra) para empezar una vida nueva. ¿Son la cría entera o solo células?",
+        "Tacha «buds» (los brotes son de la reproducción de un solo progenitor) y las etapas que vienen DESPUÉS de que las células se unen. ¿Qué opción nombra las células sexuales antes de unirse?"
       ],
       "explicacion": "Las células reproductoras masculinas y femeninas se llaman gametos."
     },
@@ -1124,8 +1124,8 @@
         "o4": "Fisión"
       },
       "pistas": [
-        "Es el momento en que dos células se vuelven una.",
-        "Ocurre cuando un espermatozoide se une con un óvulo."
+        "Lee el verbo: un espermatozoide se «une» a un óvulo. ¿Qué les pasa a las dos células cuando se unen?",
+        "Tacha las opciones que significan partir o romper (fission, regeneration). ¿Cuál nombra la unión de células masculinas y femeninas? En inglés termina en «-ization»."
       ],
       "explicacion": "La fecundación es la unión de los gametos masculino y femenino."
     },
@@ -1138,8 +1138,8 @@
         "o4": "Partenogénesis"
       },
       "pistas": [
-        "Es el momento en que dos células se vuelven una.",
-        "Ocurre cuando un espermatozoide se une con un óvulo."
+        "La pregunta pide el suceso que convierte dos células en UNA nueva. ¿Es una célula que se divide o dos células que se unen?",
+        "«Budding» y «fragmentation» son de un solo progenitor: no necesitan óvulo ni espermatozoide. La partenogénesis usa solo un óvulo. ¿Qué suceso necesita las dos células?"
       ],
       "explicacion": "La fecundación es la unión de los gametos masculino y femenino."
     },
@@ -1152,8 +1152,8 @@
         "o4": "Espermatozoide"
       },
       "pistas": [
-        "Ordena las etapas: primero se unen las células y luego se forma algo.",
-        "Es una sola célula, antes de que empiece a dividirse."
+        "La pregunta pide la PRIMERA célula que se forma cuando se unen espermatozoide y óvulo. ¿Es una célula que ya existía o una nueva?",
+        "El espermatozoide no puede ser: ya existía antes de unirse. «Bud» (brote) es de la reproducción de un solo progenitor. De las otras dos, ¿cuál todavía no es un bebé, sino solo la primerísima célula? En inglés empieza con Z."
       ],
       "explicacion": "La célula formada por la fecundación se llama cigoto; se divide cuando comienza el desarrollo."
     },
@@ -1166,8 +1166,8 @@
         "o4": "Larva"
       },
       "pistas": [
-        "Ordena las etapas: primero se unen las células y luego se forma algo.",
-        "Es una sola célula, antes de que empiece a dividirse."
+        "Mira las palabras «right after fertilization» y «single new cell». ¿Es una sola célula o muchas?",
+        "Un gameto es la célula ANTES de unirse. Un embrión ya se dividió muchas veces. Una larva es otra etapa de las crías. ¿Qué nombre sirve para una célula justo después de la unión?"
       ],
       "explicacion": "El cigoto es la célula formada en la fecundación."
     },
@@ -1180,8 +1180,8 @@
         "o4": "Polen"
       },
       "pistas": [
-        "Piensa en lo que viene cuando la primera célula se divide muchas veces.",
-        "Es el ser vivo en su primera etapa de desarrollo, ya con muchas células."
+        "La pregunta dice «repeated divisions» del cigoto. ¿En qué se convierte el cigoto cuando tiene muchas células?",
+        "Un gameto es una célula antes de la fecundación, y el polen es de las plantas. Un óvulo sin fecundar ni siquiera ha empezado. ¿Qué opción es el ser vivo temprano que crece a partir del cigoto?"
       ],
       "explicacion": "El cigoto se divide repetidamente y se desarrolla hasta formar un embrión."
     },
@@ -1194,8 +1194,8 @@
         "o4": "Óvulo sin fecundar"
       },
       "pistas": [
-        "Piensa en lo que viene cuando la primera célula se divide muchas veces.",
-        "Es el ser vivo en su primera etapa de desarrollo, ya con muchas células."
+        "El cigoto se «dividió una y otra vez». ¿Sigue siendo una célula o se volvió algo con muchas células?",
+        "El espermatozoide y el óvulo son células que existían antes de la fecundación. «Gamete» es el nombre del grupo de ambas. ¿Qué opción nombra la etapa DESPUÉS del cigoto?"
       ],
       "explicacion": "El cigoto se divide muchas veces y se convierte en un embrión."
     },
@@ -1208,8 +1208,8 @@
         "o4": "Reproducción sexual"
       },
       "pistas": [
-        "Cuenta cuántos progenitores heredan sus características.",
-        "Necesita células masculinas y femeninas, y produce variedad."
+        "La pregunta habla de crías con características de AMBOS progenitores. ¿Cuántos progenitores hacen falta para tener características de los dos?",
+        "«Budding» y «fragmentation» son tipos de la reproducción de un solo progenitor, que da un solo conjunto de características. De las dos opciones que quedan, ¿cuál usa dos progenitores y mezcla sus características?"
       ],
       "explicacion": "En la reproducción sexual intervienen gametos masculinos y femeninos. Las crías heredan características de ambos progenitores y se favorece la variación genética."
     },
@@ -1222,8 +1222,8 @@
         "o4": "Reproducción sexual"
       },
       "pistas": [
-        "Cuenta cuántos progenitores heredan sus características.",
-        "Necesita células masculinas y femeninas, y produce variedad."
+        "Los cachorros tienen LOS MISMOS padres pero se ven distintos. ¿Qué te dice eso sobre cómo se mezclaron sus características?",
+        "Si las crías vinieran de un solo progenitor, serían copias. Tacha las opciones de un solo progenitor (budding, fragmentation y la reproducción sin células sexuales). ¿Cuál mezcla las características de dos progenitores de formas nuevas?"
       ],
       "explicacion": "La reproducción sexual combina características de ambos progenitores y favorece la variación."
     },
@@ -1236,8 +1236,8 @@
         "o4": "Fecundación externa"
       },
       "pistas": [
-        "Concéntrate en el lugar donde se encuentran las dos células.",
-        "La unión ocurre dentro del cuerpo de la madre."
+        "Fíjate DÓNDE se unen el espermatozoide y el óvulo: «inside the female». ¿Es dentro del cuerpo o afuera, en el agua?",
+        "El prefijo «intern-» suena a «adentro». Tacha «budding» y la partenogénesis, que no necesitan espermatozoide. De los dos tipos de fecundación, ¿cuál ocurre adentro?"
       ],
       "explicacion": "Los gametos se unen dentro del cuerpo de la hembra."
     },
@@ -1250,8 +1250,8 @@
         "o4": "Gemación"
       },
       "pistas": [
-        "Concéntrate en el lugar donde se encuentran las dos células.",
-        "La unión ocurre dentro del cuerpo de la madre."
+        "La pregunta dice «within the female's body». Entonces, ¿dónde están el espermatozoide y el óvulo cuando se encuentran?",
+        "La partenogénesis y «budding» no usan espermatozoide. Entre los dos tipos de fecundación, «ext-» significa afuera e «int-» significa adentro. ¿Cuál encaja con un mamífero?"
       ],
       "explicacion": "En la fecundación interna los gametos se unen dentro del cuerpo de la hembra."
     },
@@ -1264,8 +1264,8 @@
         "o4": "Fecundación externa"
       },
       "pistas": [
-        "Concéntrate en el lugar donde se encuentran las dos células.",
-        "La unión ocurre fuera del cuerpo de la madre, a menudo en el agua."
+        "Los óvulos y los espermatozoides se «liberan en el agua». ¿Eso es dentro o fuera del cuerpo de la hembra?",
+        "La viviparidad habla de la cría que crece dentro de la madre, no de dónde se unen las células. «Budding» no usa espermatozoides. Entre adentro y afuera, ¿cuál encaja con células que se encuentran en el agua?"
       ],
       "explicacion": "Los gametos se unen fuera del cuerpo de la hembra, a menudo en el agua."
     },
@@ -1278,8 +1278,8 @@
         "o4": "Gemación"
       },
       "pistas": [
-        "Concéntrate en el lugar donde se encuentran las dos células.",
-        "La unión ocurre fuera del cuerpo de la madre, a menudo en el agua."
+        "La hembra pone los huevos en un río y el macho echa los espermatozoides sobre ellos. ¿Dónde se encuentran las células?",
+        "La partenogénesis y «budding» no necesitan espermatozoide, así que táchalas. Ahora decide: las células se encuentran en el agua, lejos del cuerpo de la madre. ¿Qué tipo es ese?"
       ],
       "explicacion": "En la fecundación externa los gametos se unen fuera del cuerpo de la hembra."
     },
@@ -1292,8 +1292,8 @@
         "o4": "Gametos"
       },
       "pistas": [
-        "Piensa en una palabra que incluya a espermatozoides y óvulos.",
-        "Es el nombre general de las células reproductoras masculinas y femeninas."
+        "La pregunta pide un nombre de grupo para las células reproductoras masculinas Y femeninas. ¿Qué comparten los espermatozoides y los óvulos?",
+        "«Spores» y «pollen» son células especiales de plantas y hongos. «Offspring» significa las crías que nacen. ¿Qué nombre queda para espermatozoides y óvulos juntos?"
       ],
       "explicacion": "Las células reproductoras masculinas y femeninas reciben el nombre de gametos."
     },
@@ -1306,8 +1306,8 @@
         "o4": "Esporulación"
       },
       "pistas": [
-        "Es el momento en que dos células se vuelven una.",
-        "Ocurre cuando un espermatozoide se une con un óvulo."
+        "El verbo es «combines» (se une). Cuando un espermatozoide y un óvulo se unen, ¿las células se separan o se juntan?",
+        "«Fission» y «regeneration» tratan de partirse o de volver a crecer, y «sporulation» trata de esporas. ¿Qué proceso es la unión de células masculinas y femeninas?"
       ],
       "explicacion": "La fecundación es la unión de los gametos masculino y femenino."
     },
@@ -1318,8 +1318,8 @@
         "o2": "Asexual"
       },
       "pistas": [
-        "Cuenta cuántos progenitores heredan sus características.",
-        "Necesita células masculinas y femeninas, y produce variedad."
+        "La pregunta pide el tipo que da crías DIFERENTES de sus padres y hermanos. ¿Cuál hace copias y cuál hace mezclas nuevas?",
+        "Uno de los dos tipos usa un solo progenitor, así que las crías son casi copias. El otro usa dos progenitores y mezcla sus genes. ¿Cuál produce diferencias?"
       ],
       "explicacion": "En la reproducción sexual intervienen gametos masculinos y femeninos. Las crías heredan características de ambos progenitores y se favorece la variación genética."
     },
@@ -1332,8 +1332,8 @@
         "o4": "0"
       },
       "pistas": [
-        "Cuenta cuántos progenitores heredan sus características.",
-        "Necesita células masculinas y femeninas, y produce variedad."
+        "La pregunta pide un NÚMERO de progenitores. Este tipo de reproducción usa un gameto masculino y uno femenino. ¿De dónde viene cada gameto?",
+        "Piensa en tu propia familia: tus características vinieron de una mamá y un papá. ¿Cuántos progenitores son? Tacha los números que no encajan."
       ],
       "explicacion": "En la reproducción sexual intervienen gametos masculinos y femeninos. Las crías heredan características de ambos progenitores y se favorece la variación genética."
     },
@@ -1346,8 +1346,8 @@
         "o4": "Los gametos se desarrollan hasta formar un embrión sin unirse."
       },
       "pistas": [
-        "Ordena las etapas empezando por las células sexuales.",
-        "Debe formarse una sola célula antes de que haya muchas."
+        "La estudiante se salta pasos. ¿Qué es lo primero que se forma cuando se encuentran los gametos y qué debe pasar con eso antes de llamarse embrión?",
+        "Revisa el orden de cada opción: primero los gametos, luego una célula, luego muchas células. Descarta las que empiezan con un embrión o donde los gametos aparecen DESPUÉS de la fecundación o sin unirse."
       ],
       "explicacion": "La fecundación forma un cigoto; este se divide y se desarrolla hasta formar un embrión."
     },
@@ -1360,8 +1360,8 @@
         "o4": "Vivíparo"
       },
       "pistas": [
-        "Pregunta dos cosas: ¿dónde está el huevo y de dónde viene el alimento?",
-        "El huevo es puesto y el embrión crece fuera de la madre."
+        "La pregunta pide CÓMO se desarrolla el embrión. Mira dónde crece: ¿dentro del ave o fuera de su cuerpo?",
+        "El ave pone el huevo, así que el huevo sale de su cuerpo. Tacha «budding» (no hay huevo). Luego elige el nombre que significa «huevo fuera de la madre»: los otros tienen el huevo dentro de ella o no tienen huevo."
       ],
       "explicacion": "El embrión se desarrolla en un huevo fuera del cuerpo de la madre y utiliza los nutrientes almacenados en el huevo."
     },
@@ -1374,8 +1374,8 @@
         "o4": "Gemación"
       },
       "pistas": [
-        "Pregunta dos cosas: ¿dónde está el huevo y de dónde viene el alimento?",
-        "El huevo es puesto y el embrión crece fuera de la madre."
+        "La tortuga entierra sus huevos en la arena. Entonces, ¿dónde crece cada embrión y de qué se alimenta?",
+        "El alimento «guardado en cada huevo» y los huevos «en la arena» significan que la madre NO los alimenta. Tacha los tipos donde la cría crece dentro de la madre y «budding». ¿Qué tipo queda?"
       ],
       "explicacion": "Los embriones ovíparos se desarrollan en huevos fuera de la madre."
     },
@@ -1388,8 +1388,8 @@
         "o4": "Fragmentación"
       },
       "pistas": [
-        "Hay un huevo, pero fíjate dónde permanece.",
-        "El huevo se queda dentro de la madre y el embrión se alimenta del huevo."
+        "Hay un huevo, pero se queda «dentro del cuerpo de la madre hasta que nace». ¿Qué es distinto del huevo de un ave?",
+        "Tacha el tipo donde el huevo se pone afuera. Luego mira el alimento: ¿el embrión lo recibe directo del cuerpo de la madre o del huevo? Hay un huevo, así que elige el tipo que lo mantiene adentro."
       ],
       "explicacion": "El embrión se desarrolla dentro de un huevo que permanece en el cuerpo de la madre y obtiene sus nutrientes del huevo."
     },
@@ -1402,8 +1402,8 @@
         "o4": "Gemación"
       },
       "pistas": [
-        "Hay un huevo, pero fíjate dónde permanece.",
-        "El huevo se queda dentro de la madre y el embrión se alimenta del huevo."
+        "Los tiburones guardan los huevos adentro. ¿De qué comen las crías antes de salir?",
+        "Las crías «se alimentan del huevo», no de la madre. Tacha el tipo de huevos puestos afuera (el primer prefijo «ovi» = huevo) y el tipo alimentado por la madre. ¿Qué tipo tiene un huevo guardado adentro?"
       ],
       "explicacion": "En el desarrollo ovovivíparo el huevo permanece dentro de la madre y alimenta al embrión."
     },
@@ -1416,8 +1416,8 @@
         "o4": "Ovíparo"
       },
       "pistas": [
-        "Pregunta quién alimenta al embrión.",
-        "Crece dentro de la madre y recibe alimento de ella."
+        "Las palabras clave son «nourishment from her» (alimento de ella). ¿Quién le da la comida al embrión?",
+        "Si el alimento viene del huevo, el tipo es otro. Aquí el embrión depende de su madre. Tacha los tipos donde la fuente de alimento es un huevo y «budding». ¿Qué tipo queda?"
       ],
       "explicacion": "El embrión se desarrolla dentro de la madre y depende de ella para alimentarse."
     },
@@ -1430,8 +1430,8 @@
         "o4": "Vivíparo"
       },
       "pistas": [
-        "Pregunta quién alimenta al embrión.",
-        "Crece dentro de la madre y recibe alimento de ella."
+        "Un potrillo no nace de un huevo puesto. ¿Dónde crece y de dónde viene su alimento?",
+        "Su alimento viene del cuerpo de su madre. Tacha «budding» y los dos tipos que dependen de un huevo. La palabra «vivi-» significa «vivo, que nace vivo». ¿Qué opción encaja?"
       ],
       "explicacion": "El embrión vivíparo crece dentro de la madre y depende de ella para alimentarse."
     },
@@ -1444,8 +1444,8 @@
         "o4": "Yema del huevo"
       },
       "pistas": [
-        "Piensa en cómo algunos mamíferos alimentan a sus crías antes de nacer.",
-        "Un órgano conecta a la madre con la cría para intercambiar nutrientes, oxígeno y desechos."
+        "La pregunta pide una ESTRUCTURA que conecta a la madre con el embrión en ciertos mamíferos. ¿Qué tiene que pasar entre los dos?",
+        "Los nutrientes y el oxígeno van hacia el bebé y los desechos regresan. «Bud» es de la reproducción de un solo progenitor, «pupa» es una etapa de la mariposa y «yolk» es el alimento dentro de un huevo. ¿Qué opción es el órgano que conecta a la madre con el bebé?"
       ],
       "explicacion": "Durante el desarrollo, la placenta aporta nutrientes y oxígeno y ayuda a eliminar desechos."
     },
@@ -1458,8 +1458,8 @@
         "o4": "Mamíferos placentarios"
       },
       "pistas": [
-        "Piensa en cómo algunos mamíferos alimentan a sus crías antes de nacer.",
-        "Un órgano conecta a la madre con la cría para intercambiar nutrientes, oxígeno y desechos."
+        "Mira la pista: los nutrientes y el oxígeno llegan por un órgano antes de nacer. ¿El bebé crece dentro de la madre, en una bolsa o en un huevo?",
+        "Tacha los animales que usan huevos (oviparous, ovoviviparous). Los marsupiales terminan de crecer en una bolsa. ¿Qué grupo tiene un órgano que alimenta al bebé dentro de la madre?"
       ],
       "explicacion": "En los mamíferos placentarios la placenta aporta nutrientes y oxígeno y retira desechos."
     },
@@ -1472,8 +1472,8 @@
         "o4": "Pupa"
       },
       "pistas": [
-        "Piensa en los canguros y sus crías diminutas.",
-        "La cría termina de crecer en una bolsa de su madre."
+        "La pregunta pide DÓNDE sigue creciendo la cría del marsupial. Piensa en un canguro: ¿dónde vive su bebé después de nacer?",
+        "Una cáscara de huevo es de los animales que ponen huevos, la pupa es una etapa de la mariposa y la placenta está dentro de la madre. ¿Qué opción es la bolsa en el cuerpo de la madre?"
       ],
       "explicacion": "Las crías nacen en una etapa temprana y continúan su desarrollo en una bolsa llamada marsupio."
     },
@@ -1486,8 +1486,8 @@
         "o4": "Invertebrados"
       },
       "pistas": [
-        "Piensa en los canguros y sus crías diminutas.",
-        "La cría termina de crecer en una bolsa de su madre."
+        "La diminuta cría crece en «its mother's pouch» (la bolsa de su madre). ¿Qué mamíferos tienen una bolsa?",
+        "Tacha los invertebrados (sin columna vertebral) y los ovíparos (ponen huevos). Un grupo de mamíferos usa una placenta para alimentar a las crías antes de nacer. ¿Qué grupo usa una bolsa en su lugar?"
       ],
       "explicacion": "Las crías marsupiales nacen pronto y continúan su desarrollo en una bolsa."
     },
@@ -1500,8 +1500,8 @@
         "o4": "Clonación"
       },
       "pistas": [
-        "Piensa en cómo se reproducen casi todos los animales con columna vertebral.",
-        "En la mayoría deben unirse células masculinas y femeninas."
+        "La pregunta pide la forma PRINCIPAL en que se reproducen los vertebrados. ¿Casi todos los animales con columna vertebral necesitan una mamá y un papá?",
+        "«Budding», «fragmentation» y la clonación hacen copias a partir de un solo progenitor. ¿Qué opción usa células masculinas y femeninas que se unen?"
       ],
       "explicacion": "Los vertebrados se reproducen principalmente de forma sexual."
     },
@@ -1514,8 +1514,8 @@
         "o4": "De forma sexual"
       },
       "pistas": [
-        "Piensa en cómo se reproducen casi todos los animales con columna vertebral.",
-        "En la mayoría deben unirse células masculinas y femeninas."
+        "Las ranas, las aves y los caballos tienen columna vertebral. ¿Tienen crías de un solo progenitor o de un macho y una hembra?",
+        "Tacha «budding» y «fragmentation»: son formas de un solo progenitor. La palabra con el prefijo «a-» también significa sin células sexuales. ¿Qué palabra significa CON células masculinas y femeninas?"
       ],
       "explicacion": "Los vertebrados se reproducen principalmente de forma sexual."
     },
@@ -1528,8 +1528,8 @@
         "o4": "No"
       },
       "pistas": [
-        "Estos animales no tienen columna vertebral y son muy diversos.",
-        "La lección dice que presentan más de una forma de reproducción."
+        "La pregunta pide si hay UNA forma o MÁS formas para los animales sin columna vertebral. ¿La lección dice que todos son iguales?",
+        "Los invertebrados son muy diversos. Al leer las opciones, una dice «only» (solo) poner huevos y otra «only» brotes. ¿Una respuesta con «only» encaja con un grupo tan diverso?"
       ],
       "explicacion": "Los invertebrados presentan distintas formas de reproducción, entre ellas la sexual y la asexual."
     },
@@ -1542,8 +1542,8 @@
         "o4": "Todos se desarrollan con placenta"
       },
       "pistas": [
-        "Estos animales no tienen columna vertebral y son muy diversos.",
-        "La lección dice que presentan más de una forma de reproducción."
+        "Los invertebrados son un grupo muy diverso. ¿La afirmación correcta debería usar «only» o permitir distintas formas?",
+        "Tacha las opciones con «only»: dejan fuera una forma. La opción de la placenta es de los mamíferos, no de todos los invertebrados. ¿Qué opción acepta las dos formas?"
       ],
       "explicacion": "Los invertebrados presentan diversas formas de reproducción."
     },
@@ -1556,8 +1556,8 @@
         "o4": "Huevo → larva → pupa → adulto"
       },
       "pistas": [
-        "Imagina toda la vida de una mariposa desde el comienzo.",
-        "Al nacer come como oruga y después reposa dentro de una envoltura."
+        "La pregunta pide el ORDEN. ¿Dónde empieza la vida de una mariposa y cómo es al final?",
+        "Empieza con el huevo y termina con el adulto. En medio: primero la oruga come y crece, y después descansa en una crisálida. ¿Qué opción pone las etapas en ese orden?"
       ],
       "explicacion": "El ciclo de vida de la mariposa pasa por las etapas de huevo, larva (oruga), pupa (crisálida) y adulto."
     },
@@ -1570,8 +1570,8 @@
         "o4": "Larva"
       },
       "pistas": [
-        "Imagina toda la vida de una mariposa desde el comienzo.",
-        "Al nacer come como oruga y después reposa dentro de una envoltura."
+        "La pregunta pide la etapa JUSTO DESPUÉS del huevo, no la adulta. ¿Cómo se ve una mariposa cuando acaba de salir del huevo?",
+        "Un cigoto es solo la primera célula. La pupa viene después y el adulto es la última etapa. ¿Qué etapa es la que come, la oruga?"
       ],
       "explicacion": "El orden es huevo, larva, pupa y adulto."
     },
@@ -1584,8 +1584,8 @@
         "o4": "Cigoto"
       },
       "pistas": [
-        "¿Qué etapa de la mariposa pasa el tiempo comiendo?",
-        "Es la etapa que llamamos oruga."
+        "La pregunta pide una etapa que come y crece ANTES de la pupa. ¿Qué etapa viene justo antes de la pupa?",
+        "El huevo no come; el adulto ya terminó de crecer. Un cigoto es una sola célula. ¿Qué etapa es la oruga?"
       ],
       "explicacion": "La oruga es la etapa larvaria de la mariposa."
     },
@@ -1598,8 +1598,8 @@
         "o4": "Adulto"
       },
       "pistas": [
-        "¿Qué etapa de la mariposa pasa el tiempo comiendo?",
-        "Es la etapa que llamamos oruga."
+        "La oruga «come muchas hojas y crece». ¿Es un huevo, una etapa de descanso o un adulto que vuela?",
+        "La etapa de la oruga es después del huevo y antes de la crisálida. Tacha el huevo, la pupa y el adulto. ¿Qué etapa queda?"
       ],
       "explicacion": "La oruga es la etapa larval de la mariposa."
     },
@@ -1612,8 +1612,8 @@
         "o4": "Yema"
       },
       "pistas": [
-        "Esta etapa parece quieta por fuera, pero ocurren grandes cambios.",
-        "Es la etapa de crisálida."
+        "Pon las etapas en orden: oruga, ?, mariposa adulta. ¿Cuál es la etapa del medio?",
+        "Un gameto es una célula sexual y un brote es de la reproducción de un solo progenitor. El huevo viene antes de la oruga. ¿Qué etapa queda en el medio, dentro de una crisálida?"
       ],
       "explicacion": "Durante la etapa de pupa, la oruga se transforma hasta convertirse en mariposa adulta."
     },
@@ -1626,8 +1626,8 @@
         "o4": "Adulto"
       },
       "pistas": [
-        "Esta etapa parece quieta por fuera, pero ocurren grandes cambios.",
-        "Es la etapa de crisálida."
+        "La oruga está dentro de una crisálida y está cambiando. ¿Ya es un huevo, sigue comiendo o ya es adulta?",
+        "A la oruga se le llama larva y a la mariposa terminada, adulto. Entonces, ¿cuál es la etapa del medio, mientras el cuerpo cambia?"
       ],
       "explicacion": "En la etapa de pupa la oruga se transforma en adulto."
     },
@@ -1640,8 +1640,8 @@
         "o4": "Asexualmente"
       },
       "pistas": [
-        "Piensa en cómo se reproducen casi todos los animales con columna vertebral.",
-        "En la mayoría deben unirse células masculinas y femeninas."
+        "La pregunta pide la forma PRINCIPAL en que se reproducen los vertebrados. Recuerda: tienen columna vertebral, como las ranas y los caballos.",
+        "La clonación y «budding» usan un solo progenitor y ninguna célula sexual. Una de las palabras lleva el prefijo «a-» (sin). ¿Qué opción usa células masculinas y femeninas?"
       ],
       "explicacion": "Los vertebrados se reproducen principalmente de forma sexual."
     },
@@ -1652,8 +1652,8 @@
         "o2": "Verdadero"
       },
       "pistas": [
-        "Pregunta quién alimenta al embrión.",
-        "Crece dentro de la madre y recibe alimento de ella."
+        "La oración dice que la viviparidad es desarrollo «within an egg outside the mother's body» (dentro de un huevo fuera del cuerpo de la madre). Compárala con la lección: ¿dónde crece el embrión en el desarrollo vivíparo?",
+        "Los embriones vivíparos crecen DENTRO de la madre y dependen de ella para comer. ¿La oración dice lo mismo o describe otro tipo?"
       ],
       "explicacion": "El embrión se desarrolla dentro de la madre y depende de ella para alimentarse."
     },
@@ -1666,8 +1666,8 @@
         "o4": "Ovoviviparidad"
       },
       "pistas": [
-        "Hay un huevo, pero fíjate dónde permanece.",
-        "El huevo se queda dentro de la madre y el embrión se alimenta del huevo."
+        "La pregunta mezcla dos pistas: un huevo y el cuerpo de la madre. ¿Dónde está el huevo y de dónde saca el alimento el embrión?",
+        "«Oviparity» es huevos puestos afuera; «viviparity» es sin huevo y con alimento de la madre. «Vertebrate reproduction» no es un tipo de desarrollo. ¿Qué nombre tiene a la vez el huevo y el cuerpo de la madre?"
       ],
       "explicacion": "El embrión se desarrolla dentro de un huevo que permanece en el cuerpo de la madre y obtiene sus nutrientes del huevo."
     },
@@ -1680,8 +1680,8 @@
         "o4": "Se desarrolla en un marsupio después de nacer."
       },
       "pistas": [
-        "Usa las dos pistas: dónde está el huevo y de dónde viene el alimento.",
-        "Descarta las respuestas con el huevo afuera o alimento por placenta."
+        "Te dan dos pistas: el huevo se queda dentro de la madre y el alimento viene del huevo. ¿Qué tipo de desarrollo tiene las dos?",
+        "Compara cada opción con las dos pistas. Una placenta significa que la madre da el alimento. Un marsupio es una bolsa. ¿Qué opción tiene el huevo adentro de ella y el alimento del huevo?"
       ],
       "explicacion": "En el desarrollo ovovivíparo, el huevo permanece dentro de la madre y aporta nutrientes al embrión."
     },
@@ -1694,8 +1694,8 @@
         "o4": "Abiótica"
       },
       "pistas": [
-        "Revisa si los individuos son de una sola especie o de dos.",
-        "El prefijo intra- significa dentro."
+        "La pregunta pide la CATEGORÍA de la interacción. ¿Cuántas especies distintas participan aquí?",
+        "Fíjate en los prefijos: «intra-» significa «dentro» e «inter-» significa «entre». Los dos individuos son de la MISMA especie. «Fertilization» y «abiotic» no son categorías de relación. ¿Qué prefijo encaja?"
       ],
       "explicacion": "Son interacciones entre organismos que pertenecen a la misma especie."
     },
@@ -1708,8 +1708,8 @@
         "o4": "Una garrapata se alimenta de un perro"
       },
       "pistas": [
-        "Revisa si los individuos son de una sola especie o de dos.",
-        "El prefijo intra- significa dentro."
+        "«Intra-» significa «dentro». Necesitas un ejemplo donde LOS DOS animales sean de la misma especie. Mira cada opción: ¿cuántas especies aparecen?",
+        "Una abeja y una flor, un puma y un venado, una garrapata y un perro son siempre dos especies distintas. ¿Qué opción tiene dos animales de la misma clase?"
       ],
       "explicacion": "Las relaciones intraespecíficas ocurren entre miembros de la misma especie."
     },
@@ -1722,8 +1722,8 @@
         "o4": "Mutualismo"
       },
       "pistas": [
-        "Ambos quieren algo que solo uno puede obtener.",
-        "Ocurre en una especie cuando disputan comida, espacio o pareja."
+        "Los dos machos son de la misma especie y los dos quieren a la misma hembra. ¿Pueden los dos quedarse con la misma pareja? ¿Se ayudan o luchan?",
+        "El comensalismo y el mutualismo son relaciones entre especies DISTINTAS. Entre luchar por lo mismo y ayudarse, ¿cuál encaja con dos machos peleando por una pareja?"
       ],
       "explicacion": "Los individuos de una misma especie pueden competir por alimento, territorio o pareja."
     },
@@ -1736,8 +1736,8 @@
         "o4": "Comensalismo"
       },
       "pistas": [
-        "Ambos quieren algo que solo uno puede obtener.",
-        "Ocurre en una especie cuando disputan comida, espacio o pareja."
+        "Dos venados machos se empujan para ganar una pareja. ¿Trabajan juntos o luchan uno contra otro?",
+        "Tacha las dos opciones sobre especies distintas (mutualism y commensalism). Ahora elige entre ayudarse y luchar por lo mismo. ¿Cuál encaja con empujarse?"
       ],
       "explicacion": "Los miembros de una especie pueden competir por comida, territorio o pareja."
     },
@@ -1750,8 +1750,8 @@
         "o4": "Territorio"
       },
       "pistas": [
-        "Fíjate en qué es exactamente lo que escasea.",
-        "La disputa es por algo que necesitan comer."
+        "Mira por qué pelean los monos: la «last fruit on a tree» (última fruta del árbol). ¿Para qué sirve una fruta?",
+        "Las opciones son refugio, parejas, algo para comer y una zona. Una fruta no es un lugar para vivir ni otro mono. ¿Qué opción es para comer?"
       ],
       "explicacion": "Los individuos compiten cuando el alimento es escaso."
     },
@@ -1764,8 +1764,8 @@
         "o4": "Competencia por alimento"
       },
       "pistas": [
-        "Fíjate en qué es exactamente lo que escasea.",
-        "La disputa es por algo que necesitan comer."
+        "La pregunta dice «few seeds» en una época seca. ¿Qué escasea y qué intenta conseguir cada ave?",
+        "La lucha por una zona trata de un área, y la de parejas trata de compañeros. Las semillas no son un lugar ni una pareja. ¿Qué tipo de lucha es sobre comer?"
       ],
       "explicacion": "Los individuos compiten por alimento cuando escasea."
     },
@@ -1778,8 +1778,8 @@
         "o4": "Territorio"
       },
       "pistas": [
-        "Fíjate en qué es exactamente lo que se defiende.",
-        "La disputa es por la zona donde vive el animal."
+        "El animal defiende su «space» (espacio). ¿Pelea por una comida, por células o por un lugar?",
+        "Los gametos y el polen son células reproductoras, así que no encajan con defender un espacio. Si las opciones dicen «only», revisa si el animal quiere una comida. ¿Qué opción es un lugar para vivir?"
       ],
       "explicacion": "Los animales pueden defender un área frente a otros de su misma especie."
     },
@@ -1792,8 +1792,8 @@
         "o4": "Mutualismo"
       },
       "pistas": [
-        "Fíjate en qué es exactamente lo que se defiende.",
-        "La disputa es por la zona donde vive el animal."
+        "La iguana macho echa a los otros de «the area where it lives» (la zona donde vive). ¿Qué quiere conservar?",
+        "La cooperación y el mutualismo son relaciones de ayuda, así que no encajan con perseguir. Entre pelear por una comida y pelear por un lugar, ¿cuál encaja con una zona donde vive la iguana?"
       ],
       "explicacion": "Los animales pueden defender una zona frente a otros de su especie."
     },
@@ -1806,8 +1806,8 @@
         "o4": "Parasitismo"
       },
       "pistas": [
-        "¿Pelean o se ayudan?",
-        "Unen esfuerzos para lograr un objetivo común."
+        "La pregunta dice que los miembros «work together» (trabajan juntos). ¿Es una pelea, una cacería o ayudarse?",
+        "«Amensalism», «predation» y «parasitism» dañan a un individuo. ¿Qué opción describe trabajar juntos para sobrevivir?"
       ],
       "explicacion": "Los individuos de una misma población trabajan juntos."
     },
@@ -1820,8 +1820,8 @@
         "o4": "Depredación"
       },
       "pistas": [
-        "¿Pelean o se ayudan?",
-        "Unen esfuerzos para lograr un objetivo común."
+        "Los pingüinos se juntan y se turnan afuera. ¿Cada pingüino solo se cuida a sí mismo o se ayudan entre todos?",
+        "Luchar por algo sería competencia. Cazar sería depredación. Aquí todos ganan al compartir el frío. ¿Qué opción encaja con repartirse el trabajo?"
       ],
       "explicacion": "En la cooperación, los individuos trabajan juntos."
     },
@@ -1834,8 +1834,8 @@
         "o4": "Asociación gregaria"
       },
       "pistas": [
-        "Piensa en grupos que se forman para tener crías y cuidarlas.",
-        "Sus miembros suelen ser progenitores y crías."
+        "Los elefantes viven juntos para proteger a sus «offspring» (crías). ¿Cuál es el propósito principal de este grupo?",
+        "Los grupos «gregarious» son temporales; un «state» tiene trabajos especializados; un grupo «colonial» tiene cuerpos unidos. ¿Qué asociación trata de cuidar a las crías?"
       ],
       "explicacion": "Las asociaciones familiares se reproducen y cuidan a sus crías."
     },
@@ -1848,8 +1848,8 @@
         "o4": "Estatal"
       },
       "pistas": [
-        "Piensa en grupos que se forman para tener crías y cuidarlas.",
-        "Sus miembros suelen ser progenitores y crías."
+        "Una pareja de aves cría a sus polluelos. ¿Quiénes forman este grupo y qué hacen juntos?",
+        "Tacha el grupo de cuerpos unidos (colonial) y el grupo de castas especializadas. ¿Qué asociación forman los padres y sus crías?"
       ],
       "explicacion": "Las asociaciones familiares se reproducen y cuidan a las crías."
     },
@@ -1862,8 +1862,8 @@
         "o4": "Sociedad estatal"
       },
       "pistas": [
-        "Fíjate en que este grupo no dura para siempre.",
-        "Piensa en cardúmenes o bandadas que viajan juntos por un tiempo."
+        "Los peces forman un cardumen «to travel together» (para viajar juntos). ¿El grupo es permanente o solo dura el viaje?",
+        "Tacha los grupos de padres con crías, de cuerpos unidos y de trabajos especializados. Un cardumen no es como ellos. ¿Qué asociación es un grupo temporal para viajar?"
       ],
       "explicacion": "Las agrupaciones temporales pueden ayudar a desplazarse, defenderse o encontrar alimento."
     },
@@ -1876,8 +1876,8 @@
         "o4": "Estatal"
       },
       "pistas": [
-        "Fíjate en que este grupo no dura para siempre.",
-        "Piensa en cardúmenes o bandadas que viajan juntos por un tiempo."
+        "Las aves se unen para migrar y luego se separan. ¿Qué te dice «se separan al terminar el viaje» sobre el grupo?",
+        "Un grupo que no dura es temporal. Tacha los grupos con crías, con trabajos especializados o con cuerpos unidos. ¿Qué asociación es una reunión temporal?"
       ],
       "explicacion": "Los grupos gregarios pueden ser temporales y ayudar a viajar, defenderse o alimentarse."
     },
@@ -1890,8 +1890,8 @@
         "o4": "Colonia"
       },
       "pistas": [
-        "Busca grupos donde cada miembro tiene un trabajo.",
-        "Las hormigas y las termitas reparten el trabajo en castas."
+        "La pregunta dice que obreras y soldados tienen «different jobs» (trabajos diferentes). ¿Qué tiene de especial un grupo donde cada miembro tiene su propio papel?",
+        "Un grupo con crías es de padres e hijos, un grupo temporal de viaje es «gregarious» y los cuerpos unidos son «colonial». ¿Qué asociación tiene miembros con papeles especializados, como las hormigas?"
       ],
       "explicacion": "En grupos sociales como los de hormigas o termitas, los individuos tienen funciones especializadas."
     },
@@ -1904,8 +1904,8 @@
         "o4": "Colonial"
       },
       "pistas": [
-        "Busca grupos donde cada miembro tiene un trabajo.",
-        "Las hormigas y las termitas reparten el trabajo en castas."
+        "Una colmena tiene una reina y obreras con tareas distintas. ¿El trabajo se reparte por igual o por papeles?",
+        "Tacha el grupo de padres con crías, el grupo temporal y el de cuerpos unidos. ¿Qué tipo se parece al de las hormigas y las termitas?"
       ],
       "explicacion": "Las asociaciones estatales tienen miembros con funciones especializadas."
     },
@@ -1918,8 +1918,8 @@
         "o4": "Colonia"
       },
       "pistas": [
-        "Fíjate si los individuos pueden separarse.",
-        "Sus cuerpos permanecen unidos, como en los corales."
+        "Los individuos del coral están «physically joined» (unidos físicamente). ¿Qué te dice eso sobre sus cuerpos?",
+        "Tacha los grupos con trabajos especializados, con padres y crías, y el temporal. ¿Qué asociación tiene individuos con los cuerpos pegados?"
       ],
       "explicacion": "Los individuos viven unidos físicamente, como ocurre en los corales."
     },
@@ -1932,8 +1932,8 @@
         "o4": "Colonial"
       },
       "pistas": [
-        "Fíjate si los individuos pueden separarse.",
-        "Sus cuerpos permanecen unidos, como en los corales."
+        "Miles de animalitos viven «with their bodies joined» (con los cuerpos unidos). ¿Pueden alejarse caminando unos de otros?",
+        "Los grupos de padres con crías, los de viaje temporal y los de castas especializadas no necesitan cuerpos unidos. ¿Qué asociación está hecha de individuos pegados físicamente, como en un arrecife?"
       ],
       "explicacion": "En las asociaciones coloniales, los individuos están unidos físicamente."
     },
@@ -1946,8 +1946,8 @@
         "o4": "Ambas son ejemplos de competencia entre especies diferentes."
       },
       "pistas": [
-        "Clasifica un grupo a la vez.",
-        "Una pista es el reparto de trabajos; la otra, un viaje temporal en grupo."
+        "Clasifica cada grupo por su pista. El grupo 1 tiene papeles especializados. El grupo 2 viaja junto por un tiempo. ¿Qué pista encaja con cada asociación?",
+        "Descarta las opciones con «competition between different species» (aquí son de la misma especie). Luego une: los trabajos repartidos encajan con un tipo de asociación y el viaje temporal con otro de los restantes. Revisa cada opción con los dos grupos."
       ],
       "explicacion": "Una sociedad estatal tiene funciones especializadas; una asociación gregaria puede ser temporal y ayudar a desplazarse."
     },
@@ -1960,8 +1960,8 @@
         "o4": "Abiótica"
       },
       "pistas": [
-        "Cuenta cuántas especies participan.",
-        "El prefijo inter- significa entre."
+        "La pregunta pide la categoría GENERAL. ¿Cuántas especies participan? Una abeja y una planta, ¿son la misma clase de ser vivo?",
+        "Compara los prefijos: «intra-» significa «dentro» e «inter-» significa «entre». Una abeja y una planta son dos especies distintas. «Abiotic» y «asexual» no son categorías de relaciones. ¿Qué prefijo encaja?"
       ],
       "explicacion": "Son interacciones entre organismos de diferentes especies."
     },
@@ -1974,8 +1974,8 @@
         "o4": "Un colibrí se alimenta de una flor"
       },
       "pistas": [
-        "Cuenta cuántas especies participan.",
-        "El prefijo inter- significa entre."
+        "Necesitas un ejemplo con DOS especies DISTINTAS. Mira cada opción y cuenta las especies.",
+        "Dos hormigas, una ballena con su cría y dos venados machos son de una sola especie en cada caso. ¿Qué opción tiene dos seres vivos distintos que interactúan?"
       ],
       "explicacion": "Las relaciones interespecíficas ocurren entre especies distintas."
     },
@@ -1988,8 +1988,8 @@
         "o4": "Competencia"
       },
       "pistas": [
-        "Dos especies distintas necesitan lo mismo y es limitado.",
-        "Piensa en cada una: ambas se afectan al disputarlo."
+        "Las hienas y los buitres son animales distintos que «seek the same food» (buscan la misma comida). ¿La comida es ilimitada o deben repartir una cantidad limitada?",
+        "El mutualismo ayuda a los dos, el parasitismo daña a un huésped y el comensalismo ayuda a uno e ignora al otro. ¿Qué relación es una lucha por lo mismo que no alcanza para todos?"
       ],
       "explicacion": "Diferentes especies compiten por un recurso limitado que comparten."
     },
@@ -2002,8 +2002,8 @@
         "o4": "Parasitismo"
       },
       "pistas": [
-        "Dos especies distintas necesitan lo mismo y es limitado.",
-        "Piensa en cada una: ambas se afectan al disputarlo."
+        "Leones y hienas quieren la misma comida. ¿Qué le pasa a cada uno cuando el otro también toma un poco?",
+        "Usa signos: si los dos pierden algo por culpa del otro, los signos son − y −. ¿Qué relación tiene esos signos?"
       ],
       "explicacion": "Especies distintas compiten por un recurso limitado."
     },
@@ -2016,8 +2016,8 @@
         "o4": "Parasitismo"
       },
       "pistas": [
-        "Escribe + o − para cada especie.",
-        "En este caso los signos son + y +."
+        "Escribe un + o un − para la abeja y para la flor. ¿La abeja gana algo? ¿La planta gana algo cuando la polinizan?",
+        "La abeja consigue alimento (+). La flor es polinizada (+). La depredación y el parasitismo dañan a un organismo. ¿Qué relación tiene dos signos más?"
       ],
       "explicacion": "Ambas especies que participan se benefician."
     },
@@ -2030,8 +2030,8 @@
         "o4": "Mutualismo"
       },
       "pistas": [
-        "Escribe + o − para cada especie.",
-        "En este caso los signos son + y +."
+        "Usa signos para cada animal. ¿Qué gana el ave y qué gana la vaca?",
+        "El ave consigue alimento (+) y la vaca pierde sus plagas (+). Tacha las relaciones donde uno sale dañado o no le pasa nada. ¿Qué relación tiene dos signos más?"
       ],
       "explicacion": "En el mutualismo ambas especies se benefician."
     },
@@ -2044,8 +2044,8 @@
         "o4": "Competencia"
       },
       "pistas": [
-        "Escribe + o − para cada organismo y piensa dónde vive uno de ellos.",
-        "Uno vive sobre o dentro del otro, gana y le causa daño."
+        "Los piojos viven sobre una persona y se alimentan de ella. ¿Quién gana y a quién le hace daño?",
+        "Escribe los signos: piojos (+), persona (−). Tacha las relaciones donde nadie sale dañado (comensalismo, mutualismo). ¿Qué nombre encaja con uno que gana viviendo sobre otro al que daña?"
       ],
       "explicacion": "El parásito se beneficia mientras el huésped resulta perjudicado."
     },
@@ -2058,8 +2058,8 @@
         "o4": "Comensalismo"
       },
       "pistas": [
-        "Escribe + o − para cada organismo y piensa dónde vive uno de ellos.",
-        "Uno vive sobre o dentro del otro, gana y le causa daño."
+        "La tenia vive dentro del perro, le quita nutrientes y lo debilita. ¿Quién gana y quién pierde?",
+        "Signos: tenia (+), perro (−). La depredación también tiene + y −, pero allí la presa es cazada y muere. La tenia no caza: vive adentro. ¿Qué relación encaja con vivir adentro y quitar nutrientes?"
       ],
       "explicacion": "El parásito se beneficia y el huésped se perjudica."
     },
@@ -2072,8 +2072,8 @@
         "o4": "Mutualismo"
       },
       "pistas": [
-        "Escribe +, − o 0 para cada organismo.",
-        "En este caso los signos son − y 0."
+        "La sustancia daña a las bacterias, pero el hongo «is not affected» (no se afecta). ¿Qué signos van con cada organismo?",
+        "Hongo: 0, bacterias: −. Tacha las opciones donde el primer organismo gana (parasitism, predation, mutualism). ¿Qué relación es − y 0?"
       ],
       "explicacion": "Un organismo resulta perjudicado mientras el otro no se ve afectado."
     },
@@ -2086,8 +2086,8 @@
         "o4": "Amensalismo"
       },
       "pistas": [
-        "Escribe +, − o 0 para cada organismo.",
-        "En este caso los signos son − y 0."
+        "Las plantas se dañan, pero el animal no gana ni pierde nada. Escribe los signos de cada uno.",
+        "Plantas: −. Animal: 0. Tacha la competencia, la depredación (el animal come) y el comensalismo (uno gana). ¿Qué relación es − y 0?"
       ],
       "explicacion": "En el amensalismo uno se perjudica y el otro no se afecta."
     },
@@ -2100,8 +2100,8 @@
         "o4": "Comensalismo"
       },
       "pistas": [
-        "Escribe +, − o 0 para cada organismo.",
-        "En este caso los signos son + y 0."
+        "Un organismo consigue alimento y el otro está «unaffected» (sin cambios). ¿Qué signos encajan?",
+        "Un organismo es + y el otro es 0. El parasitismo y la competencia dañan a alguien, y el mutualismo ayuda a los dos. ¿Qué relación es + y 0?"
       ],
       "explicacion": "Una especie se beneficia mientras la otra no resulta beneficiada ni perjudicada."
     },
@@ -2114,8 +2114,8 @@
         "o4": "Comensalismo"
       },
       "pistas": [
-        "Escribe +, − o 0 para cada organismo.",
-        "En este caso los signos son + y 0."
+        "El ave consigue refugio. El árbol «neither helped nor harmed» (ni ayudado ni dañado). ¿Qué signos van con el ave y el árbol?",
+        "Ave: +. Árbol: 0. Tacha el parasitismo (el árbol sale dañado), el amensalismo (el primero sale dañado) y el mutualismo (los dos +). ¿Qué relación es + y 0?"
       ],
       "explicacion": "En el comensalismo uno se beneficia y el otro no se afecta."
     },
@@ -2128,8 +2128,8 @@
         "o4": "Amensalismo"
       },
       "pistas": [
-        "Un animal atrapa a otro para comérselo.",
-        "Piensa en la relación entre un cazador y lo que caza."
+        "El puma caza al venado. ¿Qué quiere el puma del venado y qué le pasa al venado?",
+        "El puma gana comida (+) y el venado sale dañado (−). El parasitismo también tiene + y −, pero allí el organismo dañado suele seguir vivo. ¿Qué relación es cazar y comer?"
       ],
       "explicacion": "Un depredador caza y se alimenta de una presa."
     },
@@ -2142,8 +2142,8 @@
         "o4": "Depredación"
       },
       "pistas": [
-        "Un animal atrapa a otro para comérselo.",
-        "Piensa en la relación entre un cazador y lo que caza."
+        "El búho atrapa y se come un ratón. ¿Quién caza y quién es cazado?",
+        "Signos: búho (+), ratón (−). Un parásito no suele matar rápido, y la competencia es sobre repartirse algo. ¿Qué relación es atrapar para comer?"
       ],
       "explicacion": "En la depredación, un depredador caza y come a su presa."
     },
@@ -2156,8 +2156,8 @@
         "o4": "Ninguno"
       },
       "pistas": [
-        "Pregunta qué animal persigue.",
-        "Es el que consigue alimento con la caza."
+        "La pregunta pide cuál animal CAZA. En esta cacería, ¿quién persigue y quién es perseguido?",
+        "Un animal atrapa al otro para comérselo. De los dos, ¿cuál vuela y ataca desde arriba? «Both» y «neither» no encajan con una cacería donde solo uno gana."
       ],
       "explicacion": "Organismo que caza a una presa."
     },
@@ -2170,8 +2170,8 @@
         "o4": "Depredador"
       },
       "pistas": [
-        "Pregunta qué animal persigue.",
-        "Es el que consigue alimento con la caza."
+        "La rana atrapa una mosca. ¿Quién caza y quién es cazado?",
+        "Tacha huésped y parásito, que son del parasitismo. Ahora elige entre el que caza y el que es cazado. ¿Qué papel encaja con la rana?"
       ],
       "explicacion": "El depredador es el organismo que caza."
     },
@@ -2184,8 +2184,8 @@
         "o4": "Puma"
       },
       "pistas": [
-        "Pregunta qué animal es perseguido.",
-        "Es el que termina siendo alimento."
+        "La pregunta pide cuál animal es CAZADO. ¿Cuál termina como comida?",
+        "El gran felino caza. El otro animal es perseguido y se lo comen. «Both» y «neither» no encajan porque uno es cazador y el otro es cazado. ¿Cuál animal es el cazado?"
       ],
       "explicacion": "Organismo que es cazado por un depredador."
     },
@@ -2198,8 +2198,8 @@
         "o4": "Presa"
       },
       "pistas": [
-        "Pregunta qué animal es perseguido.",
-        "Es el que termina siendo alimento."
+        "La rana atrapa a la mosca. ¿Quién es cazado: la rana o la mosca?",
+        "Tacha huésped y parásito (son del parasitismo). La rana caza, así que ya tiene un papel. ¿Qué papel tiene la mosca, que es atrapada?"
       ],
       "explicacion": "La presa es el organismo cazado."
     },
@@ -2212,8 +2212,8 @@
         "o4": "Pupa"
       },
       "pistas": [
-        "En el parasitismo, pregunta quién recibe el daño.",
-        "Es el ser vivo del que se alimenta el parásito."
+        "La garrapata se alimenta de un animal. ¿Quién es el parásito y cómo se llama el otro?",
+        "La garrapata es un parásito, así que tacha «parasite». A este animal no lo cazan ni lo matan, así que tacha «predator». «Pupa» es una etapa de la mariposa. ¿Qué término nombra al animal que sale dañado?"
       ],
       "explicacion": "Organismo perjudicado por un parásito."
     },
@@ -2226,8 +2226,8 @@
         "o4": "Huésped"
       },
       "pistas": [
-        "En el parasitismo, pregunta quién recibe el daño.",
-        "Es el ser vivo del que se alimenta el parásito."
+        "Las pulgas viven sobre un gato y se alimentan de su sangre. ¿Quién gana y a quién le hacen daño?",
+        "Las pulgas son el parásito: tacha esa opción. Las pulgas no cazan al gato para comérselo, así que tacha «predator» y «prey». ¿Qué término nombra al dañado sobre el que vive el parásito?"
       ],
       "explicacion": "El huésped es el organismo perjudicado por el parásito."
     },
@@ -2240,8 +2240,8 @@
         "o4": "Gametos"
       },
       "pistas": [
-        "Piensa en lo que comen los gallinazos.",
-        "Es carne de animales ya muertos que empieza a descomponerse."
+        "La pregunta pide un término para animales muertos que sirven de comida. ¿Es un animal vivo o algo que ya murió?",
+        "«Embryo», «larva» y «gametes» son etapas o células de animales vivos. ¿Qué palabra nombra los restos de animales muertos que empiezan a pudrirse, lo que comen los gallinazos?"
       ],
       "explicacion": "Restos de animales muertos que han comenzado a descomponerse."
     },
@@ -2254,8 +2254,8 @@
         "o4": "Carroña"
       },
       "pistas": [
-        "Piensa en lo que comen los gallinazos.",
-        "Es carne de animales ya muertos que empieza a descomponerse."
+        "El animal ya estaba muerto y descomponiéndose cuando los gallinazos lo encontraron. ¿La comida fue cazada viva o encontrada muerta?",
+        "«Prey» es un animal que se caza vivo, y «host» es un organismo vivo. «Pollen» es de las plantas. ¿Qué palabra nombra los restos podridos de animales muertos?"
       ],
       "explicacion": "La carroña son los restos en descomposición de animales muertos."
     },
@@ -2268,8 +2268,8 @@
         "o4": "Un organismo se perjudica mientras el otro no gana nada."
       },
       "pistas": [
-        "Varias relaciones causan daño. ¿Qué distingue a esta?",
-        "Piensa en el papel del organismo que se perjudica mientras el otro se alimenta de él."
+        "Varias relaciones dañan a un organismo. La pregunta pide una prueba EXTRA para la relación donde el parásito vive con su pareja dañada. ¿Qué hacen los parásitos con su pareja?",
+        "Revisa cada opción: «killed at once and eaten» es otra relación; luchar por la misma comida es otra; ser dañado mientras el otro no gana nada es otra. ¿Qué opción dice que al dañado se le vive encima y se le toma el alimento?"
       ],
       "explicacion": "En el parasitismo, el parásito se beneficia y el huésped resulta perjudicado."
     },
@@ -2282,8 +2282,8 @@
         "o4": "Solo animales"
       },
       "pistas": [
-        "Piensa en las partes vivas y no vivas de un lugar.",
-        "Plantas y animales se relacionan entre sí y también con el agua, la luz y el suelo."
+        "La pregunta pide QUÉ factores interactúan. Piensa en una laguna: ¿qué hay dentro y qué hay alrededor?",
+        "Tacha las opciones con «only»: un ecosistema no es solo plantas, solo animales ni solo cosas físicas. ¿Qué opción incluye seres vivos Y cosas como el agua, la luz y el suelo?"
       ],
       "explicacion": "Los seres vivos interactúan entre s? y con los factores físicos de su hábitat."
     },
@@ -2296,8 +2296,8 @@
         "o4": "Un ciclo de vida"
       },
       "pistas": [
-        "Piensa en las partes vivas y no vivas de un lugar.",
-        "Plantas y animales se relacionan entre sí y también con el agua, la luz y el suelo."
+        "La laguna tiene peces y plantas (seres vivos) y agua y luz solar (cosas físicas). ¿Están solos o se afectan unos a otros?",
+        "«Species» es solo una clase de organismo, «colony» son individuos unidos y «life cycle» son las etapas de un animal. ¿Qué nombre abarca cosas vivas y físicas que interactúan en un lugar?"
       ],
       "explicacion": "Un ecosistema incluye seres vivos que interactúan entre sí y con factores físicos."
     },
@@ -2310,8 +2310,8 @@
         "o4": "Nunca cambian"
       },
       "pistas": [
-        "Piensa en lo que pasa cuando las personas talan un bosque.",
-        "Los seres vivos pierden su hogar y sus relaciones se alteran."
+        "Se destruyen los hábitats: los seres vivos pierden sus hogares. ¿Sus relaciones se quedan igual, siempre mejoran o pueden cambiar?",
+        "Tacha las opciones con «always», «all» y «never»: son demasiado absolutas. ¿Qué opción dice algo que puede pasar cuando se daña el hogar?"
       ],
       "explicacion": "Las actividades humanas, como la deforestación, pueden dañar los hábitats y alterar las interacciones."
     },
@@ -2324,8 +2324,8 @@
         "o4": "Destrucción del hábitat"
       },
       "pistas": [
-        "Piensa en lo que pasa cuando las personas talan un bosque.",
-        "Los seres vivos pierden su hogar y sus relaciones se alteran."
+        "Se cortan árboles y los animales pierden su hogar. ¿Qué opción describe daño a los lugares donde viven los seres vivos?",
+        "«Oyster farming» cría ostras. «Regeneration» es volver a crecer una parte. El mutualismo ayuda a las dos especies. ¿Qué opción nombra arruinar un hogar?"
       ],
       "explicacion": "La deforestación daña los hábitats y altera las interacciones."
     },
@@ -2338,8 +2338,8 @@
         "o4": "Cultivo de ostras"
       },
       "pistas": [
-        "Piensa en una forma de obtener ostras sin sacarlas de la naturaleza.",
-        "Las personas las crían a propósito."
+        "La pregunta pide una actividad que baja la presión sobre las ostras SILVESTRES. ¿Cómo pueden las personas tener ostras sin sacarlas de la naturaleza?",
+        "La minería, la caza y la tala dañan la naturaleza o sacan animales de ella. ¿Qué actividad cría ostras en un lugar controlado en su lugar?"
       ],
       "explicacion": "El cultivo de ostras se presenta como una alternativa a la extracción de bivalvos silvestres."
     },
@@ -2352,8 +2352,8 @@
         "o4": "Se necesita recolectar menos ostras silvestres"
       },
       "pistas": [
-        "Piensa en una forma de obtener ostras sin sacarlas de la naturaleza.",
-        "Las personas las crían a propósito."
+        "Si las ostras se crían en granjas, ¿de dónde sacan las personas sus ostras? ¿Qué les pasa a las silvestres?",
+        "Tacha las opciones que dicen que las ostras silvestres salen dañadas: más cosecha, quitar especies nativas, destruir el hábitat. ¿Qué opción es buena para las ostras silvestres?"
       ],
       "explicacion": "El cultivo es una alternativa a la recolección de bivalvos silvestres."
     },
@@ -2366,8 +2366,8 @@
         "o4": "Ostra amazónica"
       },
       "pistas": [
-        "La lectura trata de un molusco cultivado en Ecuador que vino de otro lugar.",
-        "Su nombre se refiere a un gran océano."
+        "La pregunta pide un NOMBRE. La ostra es «introduced»: no vino de los lugares propios de Ecuador. ¿Qué nombres de las opciones son lugares dentro de Ecuador?",
+        "Tacha las opciones con nombres de lugares ecuatorianos: Galápagos, un manglar y la Amazonía. ¿Qué nombre es el de un océano grande, fuera de una sola zona?"
       ],
       "explicacion": "El libro describe la ostra del Pacífico como una especie introducida que se utiliza en la acuicultura ecuatoriana."
     },
@@ -2380,8 +2380,8 @@
         "o4": "Extinta"
       },
       "pistas": [
-        "La lectura trata de un molusco cultivado en Ecuador que vino de otro lugar.",
-        "Su nombre se refiere a un gran océano."
+        "La ostra «was brought to Ecuador» (fue traída a Ecuador). ¿Vivía allí antes de que llegaran las personas?",
+        "Una especie nativa y una endémica viven originalmente en un lugar. «Extinct» significa que ya no existe. ¿Qué palabra significa «traída desde afuera»?"
       ],
       "explicacion": "La lección describe la ostra del Pacífico como una especie introducida."
     },
@@ -2394,8 +2394,8 @@
         "o4": "Competencia con especies nativas"
       },
       "pistas": [
-        "Piensa en un recién llegado que necesita lo mismo que los seres del lugar.",
-        "Puede disputar recursos con las especies locales y alterar el equilibrio."
+        "La pregunta pide un PROBLEMA que puede pasar al cultivar una ostra traída de fuera. ¿Qué necesita una recién llegada que las especies locales también necesitan?",
+        "Tacha las opciones con «all», «guaranteed» y «no possible effect», que son demasiado absolutas. La lluvia no tiene que ver con las ostras. ¿Qué opción dice que la recién llegada y las locales pelean por las mismas cosas?"
       ],
       "explicacion": "Las especies introducidas pueden competir con las especies nativas y afectar el equilibrio del ecosistema."
     },
@@ -2408,8 +2408,8 @@
         "o4": "Puede competir con las nativas y alterar el equilibrio"
       },
       "pistas": [
-        "Piensa en un recién llegado que necesita lo mismo que los seres del lugar.",
-        "Puede disputar recursos con las especies locales y alterar el equilibrio."
+        "La especie nueva usa el alimento y el espacio de las especies locales. ¿Qué significa eso para las locales?",
+        "Tacha las opciones con «always» o «nothing»: son demasiado absolutas. Los factores físicos no desaparecen. ¿Qué opción dice que el equilibrio puede alterarse por la lucha por alimento y espacio?"
       ],
       "explicacion": "Las especies introducidas pueden competir con las nativas."
     },
@@ -2422,8 +2422,8 @@
         "o4": "El cultivo garantiza que todas las poblaciones nativas aumenten."
       },
       "pistas": [
-        "Piensa en lo que necesita la especie nueva para sobrevivir.",
-        "Elige un efecto posible, no algo seguro ni imposible."
+        "La pregunta pide una PREOCUPACIÓN cuando se introduce una especie. ¿Qué necesita una especie nueva que las locales también necesitan?",
+        "Tacha «never», «immediately» y «guarantees»: dicen algo seguro o imposible. ¿Qué opción nombra un posible problema con las especies nativas?"
       ],
       "explicacion": "Las especies introducidas pueden competir con especies nativas y afectar el equilibrio de un ecosistema."
     },
@@ -2436,8 +2436,8 @@
         "o4": "Bosque nublado"
       },
       "pistas": [
-        "Piensa en la cantidad de lluvia.",
-        "Llueve poco y hay una larga temporada sin lluvia."
+        "La pregunta pide el bosque con árboles adaptados a una ESTACIÓN SECA LARGA. ¿Qué te dice «seco» sobre la lluvia?",
+        "Tacha los bosques con mucha agua: el manglar (agua salada), el bosque tropical muy húmedo y el bosque nublado. ¿Qué bosque es seco?"
       ],
       "explicacion": "Los bosques secos de la Costa reciben poca lluvia y tienen árboles adaptados a condiciones secas."
     },
@@ -2450,8 +2450,8 @@
         "o4": "Bosque seco"
       },
       "pistas": [
-        "Piensa en la cantidad de lluvia.",
-        "Llueve poco y hay una larga temporada sin lluvia."
+        "Hay dos pistas: «little rain» (poca lluvia) y «a long dry season» (una larga época seca). ¿Qué clase de bosque recibe poca lluvia?",
+        "Un bosque nublado y uno muy húmedo tienen mucha agua, y un manglar crece en agua salada. ¿Qué bosque tiene un clima seco?"
       ],
       "explicacion": "Los bosques secos de la costa tienen poca lluvia y árboles adaptados a la sequedad."
     },
@@ -2464,8 +2464,8 @@
         "o4": "Crecer solo bajo el agua"
       },
       "pistas": [
-        "¿Cómo puede un árbol ahorrar agua?",
-        "Suelta algo por donde pierde mucha agua."
+        "La pregunta pide una ADAPTACIÓN del bosque seco. ¿Qué necesita ahorrar un árbol cuando llueve poco?",
+        "Tacha las opciones que no son de árboles (bolsa, bajo el agua). Un árbol que conserva todas sus hojas en la sequía pierde mucha agua por ellas. ¿Qué opción ahorra agua?"
       ],
       "explicacion": "Muchos árboles del bosque seco pierden sus hojas durante la estación seca."
     },
@@ -2478,8 +2478,8 @@
         "o4": "Árboles caducifolios"
       },
       "pistas": [
-        "¿Cómo puede un árbol ahorrar agua?",
-        "Suelta algo por donde pierde mucha agua."
+        "La pregunta pide el NOMBRE de los árboles que botan sus hojas en la época seca. ¿Qué árboles conservan sus hojas y cuáles las pierden?",
+        "Los árboles de manglar se nombran por el lugar donde viven y las plantas acuáticas por vivir en el agua. «Evergreen» significa «siempre verde». ¿Qué nombre encaja con los árboles que pierden sus hojas?"
       ],
       "explicacion": "Los árboles caducifolios pierden las hojas y así ahorran agua."
     },
@@ -2492,8 +2492,8 @@
         "o4": "Musgo"
       },
       "pistas": [
-        "Piensa en un árbol grande y famoso de la costa seca.",
-        "Tiene un tronco grueso y su nombre empieza con C."
+        "La pregunta pide un árbol del bosque SECO de la COSTA. ¿Qué opciones crecen donde hay mucha agua o agua salada?",
+        "Las orquídeas y el musgo crecen en lugares húmedos, y el manglar crece en agua salada. ¿Qué opción es un árbol de la costa seca con tronco grueso?"
       ],
       "explicacion": "El ceibo es un ejemplo de árbol del bosque seco de la Costa ecuatoriana."
     },
@@ -2506,8 +2506,8 @@
         "o4": "Bosque seco de la costa"
       },
       "pistas": [
-        "Piensa en un árbol grande y famoso de la costa seca.",
-        "Tiene un tronco grueso y su nombre empieza con C."
+        "La pregunta pide DÓNDE es típico el ceibo. ¿Crece en un lugar con mucha lluvia o con poca?",
+        "Un bosque nublado y la selva amazónica son húmedos, y el páramo es frío y alto. ¿Qué opción es un bosque de clima seco junto al mar?"
       ],
       "explicacion": "El ceibo es un ejemplo de árbol del bosque seco de la costa ecuatoriana."
     },
@@ -2520,8 +2520,8 @@
         "o4": "Bosque nublado"
       },
       "pistas": [
-        "Busca el lugar donde la tierra se encuentra con el agua salada.",
-        "Sus árboles toleran la sal y suelen tener raíces enredadas."
+        "El bosque crece «where land and sea meet» (donde se encuentran la tierra y el mar). El mar es salado. ¿Qué clase de árboles vive ahí?",
+        "Los bosques secos están lejos del mar, y el páramo y el bosque nublado están en las montañas. ¿Qué bosque está en el límite entre la tierra y el mar?"
       ],
       "explicacion": "Los manglares crecen en el límite entre la tierra y el mar y toleran condiciones salinas."
     },
@@ -2534,8 +2534,8 @@
         "o4": "Bosque arbustivo de páramo"
       },
       "pistas": [
-        "Busca el lugar donde la tierra se encuentra con el agua salada.",
-        "Sus árboles toleran la sal y suelen tener raíces enredadas."
+        "Los árboles crecen en «salty water where a river reaches the sea» (agua salada donde un río llega al mar). ¿Dónde se encuentran el agua dulce y la salada?",
+        "Tacha el bosque seco (poca lluvia), el bosque nublado y el del páramo (montañas). ¿Cuál crece entre la tierra y el mar?"
       ],
       "explicacion": "Los manglares crecen entre la tierra y el mar y toleran la sal."
     },
@@ -2548,8 +2548,8 @@
         "o4": "Ofrecen refugio y zonas de reproducción"
       },
       "pistas": [
-        "Piensa en lo que necesitan peces pequeños y cangrejos entre las raíces.",
-        "Allí encuentran protección y un lugar para reproducirse."
+        "La pregunta pide POR QUÉ los manglares ayudan a los animales acuáticos. ¿Qué necesitan los peces y cangrejos pequeños entre las raíces?",
+        "Los manglares no forman glaciares, no quitan toda la sal y no evitan las peleas por lo mismo. ¿Qué opción dice lo que las raíces les dan a las crías: protección y un lugar para tener crías?"
       ],
       "explicacion": "Los manglares ofrecen refugio y zonas de reproducción a peces, crustáceos y otros animales."
     },
@@ -2562,8 +2562,8 @@
         "o4": "Se mudarían al páramo"
       },
       "pistas": [
-        "Piensa en lo que necesitan peces pequeños y cangrejos entre las raíces.",
-        "Allí encuentran protección y un lugar para reproducirse."
+        "Si el bosque de manglar desapareciera, ¿qué perderían los peces y cangrejos pequeños? Piensa en lo que les dan las raíces.",
+        "Tacha «nothing would change» y «more places to breed». El páramo es un lugar alto y frío, no es hogar para ellos. ¿Qué opción dice que perderían lo que les dan los manglares?"
       ],
       "explicacion": "Los manglares ofrecen refugio y zonas de reproducción."
     },
@@ -2576,8 +2576,8 @@
         "o4": "Una zona descrita solo como una isla oceánica volcánica."
       },
       "pistas": [
-        "Usa las dos pistas: sal y refugio para animales marinos.",
-        "Busca el hábitat donde la tierra se encuentra con el mar."
+        "Hay dos pistas: una zona salada y refugio y lugares de reproducción para peces y crustáceos. ¿Qué hábitat encaja con LAS DOS?",
+        "Los árboles del bosque seco pierden hojas y reciben poca lluvia. El páramo es un lugar alto y frío. Una isla volcánica no se describe con estas pistas. ¿Qué hábitat está donde la tierra se encuentra con el mar?"
       ],
       "explicacion": "Los manglares toleran condiciones salinas y ofrecen refugio y zonas de reproducción a muchos animales."
     },
@@ -2590,8 +2590,8 @@
         "o4": "Región Interandina"
       },
       "pistas": [
-        "Piensa en la parte de Ecuador rodeada por el océano.",
-        "Está lejos del continente y formada por islas volcánicas."
+        "La pregunta pide una REGIÓN de Ecuador. Las Galápagos son islas. ¿Qué rodea a las islas?",
+        "Tacha las regiones del continente: la Costa, la Sierra (los Andes) y la selva al este de los Andes. ¿Qué región está hecha de islas lejos del continente?"
       ],
       "explicacion": "Las islas Galápagos son islas volcánicas influidas por corrientes marinas, donde convergen las placas de Nazca y Cocos."
     },
@@ -2604,8 +2604,8 @@
         "o4": "Islas volcánicas influidas por corrientes marinas"
       },
       "pistas": [
-        "Piensa en la parte de Ecuador rodeada por el océano.",
-        "Está lejos del continente y formada por islas volcánicas."
+        "La pregunta pide una DESCRIPCIÓN. ¿Qué sabes de las Galápagos: montañas, ríos u otra cosa?",
+        "Tacha las montañas del páramo, la selva baja con ríos grandes y el manglar del continente. ¿Qué opción describe islas nacidas de volcanes y tocadas por corrientes del mar?"
       ],
       "explicacion": "Las Galápagos son islas volcánicas influidas por corrientes marinas."
     },
@@ -2618,8 +2618,8 @@
         "o4": "Migratoria"
       },
       "pistas": [
-        "Piensa en un ser vivo que se encuentra naturalmente en un solo lugar.",
-        "La palabra se usa para especies propias únicamente de una zona."
+        "La pregunta pide un TÉRMINO para las especies que viven de forma natural en una sola zona. ¿Se mueven por todos lados o se quedan?",
+        "Una especie traída fue llevada por las personas, «abiotic» significa «sin vida» y los animales migratorios viajan lejos. ¿Qué palabra es para especies que pertenecen a un solo lugar?"
       ],
       "explicacion": "Las especies endémicas se encuentran de manera natural en una zona geográfica determinada."
     },
@@ -2632,8 +2632,8 @@
         "o4": "Endemismo"
       },
       "pistas": [
-        "Piensa en un ser vivo que se encuentra naturalmente en un solo lugar.",
-        "La palabra se usa para especies propias únicamente de una zona."
+        "La tortuga vive de forma natural en UNA sola isla. ¿La trajeron de otro sitio o pertenece allí?",
+        "La migración es moverse entre lugares, la metamorfosis es un cambio del cuerpo y una especie traída viene de afuera. ¿Qué opción nombra vivir de forma natural en una sola zona?"
       ],
       "explicacion": "Las especies endémicas se encuentran naturalmente solo en una zona determinada."
     },
@@ -2646,8 +2646,8 @@
         "o4": "Ceibo"
       },
       "pistas": [
-        "Piensa en un reptil de Galápagos que entra al mar.",
-        "Parece una lagartija grande y come algas."
+        "La pregunta pide un animal de las Galápagos. ¿Qué opciones viven en los Andes o en el continente?",
+        "El puma y el oso andino viven en el continente. El ceibo es un árbol, no un animal. ¿Qué opción es un animal de las islas que se mete al mar?"
       ],
       "explicacion": "La iguana marina es un ejemplo de la fauna de Galápagos que aparece en el libro."
     },
@@ -2660,8 +2660,8 @@
         "o4": "Iguana marina"
       },
       "pistas": [
-        "Piensa en un reptil de Galápagos que entra al mar.",
-        "Parece una lagartija grande y come algas."
+        "Un reptil nada en el mar para buscar algas. ¿Qué opciones son reptiles y cuáles son mamíferos o aves?",
+        "Los cóndores son aves, y el jaguar y el oso son mamíferos del continente. ¿Qué opción es un reptil que nada y vive en las islas?"
       ],
       "explicacion": "La iguana marina es un ejemplo de la fauna de Galápagos."
     },
@@ -2674,8 +2674,8 @@
         "o4": "La especie se define como una especie que vive solo en agua dulce."
       },
       "pistas": [
-        "La palabra clave de la observación es únicamente.",
-        "Elige la idea de pertenecer por naturaleza a un solo lugar."
+        "La observación dice que una especie aparece de forma natural SOLO en una zona. ¿Qué te dice la palabra «only» sobre dónde más vive?",
+        "Tacha «every region» (eso no es «only»), «introduced by people» (no es natural) y «only in fresh water» (habla del agua, no de la zona). ¿Qué opción corresponde a una especie que pertenece a un solo lugar?"
       ],
       "explicacion": "Una especie endémica se encuentra de manera natural únicamente en una zona geográfica determinada."
     },
@@ -2688,8 +2688,8 @@
         "o4": "Manglar"
       },
       "pistas": [
-        "Usa la altura y la humedad.",
-        "La neblina suele cubrir estas laderas entre unos 1600 y 3000 metros."
+        "La pregunta da DOS pistas: «humid Andean slopes» (laderas andinas húmedas) y una altura de 1600 a 3000 metros. ¿Qué bosques no están en los Andes?",
+        "Tacha el bosque seco de la costa (poca lluvia) y el manglar (agua salada en la costa). De los otros dos, ¿cuál crece en laderas de las montañas, a menudo cubiertas de neblina?"
       ],
       "explicacion": "Los bosques nublados crecen en las laderas andinas aproximadamente entre los 1600 y 3000 metros y tienen vegetación abundante."
     },
@@ -2702,8 +2702,8 @@
         "o4": "Bosque arbustivo de páramo"
       },
       "pistas": [
-        "Usa la altura y la humedad.",
-        "La neblina suele cubrir estas laderas entre unos 1600 y 3000 metros."
+        "Los excursionistas están en una ladera con «misty» (neblina) a 2200 metros y con plantas abundantes. ¿El lugar es seco, salado o húmedo?",
+        "El bosque seco y el manglar están en la costa. El bosque del páramo es más alto y tiene arbustos y pastos. ¿Qué bosque tiene neblina, plantas abundantes y una altura media?"
       ],
       "explicacion": "Los bosques nublados crecen entre unos 1600 y 3000 metros."
     },
@@ -2716,8 +2716,8 @@
         "o4": "Manglares"
       },
       "pistas": [
-        "Piensa en plantas que prefieren los bosques húmedos.",
-        "Muchas crecen sobre troncos y tienen flores coloridas."
+        "La pregunta pide un grupo de PLANTAS del bosque nublado. ¿Qué opciones son animales o viven en el mar?",
+        "Las ostras y los corales son animales del mar, y los mangles crecen en la costa. ¿Qué opción es un grupo de plantas que ama la humedad y tiene flores de colores?"
       ],
       "explicacion": "Las orquídeas y otras plantas prosperan en el húmedo bosque nublado."
     },
@@ -2730,8 +2730,8 @@
         "o4": "Algas marinas"
       },
       "pistas": [
-        "Piensa en plantas que prefieren los bosques húmedos.",
-        "Muchas crecen sobre troncos y tienen flores coloridas."
+        "La pregunta pide plantas que prosperan con la HUMEDAD. ¿Qué opciones viven en lugares secos o en agua salada?",
+        "Los cactus guardan agua en lugares secos, los árboles de manglar viven en agua salada y las algas viven en el mar. ¿Qué grupo de plantas crece bien en un bosque húmedo de montaña?"
       ],
       "explicacion": "Las orquídeas y otras plantas prosperan en el bosque nublado."
     },
@@ -2744,8 +2744,8 @@
         "o4": "Bosque amazónico de tierras bajas"
       },
       "pistas": [
-        "Usa la altura y el tipo de plantas.",
-        "Está más arriba que las laderas con neblina y tiene arbustos y pajonales."
+        "La pregunta da una altura: de 3200 a 4500 metros. ¿Eso está cerca del nivel del mar o muy arriba en las montañas?",
+        "Un manglar, un bosque seco y un bosque bajo de la Amazonía están a poca altura. ¿Qué ecosistema crece muy arriba en los Andes, con arbustos y pastos?"
       ],
       "explicacion": "El bosque de páramo arbustivo se encuentra a gran altitud, aproximadamente entre los 3200 y 4500 metros, y tiene arbustos y hierbas."
     },
@@ -2758,8 +2758,8 @@
         "o4": "Manglar"
       },
       "pistas": [
-        "Usa la altura y el tipo de plantas.",
-        "Está más arriba que las laderas con neblina y tiene arbustos y pajonales."
+        "A 3600 metros hay arbustos y pastos. ¿Eso está más alto o más bajo que las laderas con neblina?",
+        "El bosque seco de la costa y el manglar están en la costa, y el bosque con neblina está más abajo. ¿Qué ecosistema está más arriba y tiene matorrales y pastos?"
       ],
       "explicacion": "El páramo arbustivo se encuentra entre unos 3200 y 4500 metros."
     },
@@ -2772,8 +2772,8 @@
         "o4": "Oso andino"
       },
       "pistas": [
-        "Piensa en animales de las montañas altas y frías.",
-        "La lista incluye un oso, lobos y aves grandes."
+        "La pregunta pide un animal del páramo. El páramo es alto y frío. ¿Qué opciones son animales del mar o de las islas?",
+        "Las ostras, los corales y las iguanas marinas están ligados al mar. ¿Qué opción es un mamífero de las montañas frías?"
       ],
       "explicacion": "El libro menciona animales como el oso andino, los lobos de páramo y aves como los cóndores."
     },
@@ -2786,8 +2786,8 @@
         "o4": "Ostras, cangrejos y peces de manglar"
       },
       "pistas": [
-        "Piensa en animales de las montañas altas y frías.",
-        "La lista incluye un oso, lobos y aves grandes."
+        "La pregunta pide un GRUPO de animales del páramo. El páramo es frío y alto. ¿Qué grupos viven en el mar, en la costa o en la selva?",
+        "Los jaguares, los tapires y las guacamayas viven en la selva. Los corales y los animales marinos viven en el mar, y las ostras y los cangrejos en la costa. ¿Qué grupo vive en tierras altas y frías?"
       ],
       "explicacion": "La lección menciona el oso andino, los lobos de páramo y los cóndores."
     },
@@ -2800,8 +2800,8 @@
         "o4": "Gametos"
       },
       "pistas": [
-        "Piensa en lo que el hielo de las montañas aporta a los ríos y a las personas.",
-        "El cambio climático reduce el hielo y eso afecta al páramo."
+        "La pregunta pide un RECURSO que dan los glaciares. ¿Qué obtienen las personas y los ríos cuando el hielo de la montaña se derrite poco a poco?",
+        "El apareamiento por territorio, los brotes de coral y los gametos no tienen que ver con el hielo. ¿Qué opción es un recurso que las personas necesitan para beber y cultivar?"
       ],
       "explicacion": "La introducción de la unidad relaciona el cambio climático y el retroceso de los glaciares con la disponibilidad de agua y los ecosistemas de páramo."
     },
@@ -2814,8 +2814,8 @@
         "o4": "Metamorfosis"
       },
       "pistas": [
-        "Piensa en lo que el hielo de las montañas aporta a los ríos y a las personas.",
-        "El cambio climático reduce el hielo y eso afecta al páramo."
+        "El hielo de la montaña se hace más pequeño cada año. ¿Lo cortan las personas o se encoge porque el clima se calienta?",
+        "El cultivo de ostras y la metamorfosis no tienen que ver con el hielo, y la tala es cortar bosques. ¿Qué opción nombra al hielo que vuelve a un tamaño más pequeño?"
       ],
       "explicacion": "El retroceso glaciar afecta la disponibilidad de agua y los páramos."
     },
@@ -2828,8 +2828,8 @@
         "o4": "Bosque de páramo arbustivo, identificado por arbustos y hierbas a mayor altitud."
       },
       "pistas": [
-        "Combina la ladera, la humedad y las orquídeas.",
-        "Descarta las zonas secas, saladas y los arbustales muy altos."
+        "Hay TRES pistas: ladera andina, vegetación abundante y orquídeas en un ambiente húmedo. ¿Qué bosque las tiene todas?",
+        "Descarta el bosque seco (poca lluvia), el manglar (agua salada, costa) y el bosque de solo arbustos y pastos a mayor altura. ¿Qué bosque queda?"
       ],
       "explicacion": "Los bosques nublados crecen en laderas andinas, tienen vegetación abundante y albergan plantas como las orquídeas."
     },
@@ -2842,8 +2842,8 @@
         "o4": "Bosque seco de la Costa"
       },
       "pistas": [
-        "Piensa en la lluvia de la Amazonía.",
-        "El nombre describe un bosque cálido con muchísima humedad."
+        "La pregunta pide el bosque de la región Amazónica. ¿Qué sabes de su lluvia y su temperatura?",
+        "Tacha el bosque del páramo (alto y frío), el manglar (costa salada) y el bosque seco de la costa (poca lluvia). ¿Qué bosque queda, cálido y con mucha humedad?"
       ],
       "explicacion": "El bosque amazónico presenta lluvias abundantes, mucha humedad y gran biodiversidad."
     },
@@ -2856,8 +2856,8 @@
         "o4": "Bosque húmedo tropical muy húmedo"
       },
       "pistas": [
-        "Piensa en la lluvia de la Amazonía.",
-        "El nombre describe un bosque cálido con muchísima humedad."
+        "Hay tres pistas: cálido, lluvia abundante todo el año y muchas especies, en el oriente de Ecuador. ¿Qué bosques son fríos, salados o secos?",
+        "Un bosque de páramo es alto y frío, un manglar es salado y un bosque seco de la costa tiene poca lluvia. ¿Qué bosque es cálido y con mucha lluvia?"
       ],
       "explicacion": "La Amazonía tiene un bosque tropical muy húmedo."
     },
@@ -2870,8 +2870,8 @@
         "o4": "4000–8000 mm"
       },
       "pistas": [
-        "Recuerda que es el bosque más lluvioso de las lecciones.",
-        "La lluvia anual se mide en miles de milímetros."
+        "La pregunta pide un rango de LLUVIA en un año. La Amazonía tiene más lluvia que cualquier otro bosque de las lecciones. ¿Qué números son pequeños?",
+        "El bosque seco recibe poca lluvia, mucho menos que este. Entonces la Amazonía debe estar mucho más arriba. ¿Qué opción es el rango más grande, en miles de milímetros?"
       ],
       "explicacion": "El libro describe temperaturas medias anuales de 24 a 26 ¿C y lluvias de 4000 a 8000 mm al año."
     },
@@ -2884,8 +2884,8 @@
         "o4": "24–26 °C"
       },
       "pistas": [
-        "Recuerda que es el bosque más lluvioso de las lecciones.",
-        "La lluvia anual se mide en miles de milímetros."
+        "La pregunta pide un rango de TEMPERATURA. ¿El bosque amazónico es helado, caliente como un desierto o cálido?",
+        "Tacha los rangos cercanos al congelamiento (montañas frías) y los muy calientes (demasiado para un bosque). ¿Qué rango es cálido?"
       ],
       "explicacion": "La lección indica temperaturas medias de 24–26 °C."
     },
@@ -2898,8 +2898,8 @@
         "o4": "Solo ceibo"
       },
       "pistas": [
-        "Separa las plantas de los animales.",
-        "Allí crecen palmas, lianas, epífitas y la planta del chocolate."
+        "La pregunta pide una PLANTA de la Amazonía. ¿Qué opciones son animales o plantas de otros bosques?",
+        "El coral es un animal del mar. Las opciones con «only» son plantas de la costa. ¿Qué planta sirve para hacer chocolate y crece en un bosque cálido y lluvioso?"
       ],
       "explicacion": "El bosque amazónico incluye palmas, arbustos, cacao, lianas y epífitas."
     },
@@ -2912,8 +2912,8 @@
         "o4": "Solo pajonales de páramo"
       },
       "pistas": [
-        "Separa las plantas de los animales.",
-        "Allí crecen palmas, lianas, epífitas y la planta del chocolate."
+        "La pregunta pide una lista de PLANTAS. ¿Qué listas incluyen animales?",
+        "La primera lista incluye un felino grande, un tapir y una guacamaya (animales), y otra tiene animales marinos. Los pastos del páramo crecen en tierras altas y frías. ¿Qué lista tiene plantas que trepan los árboles o crecen sobre ellos?"
       ],
       "explicacion": "El bosque amazónico incluye palmas, arbustos, cacao, lianas y epífitas."
     },
@@ -2926,8 +2926,8 @@
         "o4": "Jaguar"
       },
       "pistas": [
-        "Separa los animales de las plantas.",
-        "Piensa en un gran felino con manchas, tapires y guacamayos."
+        "La pregunta pide un ANIMAL del bosque amazónico. ¿Qué opciones viven en el mar?",
+        "Las ostras, las iguanas marinas y los corales dependen del mar o de las islas. ¿Qué opción es un felino grande y manchado de la selva?"
       ],
       "explicacion": "El bosque amazónico alberga jaguares, pumas, ocelotes, tapires, guacamayos, loros y muchos otros animales."
     },
@@ -2940,8 +2940,8 @@
         "o4": "Lobos de páramo y osos andinos"
       },
       "pistas": [
-        "Separa los animales de las plantas.",
-        "Piensa en un gran felino con manchas, tapires y guacamayos."
+        "La pregunta pide una lista de ANIMALES. ¿Qué listas incluyen plantas?",
+        "Una lista tiene palmas y lianas (plantas). Otras son del mar o de tierras altas y frías. ¿Qué lista tiene animales de una selva cálida y lluviosa?"
       ],
       "explicacion": "La Amazonía alberga jaguares, pumas, tapires, guacamayos y más."
     },
@@ -2954,8 +2954,8 @@
         "o4": "Una sola especie"
       },
       "pistas": [
-        "Piensa en cuántas clases de seres vivos hay.",
-        "El bosque reúne una enorme variedad de especies."
+        "La pregunta habla de la VARIEDAD de seres vivos de la Amazonía. ¿Es grande o pequeña?",
+        "Opciones como «no variety», «only aquatic organisms» y «only one species» no encajan con un bosque con jaguares, guacamayas y palmas. ¿Qué opción describe una gran variedad?"
       ],
       "explicacion": "La variedad de seres vivos es especialmente rica en el bosque amazónico muy húmedo."
     },
@@ -2968,8 +2968,8 @@
         "o4": "Deforestación"
       },
       "pistas": [
-        "Piensa en cuántas clases de seres vivos hay.",
-        "El bosque reúne una enorme variedad de especies."
+        "Una científica cuenta una enorme variedad de especies. ¿Qué palabra se usa para la variedad de organismos vivos?",
+        "El clima es sobre el tiempo atmosférico, la metamorfosis es un cambio del cuerpo y la deforestación es talar bosques. ¿Qué palabra trata de muchas clases de seres vivos?"
       ],
       "explicacion": "La biodiversidad es la variedad de seres vivos."
     },
@@ -2982,8 +2982,8 @@
         "o4": "Corresponde a un manglar donde la tierra se encuentra con agua salada."
       },
       "pistas": [
-        "Observa el agua y la variedad de vida.",
-        "Elige la conclusión que explique las cuatro observaciones."
+        "Hay cuatro observaciones: mucha lluvia, mucha humedad, muchas plantas y muchos animales. ¿Qué bosque las tiene todas?",
+        "Revisa cada opción: un bosque nublado está en una ladera alta, un bosque seco tiene una larga época seca y un manglar tiene agua salada. ¿Qué bosque encaja con mucha lluvia y muchas especies?"
       ],
       "explicacion": "El bosque amazónico muy húmedo presenta lluvias abundantes, mucha humedad y una gran biodiversidad."
     },
@@ -2996,8 +2996,8 @@
         "o4": "Cuarenta"
       },
       "pistas": [
-        "No confundas bosques con regiones naturales.",
-        "El número es mayor que diez y menor que veinte."
+        "La pregunta pide un NÚMERO de tipos de bosque. No los confundas con las cuatro regiones naturales de Ecuador.",
+        "El libro dice que hay más tipos de bosque que regiones naturales, pero no cientos. ¿Qué opciones son muy pequeñas o muy grandes para eso?"
       ],
       "explicacion": "Ecuador tiene unos catorce tipos de bosques en cuatro regiones."
     },
@@ -3010,8 +3010,8 @@
         "o4": "Corriente del Golfo y Humboldt"
       },
       "pistas": [
-        "Una corriente es cálida y la otra fría.",
-        "Una se llama como «el niño» y la otra como un científico."
+        "Dos corrientes influyen en los bosques secos de la costa. Piensa en la temperatura: una es cálida y otra es fría. ¿Cuál tiene el nombre de la cálida?",
+        "«El Niño» es una corriente cálida. Revisa cada opción: ¿une a El Niño con la temperatura correcta y nombra bien la segunda corriente?"
       ],
       "explicacion": "La corriente cálida de El Niño y la fría de Humboldt influyen en este clima."
     },
@@ -3024,8 +3024,8 @@
         "o4": "Menos de 2000 mm"
       },
       "pistas": [
-        "Piensa por qué se llaman secos.",
-        "Es mucho menos que en la Amazonía."
+        "Los bosques secos de la costa son «dry» (secos). Piensa en la Amazonía: ¿recibe mucha o poca lluvia comparada con este bosque?",
+        "Compara los números: un bosque seco recibe mucha menos agua que un bosque muy húmedo. ¿Qué opciones son cantidades enormes de lluvia?"
       ],
       "explicacion": "La lluvia anual es menor de 2000 mm."
     },
@@ -3038,8 +3038,8 @@
         "o4": "Están cubiertos de glaciares"
       },
       "pistas": [
-        "Piensa en las especies que solo se encuentran allí.",
-        "La lección indica una fracción de sus plantas y árboles."
+        "«Global conservation priority» (prioridad mundial de conservación) significa que este bosque es muy valioso. ¿Qué hace especial a un lugar cuyas especies no viven en ningún otro sitio?",
+        "Tacha «most rain», «all trees stay green» y «glaciers», que no encajan con un bosque seco. ¿Qué opción habla de especies que solo se encuentran allí?"
       ],
       "explicacion": "Su alto endemismo los convierte en prioridad."
     },
@@ -3052,8 +3052,8 @@
         "o4": "Miconia, musgos y helechos"
       },
       "pistas": [
-        "Elige plantas que crecen con poca lluvia.",
-        "Este grupo crece junto al ceibo."
+        "La pregunta pide una lista de plantas del bosque SECO. ¿Qué listas tienen plantas de las montañas, de bosques húmedos o de lugares mojados?",
+        "El cacao crece en un lugar cálido y húmedo, y la chuquiragua y el musgo crecen en tierras altas y frías. La miconia y los helechos aman la humedad. ¿Qué lista tiene plantas que sobreviven con poca lluvia?"
       ],
       "explicacion": "El faique, el palo santo y el guayacán crecen en el bosque seco."
     },
@@ -3066,8 +3066,8 @@
         "o4": "Cactus"
       },
       "pistas": [
-        "Usan otra planta solo como apoyo.",
-        "El nombre empieza con «epi-», que significa encima."
+        "Las plantas crecen en los mangles «without parasitizing them» (sin parasitarlos). ¿Le quitan alimento al árbol o solo lo usan de apoyo?",
+        "Los parásitos dañan al árbol, los árboles caducifolios pierden hojas y los cactus son plantas del desierto. El prefijo «epi-» significa «encima». ¿Qué nombre es el de las plantas que crecen sobre otras?"
       ],
       "explicacion": "Las epífitas crecen sobre otras plantas sin parasitarlas."
     },
@@ -3080,8 +3080,8 @@
         "o4": "Pelícanos y cormoranes"
       },
       "pistas": [
-        "Piensa en aves que viven junto al mar.",
-        "Pescan; una tiene una gran bolsa bajo el pico."
+        "La pregunta pide aves que anidan y comen en los manglares. Piensa en aves que necesitan el mar o los peces.",
+        "Los cóndores y los búhos viven en montañas o bosques, las pavas de monte y los colibríes son aves de tierras altas, y las guacamayas y los loros viven en la selva. ¿Qué aves comen cerca del mar?"
       ],
       "explicacion": "Los pelícanos y cormoranes usan los manglares."
     },
@@ -3094,8 +3094,8 @@
         "o4": "Rana de cristal"
       },
       "pistas": [
-        "Recuerda que este hábitat está en la costa continental.",
-        "Es grande, de hocico largo y mandíbulas fuertes."
+        "La pregunta pide un reptil que vive en los manglares de la costa continental. ¿Qué opciones son animales de islas o de tierras altas?",
+        "La iguana marina y la tortuga gigante son de las islas Galápagos. Una rana de cristal es un anfibio, no un reptil. ¿Qué reptil grande es de la costa?"
       ],
       "explicacion": "El cocodrilo de la costa vive en los manglares."
     },
@@ -3108,8 +3108,8 @@
         "o4": "Bosque arbustivo de páramo y manglar"
       },
       "pistas": [
-        "Piensa en las tierras bajas junto al océano Pacífico.",
-        "Uno recibe poca lluvia y el otro crece en agua salada."
+        "La pregunta pide los DOS bosques de la región Costa. ¿Cómo son el clima y el agua en la costa?",
+        "El bosque nublado y el del páramo están en las montañas, y un bosque tropical muy húmedo está en la Amazonía. ¿Qué pareja tiene un bosque seco y uno de agua salada?"
       ],
       "explicacion": "La Costa tiene bosques secos y manglares."
     },
@@ -3122,8 +3122,8 @@
         "o4": "Del Caribe y Arábiga"
       },
       "pistas": [
-        "Una placa se llama igual que unas famosas líneas dibujadas en un desierto.",
-        "La otra tiene el nombre en plural de un fruto de palmera."
+        "La pregunta pide DOS placas. Una placa es una enorme pieza de la corteza de la Tierra. ¿Qué pareja está cerca de Ecuador, en el Pacífico?",
+        "Tacha las parejas con lugares lejanos, como africana, antártica, euroasiática, del Caribe o arábiga. ¿Qué pareja tiene placas con nombres de lugares cerca de la costa de Ecuador y del Pacífico?"
       ],
       "explicacion": "Las islas están donde convergen las placas de Nazca y Cocos."
     },
@@ -3136,8 +3136,8 @@
         "o4": "Ausencia total de sismos"
       },
       "pistas": [
-        "Piensa en lo que ocurre donde se juntan las placas.",
-        "El suelo puede temblar y puede salir roca fundida."
+        "La pregunta habla de «volcanic origin» y «plate location» (origen volcánico y ubicación entre placas). ¿Qué pasa en un lugar donde las placas se empujan?",
+        "Tacha «permanent snow» y «very long rivers», que no tienen que ver con las placas. «No earthquakes at all» contradice que las placas se encuentren. ¿Qué opción trata de suelo que se sacude y de volcanes?"
       ],
       "explicacion": "La zona tiene mucha actividad sísmica y volcánica."
     },
@@ -3150,8 +3150,8 @@
         "o4": "Nenúfares"
       },
       "pistas": [
-        "Estos bosques están adaptados a la sequedad.",
-        "Estas plantas tienen espinas y guardan agua."
+        "«Xerophytic» significa adaptado a lugares secos. ¿Qué clase de planta sobrevive con poca agua?",
+        "Los manglares crecen en agua salada, el cacao necesita calor y lluvia, y los nenúfares flotan en el agua. ¿Qué planta tiene espinas y guarda agua?"
       ],
       "explicacion": "En los bosques xerófilos dominan los cactus."
     },
@@ -3164,8 +3164,8 @@
         "o4": "Miconia, helechos, orquídeas y musgos"
       },
       "pistas": [
-        "Estas plantas necesitan humedad.",
-        "La lista incluye un arbusto que empieza con M."
+        "La pregunta habla de los bosques NUBLADOS, que son húmedos y con neblina. ¿Qué listas tienen plantas de lugares secos o de tierras altas?",
+        "El ceibo y el faique son árboles del bosque seco, la chuquiragua y el pajonal son plantas de tierras altas, y el achiote, el morete y el cacao son de la selva. ¿Qué lista tiene plantas que aman la humedad y viven en islas?"
       ],
       "explicacion": "Allí crecen miconia, helechos, orquídeas y musgos."
     },
@@ -3178,8 +3178,8 @@
         "o4": "Pumas, venados y ranas de cristal"
       },
       "pistas": [
-        "Elige animales de islas y del océano.",
-        "Uno de ellos lleva un caparazón muy grande."
+        "La pregunta pide animales típicos de las Galápagos. ¿Qué animales viven en el continente?",
+        "Los jaguares, los osos, los pumas y los venados viven en el continente. ¿Qué grupo tiene animales de las islas y del océano?"
       ],
       "explicacion": "Las tortugas gigantes, los pinzones y los tiburones martillo son típicos."
     },
@@ -3192,8 +3192,8 @@
         "o4": "Porque nunca cambia en nada"
       },
       "pistas": [
-        "Piensa en especies que no se encuentran naturalmente en otro sitio.",
-        "La respuesta usa la palabra para las especies propias de un lugar."
+        "La pregunta pide POR QUÉ el ecosistema es único. ¿Qué vuelve especial a un ecosistema de isla si sus especies no están en ningún otro lugar?",
+        "Tacha «every species also lives on all continents» (entonces no sería único), «no forests» y «never changes». ¿Qué opción habla de especies que pertenecen solo a estas islas?"
       ],
       "explicacion": "Muchas de sus especies son endémicas."
     },
@@ -3206,8 +3206,8 @@
         "o4": "Bosque seco"
       },
       "pistas": [
-        "El nombre lo compara con una parte de la cara.",
-        "Esa parte de la cara está justo encima de los ojos."
+        "El bosque nublado tiene otro nombre que lo compara con una parte de la cara. ¿Cuál es la parte que está justo encima de los ojos?",
+        "Tacha los nombres que describen otros bosques: seco, xerofítico (de plantas secas) y la selva subandina del páramo. ¿Qué nombre usa una parte de la cara?"
       ],
       "explicacion": "También se conoce como «ceja» andina."
     },
@@ -3220,8 +3220,8 @@
         "o4": "Crece en una pendiente y no en una llanura"
       },
       "pistas": [
-        "Piensa en la forma del terreno.",
-        "Los árboles a distintas alturas se tapan menos entre sí."
+        "El bosque nublado parece una selva, pero le entra más luz por dentro. ¿Qué tiene que ver la forma del terreno?",
+        "Tacha «no trees» y «never has clouds», que no encajan con un bosque en la neblina. ¿Una llanura plana o una pendiente deja entrar más luz entre los árboles?"
       ],
       "explicacion": "La pendiente permite que la luz penetre más."
     },
@@ -3234,8 +3234,8 @@
         "o4": "Cacao, achiote y morete"
       },
       "pistas": [
-        "Elige plantas de laderas húmedas de montaña.",
-        "Una tiene una corteza delgada que se desprende como hojas."
+        "La pregunta pide plantas del bosque NUBLADO: laderas húmedas de montaña. ¿Qué listas incluyen plantas de la costa o de la selva?",
+        "Los cactus y el ceibo son de lugares secos, los manglares y las algas son del mar, y el cacao, el achiote y el morete son de la selva. ¿Qué lista encaja con un bosque de montaña con neblina?"
       ],
       "explicacion": "Allí crecen orquídeas, polylepis y ortigas."
     },
@@ -3248,8 +3248,8 @@
         "o4": "Iguanas marinas y tortugas gigantes"
       },
       "pistas": [
-        "Descarta animales del mar, de islas y de grandes ríos.",
-        "El grupo incluye un anfibio casi transparente."
+        "La pregunta pide animales del bosque nublado. ¿Qué opciones viven en el mar, en islas o en ríos grandes?",
+        "Los tiburones martillo y las mantarrayas viven en el mar, los caimanes y los pacus en ríos, y las iguanas marinas y las tortugas gigantes en islas. ¿Qué grupo vive en un bosque de montaña?"
       ],
       "explicacion": "Allí viven pavas andinas, zarigüeyas y ranas de cristal."
     },
@@ -3262,8 +3262,8 @@
         "o4": "Selva subandina"
       },
       "pistas": [
-        "No lo confundas con el nombre del bosque nublado.",
-        "El nombre incluye el prefijo «sub-»."
+        "La pregunta pide otro nombre del bosque ARBUSTIVO de páramo. El bosque nublado tiene el nombre de una parte de la cara. No uses ese.",
+        "El bosque arbustivo de páramo es muy húmedo y lluvioso. Tacha el bosque seco y el manglar. El otro nombre tiene la idea de una selva lluviosa que está por debajo de los Andes más altos."
       ],
       "explicacion": "También se llama selva subandina."
     },
@@ -3276,8 +3276,8 @@
         "o4": "Porque está bajo el mar"
       },
       "pistas": [
-        "Piensa en los lugares a donde la gente va con facilidad.",
-        "Su ubicación mantiene alejadas a muchas personas."
+        "La pregunta pide POR QUÉ quedan parches vírgenes. ¿Qué protege a un bosque de las personas?",
+        "Tacha «it never rains», «no plants grow there» y «under the sea», que no encajan con un bosque. ¿Qué opción dice por qué las personas no lo han tocado?"
       ],
       "explicacion": "Su difícil acceso ha protegido partes del bosque."
     },
@@ -3290,8 +3290,8 @@
         "o4": "Sin lluvia y con roca desnuda"
       },
       "pistas": [
-        "Recuerda que allí las lluvias son abundantes.",
-        "El suelo contiene muchas partículas muy finas que arrastra el agua."
+        "La pregunta pide clima Y suelo. El bosque arbustivo de páramo está alto en las montañas. ¿Es seco o lluvioso?",
+        "Tacha «very dry», «no rain» y «salty soil». La lección dice que la lluvia es abundante. ¿Qué opción tiene lluvia y un suelo que lleva mucho limo?"
       ],
       "explicacion": "Es muy húmedo, con lluvias abundantes y suelo franco con mucho limo."
     },
@@ -3304,8 +3304,8 @@
         "o4": "Mangles y algas"
       },
       "pistas": [
-        "Elige plantas pequeñas de las tierras altas y frías.",
-        "Una es una flor andina famosa usada como símbolo."
+        "La pregunta pide plantas del bosque arbustivo de PÁRAMO, que es alto y frío. ¿Qué listas incluyen plantas de la costa o de la selva?",
+        "El ceibo y los cactus son de lugares secos, el cacao y el morete de las selvas, y los manglares y las algas del mar. ¿Qué lista tiene plantas de tierras altas y frías?"
       ],
       "explicacion": "En el páramo crecen chuquiragua, musgos y pajonales."
     },
@@ -3318,8 +3318,8 @@
         "o4": "Manglar y bosque nublado"
       },
       "pistas": [
-        "Piensa en los bosques altos de las montañas.",
-        "Uno suele estar cubierto de neblina y el otro está todavía más alto."
+        "La pregunta pide los DOS bosques de la región Interandina, en las montañas. ¿Qué bosques están en la costa o en la selva baja?",
+        "Tacha el bosque seco, el manglar y el bosque tropical muy húmedo. ¿Qué pareja tiene dos bosques de los Andes, uno con neblina y otro más alto con arbustos?"
       ],
       "explicacion": "La región Interandina tiene bosques nublados y bosques arbustivos de páramo."
     },
@@ -3332,8 +3332,8 @@
         "o4": "Desde las estribaciones de los Andes orientales hasta unos 600 m"
       },
       "pistas": [
-        "Piensa en el oriente del Ecuador.",
-        "Empieza donde terminan las montañas y llega a tierras bajas."
+        "La pregunta pide DÓNDE se extiende la región amazónica. ¿Está del lado del Pacífico, en las Galápagos o en el lado oriental de Ecuador?",
+        "Tacha las opciones con la costa del Pacífico y las Galápagos, y «only above 4,000 m» (muy alto). ¿Qué opción empieza en las montañas y baja a tierra baja en el este?"
       ],
       "explicacion": "Se extiende desde las estribaciones orientales hasta unos 600 m."
     },
@@ -3346,8 +3346,8 @@
         "o4": "El suelo está lleno de sal"
       },
       "pistas": [
-        "Piensa en lo que las montañas pueden hacer con el aire.",
-        "El aire cargado de agua no puede avanzar libremente."
+        "La pregunta pide otra causa de la humedad además de la lluvia. ¿Qué pasa cuando unas montañas se paran frente al aire lleno de agua?",
+        "Los glaciares, el suelo salado y una corriente fría no encajan con un bosque cálido en el este. ¿Qué opción dice que las montañas detienen el aire húmedo?"
       ],
       "explicacion": "El efecto orográfico frena el aire cargado de humedad."
     },
@@ -3360,8 +3360,8 @@
         "o4": "Una larga época seca sin nubes"
       },
       "pistas": [
-        "Piensa en lo que forma el agua que hay en el aire.",
-        "Llega menos luz del sol al suelo."
+        "La pregunta pide los RESULTADOS de la gran humedad. ¿Qué forma el agua en el aire?",
+        "La nieve y la escarcha son de tierras altas y frías, los cielos despejados necesitan aire seco y una época seca no tiene nubes. ¿Qué opción tiene más nubes y menos luz del sol?"
       ],
       "explicacion": "Hay alta humedad, nubosidad y menos radiación solar."
     },
@@ -3374,8 +3374,8 @@
         "o4": "Achiote, palma de morete y sangre de drago"
       },
       "pistas": [
-        "Elige plantas de un bosque cálido y lluvioso.",
-        "Una tiene semillas rojas para dar color a la comida; otra, una savia roja."
+        "La pregunta pide plantas de la Amazonía: un bosque caluroso y lluvioso. ¿Qué listas incluyen plantas de tierras altas, del bosque seco o del bosque con neblina?",
+        "La chuquiragua y el polylepis son plantas de tierras altas. El faique y el palo santo son del bosque seco. La miconia y los cactus son de las islas. ¿Qué lista es para un bosque caluroso y lluvioso?"
       ],
       "explicacion": "El achiote, el morete y la sangre de drago crecen en la Amazonía."
     },
@@ -3388,8 +3388,8 @@
         "o4": "Cóndor, conejo y búho"
       },
       "pistas": [
-        "Piensa en animales de ríos cálidos.",
-        "El reptil parece un cocodrilo pequeño."
+        "Necesitas un grupo con un REPTIL y un PEZ de la Amazonía, un bosque caluroso y lluvioso con ríos grandes. ¿Qué grupos son del mar o de las tierras altas?",
+        "Una iguana marina y un tiburón martillo son animales del mar. Una trucha y una lagartija son del páramo, y los cóndores, conejos y búhos son de tierras altas. ¿Qué grupo tiene animales de ríos cálidos?"
       ],
       "explicacion": "Los caimanes, bagres y pacos viven en la Amazonía."
     },
@@ -3403,8 +3403,8 @@
         "o5": "Palo santo"
       },
       "pistas": [
-        "Piensa en plantas que sobreviven con poca lluvia.",
-        "Descarta la planta de las alturas frías y la que sirve para el chocolate."
+        "Debes elegir TRES plantas del bosque seco. ¿Qué opciones necesitan mucha agua o clima frío?",
+        "El cacao sirve para hacer chocolate y necesita calor y agua. La chuquiragua crece en las tierras altas y frías. ¿Qué tres plantas quedan para la costa seca?"
       ],
       "explicacion": "Del bosque seco son: Ceibo, Faique, Palo santo."
     },
@@ -3418,8 +3418,8 @@
         "o5": "Helechos"
       },
       "pistas": [
-        "Piensa en el humedal y en las plantas que crecen sobre sus árboles.",
-        "Descarta el árbol grande del bosque seco y la flor de las alturas."
+        "Debes elegir TRES plantas del bosque de manglar. Piensa en el humedal junto al mar y en las plantas que crecen sobre sus árboles.",
+        "El árbol grande del bosque seco y la flor de las tierras altas no pertenecen al manglar. De las demás, ¿cuáles son árboles del humedal, o plantas que crecen sobre ellos o aman la humedad?"
       ],
       "explicacion": "Del manglar son: Mangles, Bromelias, Helechos."
     },
@@ -3433,8 +3433,8 @@
         "o5": "Cocodrilo de la costa"
       },
       "pistas": [
-        "Piensa en animales que viven junto al agua salada.",
-        "Descarta los dos animales de las montañas altas."
+        "Debes elegir TRES animales del bosque de manglar. ¿Qué animales viven cerca del agua salada?",
+        "Los osos andinos y los cóndores viven en las montañas altas. ¿Qué tres opciones viven cerca del mar o en estuarios?"
       ],
       "explicacion": "Del manglar son: Pelícanos, Cangrejos, Cocodrilo de la costa."
     },
@@ -3448,8 +3448,8 @@
         "o5": "Musgos"
       },
       "pistas": [
-        "Las islas tienen bosques secos y bosques con neblina.",
-        "Descarta la planta del chocolate y la flor andina."
+        "Debes elegir TRES plantas de los bosques de Galápagos. Las islas tienen bosques secos y bosques húmedos. ¿Qué plantas encajan con cada tipo?",
+        "El cacao es de las selvas cálidas y la chuquiragua es una flor de tierras altas. De las demás, una es de lugares secos y dos aman la humedad. ¿Cuáles son?"
       ],
       "explicacion": "Del bosque de Galápagos son: Cactus, Miconia, Musgos."
     },
@@ -3463,8 +3463,8 @@
         "o5": "Tiburones martillo"
       },
       "pistas": [
-        "Piensa en animales de islas y del océano.",
-        "Descarta el gran felino y el mamífero de montaña."
+        "Debes elegir TRES animales de los bosques de Galápagos. ¿Qué animales viven en las islas o en el océano?",
+        "Los jaguares viven en la selva y los osos andinos en las montañas. ¿Qué tres opciones son de las islas o del mar?"
       ],
       "explicacion": "Del bosque de Galápagos son: Tortugas gigantes, Pinzones, Tiburones martillo."
     },
@@ -3478,8 +3478,8 @@
         "o5": "Árboles de papel (polylepis)"
       },
       "pistas": [
-        "Piensa en plantas de laderas de montaña con neblina.",
-        "Descarta el árbol de la costa seca y la planta del chocolate."
+        "Debes elegir TRES plantas del bosque nublado. Piensa en laderas de montaña con neblina.",
+        "El ceibo es un árbol de la costa seca y el cacao es la planta del chocolate que necesita selva cálida. ¿Cuáles tres de las demás aman las laderas húmedas de montaña?"
       ],
       "explicacion": "Del bosque nublado son: Orquídeas, Ortigas, Árboles de papel (polylepis)."
     },
@@ -3493,8 +3493,8 @@
         "o5": "Zarigüeyas"
       },
       "pistas": [
-        "Piensa en animales de bosques húmedos de montaña.",
-        "Descarta los dos animales que dependen del mar."
+        "Debes elegir TRES animales del bosque nublado. ¿Qué animales viven en el mar?",
+        "Las iguanas marinas y los pelícanos dependen del mar. ¿Qué tres quedan, que viven en un bosque húmedo de montaña?"
       ],
       "explicacion": "Del bosque nublado son: Pavas andinas, Ranas de cristal, Zarigüeyas."
     },
@@ -3508,8 +3508,8 @@
         "o5": "Pajonales"
       },
       "pistas": [
-        "Piensa en plantas de lugares altos y fríos.",
-        "Descarta los árboles de la costa."
+        "Debes elegir TRES plantas del bosque arbustivo de páramo, que es alto y frío. ¿Cuáles son de la costa?",
+        "El ceibo es de la costa seca y los manglares de la costa salada. ¿Cuáles tres de las demás viven en tierras altas y frías?"
       ],
       "explicacion": "Del bosque arbustivo de páramo son: Chuquiragua, Musgos, Pajonales."
     },
@@ -3523,8 +3523,8 @@
         "o5": "Conejos"
       },
       "pistas": [
-        "Piensa en animales de las alturas frías.",
-        "Descarta los animales de ríos cálidos y del océano."
+        "Debes elegir TRES animales del bosque arbustivo de páramo, que es frío y alto. ¿Qué animales viven en ríos cálidos o en el mar?",
+        "Los caimanes viven en ríos cálidos y los tiburones martillo en el océano. ¿Cuáles tres viven en tierras altas y frías?"
       ],
       "explicacion": "Del bosque arbustivo de páramo son: Osos andinos, Cóndores, Conejos."
     },
@@ -3538,8 +3538,8 @@
         "o5": "Lianas"
       },
       "pistas": [
-        "Piensa en plantas de un bosque cálido y lluvioso.",
-        "Descarta la flor de las alturas y la planta del bosque seco."
+        "Debes elegir TRES plantas del bosque amazónico. Piensa en un bosque caluroso y lluvioso.",
+        "La chuquiragua es una flor de tierras altas y el faique es una planta del bosque seco. ¿Cuáles tres quedan para un bosque lluvioso?"
       ],
       "explicacion": "Del bosque tropical muy húmedo son: Cacao, Achiote, Lianas."
     },
@@ -3553,8 +3553,8 @@
         "o5": "Guacamayos"
       },
       "pistas": [
-        "Piensa en animales de la selva cálida del oriente.",
-        "Descarta el reptil de las islas y el mamífero de montaña."
+        "Debes elegir TRES animales de la Amazonía. ¿Qué animales no pertenecen a una selva cálida?",
+        "Las iguanas marinas viven en islas y los osos andinos en las montañas. ¿Qué tres opciones viven en la selva cálida del oriente?"
       ],
       "explicacion": "Del bosque tropical muy húmedo son: Jaguares, Tapires, Guacamayos."
     },
@@ -3567,8 +3567,8 @@
         "o4": "Fecundación"
       },
       "pistas": [
-        "Fíjate dónde crece el nuevo individuo.",
-        "Empieza como un bultito en el cuerpo del progenitor, como en la hidra."
+        "El cuerpo nuevo está «unido» al animal antes de separarse. ¿Dónde está creciendo?",
+        "Tacha la fecundación (se unen células) y la partenogénesis (un óvulo solo). La fragmentación necesita que primero se rompa un pedazo. ¿Qué opción habla de un pequeño crecimiento, como el brote de una planta?"
       ],
       "explicacion": "En la gemación, un nuevo individuo crece como una yema en el cuerpo del progenitor."
     },
@@ -3581,8 +3581,8 @@
         "o4": "Regeneración"
       },
       "pistas": [
-        "Piensa en animales capaces de reconstruir partes del cuerpo.",
-        "Una parte separada forma todo lo que le falta hasta ser un animal completo."
+        "La pregunta dice que UN pedazo separado crece hasta ser un animal completo. ¿Qué tiene que hacer el pedazo para tener un cuerpo entero?",
+        "Piensa en el brazo de una estrella de mar que forma un cuerpo nuevo. ¿Qué opción significa «volver a construir lo que se perdió»? El prefijo «re-» significa otra vez."
       ],
       "explicacion": "La regeneración permite que una parte separada forme un nuevo individuo en ciertos animales."
     },
@@ -3595,8 +3595,8 @@
         "o4": "Fecundación"
       },
       "pistas": [
-        "Pregúntate si participó un espermatozoide.",
-        "El óvulo se desarrolla solo, como ocurre con los zánganos."
+        "El esquema muestra un óvulo que no se une a ninguna otra célula. ¿Qué célula falta: el espermatozoide o el óvulo?",
+        "Tacha la fecundación, porque ahí un espermatozoide se uniría al óvulo. El brote y la reconstrucción no empiezan desde un óvulo. ¿Qué nombre habla de un óvulo sin fecundar que se desarrolla?"
       ],
       "explicacion": "La partenogénesis es el desarrollo a partir de un óvulo no fecundado."
     },
@@ -3609,8 +3609,8 @@
         "o4": "Óvulo sin fecundar"
       },
       "pistas": [
-        "Piensa en lo que viene cuando la primera célula se divide muchas veces.",
-        "Es el ser vivo en su primera etapa de desarrollo, ya con muchas células."
+        "El esquema tiene dos etapas: UNA célula fecundada y luego un grupo de MUCHAS células. ¿Cómo se llama la segunda etapa?",
+        "La primera etapa se llama cigoto. Los gametos y los espermatozoides son células antes de la fecundación. ¿Qué opción es la etapa de muchas células que sigue al cigoto?"
       ],
       "explicacion": "El cigoto se divide muchas veces y se convierte en un embrión."
     },
@@ -3623,8 +3623,8 @@
         "o4": "Gemación"
       },
       "pistas": [
-        "Concéntrate en el lugar donde se encuentran las dos células.",
-        "La unión ocurre dentro del cuerpo de la madre."
+        "Las células se unen «antes de que se ponga un huevo, mientras las dos siguen dentro de la hembra». ¿Dónde están las células cuando se unen?",
+        "Tacha la partenogénesis y «budding» porque ahí ningún espermatozoide se une a un óvulo. Ahora elige entre adentro y afuera de la hembra. Las células siguen en su cuerpo."
       ],
       "explicacion": "En la fecundación interna los gametos se unen dentro del cuerpo de la hembra."
     },
@@ -3637,8 +3637,8 @@
         "o4": "Gemación"
       },
       "pistas": [
-        "Concéntrate en el lugar donde se encuentran las dos células.",
-        "La unión ocurre fuera del cuerpo de la madre, a menudo en el agua."
+        "Los espermatozoides llegan a los óvulos solo DESPUÉS de que los óvulos salen de la hembra. ¿Dónde se encuentran las células?",
+        "La partenogénesis y «budding» no usan espermatozoides. Si los óvulos ya están fuera de la hembra cuando llegan los espermatozoides, ¿la fecundación es dentro o fuera de su cuerpo?"
       ],
       "explicacion": "En la fecundación externa los gametos se unen fuera del cuerpo de la hembra."
     },
@@ -3651,8 +3651,8 @@
         "o4": "Gemación"
       },
       "pistas": [
-        "Pregunta dos cosas: ¿dónde está el huevo y de dónde viene el alimento?",
-        "El huevo es puesto y el embrión crece fuera de la madre."
+        "El huevo se pone «en tierra», así que sale del animal. ¿De dónde saca su alimento el embrión?",
+        "El alimento «ya dentro de su huevo» y los huevos en tierra significan que la madre no los alimenta. Tacha los tipos donde la cría crece dentro de la madre y «budding». ¿Qué tipo queda?"
       ],
       "explicacion": "Los embriones ovíparos se desarrollan en huevos fuera de la madre."
     },
@@ -3665,8 +3665,8 @@
         "o4": "Mamíferos placentarios"
       },
       "pistas": [
-        "Piensa en cómo algunos mamíferos alimentan a sus crías antes de nacer.",
-        "Un órgano conecta a la madre con la cría para intercambiar nutrientes, oxígeno y desechos."
+        "La pregunta pide un GRUPO de animales con un órgano de intercambio entre la madre y la cría antes de nacer. ¿Usan un huevo o una bolsa?",
+        "Tacha los grupos con huevos. Los marsupiales terminan de crecer en una bolsa. ¿Qué grupo de mamíferos intercambia nutrientes y oxígeno por un órgano antes de nacer?"
       ],
       "explicacion": "En los mamíferos placentarios la placenta aporta nutrientes y oxígeno y retira desechos."
     },
@@ -3679,8 +3679,8 @@
         "o4": "Invertebrados"
       },
       "pistas": [
-        "Piensa en los canguros y sus crías diminutas.",
-        "La cría termina de crecer en una bolsa de su madre."
+        "La cría nace muy poco desarrollada y sigue creciendo en una bolsa. ¿Qué grupo de mamíferos es famoso por tener bolsa?",
+        "Tacha los ovíparos (ponen huevos) y los invertebrados (sin columna vertebral). De los dos grupos de mamíferos, uno alimenta a las crías antes de nacer con una placenta. ¿Cuál usa una bolsa?"
       ],
       "explicacion": "Las crías marsupiales nacen pronto y continúan su desarrollo en una bolsa."
     },
@@ -3693,8 +3693,8 @@
         "o4": "Todos se desarrollan con placenta"
       },
       "pistas": [
-        "Estos animales no tienen columna vertebral y son muy diversos.",
-        "La lección dice que presentan más de una forma de reproducción."
+        "La pregunta da DOS ejemplos: uno usa gametos y otro no. ¿Qué te dicen esos ejemplos sobre todo el grupo?",
+        "Dos ejemplos distintos significan que hay más de una forma. Tacha las opciones con «only». La opción de la placenta no trata del tipo de reproducción. ¿Cuál queda?"
       ],
       "explicacion": "Los invertebrados presentan diversas formas de reproducción."
     },
@@ -3707,8 +3707,8 @@
         "o4": "Larva"
       },
       "pistas": [
-        "Imagina toda la vida de una mariposa desde el comienzo.",
-        "Al nacer come como oruga y después reposa dentro de una envoltura."
+        "El esquema tiene un espacio entre huevo y pupa. ¿Cómo se ve una mariposa cuando sale del huevo y antes de hacer la crisálida?",
+        "Un cigoto no es una etapa posterior a salir del huevo, y el adulto viene al final. La etapa entre el huevo y la pupa es la que come hojas y crece. ¿Cuál es?"
       ],
       "explicacion": "El orden es huevo, larva, pupa y adulto."
     },
@@ -3721,8 +3721,8 @@
         "o4": "Adulto"
       },
       "pistas": [
-        "¿Qué etapa de la mariposa pasa el tiempo comiendo?",
-        "Es la etapa que llamamos oruga."
+        "La mariposa ya salió del huevo, pero todavía no hizo la crisálida. ¿Qué etapa vive entre esos dos momentos?",
+        "La etapa del huevo ya terminó porque salió. La pupa y el adulto vienen después de la crisálida. ¿Qué etapa que se alimenta queda?"
       ],
       "explicacion": "La oruga es la etapa larval de la mariposa."
     },
@@ -3735,8 +3735,8 @@
         "o4": "Adulto"
       },
       "pistas": [
-        "Esta etapa parece quieta por fuera, pero ocurren grandes cambios.",
-        "Es la etapa de crisálida."
+        "El espacio está justo antes de la mariposa adulta. ¿Qué etapa viene justo antes?",
+        "El huevo es el comienzo y la oruga come y crece. La etapa justo antes del adulto ocurre dentro de una cubierta. ¿Qué opción la nombra?"
       ],
       "explicacion": "En la etapa de pupa la oruga se transforma en adulto."
     },
@@ -3749,8 +3749,8 @@
         "o4": "Una garrapata se alimenta de un perro"
       },
       "pistas": [
-        "Revisa si los individuos son de una sola especie o de dos.",
-        "El prefijo intra- significa dentro."
+        "El cuaderno es para interacciones «within one species» (dentro de una especie). ¿Qué prefijo significa «dentro»?",
+        "Mira las opciones: abeja y flor, puma y venado, garrapata y perro son parejas de especies distintas. ¿Qué observación tiene animales de la MISMA especie?"
       ],
       "explicacion": "Las relaciones intraespecíficas ocurren entre miembros de la misma especie."
     },
@@ -3763,8 +3763,8 @@
         "o4": "Comensalismo"
       },
       "pistas": [
-        "Ambos quieren algo que solo uno puede obtener.",
-        "Ocurre en una especie cuando disputan comida, espacio o pareja."
+        "Dos animales de una especie quieren el único refugio disponible. ¿Pueden tenerlo los dos? ¿Qué hacen?",
+        "Cooperar es trabajar juntos. El mutualismo y el comensalismo son entre especies distintas. ¿Qué opción encaja con dos animales que quieren lo mismo?"
       ],
       "explicacion": "Los miembros de una especie pueden competir por comida, territorio o pareja."
     },
@@ -3777,8 +3777,8 @@
         "o4": "Competencia por alimento"
       },
       "pistas": [
-        "Fíjate en qué es exactamente lo que escasea.",
-        "La disputa es por algo que necesitan comer."
+        "El agua baja y los insectos son «the last available» (los últimos). ¿Qué intentan conseguir los animales?",
+        "Un territorio es una zona y una pareja es un compañero. Los insectos no son ninguna de las dos cosas. ¿Qué tipo de lucha trata de comer?"
       ],
       "explicacion": "Los individuos compiten por alimento cuando escasea."
     },
@@ -3791,8 +3791,8 @@
         "o4": "Mutualismo"
       },
       "pistas": [
-        "Fíjate en qué es exactamente lo que se defiende.",
-        "La disputa es por la zona donde vive el animal."
+        "El animal aleja a otro de «the space it guards» (el espacio que cuida). ¿Qué está protegiendo?",
+        "La cooperación y el mutualismo son relaciones de ayuda. La comida sería una comida. El animal cuida una zona alrededor de su refugio. ¿Qué tipo encaja con proteger una zona?"
       ],
       "explicacion": "Los animales pueden defender una zona frente a otros de su especie."
     },
@@ -3805,8 +3805,8 @@
         "o4": "Depredación"
       },
       "pistas": [
-        "¿Pelean o se ayudan?",
-        "Unen esfuerzos para lograr un objetivo común."
+        "Unos miembros vigilan el peligro mientras otros comen. ¿Pelean por algo o se ayudan?",
+        "La depredación es cazar, y las opciones de lucha tratan de pelear por algo. ¿Qué opción describe repartirse una tarea para estar a salvo?"
       ],
       "explicacion": "En la cooperación, los individuos trabajan juntos."
     },
@@ -3819,8 +3819,8 @@
         "o4": "Estatal"
       },
       "pistas": [
-        "Piensa en grupos que se forman para tener crías y cuidarlas.",
-        "Sus miembros suelen ser progenitores y crías."
+        "Dos adultos se quedan con sus crías y las protegen. ¿Cuál es el propósito de este grupo?",
+        "Tacha el grupo temporal, el de cuerpos unidos y el de castas especializadas. ¿Qué asociación forman los padres con sus crías?"
       ],
       "explicacion": "Las asociaciones familiares se reproducen y cuidan a las crías."
     },
@@ -3833,8 +3833,8 @@
         "o4": "Estatal"
       },
       "pistas": [
-        "Fíjate en que este grupo no dura para siempre.",
-        "Piensa en cardúmenes o bandadas que viajan juntos por un tiempo."
+        "Los individuos se juntan para un viaje y se separan al llegar. ¿Qué te dice eso sobre cuánto dura el grupo?",
+        "Una familia con crías, un grupo de cuerpos unidos y un grupo con trabajos especializados no tratan de un viaje. ¿Qué asociación es una reunión temporal?"
       ],
       "explicacion": "Los grupos gregarios pueden ser temporales y ayudar a viajar, defenderse o alimentarse."
     },
@@ -3847,8 +3847,8 @@
         "o4": "Colonial"
       },
       "pistas": [
-        "Fíjate si los individuos pueden separarse.",
-        "Sus cuerpos permanecen unidos, como en los corales."
+        "La pista dice que los animales no estaban «merely close together» (solo cerca): sus cuerpos estaban pegados. ¿Qué descarta eso?",
+        "Un grupo que solo está cerca es temporal. Un grupo con trabajos especializados o padres con crías no necesita cuerpos pegados. ¿Qué asociación tiene cuerpos unidos, como los corales?"
       ],
       "explicacion": "En las asociaciones coloniales, los individuos están unidos físicamente."
     },
@@ -3861,8 +3861,8 @@
         "o4": "Un colibrí se alimenta de una flor"
       },
       "pistas": [
-        "Cuenta cuántas especies participan.",
-        "El prefijo inter- significa entre."
+        "Necesitas una observación con especies DISTINTAS. Cuenta las especies de cada opción.",
+        "Hormigas de una colonia, una ballena con su cría y dos venados machos tienen una sola especie cada uno. ¿Qué opción tiene dos clases de seres vivos que interactúan?"
       ],
       "explicacion": "Las relaciones interespecíficas ocurren entre especies distintas."
     },
@@ -3875,8 +3875,8 @@
         "o4": "Parasitismo"
       },
       "pistas": [
-        "Dos especies distintas necesitan lo mismo y es limitado.",
-        "Piensa en cada una: ambas se afectan al disputarlo."
+        "Dos especies distintas quieren las mismas «scarce seeds» (semillas escasas). ¿Qué pasa cuando dos especies necesitan lo mismo y no alcanza?",
+        "Tacha el mutualismo (los dos ganan), el comensalismo (uno queda igual) y el parasitismo (uno vive sobre el otro). ¿Qué relación es una lucha por una provisión compartida?"
       ],
       "explicacion": "Especies distintas compiten por un recurso limitado."
     },
@@ -3889,8 +3889,8 @@
         "o4": "Mutualismo"
       },
       "pistas": [
-        "Escribe + o − para cada especie.",
-        "En este caso los signos son + y +."
+        "Los signos del diagrama son + y +. ¿Qué te dicen esos signos sobre cada especie?",
+        "Las dos especies ganan. Tacha las relaciones donde una sale dañada (amensalismo y parasitismo) o queda igual (comensalismo). ¿Cuál queda?"
       ],
       "explicacion": "En el mutualismo ambas especies se benefician."
     },
@@ -3903,8 +3903,8 @@
         "o4": "Amensalismo"
       },
       "pistas": [
-        "Escribe +, − o 0 para cada organismo.",
-        "En este caso los signos son − y 0."
+        "La tabla dice que la especie A sale dañada y la B no se afecta. ¿Qué signos van con cada una?",
+        "A: −, B: 0. La competencia es − y −. La depredación es + y −. El comensalismo es + y 0. ¿Qué fila es − y 0?"
       ],
       "explicacion": "En el amensalismo uno se perjudica y el otro no se afecta."
     },
@@ -3917,8 +3917,8 @@
         "o4": "Comensalismo"
       },
       "pistas": [
-        "Escribe +, − o 0 para cada organismo.",
-        "En este caso los signos son + y 0."
+        "Una especie usa a otra como refugio, y el refugio no sale dañado ni ayudado. ¿Qué signos les corresponden?",
+        "Quien usa el refugio: +. El refugio: 0. Tacha el parasitismo (uno sale dañado), el amensalismo (uno sale dañado) y el mutualismo (los dos ganan). ¿Cuál queda?"
       ],
       "explicacion": "En el comensalismo uno se beneficia y el otro no se afecta."
     },
@@ -3931,8 +3931,8 @@
         "o4": "Depredación"
       },
       "pistas": [
-        "Un animal atrapa a otro para comérselo.",
-        "Piensa en la relación entre un cazador y lo que caza."
+        "La garza atrapa un pez y se lo come. ¿Quién gana y quién pierde?",
+        "Signos: garza (+), pez (−). ¿Qué relación trata de que un animal atrape a otro para comérselo? Tacha la competencia (repartirse algo) y el amensalismo (uno no se afecta)."
       ],
       "explicacion": "En la depredación, un depredador caza y come a su presa."
     },
@@ -3945,8 +3945,8 @@
         "o4": "Depredador"
       },
       "pistas": [
-        "Pregunta qué animal persigue.",
-        "Es el que consigue alimento con la caza."
+        "La araña atrapa y se come un insecto. ¿Qué animal caza?",
+        "Tacha huésped y parásito (son del parasitismo). El papel del cazador es uno de los dos que quedan. ¿Qué palabra nombra al que caza?"
       ],
       "explicacion": "El depredador es el organismo que caza."
     },
@@ -3959,8 +3959,8 @@
         "o4": "Presa"
       },
       "pistas": [
-        "Pregunta qué animal es perseguido.",
-        "Es el que termina siendo alimento."
+        "La araña atrapa al insecto. ¿Qué animal es el que es atrapado?",
+        "Tacha huésped y parásito. Entre el cazador y el cazado, la araña es el cazador. ¿Qué papel queda para el insecto?"
       ],
       "explicacion": "La presa es el organismo cazado."
     },
@@ -3973,8 +3973,8 @@
         "o4": "Huésped"
       },
       "pistas": [
-        "En el parasitismo, pregunta quién recibe el daño.",
-        "Es el ser vivo del que se alimenta el parásito."
+        "La pregunta pide el nombre del animal que le da comida al parásito. ¿Gana o sale dañado?",
+        "Tacha «parasite», porque es el que se alimenta. «Predator» y «prey» son de cazar y matar. ¿Qué palabra nombra al organismo vivo que sale dañado?"
       ],
       "explicacion": "El huésped es el organismo perjudicado por el parásito."
     },
@@ -3987,8 +3987,8 @@
         "o4": "Carroña"
       },
       "pistas": [
-        "Piensa en lo que comen los gallinazos.",
-        "Es carne de animales ya muertos que empieza a descomponerse."
+        "El animal ya estaba «dead and starting to decay» (muerto y empezando a pudrirse) cuando llegaron los carroñeros. ¿Lo cazaron vivo para comer?",
+        "«Prey» se caza vivo y «host» es un organismo vivo. «Pollen» es de las plantas. ¿Qué palabra nombra los restos podridos de animales?"
       ],
       "explicacion": "La carroña son los restos en descomposición de animales muertos."
     },
@@ -4001,8 +4001,8 @@
         "o4": "Un ciclo de vida"
       },
       "pistas": [
-        "Piensa en las partes vivas y no vivas de un lugar.",
-        "Plantas y animales se relacionan entre sí y también con el agua, la luz y el suelo."
+        "El dibujo une plantas e insectos (seres vivos) con suelo, luz solar y agua (cosas físicas) en un solo lugar. ¿Qué palabra nombra un sistema así?",
+        "Una sola especie es una clase de organismo, una colonia es un grupo de individuos unidos y un ciclo de vida son las etapas de un animal. ¿Qué nombre abarca las partes vivas y las físicas juntas?"
       ],
       "explicacion": "Un ecosistema incluye seres vivos que interactúan entre sí y con factores físicos."
     },
@@ -4015,8 +4015,8 @@
         "o4": "Destrucción del hábitat"
       },
       "pistas": [
-        "Piensa en lo que pasa cuando las personas talan un bosque.",
-        "Los seres vivos pierden su hogar y sus relaciones se alteran."
+        "Se despeja el bosque y los animales pierden refugio y lugares para comer. ¿Qué les está pasando a sus hogares?",
+        "«Oyster farming» trata de mariscos. «Regeneration» es volver a crecer una parte. El mutualismo es ayuda entre especies. ¿Qué opción nombra arruinar un hogar?"
       ],
       "explicacion": "La deforestación daña los hábitats y altera las interacciones."
     },
@@ -4029,8 +4029,8 @@
         "o4": "Se necesita recolectar menos ostras silvestres"
       },
       "pistas": [
-        "Piensa en una forma de obtener ostras sin sacarlas de la naturaleza.",
-        "Las personas las crían a propósito."
+        "Las granjas deben «reduce pressure on wild populations» (bajar la presión sobre las poblaciones silvestres). Si funcionan, ¿qué sería distinto para las ostras silvestres?",
+        "Tacha las opciones donde las ostras silvestres salen dañadas (más cosecha, quitar especies nativas, destruir el hábitat). ¿Qué cambio muestra menos presión sobre ellas?"
       ],
       "explicacion": "El cultivo es una alternativa a la recolección de bivalvos silvestres."
     },
@@ -4043,8 +4043,8 @@
         "o4": "Extinta"
       },
       "pistas": [
-        "Fíjate en cómo llegó la ostra al país.",
-        "Las personas la trasladaron deliberadamente para cultivarla."
+        "La ostra «was not originally found in Ecuador» (no era originaria de Ecuador). Entonces, ¿dónde vivía antes? ¿Es de la naturaleza de Ecuador o de afuera?",
+        "Las especies nativas y las endémicas son del lugar desde el principio, y «extinct» significa desaparecida. ¿Qué palabra significa que las personas la trajeron de otro lugar?"
       ],
       "explicacion": "La lección describe la ostra del Pacífico como una especie introducida."
     },
@@ -4057,8 +4057,8 @@
         "o4": "Árboles caducifolios"
       },
       "pistas": [
-        "¿Cómo puede un árbol ahorrar agua?",
-        "Suelta algo por donde pierde mucha agua."
+        "La pregunta pide el NOMBRE de los árboles que pierden sus hojas cuando llega la época seca. ¿Por qué hacen eso?",
+        "Los árboles de manglar se nombran por el lugar donde viven y las plantas acuáticas por vivir en el agua. «Evergreen» significa «siempre verde». ¿Qué nombre encaja con los árboles que pierden sus hojas?"
       ],
       "explicacion": "Los árboles caducifolios pierden las hojas y así ahorran agua."
     },
@@ -4071,8 +4071,8 @@
         "o4": "Metamorfosis"
       },
       "pistas": [
-        "Piensa en lo que el hielo de las montañas aporta a los ríos y a las personas.",
-        "El cambio climático reduce el hielo y eso afecta al páramo."
+        "El mapa más nuevo muestra menos hielo de montaña que el más viejo. ¿Qué le está pasando al hielo con los años?",
+        "La tala corta árboles, el cultivo de ostras cría mariscos y la metamorfosis es un cambio del cuerpo. ¿Qué opción nombra al hielo que se vuelve más pequeño?"
       ],
       "explicacion": "El retroceso glaciar afecta la disponibilidad de agua y los páramos."
     }

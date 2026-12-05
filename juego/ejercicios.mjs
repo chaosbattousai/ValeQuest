@@ -56,6 +56,15 @@ function resultado(correcta) {
   return { estado: correcta ? "correcta" : "incorrecta" };
 }
 
+// Preguntas con varias respuestas válidas: `respuesta.complementos` = [{ respuestas: [...], nota }]. Al acertar con una de
+// ellas se muestra su nota («Correcto: laica y obligatoria. ¡También era gratuita!») en lugar de la explicación general.
+export function complementoDe(pregunta, borrador) {
+  const { respuesta } = pregunta;
+  if (pregunta.tipo !== "escrita" || !Array.isArray(respuesta.complementos) || typeof borrador !== "string") return null;
+  const valor = normalizarTexto(borrador, respuesta.ignorarTildes);
+  return respuesta.complementos.find(c => c.respuestas.some(r => normalizarTexto(r, respuesta.ignorarTildes) === valor))?.nota ?? null;
+}
+
 export function secuenciaDeOpciones(pregunta, azar = Math.random) {
   const { tipo, elementos, opciones, respuesta } = pregunta;
   const orden = { opciones: [], elementos: [] };

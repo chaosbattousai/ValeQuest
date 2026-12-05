@@ -1,11 +1,12 @@
 import { escapar as e } from "./ayudas.mjs";
 import { bolsaOro, boton, icono } from "./vista.mjs";
-import { accesorioEquipable, miniaturaAccesorio, nombresMascotas, retratoMascota } from "./accesorios.mjs";
+import { accesorioEquipable, miniaturaAccesorio, nombresMascotas, retratoMascota, vitrinaMedallas } from "./accesorios.mjs";
 import { saldoTienda, tieneAccesorio } from "./compras.mjs";
+import { marcadorMonedas, marcadorPrecio, textoMonedas } from "./monedas.mjs";
 import { capasDeAccesorio } from "./motor-equipo.mjs";
 
-export const indicadorTienda = oro => `${bolsaOro(oro)} <span>Oro disponible <strong>${oro}</strong></span>`;
-const categorias = {
+export const indicadorTienda = cobre => `${bolsaOro(cobre)} <span class="saldo-monedas" data-cobre="${cobre}">Tienes ${marcadorMonedas(cobre)}</span>`;
+export const categorias = {
   cabeza: "Sombreros", cuello: "Pañuelos", mochila: "Mochilas",
   medalla: "Medallas", escudo: "Escudos", alas: "Alas", aura: "Auras"
 };
@@ -48,7 +49,7 @@ export function listaTienda(datos, accesorios, pendiente, categoria, estado) {
       : estado === "sin-conexion" ? "Conéctate para cargar el catálogo." : "Todavía no hay accesorios a la venta.";
     return `<p role="status">${mensaje}</p>`;
   }
-  const oro = saldoTienda(datos);
+  const saldo = saldoTienda(datos);
   const compras = new Map((datos.compras ?? []).map(compra => [compra.accesorio, compra]));
   const tarjeta = accesorio => {
     const { id, nombre, precio } = accesorio;
@@ -60,13 +61,13 @@ export function listaTienda(datos, accesorios, pendiente, categoria, estado) {
           </div>
           <div class="tienda-accesorio-texto">
             <h4>${e(nombre)}</h4>
-            <p class="tienda-precio">${icono("moneda")} <strong>${precio}</strong> <span>oro</span></p>
+            <p class="tienda-precio">${icono("moneda")} ${marcadorPrecio(precio)}</p>
             <div class="tienda-acciones">
               ${compra
                 ? `<span class="tienda-estado-objeto" tabindex="-1">${pendiente(compra.id) ? "Pendiente de sincronizar" : "En tu mochila"}</span>`
-                : oro >= precio
+                : saldo >= precio
                   ? `<button type="button" class="primary" data-action="comprar-accesorio" data-id="${e(id)}" aria-label="Comprar ${e(nombre)}">Comprar</button>`
-                  : `<span class="tienda-estado-objeto">Te falta${precio - oro === 1 ? " 1 moneda" : `n ${precio - oro} monedas`}</span>`}
+                  : `<span class="tienda-estado-objeto">${precio - saldo === 1 ? "Te falta" : "Te faltan"} ${textoMonedas(precio - saldo)}</span>`}
               ${accesorioEquipable(accesorio) ? `<button type="button" class="plain tienda-probar" data-action="probar-accesorio" data-id="${e(id)}"
                 aria-label="Probar ${e(nombre)}">Probar</button>` : ""}
             </div>
@@ -84,9 +85,9 @@ export function listaTienda(datos, accesorios, pendiente, categoria, estado) {
   return secciones || '<p role="status">No hay accesorios a la venta en esta categoría.</p>';
 }
 
-export function confirmarAccesorio(accesorio, oro) {
-  return `<p><strong>${e(accesorio.nombre)}</strong> cuesta ${accesorio.precio} monedas de oro.</p>
-    <p>Te quedarán <strong>${oro - accesorio.precio} monedas</strong>.</p>
+export function confirmarAccesorio(accesorio, saldo) {
+  return `<p><strong>${e(accesorio.nombre)}</strong> cuesta ${textoMonedas(accesorio.precio)}.</p>
+    <p>Te quedarán <strong>${textoMonedas(saldo - accesorio.precio)}</strong>.</p>
     <div class="backup-actions">
       ${boton("cancelar-compra", "Cancelar")}
       <button type="button" class="primary" data-action="confirmar-compra" data-id="${e(accesorio.id)}">Confirmar compra</button>
@@ -111,6 +112,7 @@ export function probadorAccesorio(accesorio, mascotas, equipo, catalogo) {
     </div>
     <p class="probador-nota" role="status"></p>
     <div class="probador-retratos"><div class="probador-retrato"></div></div>
+    <div class="probador-vitrina"></div>
   </fieldset>`;
   const probador = marco.firstElementChild;
   actualizarProbador(probador, accesorio, mascotas, equipo, catalogo);
@@ -133,13 +135,17 @@ export function actualizarProbador(probador, accesorio, mascotas, equipo, catalo
   const puesto = solo ? { [accesorio.ranura]: accesorio.id } : { ...equipo[mascota], [accesorio.ranura]: accesorio.id };
   probador.querySelector(".probador-retrato").innerHTML = retratoMascota(mascotas[mascota], pose, puesto, catalogo,
     { alt: `${nombresMascotas[mascota]} con ${accesorio.nombre}` });
-  const visible = capasDeAccesorio(accesorio, mascotas[mascota], mascota, pose).length > 0;
-  probador.querySelector(".probador-nota").textContent = visible ? "" : "En esta pose el accesorio se oculta, pero sigue equipado.";
+  const medalla = accesorio.ranura === "medalla";
+  probador.querySelector(".probador-vitrina").innerHTML = medalla ? vitrinaMedallas([accesorio], accesorio.id) : "";
+  const visible = medalla || capasDeAccesorio(accesorio, mascotas[mascota], mascota, pose).length > 0;
+  probador.querySelector(".probador-nota").textContent = medalla ? "Las medallas se exhiben en la vitrina, no se visten."
+    : visible ? "" : "En esta pose el accesorio se oculta, pero sigue equipado.";
 }
 
+// Las medallas no se visten: viven en el medallero de la Ficha.
 export function mochilaTienda(animal, mascotas, equipo, catalogo, datos) {
-  const adquiridos = catalogo.filter(accesorio => accesorioEquipable(accesorio) && tieneAccesorio(datos, accesorio.id));
-  if (!adquiridos.length) return `<p>Los accesorios que compres aparecerán aquí.</p>${boton("tienda", "Ir a la tienda", "secondary", "tienda")}`;
+  const adquiridos = catalogo.filter(accesorio => accesorio.ranura !== "medalla" && accesorioEquipable(accesorio) && tieneAccesorio(datos, accesorio.id));
+  if (!adquiridos.length) return `<p>Los accesorios que compres aparecerán aquí. Las medallas se eligen en el medallero.</p>${boton("tienda", "Ir a la tienda", "secondary", "tienda")}`;
   return `<div class="probador-opciones" role="group" aria-label="Mascota para equipar">
     ${Object.entries(nombresMascotas).map(([id, nombre]) => `<button type="button" class="secondary"
       data-action="elegir-mascota-equipo" data-id="${id}" aria-pressed="${animal === id}">${nombre}</button>`).join("")}

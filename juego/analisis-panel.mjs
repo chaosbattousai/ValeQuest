@@ -144,8 +144,8 @@ export function analizarProgreso(datos, temas, { ahora = Date.now(), catalogoMat
   // Simulacros, jefes y notas
   const simulacros = (datos.simulacros ?? []).map(intento => ({
     fecha: intento.fecha, tipo: intento.tipo ?? "simulacro", seleccion: intento.seleccion ?? [],
-    total: intento.preguntas.length, aciertos: intento.preguntas.filter(p => p.correcta).length,
-    porcentaje: porcentaje(intento.preguntas.filter(p => p.correcta).length, intento.preguntas.length)
+    total: intento.previstas ?? intento.preguntas.length, aciertos: intento.preguntas.filter(p => p.correcta).length, caido: Boolean(intento.caido),
+    porcentaje: porcentaje(intento.preguntas.filter(p => p.correcta).length, intento.previstas ?? intento.preguntas.length)
   })).sort((a, b) => String(a.fecha).localeCompare(String(b.fecha)));
 
   // Juego: oro, compras
@@ -153,7 +153,8 @@ export function analizarProgreso(datos, temas, { ahora = Date.now(), catalogoMat
   const oro = {
     total: oroTotal(datos), saldo: saldoTienda(datos), gastado: (datos.compras ?? []).reduce((s, c) => s + c.precio, 0),
     porPreguntas: datos.xpIds?.length ?? 0,
-    repasos: premios.filter(p => p.id.startsWith("repaso:")).length, dragones: premios.filter(p => p.id.startsWith("dragon:")).length,
+    repasos: premios.filter(p => p.id.startsWith("repaso:")).length, dragones: premios.filter(p => p.id.startsWith("dragon:")).length, combates: premios.filter(p => p.id.startsWith("combate:")).length,
+    misiones: premios.filter(p => p.id.startsWith("mision:")).length, golems: premios.filter(p => p.id.startsWith("golem:")).length,
     bonos: premios.reduce((s, p) => s + p.cantidad, 0), repuesto: (datos.ajustesOro ?? []).reduce((s, a) => s + a.cantidad, 0),
     compras: [...(datos.compras ?? [])].sort((a, b) => b.momento - a.momento)
   };

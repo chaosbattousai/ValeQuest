@@ -1,14 +1,16 @@
 import { readFile, readdir } from "node:fs/promises";
 
 const raiz = new URL("../assets/store/", import.meta.url);
+// Precios en cobre (100 de cobre = 1 de oro): medalla 1 oro 5 plata, pañuelo 2 oro, sombrero 2 oro 5 plata, mochila 3 oro,
+// escudo 4 oro, alas 5 oro 5 plata y aura 6 oro 5 plata.
 const categorias = {
-  aura: ["aura", 65, "Aura"],
-  bag: ["mochila", 30, "Mochila"],
-  head: ["cabeza", 25, "Sombrero"],
-  medals: ["medalla", 15, "Medalla"],
-  neck: ["cuello", 20, "Pañuelo"],
-  shield: ["escudo", 40, "Escudo"],
-  wings: ["alas", 55, "Alas"]
+  aura: ["aura", 650, "Aura"],
+  bag: ["mochila", 300, "Mochila"],
+  head: ["cabeza", 250, "Sombrero"],
+  medals: ["medalla", 150, "Medalla"],
+  neck: ["cuello", 200, "Pañuelo"],
+  shield: ["escudo", 400, "Escudo"],
+  wings: ["alas", 550, "Alas"]
 };
 const nombres = {
   english: "de Inglés", french: "de Francés", language: "de Lengua",
@@ -96,7 +98,9 @@ for (const [carpeta, [ranura, precio, etiqueta]] of Object.entries(categorias)) 
     // `capa` conserva la imagen única de respaldo para clientes sin definición de render.
     const capa = ranura === "aura" ? definicion.capas.base : entrada.imagen;
     const id = `${carpeta}-${tema.replaceAll("_", "-")}`;
-    catalogo.push({ id, nombre: `${etiqueta} ${detalle}`, ranura, precio, imagen: entrada.imagen, capa, en_venta: true });
+    catalogo.push({ id, nombre: `${etiqueta} ${detalle}`, ranura, precio, imagen: entrada.imagen, capa,
+      // Las medallas académicas y de combate se ganan con logros; no se venden.
+      en_venta: !/^medals\/(academic|boss)\//u.test(entrada.imagen) });
     render.push({ id, ...definicion });
   }
 }
@@ -124,7 +128,8 @@ if (process.argv.includes("--inventario")) {
     });
     if (!respuesta.ok) throw new Error(`${ruta}: Supabase respondió HTTP ${respuesta.status}.`);
   }
-  for (let inicio = 0; inicio < listaArchivos.length; inicio += 6) {
+  const soloCatalogo = process.argv.includes("--solo-catalogo"); // actualiza precios sin volver a subir imágenes ni definiciones de render
+  for (let inicio = 0; inicio < listaArchivos.length && !soloCatalogo; inicio += 6) {
     await Promise.all(listaArchivos.slice(inicio, inicio + 6).map(async archivo => enviar(
       `/storage/v1/object/valequest-tienda/${archivo}`, { "Content-Type": "image/png", "x-upsert": "true" },
       await readFile(new URL(archivo, raiz))
@@ -133,8 +138,9 @@ if (process.argv.includes("--inventario")) {
   await enviar("/rest/v1/valequest_catalogo_tienda?on_conflict=id", {
     "Content-Type": "application/json", Prefer: "resolution=merge-duplicates"
   }, JSON.stringify(catalogo));
-  await enviar("/rest/v1/valequest_render_accesorio?on_conflict=id", {
+  if (!soloCatalogo) await enviar("/rest/v1/valequest_render_accesorio?on_conflict=id", {
     "Content-Type": "application/json", Prefer: "resolution=merge-duplicates"
   }, JSON.stringify(render));
-  console.log(`${catalogo.length} accesorios y ${listaArchivos.length} imágenes guardados en ${nombreEntorno}.`);
+  console.log(soloCatalogo ? `${catalogo.length} accesorios actualizados en ${nombreEntorno} (imágenes y render sin cambios).`
+    : `${catalogo.length} accesorios y ${listaArchivos.length} imágenes guardados en ${nombreEntorno}.`);
 }

@@ -145,3 +145,20 @@
   .pa-dos { grid-template-columns: 1fr; }
   .panel-gestion { grid-template-columns: 1fr; }
 }
+
+/* Precios de la tienda */
+.pp-categoria { border-top: 1px solid var(--pa-linea); padding: 6px 0; }
+.pp-categoria > summary { cursor: pointer; padding: 8px 0; }
+.pp-categoria > summary small { display: block; color: var(--pa-suave); font-weight: normal; }
+.pp-lote { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; margin: 8px 0 12px; padding: 10px 12px; border-radius: 12px; background: var(--pa-fondo); }
+.pp-lote label, .pp-campo { display: grid; gap: 3px; font-size: .88rem; }
+.pp-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.pp-lista li { display: grid; grid-template-columns: minmax(150px, 1.4fr) auto minmax(120px, 160px) minmax(130px, 1fr) auto; grid-template-areas: "n m c v b"; gap: 6px 12px; align-items: center; padding: 6px 4px; border-bottom: 1px solid var(--pa-linea); }
+.pp-lista .pp-nombre { grid-area: n; } .pp-lista .pp-ajustado { grid-area: m; } .pp-lista .pp-campo { grid-area: c; } .pp-lista .pp-vista { grid-area: v; } .pp-lista button { grid-area: b; }
+.pp-nombre { font-weight: bold; }
+.pp-ajustado { background: #fbefd0; color: #6b4a00; border-radius: 8px; padding: 1px 8px; font-size: .78rem; }
+.pp-vista { color: var(--pa-suave); font-size: .86rem; }
+.pp-campo input[aria-invalid="true"] { border-color: #b3261e; outline: 2px solid #b3261e55; }
+.pp-pie { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: flex-end; padding: 12px 0 2px; background: var(--pa-tarjeta); }
+.pp-estado { margin: 0 auto 0 0; color: var(--pa-suave); min-height: 1.2em; }
+@media (max-width: 700px) { .pp-lista li { grid-template-columns: 1fr auto; grid-template-areas: "n n" "m m" "c b" "v v"; } }

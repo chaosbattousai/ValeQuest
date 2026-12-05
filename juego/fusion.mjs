@@ -1,4 +1,5 @@
 import { fusionarCompras, fusionarEquipo } from "./compras.mjs";
+import { migrarEconomia } from "./premios.mjs";
 
 // Combina la partida de este dispositivo con la de la nube cuando ambas avanzaron.
 // Lo ganado y los historiales se unen; en lo que no se puede sumar gana la actividad más reciente.
@@ -79,9 +80,23 @@ function combinarSimulacro(local, remota) {
   return { ...local, preguntas: local.preguntas.map((ficha, i) => i === local.indice ? b : ficha) };
 }
 
+// Las estrellas por tema nunca bajan: al unir dos dispositivos gana el máximo de cada tema (solo enteros de 0 a 3).
+function unirEstrellas(...lados) {
+  const unidas = {};
+  for (const lado of lados) {
+    if (lado === null || typeof lado !== "object" || Array.isArray(lado)) continue;
+    for (const [id, valor] of Object.entries(lado)) {
+      if (Number.isInteger(valor) && valor >= 0 && valor <= 3) unidas[id] = Math.max(unidas[id] ?? 0, valor);
+    }
+  }
+  return unidas;
+}
+
 export function fusionarPartidas(local, remota, materiaDe = intento => intento.materiaId ?? intento.seleccion?.[0]) {
+  local = migrarEconomia(local); remota = migrarEconomia(remota); // un lado sin migrar valdría distinto
   const unida = { ...remota, ...local, misiones: {}, historial: {} };
   unida.xpIds = [...new Set([...(remota.xpIds ?? []), ...(local.xpIds ?? [])])];
+  if (local.estrellasTema !== undefined || remota.estrellasTema !== undefined) unida.estrellasTema = unirEstrellas(remota.estrellasTema, local.estrellasTema);
   unida.premios = unir(p => p.id, remota.premios, local.premios);
   if (local.ajustesOro || remota.ajustesOro) unida.ajustesOro = remota.ajustesOro ?? [];
   if (local.compras || remota.compras) unida.compras = fusionarCompras(unida, local.compras, remota.compras);

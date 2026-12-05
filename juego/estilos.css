@@ -157,20 +157,24 @@ button[disabled] { cursor: default; }
 .inicio-aventura > button .icon { margin-left: auto; }
 .inicio-aventura-vacia { display: grid; justify-items: start; align-content: center; min-height: 114px; padding: 15px 17px; border: 1px dashed #cab7d7; border-radius: 12px; background: linear-gradient(120deg,#f5eef9,#fffaf0); }
 .inicio-aventura-vacia > .icon { width: 32px; height: 32px; margin-bottom: 4px; color: var(--royal); }
-.inicio-recomendacion { position: relative; overflow: hidden; padding: 18px 20px 16px 82px; border-color: #d5c1e1; background: linear-gradient(135deg,#f7effb,#eee4f5 62%,#fff7e7); }
+.inicio-recomendacion { position: relative; overflow: hidden; display: grid; grid-template-columns: 138px minmax(0,1fr); gap: 4px 12px; align-items: center; padding: 18px 20px 18px 12px; border-color: #d5c1e1; background: linear-gradient(135deg,#f7effb,#eee4f5 62%,#fff7e7); }
 .inicio-recomendacion::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: linear-gradient(var(--royal-hover),#d9b465); }
-.inicio-recomendacion-icono { position: absolute; top: 20px; left: 19px; display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid #d3b8e3; border-radius: 15px; background: #fffafd; box-shadow: 0 4px 11px #39234b12; }
-.inicio-recomendacion-icono svg { width: 29px; height: 29px; fill: #9866b0; stroke: #68418b; stroke-width: 1.2; }
+.inicio-recomendacion-loki { margin: 0; }
+.inicio-recomendacion-loki .retrato-mascota { width: 100%; height: 178px; object-fit: contain; filter: drop-shadow(0 6px 7px #39234b44); }
+.inicio-recomendacion-texto { position: relative; padding: 14px 18px 15px; border: 1px solid #d3b8e3; border-radius: 16px; background: #fffafd; box-shadow: 0 5px 14px #39234b14; }
+.inicio-recomendacion-texto::before { content: ""; position: absolute; left: -8px; top: calc(50% - 7px); width: 14px; height: 14px; border: solid #d3b8e3; border-width: 0 0 1px 1px; background: #fffafd; transform: rotate(45deg); }
 .inicio-recomendacion h2 { font-size: 1.22rem; margin: 0 0 7px; }
-.inicio-recomendacion > p:not(.inicio-kicker) { color: #574568; margin: 0 0 14px; font-size: .94rem; }
+.inicio-recomendacion-texto > p:not(.inicio-kicker) { color: #574568; margin: 0 0 12px; font-size: .94rem; }
+.inicio-recomendacion-texto > p:last-child { margin-bottom: 0; }
 .inicio-recomendacion .secondary { min-height: 42px; font-size: .82rem; }
 .inicio-mundos { margin-top: 20px; }
 .inicio-mundos .inicio-seccion-titulo { margin-bottom: 10px; }
-.mundos { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(100%,330px),380px)); gap: 16px; }
+.mundo-card { max-width: 380px; }
+.mundos { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(100%,300px),1fr)); gap: 16px; }
 .mundo-card { display: flex; flex-direction: column; align-items: stretch; min-width: 0; padding: 0; overflow: hidden; border: 1px solid #d6c4a8; border-radius: 15px; background: #fffaf0; color: #402959; text-align: left; font: inherit; box-shadow: 0 8px 20px #39234b18; transition: transform .16s ease,box-shadow .16s ease,border-color .16s ease; }
 .mundo-card:hover { transform: translateY(-2px); border-color: #b89155; box-shadow: 0 12px 26px #39234b25; }
 .mundo-card:active { transform: translateY(0); }
-.mundo-card-arte { position: relative; display: flex; align-items: end; justify-content: space-between; height: 132px; padding: 12px 15px; overflow: hidden; color: #fff1cb; background: linear-gradient(0deg,#231735c9,transparent 75%),linear-gradient(110deg,#39284922,#281b3970),var(--escenario) center 38% / cover; }
+.mundo-card-arte { position: relative; display: flex; align-items: end; justify-content: space-between; height: 132px; padding: 12px 15px; overflow: hidden; color: #fff1cb; background: linear-gradient(0deg,#231735c9,transparent 75%),linear-gradient(110deg,#39284922,#281b3970),var(--mundo-arte,var(--escenario)) var(--mundo-pos,center 38%) / var(--mundo-tamano,cover); }
 .mundo-card-arte::after { content: ""; position: absolute; inset: 0; border-bottom: 1px solid #ddc89d; box-shadow: inset 0 0 24px #1d14273b; pointer-events: none; }
 .mundo-card-arte svg { width: 48px; height: 48px; fill: #ffefc8; stroke: #4e3b65; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 3px 4px #20162f77); }
 .mundo-card-arte > span { position: relative; z-index: 1; padding: 3px 7px; border: 1px solid #f2db9c67; border-radius: 6px; background: #291c3ebc; font-size: .62rem; font-weight: bold; letter-spacing: .12em; }
@@ -208,8 +212,7 @@ button[disabled] { cursor: default; }
   .inicio-aventura-vacia h3, .inicio-aventura-vacia p { grid-column: 2; }
   .inicio-aventura-vacia h3 { margin: 0; }
   .inicio-aventura-vacia p { margin: 0; }
-  .inicio-recomendacion { padding-block: 14px 12px; }
-  .inicio-recomendacion-icono { top: 15px; }
+  .inicio-recomendacion { padding-block: 14px; }
   .inicio-mundos { margin-top: 13px; }
   .inicio-mundos .inicio-seccion-titulo { margin-bottom: 7px; }
   .mundo-card-arte { height: 110px; }
@@ -234,8 +237,9 @@ button[disabled] { cursor: default; }
   .inicio-contenido { padding-block: 20px 42px; }
   .inicio-tablero { grid-template-columns: 1fr; gap: 13px; }
   .inicio-aventuras { padding: 16px; }
-  .inicio-recomendacion { padding: 18px 18px 17px 70px; }
-  .inicio-recomendacion-icono { top: 19px; left: 15px; width: 42px; height: 42px; }
+  .inicio-recomendacion { grid-template-columns: 86px minmax(0,1fr); gap: 0 10px; padding: 14px 14px 14px 8px; }
+  .inicio-recomendacion-loki .retrato-mascota { height: 92px; }
+  .inicio-recomendacion-texto { padding: 11px 13px 12px; }
   .inicio-mundos { margin-top: 22px; }
   .mundos { grid-template-columns: minmax(0,1fr); }
   .mundo-card { width: 100%; max-width: 420px; }
@@ -452,9 +456,6 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
 .loki-portrait { display: flex; justify-content: center; position: relative; width: 100%; height: 180px; margin-bottom: -10px; pointer-events: none; z-index: 1; }
 .loki-portrait::before { content: ""; position: absolute; z-index: 0; bottom: 6px; left: 50%; width: 142px; height: 24px; transform: translateX(-50%); border: 1px solid #e5dce9; border-radius: 50%; background: linear-gradient(#fff,#f1edf4); box-shadow: 0 5px 8px #39205026; }
 .loki-portrait .loki-con-capas { width: 205px; height: 205px; object-fit: contain; transform-origin: center 92%; filter: drop-shadow(0 7px 7px #39205033); }
-.loki[data-accesorio="estrella"] .loki-portrait::after, .loki[data-accesorio="laurel"] .loki-portrait::after { position: absolute; bottom: 6px; right: 18%; padding: 3px 7px; border-radius: 50%; background: #fff2c6; border: 1px solid #c99c42; }
-.loki[data-accesorio="estrella"] .loki-portrait::after { content: "⭐"; }
-.loki[data-accesorio="laurel"] .loki-portrait::after { content: "🌿"; }
 .loki[data-pose="celebrate"] img, .loki[data-pose="encourage"] img { clip-path: inset(4.25% 0 0); }
 .loki[data-pose="idle"] img { animation: breathe 3.8s ease-in-out infinite; }
 .loki[data-pose="celebrate"] img { animation: jump .68s ease-out; }
@@ -566,11 +567,11 @@ body:has(#consulta[open] .dialog-loki:not([hidden])) #loki { visibility: hidden;
   .mapa-marco { padding: 5px; }
   .mapa-lienzo { border-radius: 8px; }
   .mapa-nodo { width: 68px; min-height: 62px; }
-  .mapa-hito { width: 41px; height: 41px; }
-  .mapa-hito svg { width: 29px; height: 29px; }
-  .mapa-sello { min-width: 18px; height: 18px; font-size: .58rem; }
+  .mapa-hito { width: 30px; height: 30px; }
+  .mapa-hito svg { width: 21px; height: 21px; }
+  .mapa-sello { top: -5px; right: -7px; min-width: 16px; height: 16px; padding-inline: 2px; font-size: .52rem; }
   .mapa-nodo-titulo { max-width: 68px; min-height: 16px; padding: 1px 3px; font-size: .49rem; }
-  .mapa-jefe { width: 78px; padding: 4px; border-radius: 9px; }
+  .mapa-jefe { top: 2%; right: auto; left: 2%; width: 78px; padding: 4px; border-radius: 9px; }
   .mapa-jefe-arte { width: 38px; height: 38px; }
   .mapa-jefe-arte svg { width: 28px; height: 28px; }
   .mapa-jefe b { font-size: .59rem; }
@@ -696,3 +697,20 @@ body:has(#consulta[open] .dialog-loki:not([hidden])) #loki { visibility: hidden;
 @keyframes aura-flotar { from { transform: translateY(2px); } to { transform: translateY(-3px); } }
 @media (prefers-reduced-motion: reduce) { .aura-particula { animation: none; } }
 
+
+/* Avisos rutinarios de guardado: se leen con lector de pantalla y en «Cuenta y progreso», pero no ocupan la pantalla. */
+.estado-nube-discreto, .app-version-oculta { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Estado de la nube: flota sobre la pantalla y nunca ocupa sitio, así que no mueve lo que se está jugando. */
+#estado-nube { position: fixed; left: 16px; bottom: 16px; z-index: 60; max-width: min(420px, calc(100vw - 32px)); margin: 0; padding: 8px 14px; border: 1px solid #e5c875aa; border-radius: 12px; background: #231636ea; color: #fff4df; box-shadow: 0 6px 18px #12091f66; font-size: .84rem; line-height: 1.3; text-align: left; pointer-events: none; }
+#estado-nube.estado-nube-discreto { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; border: 0; clip: rect(0 0 0 0); white-space: nowrap; box-shadow: none; }
+/* Guardar suele ser instantáneo: solo se muestra si tarda más de un segundo. */
+#estado-nube.estado-nube-guardando { opacity: 0; animation: estado-nube-aparece .25s ease 1.2s forwards; }
+@keyframes estado-nube-aparece { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { #estado-nube.estado-nube-guardando { animation-duration: .01s; } }
+@media (max-width: 700px) { #estado-nube { left: 8px; bottom: 8px; max-width: calc(100vw - 16px); font-size: .8rem; } }
+
+/* Instrucción de la pregunta: qué hay que hacer, siempre visible encima del enunciado. */
+.question-instruction { margin: 0 0 6px; padding-left: 9px; border-left: 3px solid #b99ad6; color: #4a2d6c; font-size: .98rem; font-weight: 700; line-height: 1.35; }
+.ilustracion-pregunta { margin: 10px auto; max-width: 240px; }
+.ilustracion-pregunta .visual-ampliar img { border-radius: 14px; }

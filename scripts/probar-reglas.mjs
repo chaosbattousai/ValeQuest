@@ -57,32 +57,37 @@ assert.equal(new Set(jefeLargo.preguntas.map(p => p.temaId)).size, 58);
 assert.equal(jefeLargo.coberturaReducida, true);
 assert.deepEqual(repartirPreguntas([[1, 3], [2, 4]], 3), [1, 2, 3]);
 
-const conSolucion = tema.preguntas.find(p => p.pistasReveladoras?.includes(2));
-const intentoConAyuda = crearMision({ ...tema, preguntas: [conSolucion] });
-const fichaConAyuda = intentoConAyuda.preguntas[conSolucion.id];
-fichaConAyuda.ayudas.push("pista-2");
-fichaConAyuda.borrador = correcta(conSolucion);
-registrarRevision(intentoConAyuda, conSolucion, fichaConAyuda, evaluar(conSolucion, fichaConAyuda.borrador));
-assert.equal(fichaConAyuda.acertada, false, "Consultar una pista que revela la clave deja pendiente la comprobación");
-assert.ok(fichaConAyuda.revisiones[0].ayudas.includes("solucion"));
+const conAyuda = tema.preguntas[0];
+const intentoConAyuda = crearMision({ ...tema, preguntas: [conAyuda] });
+const fichaConAyuda = intentoConAyuda.preguntas[conAyuda.id];
+fichaConAyuda.ayudas.push("pista-1", "pista-2");
+fichaConAyuda.borrador = correcta(conAyuda);
+registrarRevision(intentoConAyuda, conAyuda, fichaConAyuda, evaluar(conAyuda, fichaConAyuda.borrador));
+assert.equal(fichaConAyuda.acertada, true, "Las pistas guían y no impiden acertar");
+const intentoConSolucion = crearMision({ ...tema, preguntas: [conAyuda] });
+const fichaConSolucion = intentoConSolucion.preguntas[conAyuda.id];
+fichaConSolucion.ayudas.push("solucion");
+fichaConSolucion.borrador = correcta(conAyuda);
+registrarRevision(intentoConSolucion, conAyuda, fichaConSolucion, evaluar(conAyuda, fichaConSolucion.borrador));
+assert.equal(fichaConSolucion.acertada, false, "Ver la solución deja pendiente la comprobación");
 
 // Oro: límite diario para repasos y semanal por materia para el Dragón.
 const lunes = new Date(2026, 10, 30, 12).getTime(), dia = 86400000;
 const cartera = { xpIds: ["a"] };
-assert.equal(premiarRepaso(cartera, lunes), 5);
+assert.equal(premiarRepaso(cartera, lunes), 50);
 assert.equal(premiarRepaso(cartera, lunes + 3600000), 0);
-assert.equal(premiarRepaso(cartera, lunes + dia), 5);
+assert.equal(premiarRepaso(cartera, lunes + dia), 50);
 const dragon = aciertos => ({ preguntas: Array.from({ length: 10 }, (_, i) => ({ correcta: i < aciertos })) });
 assert.equal(premiarDragon(cartera, "m", dragon(7), lunes), 0);
-assert.equal(premiarDragon(cartera, "m", dragon(8), lunes), 15);
+assert.equal(premiarDragon(cartera, "m", dragon(8), lunes), 150);
 assert.equal(premiarDragon(cartera, "m", dragon(10), lunes + 6 * dia), 0);
-assert.equal(premiarDragon(cartera, "m", dragon(10), lunes + 7 * dia), 15);
-assert.equal(oroTotal(cartera), 41);
+assert.equal(premiarDragon(cartera, "m", dragon(10), lunes + 7 * dia), 150);
+assert.equal(oroTotal(cartera), 401);
 assert.equal(premiosValidos(cartera.premios), true);
 assert.equal(premiosValidos([cartera.premios[0], cartera.premios[0]]), false);
 
 // Fusión: no se pierde lo ganado en ninguno de los dos dispositivos.
-const base = () => ({ version: 2, temaActivo: null, misiones: {}, historial: {}, preferencias: {}, xpIds: [] });
+const base = () => ({ version: 2, economia: 2, temaActivo: null, misiones: {}, historial: {}, preferencias: {}, xpIds: [] });
 const antigua = resolver(crearMision(tema), 1000);
 const reciente = resolver(crearMision(tema, [...antigua.fases.practica, ...antigua.fases.reto]), 5000);
 const local = { ...base(), misiones: { [tema.id]: reciente }, temaActivo: tema.id, xpIds: [tema.preguntas[0].id], premios: [cartera.premios[0]] };
@@ -182,7 +187,7 @@ assert.equal(actual.xpIds.length, 2);
 assert.match(estado, /combinó/);
 
 // Dos dispositivos pueden intentar gastar el mismo oro antes de sincronizar.
-const chapita = { id: "chapita-lunar", precio: 20 };
+const chapita = { id: "chapita-lunar", precio: 20 }; // precio en cobre
 const panuelo = { id: "panuelo-azul", precio: 20 };
 const carteraTienda = { ...base(), premios: Array.from({ length: 4 }, (_, i) => ({ id: `repaso:${i}`, cantidad: 5, momento: i })) };
 const localCompra = compraPara(carteraTienda, chapita, "compra-local", 1);

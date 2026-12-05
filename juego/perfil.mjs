@@ -1,13 +1,13 @@
 import { registro, restaurarMision } from "./misiones.mjs";
 import { evaluar } from "./ejercicios.mjs";
-import { ajustesOroValidos, premiosValidos } from "./premios.mjs";
+import { ajustesOroValidos, migrarEconomia, premiosValidos, VERSION_ECONOMIA } from "./premios.mjs";
 import { comprasValidas, equipoValido } from "./compras.mjs";
 
 export const clavePerfil = "valequest.perfil";
 const claveAnterior = "valequest.entrenamiento";
 const formato = "valequest-progreso";
 const version = 2;
-const nuevoPerfil = () => ({ version, temaActivo: null, misiones: {}, historial: {}, preferencias: {} });
+const nuevoPerfil = () => ({ version, economia: VERSION_ECONOMIA, temaActivo: null, misiones: {}, historial: {}, preferencias: {} });
 const avisoMemoria = "Puedes jugar. En este navegador, el avance de esta sesión solo dura mientras la página esté abierta. Descarga una copia antes de cerrar.";
 
 function migrarV1(anterior, temas, ahora) {
@@ -40,6 +40,8 @@ function validarPerfil(perfil, temas) {
   const preguntas = new Map([...temas.values()].flatMap(tema => tema.preguntas.map(p => [p.id, { pregunta: p, temaId: tema.id }])));
   if (perfil.xpIds !== undefined && (!Array.isArray(perfil.xpIds)
     || new Set(perfil.xpIds).size !== perfil.xpIds.length || !perfil.xpIds.every(id => preguntas.has(id)))) return false;
+  if (perfil.estrellasTema !== undefined && !registro(perfil.estrellasTema)) return false; // los valores fuera de rango se descartan al leer
+  if (perfil.economia !== undefined && perfil.economia !== VERSION_ECONOMIA) return false;
   if (perfil.premios !== undefined && !premiosValidos(perfil.premios)) return false;
   if (perfil.ajustesOro !== undefined && !ajustesOroValidos(perfil.ajustesOro)) return false;
   if (!comprasValidas(perfil) || !equipoValido(perfil)) return false;
@@ -52,6 +54,7 @@ function validarPerfil(perfil, temas) {
     && Array.isArray(intento.preguntas) && intento.preguntas.length > 0
     && Number.isInteger(intento.indice) && (activo ? intento.indice >= 0 && intento.indice < intento.preguntas.length : intento.indice === intento.preguntas.length)
     && (activo || typeof intento.fecha === "string")
+    && (intento.temasElegidos === undefined || (Array.isArray(intento.temasElegidos) && intento.temasElegidos.every(id => typeof id === "string")))
     && intento.preguntas.every((ficha, i) => {
       const entrada = preguntas.get(ficha?.id);
       if (!entrada || entrada.temaId !== ficha.temaId || typeof ficha.capituloId !== "string" || !Array.isArray(ficha.opciones)) return false;
@@ -90,7 +93,7 @@ function leer(texto, temas, ahora, perfilId) {
     throw new Error("La copia pertenece a otra cuenta de ValeQuest.");
   }
   const base = valor?.formato === formato ? valor.perfil : valor;
-  const perfil = base?.version === 1 ? migrarV1(base, temas, ahora) : base;
+  const perfil = migrarEconomia(base?.version === 1 ? migrarV1(base, temas, ahora) : base);
   if (!validarPerfil(perfil, temas)) throw new Error("La copia es incompatible o está dañada.");
   return perfil;
 }

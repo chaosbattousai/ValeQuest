@@ -16,6 +16,28 @@ export function registrarEncuentro(datos, intento, materiaId) {
   }
 }
 
+// Logros del Dragón: enfrentarlo varias veces y haber visto todo su banco. Los hitos usan el prefijo `enfrentar-dragon:`
+// que ya acepta el validador del perfil, y se guardan para no perderse si el banco crece.
+export const VECES_DRAGON = [3, 10];
+
+export function progresoDragon(materia, capitulos, simulacros, materiaDeIntento) {
+  const dragones = (simulacros ?? []).filter(intento => intento.tipo === "dragon" && materiaDeIntento(intento) === materia.id);
+  const banco = new Set(materia.capitulos.flatMap(({ id }) => (capitulos[id]?.temas ?? []).flatMap(tema =>
+    (tema.preguntas ?? []).filter(pregunta => pregunta.aptaParaSimulacro !== false).map(pregunta => pregunta.id))));
+  const vistas = new Set(dragones.flatMap(intento => intento.preguntas.map(pregunta => pregunta.id)).filter(id => banco.has(id)));
+  return { veces: dragones.length, bancoTotal: banco.size, bancoVisto: vistas.size };
+}
+
+export function registrarLogrosDragon(datos, materia, capitulos, materiaDeIntento) {
+  const { veces, bancoTotal, bancoVisto } = progresoDragon(materia, capitulos, datos.simulacros, materiaDeIntento);
+  let cambio = false;
+  for (const meta of VECES_DRAGON) {
+    if (veces >= meta && registrarHito(datos, `enfrentar-dragon:veces${meta}-${materia.id}`)) cambio = true;
+  }
+  if (bancoTotal > 0 && bancoVisto >= bancoTotal && registrarHito(datos, `enfrentar-dragon:banco-${materia.id}`)) cambio = true;
+  return cambio;
+}
+
 function avanceCapitulo(capitulo, superado) {
   const total = capitulo.temas.length;
   const completadas = capitulo.temas.filter(tema => superado(tema.id)).length;
@@ -55,12 +77,19 @@ export function galeriaDeLogros({ catalogo, capitulos, datos, superado, materiaD
     const idMundo = `mundo:${materia.id}`;
     const dragones = intentos.filter(i => i.tipo === "dragon" && materiaDeIntento(i) === materia.id);
     const idDragon = `enfrentar-dragon:${materia.id}`;
+    const progresoMateria = progresoDragon(materia, capitulos, terminados, materiaDeIntento);
     const principales = [
       logro(idMundo, "castillo", "Mundo superado", "Supera todas las misiones del mundo.", hitos.has(idMundo) || mundoSuperado(materia, capitulos, superado)),
       logro(idDragon, "dragon", "Cara a cara con el Dragón", "Inicia un desafío contra el Dragón Examen.", hitos.has(idDragon) || dragones.length > 0),
       logro(`vencer-dragon:${materia.id}`, "trofeo", "Dragón superado", "Termina el desafío con al menos 80 % de aciertos.", dragones.some(i =>
         i.preguntas.length > 0 && i.indice === i.preguntas.length
-        && i.preguntas.filter(p => p.correcta).length / i.preguntas.length >= bonificaciones.aprobadoDragon))
+        && i.preguntas.filter(p => p.correcta).length / i.preguntas.length >= bonificaciones.aprobadoDragon)),
+      logro(`dragon-veces:3:${materia.id}`, "dragon", "Aprendiz de dragones", `Enfrenta al Dragón 3 veces. Llevas ${Math.min(progresoMateria.veces, 3)} de 3.`,
+        hitos.has(`enfrentar-dragon:veces3-${materia.id}`) || progresoMateria.veces >= 3),
+      logro(`dragon-veces:10:${materia.id}`, "trofeo", "Cazadora de dragones", `Enfrenta al Dragón 10 veces. Llevas ${Math.min(progresoMateria.veces, 10)} de 10.`,
+        hitos.has(`enfrentar-dragon:veces10-${materia.id}`) || progresoMateria.veces >= 10),
+      logro(`dragon-banco:${materia.id}`, "libro", "Memoria de dragón", `Ve todas las preguntas del banco del Dragón. Has visto ${progresoMateria.bancoVisto} de ${progresoMateria.bancoTotal} preguntas.`,
+        hitos.has(`enfrentar-dragon:banco-${materia.id}`) || (progresoMateria.bancoTotal > 0 && progresoMateria.bancoVisto >= progresoMateria.bancoTotal))
     ];
     const parciales = materia.capitulos.map(({ id }) => {
       const capitulo = capitulos[id];
@@ -73,7 +102,7 @@ export function galeriaDeLogros({ catalogo, capitulos, datos, superado, materiaD
           logro(`parcial:${id}`, "castillo", "Parcial completado", `Supera todas sus misiones. ${avance.completadas} de ${avance.total}.`,
             hitos.has(`parcial:${id}`) || avance.superado),
           logro(idJefe, "escudo", "Cara a cara con el jefe", "Inicia el combate del parcial.", hitos.has(idJefe) || jefes.length > 0),
-          logro(`vencer-jefe:${id}`, "trofeo", "Jefe del parcial vencido", "Termina un combate con victoria.", jefes.some(i => i.combate && resultadoJefe(i).victoria))
+          logro(`vencer-jefe:${id}`, "trofeo", "Jefe del parcial vencido", "Termina un combate con victoria.", jefes.some(i => i.combate && !i.temasElegidos && resultadoJefe(i).victoria))
         ],
         misiones: capitulo.temas.map(tema => logro(`mision:${tema.id}`, "bandera", tema.nombre,
           "Supera la misión con al menos 80 % de aciertos.", superado(tema.id)))
@@ -82,6 +111,28 @@ export function galeriaDeLogros({ catalogo, capitulos, datos, superado, materiaD
     return { id: materia.id, nombre: materia.nombre, principales, parciales };
   });
   return { generales, mundos };
+}
+
+// Las medallas académicas y de combate no se compran: se ganan con estos logros. No guardan nada nuevo,
+// se calculan de la partida. Añadir aquí la materia cuando se cree una nueva.
+const medallaDeMateria = { sociales: "medals-social-studies", lenguaje: "medals-language", ingles: "medals-english",
+  science: "medals-science", matematicas: "medals-math", frances: "medals-french" };
+
+export function medallasDeLogro({ mundos }) {
+  const cuantos = (logros, prefijo) => logros.filter(l => l.id.startsWith(prefijo) && l.obtenido).length;
+  // Las medallas de parcial (materia y Gólem) llevan el número del parcial en el rombo.
+  const ganadas = (mundo, prefijo) => mundo.parciales.flatMap((parcial, indice) =>
+    parcial.logros.some(l => l.id === `${prefijo}:${parcial.id}` && l.obtenido)
+      ? [Number(/parcial(\d+)$/u.exec(parcial.id)?.[1] ?? indice + 1)] : []);
+  const porParcial = (id, lista, requisito) => ({ id, veces: lista.length, ganadas: lista, requisito, unidad: ["parcial", "parciales"] });
+  const academicas = mundos.filter(mundo => medallaDeMateria[mundo.id]).map(mundo => porParcial(medallaDeMateria[mundo.id],
+    ganadas(mundo, "parcial").map(numero => ({ numero, texto: `parcial ${numero}` })), `Completa el parcial 1 de ${mundo.nombre}.`));
+  const golem = porParcial("medals-boss-victory", mundos.flatMap(mundo =>
+    ganadas(mundo, "vencer-jefe").map(numero => ({ numero, mundo: mundo.id, texto: `${mundo.nombre}, parcial ${numero}` }))), "Vence al jefe de un parcial.");
+  return [...academicas, golem,
+    // El Dragón es del año completo: una sola medalla.
+    { id: "medals-dragon-victory", veces: cuantos(mundos.flatMap(m => m.principales), "vencer-dragon:"),
+      requisito: "Vence a un Dragón con al menos 80 %.", unidad: ["Dragón", "Dragones"] }];
 }
 
 export function logrosObtenidos({ generales, mundos }) {

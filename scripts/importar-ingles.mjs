@@ -19,7 +19,7 @@ for (const grupo of datos) {
   const aid=id+'-reglas'; ayudas[aid]={titulo,etiqueta:'Ver explicación y reglas',tipo:'html',html:explicacion};
   const preguntas=seccion.items.map((q,i)=>{
    const texto=limpiar(q.s); const icono=q.e||'';
-   const enunciado=texto==='___' ? `${icono} ${seccion.o ? 'Elige la palabra que corresponde al dibujo.' : 'Escribe en inglés la palabra que corresponde al dibujo.'}` : `${icono ? icono+' ' : ''}${texto}`;
+   const enunciado=texto==='___' ? (icono ? `${icono} ${seccion.o ? 'Elige la palabra que corresponde al dibujo.' : 'Escribe en inglés la palabra que corresponde al dibujo.'}` : 'Elige la oración bien escrita.') : `${icono ? icono+' ' : ''}${texto}`;
    const respuesta=[].concat(q.a); const explicacionRespuesta=limpiar(q.h)||`La respuesta de la guía es: ${respuesta[0]}.`;
    const p={id:`${id}-p${i+1}`,conceptoId:concepto,dificultad:seccion.o?1:2,enunciado,pistas:[`Revisa la explicación de ${titulo} y piensa en el contexto antes de responder.`,explicacionRespuesta],explicacion:explicacionRespuesta,ayudas:[aid],fuenteId:'guia-ingles'};
    if(seccion.o){p.tipo='opcion-multiple'; const opciones=q.o||seccion.o; p.opciones=opciones.map((texto,j)=>({id:`o${j+1}`,texto})); const pos=opciones.findIndex(x=>x.toLocaleLowerCase('en')===respuesta[0].toLocaleLowerCase('en')); if(pos<0)throw Error(`${p.id}: respuesta fuera de opciones`); p.respuesta={opcionId:`o${pos+1}`};}

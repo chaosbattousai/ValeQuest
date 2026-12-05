@@ -1,0 +1,114 @@
+{
+  "nota": "Preguntas en espera: dicen «según el mapa del cuaderno», pero el mapa todavía no se muestra en el juego. No se cargan ni cuentan. Para devolverlas: mostrar el mapa como recurso visual, copiar cada pregunta a su tema (sociales-parcial1-plu1) y volver a poner cantidadPreguntasMision en 17.",
+  "capituloId": "sociales-parcial1",
+  "temaId": "sociales-parcial1-plu1",
+  "preguntas": [
+    {
+      "id": "sociales-parcial1-plu1-09",
+      "conceptoId": "sociales-burguesia-comercial",
+      "tipo": "opcion-multiple",
+      "dificultad": 1,
+      "enunciado": "Según el mapa, ¿qué grupo eran los “comerciantes y empresarios con poder”?",
+      "contexto": "El mapa del cuaderno sobre los grupos económicos del período plutocrático.",
+      "icono": "🏢",
+      "opciones": [
+        {
+          "id": "opcion-1",
+          "texto": "La burguesía comercial"
+        },
+        {
+          "id": "opcion-2",
+          "texto": "Los obreros"
+        },
+        {
+          "id": "opcion-3",
+          "texto": "Los militares jóvenes"
+        },
+        {
+          "id": "opcion-4",
+          "texto": "Los poetas"
+        }
+      ],
+      "respuesta": {
+        "opcionId": "opcion-1"
+      },
+      "pistas": [
+        "Busca el nombre de un grupo social dedicado al comercio y los negocios, distinto de los trabajadores asalariados.",
+        "Burguesía comercial = comerciantes y empresarios con poder."
+      ],
+      "explicacion": "Burguesía comercial = comerciantes y empresarios con poder.",
+      "ayudas": [
+        "pluto",
+        "linea"
+      ],
+      "fuenteId": "guia-sociales-parcial1",
+      "posicionOriginal": 9,
+      "pistasReveladoras": [
+        2
+      ]
+    },
+    {
+      "id": "sociales-parcial1-plu1-17",
+      "conceptoId": "sociales-burguesia-comercial",
+      "tipo": "unir",
+      "dificultad": 2,
+      "enunciado": "Une cada grupo con lo que hacía (mapa del cuaderno).",
+      "elementos": [
+        {
+          "id": "elemento-1",
+          "texto": "Burguesía comercial"
+        },
+        {
+          "id": "elemento-2",
+          "texto": "Exportaciones"
+        },
+        {
+          "id": "elemento-3",
+          "texto": "Bancos"
+        },
+        {
+          "id": "elemento-4",
+          "texto": "Cacao"
+        }
+      ],
+      "opciones": [
+        {
+          "id": "opcion-1",
+          "texto": "Comerciantes y empresarios con poder"
+        },
+        {
+          "id": "opcion-2",
+          "texto": "Venta de productos al exterior"
+        },
+        {
+          "id": "opcion-3",
+          "texto": "Controlaban gran parte de la economía"
+        },
+        {
+          "id": "opcion-4",
+          "texto": "Principal producto de exportación"
+        }
+      ],
+      "respuesta": {
+        "asignaciones": {
+          "elemento-1": "opcion-1",
+          "elemento-2": "opcion-2",
+          "elemento-3": "opcion-3",
+          "elemento-4": "opcion-4"
+        }
+      },
+      "pistas": [
+        "En cada fila, distingue si el nombre se refiere a un grupo, una actividad, una institución o un producto.",
+        "Distingue a las instituciones que emitían dinero, las ventas al exterior y el cultivo que las sostenía."
+      ],
+      "pistaOriginal": "Revisa el resumen 💰 del período plutocrático.",
+      "explicacion": "La burguesía comercial reunía a comerciantes y empresarios. Los bancos controlaban buena parte de la economía. Las exportaciones eran las ventas al exterior, y el cacao era el principal producto exportado.",
+      "ayudas": [
+        "pluto",
+        "linea"
+      ],
+      "fuenteId": "guia-sociales-parcial1",
+      "posicionOriginal": 17
+    }
+  ]
+}

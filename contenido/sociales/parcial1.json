@@ -3182,22 +3182,31 @@
           "tipo": "escrita",
           "dificultad": 3,
           "enunciado": "García Moreno inició el ___.",
-          "instruccion": "Escribe la palabra o el dato que falta.",
+          "instruccion": "Escribe una palabra que complete la frase: hay más de una respuesta correcta.",
           "icono": "🚂",
           "respuesta": {
             "aceptadas": [
-              "ferrocarril",
-              "el ferrocarril",
-              "tren"
+             "ferrocarril",
+             "el ferrocarril",
+             "tren",
+             "el tren",
+             "observatorio",
+             "el observatorio",
+             "observatorio astronómico",
+             "el observatorio astronómico"
             ],
-            "ignorarTildes": true
+            "ignorarTildes": true,
+            "complementos": [
+             { "respuestas": ["ferrocarril", "el ferrocarril", "tren", "el tren"], "nota": "Correcto: inició el ferrocarril. ¡También inició el observatorio astronómico!" },
+             { "respuestas": ["observatorio", "el observatorio", "observatorio astronómico", "el observatorio astronómico"], "nota": "Correcto: inició el observatorio astronómico. ¡También inició el ferrocarril!" }
+            ]
           },
           "mostrarSolucionAlFallar": true,
           "pistas": [
             "Completa con el nombre formal del transporte que circula sobre rieles.",
             "El ferrocarril (tren)."
           ],
-          "explicacion": "El ferrocarril (tren).",
+          "explicacion": "García Moreno inició el ferrocarril y el observatorio astronómico: las dos respuestas valen.",
           "ayudas": [
             "personajes"
           ],
@@ -5326,20 +5335,25 @@
           "tipo": "escrita",
           "dificultad": 3,
           "enunciado": "La educación fue laica y ___.",
-          "instruccion": "Escribe la palabra o el dato que falta.",
+          "instruccion": "Escribe una palabra que complete la frase: hay más de una respuesta correcta.",
           "icono": "📚",
           "respuesta": {
             "aceptadas": [
-              "gratuita"
+             "gratuita",
+             "obligatoria"
             ],
-            "ignorarTildes": true
+            "ignorarTildes": true,
+            "complementos": [
+             { "respuestas": ["gratuita"], "nota": "Correcto: laica y gratuita. ¡También era obligatoria!" },
+             { "respuestas": ["obligatoria"], "nota": "Correcto: laica y obligatoria. ¡También era gratuita!" }
+            ]
           },
           "mostrarSolucionAlFallar": true,
           "pistas": [
             "«Laica» habla de religión. La otra palabra indica cómo era el cobro por estudiar.",
             "Laica y gratuita."
           ],
-          "explicacion": "Laica y gratuita.",
+          "explicacion": "La educación fue laica, gratuita y obligatoria: las dos respuestas valen.",
           "ayudas": [
             "personajes",
             "glos"
@@ -6599,50 +6613,6 @@
           ]
         },
         {
-          "id": "sociales-parcial1-plu1-09",
-          "conceptoId": "sociales-burguesia-comercial",
-          "tipo": "opcion-multiple",
-          "dificultad": 1,
-          "enunciado": "Según el mapa, ¿qué grupo eran los “comerciantes y empresarios con poder”?",
-          "contexto": "El mapa del cuaderno sobre los grupos económicos del período plutocrático.",
-          "icono": "🏢",
-          "opciones": [
-            {
-              "id": "opcion-1",
-              "texto": "La burguesía comercial"
-            },
-            {
-              "id": "opcion-2",
-              "texto": "Los obreros"
-            },
-            {
-              "id": "opcion-3",
-              "texto": "Los militares jóvenes"
-            },
-            {
-              "id": "opcion-4",
-              "texto": "Los poetas"
-            }
-          ],
-          "respuesta": {
-            "opcionId": "opcion-1"
-          },
-          "pistas": [
-            "Busca el nombre de un grupo social dedicado al comercio y los negocios, distinto de los trabajadores asalariados.",
-            "Burguesía comercial = comerciantes y empresarios con poder."
-          ],
-          "explicacion": "Burguesía comercial = comerciantes y empresarios con poder.",
-          "ayudas": [
-            "pluto",
-            "linea"
-          ],
-          "fuenteId": "guia-sociales-parcial1",
-          "posicionOriginal": 9,
-          "pistasReveladoras": [
-            2
-          ]
-        },
-        {
           "id": "sociales-parcial1-plu1-10",
           "conceptoId": "sociales-definicion-de-plutocracia",
           "tipo": "verdadero-falso",
@@ -6888,72 +6858,9 @@
           "pistasReveladoras": [
             2
           ]
-        },
-        {
-          "id": "sociales-parcial1-plu1-17",
-          "conceptoId": "sociales-burguesia-comercial",
-          "tipo": "unir",
-          "dificultad": 2,
-          "enunciado": "Une cada grupo con lo que hacía (mapa del cuaderno).",
-          "elementos": [
-            {
-              "id": "elemento-1",
-              "texto": "Burguesía comercial"
-            },
-            {
-              "id": "elemento-2",
-              "texto": "Exportaciones"
-            },
-            {
-              "id": "elemento-3",
-              "texto": "Bancos"
-            },
-            {
-              "id": "elemento-4",
-              "texto": "Cacao"
-            }
-          ],
-          "opciones": [
-            {
-              "id": "opcion-1",
-              "texto": "Comerciantes y empresarios con poder"
-            },
-            {
-              "id": "opcion-2",
-              "texto": "Venta de productos al exterior"
-            },
-            {
-              "id": "opcion-3",
-              "texto": "Controlaban gran parte de la economía"
-            },
-            {
-              "id": "opcion-4",
-              "texto": "Principal producto de exportación"
-            }
-          ],
-          "respuesta": {
-            "asignaciones": {
-              "elemento-1": "opcion-1",
-              "elemento-2": "opcion-2",
-              "elemento-3": "opcion-3",
-              "elemento-4": "opcion-4"
-            }
-          },
-          "pistas": [
-            "En cada fila, distingue si el nombre se refiere a un grupo, una actividad, una institución o un producto.",
-            "Distingue a las instituciones que emitían dinero, las ventas al exterior y el cultivo que las sostenía."
-          ],
-          "pistaOriginal": "Revisa el resumen 💰 del período plutocrático.",
-          "explicacion": "La burguesía comercial reunía a comerciantes y empresarios. Los bancos controlaban buena parte de la economía. Las exportaciones eran las ventas al exterior, y el cacao era el principal producto exportado.",
-          "ayudas": [
-            "pluto",
-            "linea"
-          ],
-          "fuenteId": "guia-sociales-parcial1",
-          "posicionOriginal": 17
         }
       ],
-      "cantidadPreguntasMision": 17
+      "cantidadPreguntasMision": 15
     },
     {
       "id": "sociales-parcial1-plu2",

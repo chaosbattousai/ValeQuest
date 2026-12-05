@@ -7678,6 +7678,951 @@
             ],
             "ignorarTildes": false
           }
+        },
+        {
+          "id": "ingles-parcial1-s2-i9",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-astronaut-1"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «a».",
+            "La respuesta es: astronaut."
+          ],
+          "explicacion": "El dibujo muestra «astronaut» (astronauta).",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-gpt-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "rocket"
+            },
+            {
+              "id": "o2",
+              "texto": "astronaut"
+            },
+            {
+              "id": "o3",
+              "texto": "tourist"
+            },
+            {
+              "id": "o4",
+              "texto": "moon"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s2-i10",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-astronaut-2"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «a».",
+            "La respuesta es: astronaut."
+          ],
+          "explicacion": "El dibujo muestra «astronaut» (astronauta).",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-gpt-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "rocket"
+            },
+            {
+              "id": "o2",
+              "texto": "tourist"
+            },
+            {
+              "id": "o3",
+              "texto": "astronaut"
+            },
+            {
+              "id": "o4",
+              "texto": "moon"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s2-i11",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-centaur-1"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «c».",
+            "La respuesta es: centaur."
+          ],
+          "explicacion": "El dibujo muestra «centaur» (centauro).",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-gpt-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "unicorn"
+            },
+            {
+              "id": "o2",
+              "texto": "griffin"
+            },
+            {
+              "id": "o3",
+              "texto": "dragon"
+            },
+            {
+              "id": "o4",
+              "texto": "centaur"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o4"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s2-i12",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-centaur-2"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «c».",
+            "La respuesta es: centaur."
+          ],
+          "explicacion": "El dibujo muestra «centaur» (centauro).",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-gpt-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "centaur"
+            },
+            {
+              "id": "o2",
+              "texto": "unicorn"
+            },
+            {
+              "id": "o3",
+              "texto": "griffin"
+            },
+            {
+              "id": "o4",
+              "texto": "dragon"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o1"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s2-i13",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-dragon-1"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «d».",
+            "La respuesta es: dragon."
+          ],
+          "explicacion": "El dibujo muestra «dragon» (dragón).",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-gpt-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "centaur"
+            },
+            {
+              "id": "o2",
+              "texto": "dragon"
+            },
+            {
+              "id": "o3",
+              "texto": "griffin"
+            },
+            {
+              "id": "o4",
+              "texto": "unicorn"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s2-i14",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-dragon-2"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «d».",
+            "La respuesta es: dragon."
+          ],
+          "explicacion": "El dibujo muestra «dragon» (dragón).",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-gpt-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "centaur"
+            },
+            {
+              "id": "o2",
+              "texto": "griffin"
+            },
+            {
+              "id": "o3",
+              "texto": "dragon"
+            },
+            {
+              "id": "o4",
+              "texto": "unicorn"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s2-i15",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-dragon-3"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «d».",
+            "La respuesta es: dragon."
+          ],
+          "explicacion": "El dibujo muestra «dragon» (dragón).",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-gpt-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "centaur"
+            },
+            {
+              "id": "o2",
+              "texto": "griffin"
+            },
+            {
+              "id": "o3",
+              "texto": "unicorn"
+            },
+            {
+              "id": "o4",
+              "texto": "dragon"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o4"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s2-i16",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-griffin-1"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «g».",
+            "La respuesta es: griffin."
+          ],
+          "explicacion": "El dibujo muestra «griffin» (grifo).",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-gpt-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "griffin"
+            },
+            {
+              "id": "o2",
+              "texto": "dragon"
+            },
+            {
+              "id": "o3",
+              "texto": "unicorn"
+            },
+            {
+              "id": "o4",
+              "texto": "harpy"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o1"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s2-i17",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-griffin-2"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «g».",
+            "La respuesta es: griffin."
+          ],
+          "explicacion": "El dibujo muestra «griffin» (grifo).",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-gpt-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "dragon"
+            },
+            {
+              "id": "o2",
+              "texto": "griffin"
+            },
+            {
+              "id": "o3",
+              "texto": "unicorn"
+            },
+            {
+              "id": "o4",
+              "texto": "harpy"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s2-i18",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-harpy-1"
+          ],
+          "pistas": [
+            "Se parece a la siren, pero esta criatura no canta: está enojada y se lleva comida.",
+            "La respuesta es: harpy."
+          ],
+          "explicacion": "El dibujo muestra «harpy» (arpía).",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-gpt-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "siren"
+            },
+            {
+              "id": "o2",
+              "texto": "mermaid"
+            },
+            {
+              "id": "o3",
+              "texto": "harpy"
+            },
+            {
+              "id": "o4",
+              "texto": "griffin"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s2-i19",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-harpy-2"
+          ],
+          "pistas": [
+            "Se parece a la siren, pero esta criatura no canta: está enojada y se lleva comida.",
+            "La respuesta es: harpy."
+          ],
+          "explicacion": "El dibujo muestra «harpy» (arpía).",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-gpt-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "siren"
+            },
+            {
+              "id": "o2",
+              "texto": "mermaid"
+            },
+            {
+              "id": "o3",
+              "texto": "griffin"
+            },
+            {
+              "id": "o4",
+              "texto": "harpy"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o4"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s2-i20",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-mermaid-1"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «m».",
+            "La respuesta es: mermaid."
+          ],
+          "explicacion": "El dibujo muestra «mermaid» (sirena (mitad pez)).",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-gpt-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "mermaid"
+            },
+            {
+              "id": "o2",
+              "texto": "siren"
+            },
+            {
+              "id": "o3",
+              "texto": "dragon"
+            },
+            {
+              "id": "o4",
+              "texto": "unicorn"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o1"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s2-i21",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-mermaid-2"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «m».",
+            "La respuesta es: mermaid."
+          ],
+          "explicacion": "El dibujo muestra «mermaid» (sirena (mitad pez)).",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-gpt-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "siren"
+            },
+            {
+              "id": "o2",
+              "texto": "mermaid"
+            },
+            {
+              "id": "o3",
+              "texto": "dragon"
+            },
+            {
+              "id": "o4",
+              "texto": "unicorn"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s2-i22",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-mermaid-3"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «m».",
+            "La respuesta es: mermaid."
+          ],
+          "explicacion": "El dibujo muestra «mermaid» (sirena (mitad pez)).",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-gpt-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "siren"
+            },
+            {
+              "id": "o2",
+              "texto": "dragon"
+            },
+            {
+              "id": "o3",
+              "texto": "mermaid"
+            },
+            {
+              "id": "o4",
+              "texto": "unicorn"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s2-i23",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-siren-1"
+          ],
+          "pistas": [
+            "Se parece a la harpy, pero esta criatura canta tranquila junto al mar.",
+            "La respuesta es: siren."
+          ],
+          "explicacion": "El dibujo muestra «siren» (sirena (mitad pájaro)).",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-gpt-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "harpy"
+            },
+            {
+              "id": "o2",
+              "texto": "mermaid"
+            },
+            {
+              "id": "o3",
+              "texto": "centaur"
+            },
+            {
+              "id": "o4",
+              "texto": "siren"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o4"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s2-i24",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-siren-2"
+          ],
+          "pistas": [
+            "Se parece a la harpy, pero esta criatura canta tranquila junto al mar.",
+            "La respuesta es: siren."
+          ],
+          "explicacion": "El dibujo muestra «siren» (sirena (mitad pájaro)).",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-gpt-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "siren"
+            },
+            {
+              "id": "o2",
+              "texto": "harpy"
+            },
+            {
+              "id": "o3",
+              "texto": "mermaid"
+            },
+            {
+              "id": "o4",
+              "texto": "centaur"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o1"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s2-i25",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-tourist-1"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «t».",
+            "La respuesta es: tourist."
+          ],
+          "explicacion": "El dibujo muestra «tourist» (turista).",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-gpt-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "astronaut"
+            },
+            {
+              "id": "o2",
+              "texto": "tourist"
+            },
+            {
+              "id": "o3",
+              "texto": "centaur"
+            },
+            {
+              "id": "o4",
+              "texto": "rocket"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s2-i26",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-tourist-2"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «t».",
+            "La respuesta es: tourist."
+          ],
+          "explicacion": "El dibujo muestra «tourist» (turista).",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-gpt-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "astronaut"
+            },
+            {
+              "id": "o2",
+              "texto": "centaur"
+            },
+            {
+              "id": "o3",
+              "texto": "tourist"
+            },
+            {
+              "id": "o4",
+              "texto": "rocket"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o3"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s2-i27",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-unicorn-1"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «u».",
+            "La respuesta es: unicorn."
+          ],
+          "explicacion": "El dibujo muestra «unicorn» (unicornio).",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-gpt-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "centaur"
+            },
+            {
+              "id": "o2",
+              "texto": "dragon"
+            },
+            {
+              "id": "o3",
+              "texto": "griffin"
+            },
+            {
+              "id": "o4",
+              "texto": "unicorn"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o4"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s2-i28",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-unicorn-2"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «u».",
+            "La respuesta es: unicorn."
+          ],
+          "explicacion": "El dibujo muestra «unicorn» (unicornio).",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-gpt-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "unicorn"
+            },
+            {
+              "id": "o2",
+              "texto": "centaur"
+            },
+            {
+              "id": "o3",
+              "texto": "dragon"
+            },
+            {
+              "id": "o4",
+              "texto": "griffin"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o1"
+          },
+          "pistasReveladoras": [
+            2
+          ]
+        },
+        {
+          "id": "ingles-parcial1-s2-i29",
+          "conceptoId": "ingles-parcial1-s2-concepto",
+          "dificultad": 1,
+          "tipo": "opcion-multiple",
+          "enunciado": "¿Qué muestra esta ilustración?",
+          "instruccion": "Mira la ilustración y elige la palabra en inglés que le corresponde.",
+          "ilustraciones": [
+            "ingles-visual-unicorn-3"
+          ],
+          "pistas": [
+            "Fíjate en la forma y los colores del dibujo. La palabra empieza con «u».",
+            "La respuesta es: unicorn."
+          ],
+          "explicacion": "El dibujo muestra «unicorn» (unicornio).",
+          "ayudas": [
+            "ingles-parcial1-s2-reglas"
+          ],
+          "fuenteId": "ingles-practica-propia",
+          "origen": "ilustraciones-gpt-2026-12",
+          "opciones": [
+            {
+              "id": "o1",
+              "texto": "centaur"
+            },
+            {
+              "id": "o2",
+              "texto": "unicorn"
+            },
+            {
+              "id": "o3",
+              "texto": "dragon"
+            },
+            {
+              "id": "o4",
+              "texto": "griffin"
+            }
+          ],
+          "respuesta": {
+            "opcionId": "o2"
+          },
+          "pistasReveladoras": [
+            2
+          ]
         }
       ]
     },
@@ -14936,6 +15881,153 @@
       "titulo": "Ilustración de vocabulario",
       "descripcion": "Dibujo para practicar palabras en inglés",
       "alt": "Un globo azul con tierra verde y nubes blancas, y una luna gris pequeña que lo orbita en una línea punteada."
+    },
+    "ingles-visual-astronaut-1": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/astronaut-1.webp",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Un astronauta sonriente con traje blanco flotando en el espacio, con estrellas y un planeta azul y verde abajo."
+    },
+    "ingles-visual-astronaut-2": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/astronaut-2.webp",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Un astronauta con traje blanco parado sobre una superficie gris con cráteres, con estrellas y una luna al fondo."
+    },
+    "ingles-visual-centaur-1": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/centaur-1.webp",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Una criatura con cabeza y torso de joven con corona de hojas y capa roja, y cuerpo de caballo marrón, corriendo."
+    },
+    "ingles-visual-centaur-2": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/centaur-2.webp",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Una criatura con torso de joven con arco y flechas, y cuerpo de caballo marrón, de pie."
+    },
+    "ingles-visual-dragon-1": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/dragon-1.webp",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Un dragón morado sonriente, sentado, con alas amarillas y cuernos."
+    },
+    "ingles-visual-dragon-2": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/dragon-2.webp",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Un dragón morado de alas rosadas con una capa dorada, de pie."
+    },
+    "ingles-visual-dragon-3": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/dragon-3.webp",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Un dragón rojo sentado en un prado, con alas anaranjadas y cuernos."
+    },
+    "ingles-visual-griffin-1": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/griffin-1.webp",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Una criatura saltando, con cabeza y alas de águila y cuerpo de león con cola de borla."
+    },
+    "ingles-visual-griffin-2": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/griffin-2.webp",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Una criatura sentada con cabeza y alas de águila, garras delanteras de ave y cuerpo de león."
+    },
+    "ingles-visual-harpy-1": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/harpy-1.webp",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Una mujer con alas y patas de ave oscuras, de gesto enojado, posada sobre un pan."
+    },
+    "ingles-visual-harpy-2": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/harpy-2.webp",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Una mujer con alas y patas de ave, de gesto enojado, que agarra una manzana y unas uvas."
+    },
+    "ingles-visual-mermaid-1": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/mermaid-1.webp",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Una mujer de cabello rojo y cola de pez verde nadando bajo el mar entre corales."
+    },
+    "ingles-visual-mermaid-2": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/mermaid-2.webp",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Una mujer de cabello rojo y cola de pez verde sentada sobre una roca en el mar."
+    },
+    "ingles-visual-mermaid-3": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/mermaid-3.webp",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Una mujer de cabello rojo y cola de pez verde nadando entre peces de colores."
+    },
+    "ingles-visual-siren-1": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/siren-1.webp",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Una mujer con cuerpo y alas de ave azules y blancas, posada en una roca junto al mar, cantando con los ojos cerrados."
+    },
+    "ingles-visual-siren-2": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/siren-2.webp",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Una mujer con cuerpo y alas de ave azules y blancas, posada en una roca junto al mar, cantando con las alas abiertas."
+    },
+    "ingles-visual-tourist-1": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/tourist-1.webp",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Un niño con sombrero, mochila, cámara de fotos y un mapa en la mano."
+    },
+    "ingles-visual-tourist-2": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/tourist-2.webp",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Una chica con sombrero de paja y mochila, sonriendo."
+    },
+    "ingles-visual-unicorn-1": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/unicorn-1.webp",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Un caballito blanco con melena arcoíris y un cuerno dorado en la frente, de pie."
+    },
+    "ingles-visual-unicorn-2": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/unicorn-2.webp",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "La cara sonriente de un caballo blanco con melena arcoíris y un cuerno dorado."
+    },
+    "ingles-visual-unicorn-3": {
+      "tipo": "imagen",
+      "archivo": "assets/educativos/ingles/unicorn-3.webp",
+      "titulo": "Ilustración de vocabulario",
+      "descripcion": "Dibujo para practicar palabras en inglés",
+      "alt": "Un caballo blanco con melena arcoíris y un cuerno dorado levantando una pata sobre el pasto."
     }
   }
 }

@@ -2120,7 +2120,8 @@ if (guardado.datos.simulacroActivo) mostrarSimulacro();
 const preguntasNube = new Map([...temas.values()].flatMap(({ materia, tema }) => tema.preguntas.map(p => [p.id, materia.id])));
 const nube = crearNube({ almacenamiento: espacioNube, preguntas: preguntasNube,
   fusionar: (local, remota) => fusionarPartidas(local, remota, materiaDeSimulacro),
-  estado: texto => { const aviso = $("#estado-nube"); aviso.textContent = texto; aviso.classList.toggle("estado-nube-discreto", /^Progreso (guardado|cargado)/.test(texto)); actualizarTienda(); } });
+  estado: texto => { const aviso = $("#estado-nube"); aviso.textContent = texto; aviso.classList.toggle("estado-nube-discreto", /^Progreso (guardado|cargado)/.test(texto));
+    aviso.classList.toggle("estado-nube-guardando", /^Guardando/.test(texto)); actualizarTienda(); } });
 const catalogoTienda = crearCatalogoTienda({
   nube, almacenamiento: espacioNube, espacio: `${supabase.entorno}:${nube.usuarioSesion()}:${perfilActual}`,
   url: supabase.url, raiz: document.body, actualizarVista: aplicarCatalogoTienda

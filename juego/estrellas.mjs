@@ -20,6 +20,12 @@ export function exitosDelTema(xpIds, tema) {
   return new Set([...xpIds ?? []].filter(id => banco.has(id))).size;
 }
 
+export const textoEstrellas = n => "★".repeat(n) + "☆".repeat(3 - n);
+export const etiquetaEstrellas = n => `${n} de 3 estrellas`;
+// Llenas (★) y vacías (☆) con forma y color distintos; el nombre accesible lo da aria-label.
+export const htmlEstrellas = n =>
+  `<span class="estrellas" role="img" aria-label="${etiquetaEstrellas(n)}"><span class="estrella-llena">${"★".repeat(n)}</span><span class="estrella-vacia">${"☆".repeat(3 - n)}</span></span>`;
+
 const guardadas = datos => datos.estrellasTema !== null && typeof datos.estrellasTema === "object" && !Array.isArray(datos.estrellasTema)
   ? datos.estrellasTema : {};
 const valida = n => Number.isInteger(n) && n >= 0 && n <= 3;

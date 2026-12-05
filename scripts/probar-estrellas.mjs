@@ -104,3 +104,25 @@ test("el perfil acepta estrellasTema como objeto y rechaza otra forma", () => {
   for (const bueno of [undefined, {}, { a: 3 }, { a: 9 }]) assert.deepEqual(cargar(bueno).avisos, [], `forma ${JSON.stringify(bueno)} debe cargar`);
   for (const malo of [[], "x", 5, null]) assert.notDeepEqual(cargar(malo).avisos, [], `forma ${JSON.stringify(malo)} debe rechazarse`);
 });
+
+// --- Vista ---
+import { etiquetaEstrellas, textoEstrellas } from "../juego/estrellas.mjs";
+import { fichaAventurera } from "../juego/pantallas-rpg.mjs";
+
+test("textos de estrellas: símbolos y etiqueta accesible", () => {
+  assert.deepEqual([0, 1, 2, 3].map(textoEstrellas), ["☆☆☆", "★☆☆", "★★☆", "★★★"]);
+  assert.equal(etiquetaEstrellas(0), "0 de 3 estrellas");
+  assert.equal(etiquetaEstrellas(1), "1 de 3 estrellas");
+  assert.equal(etiquetaEstrellas(3), "3 de 3 estrellas");
+});
+
+test("la Ficha muestra las estrellas de cada tema con texto accesible", () => {
+  const modulo = { id: "cap", nombre: "Primer parcial", conceptos: [{ id: "c1", nombre: "Concepto" }],
+    temas: [{ id: "t1", nombre: "Tema uno", preguntas: [{ id: "q0", conceptoId: "c1" }] }] };
+  const html = fichaAventurera({ catalogo: { materias: [{ id: "m", nombre: "Materia", capitulos: [{ id: "cap" }] }] }, capitulos: { cap: modulo },
+    evidencias: [], xpIds: new Set(), oro: 0, avatar: "", sprites: { width: 10, height: 10, character: "loki", states: { idle: { src: "x.png" } } },
+    equipoLoki: {}, accesorios: [], mochilaCompras: "", superado: () => false, errores: () => 0, logros: { generales: [], mundos: [] },
+    repaso: false, recomendaciones: [], medallero: "", repisa: "", estrellasDe: id => id === "t1" ? 2 : 0 });
+  assert.match(html, /aria-label="2 de 3 estrellas"/u);
+  assert.ok(html.includes('estrella-llena">★★</span><span class="estrella-vacia">☆</span>'));
+});

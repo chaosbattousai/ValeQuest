@@ -25,7 +25,15 @@ async function backend(route) {
   const name = url.pathname.split("/").at(-1);
   // No account management here: tests/browser/accounts.browser.mjs covers it against the real database.
   if (name === "my_access") return send({ user_id: "adult", name: "Ana", role: "r", permissions: ["view_progress", "edit_grades", "adjust_coins"], profiles: [{ id: "p", name: "Vale" }] });
-  if (name === "valequest_partidas") return send([{ perfil_id: "p", revision: 1, datos: { version: 2, economia: 2, temaActivo: null, misiones: {}, historial: {}, preferencias: {}, xpIds: [] } }]);
+  if (name === "read_game") return send({ profile_id: "p", revision: 1, game: { schema: 1, economy: 2 } });
+  if (name === "save_school_grade") {
+    const { revision, concept_ids, ...grade } = request.postDataJSON().p_grade, row = tables.school_grades.find(x => x.id === grade.id && x.revision === revision);
+    answers.push(`${revision ? "update" : "create"} school_grades`);
+    if (revision && !row) return send({ code: "VQ002", message: "Hay cambios de otro editor. Pulsa Actualizar." }, 400);
+    const saved = { ...grade, school_grade_concepts: concept_ids.map(concept_id => ({ concept_id })), revision: (revision ?? 0) + 1 };
+    if (row) Object.assign(row, saved); else tables.school_grades.push(saved);
+    return send(null);
+  }
   if (!tables[name]) return send([]);
   if (method === "GET") return send(tables[name]);
   answers.push(`${method} ${name}`);
@@ -93,7 +101,7 @@ try {
   await shot("coins-mobile");
   await list.getByRole("button", { name: "Eliminar" }).click(); await status("Eliminado.");
   assert.deepEqual(tables, { school_grades: [], coin_adjustments: [] });
-  assert.deepEqual(answers, ["POST school_grades", "PATCH school_grades", "PATCH school_grades", "DELETE school_grades",
+  assert.deepEqual(answers, ["create school_grades", "update school_grades", "update school_grades", "DELETE school_grades",
     "POST coin_adjustments", "PATCH coin_adjustments", "DELETE coin_adjustments"]);
   assert.deepEqual(errors, []);
   console.log("Adult panel: grades and coin adjustments created, edited and deleted in Chrome.");

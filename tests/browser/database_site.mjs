@@ -14,7 +14,7 @@ export async function startSite(prepare = async () => {}) {
   });
   const [db] = await Promise.all([createTestDatabase(), new Promise(resolve => server.listen(0, "127.0.0.1", resolve))]);
   await prepare(db);
-  await seedAccounts(db, '{"version":2,"economia":2,"temaActivo":null,"misiones":{},"historial":{},"preferencias":{},"xpIds":[]}');
+  await seedAccounts(db);
 
   // One statement at a time: the database has a single connection and each request signs in as someone else.
   let queue = Promise.resolve();
@@ -85,11 +85,7 @@ export async function startSite(prepare = async () => {}) {
       const answer = await accountsFunction(new Request("https://f.invalid/", { method: "POST", headers: { Authorization: `Bearer ${token}` }, body: request.postData() }));
       return send([answer.status, await answer.json()]);
     }
-    if (url.pathname.includes("/rpc/")) return send(await rpc(token, name, name === "valequest_guardar_partida" ? { ...data, p_xp: JSON.stringify(data.p_xp) } : data));
-    if (name === "valequest_partidas") {
-      const profile = url.searchParams.get("perfil_id")?.slice(3) ?? null;
-      return send([200, await runAs(token, "select perfil_id, datos, revision::int from public.valequest_partidas where $1::uuid is null or perfil_id = $1", [profile])]);
-    }
+    if (url.pathname.includes("/rpc/")) return send(await rpc(token, name, data));
     if (/\/(lesson-images|valequest-tienda)\//u.test(url.pathname)) return storage(request, name, token, route, send);
     if (contentTables.has(name)) return send(await writeRow(token, name, request.method(), url.searchParams, data));
     return send([200, []]);

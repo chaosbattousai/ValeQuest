@@ -2,7 +2,8 @@
 const conflictMessage = "Hay cambios de otro editor. Pulsa Actualizar.";
 
 const gradeFromRow = row => ({ id: row.id, materiaId: row.subject_id, capituloId: row.term_id, fecha: row.graded_on,
-  formato: row.evaluation_type, nota: row.score, maximo: row.max_score, conceptos: row.concept_ids, observaciones: row.remarks, revision: row.revision });
+  formato: row.evaluation_type, nota: row.score, maximo: row.max_score,
+  conceptos: row.school_grade_concepts.map(({ concept_id }) => concept_id), observaciones: row.remarks, revision: row.revision });
 const gradeToRow = grade => ({ subject_id: grade.materiaId, term_id: grade.capituloId, graded_on: grade.fecha,
   evaluation_type: grade.formato, score: grade.nota, max_score: grade.maximo, concept_ids: grade.conceptos, remarks: grade.observaciones });
 const adjustmentFromRow = row => ({ id: row.id, cantidad: row.amount, motivo: row.reason, momento: Date.parse(row.created_at), revision: row.revision });
@@ -20,17 +21,19 @@ export function createFamilyRecords(request) {
     if (!changed?.length) throw new Error(conflictMessage);
   }
   const update = (name, record, row) => change(name, record, { method: "PATCH", body: JSON.stringify(row) });
+  const saveGrade = row => request("/rest/v1/rpc/save_school_grade", { method: "POST", body: JSON.stringify({ p_grade: row }) });
   const remove = (name, record) => change(name, record, { method: "DELETE" });
   return {
     async list(profileId) {
       const profile = encodeURIComponent(profileId);
       const [grades, adjustments] = await Promise.all([
-        request(`${table("school_grades")}?select=id,subject_id,term_id,graded_on,evaluation_type,score,max_score,concept_ids,remarks,revision&profile_id=eq.${profile}&order=graded_on,id`),
+        request(`${table("school_grades")}?select=id,subject_id,term_id,graded_on,evaluation_type,score,max_score,remarks,revision,school_grade_concepts(concept_id)&profile_id=eq.${profile}&order=graded_on,id&school_grade_concepts.order=position`),
         request(`${table("coin_adjustments")}?select=id,amount,reason,created_at,revision&profile_id=eq.${profile}&order=created_at,id`)]);
       return { notasReales: grades.map(gradeFromRow), ajustesOro: adjustments.map(adjustmentFromRow) };
     },
-    createGrade: (profileId, grade) => create("school_grades", { id: grade.id, profile_id: profileId, ...gradeToRow(grade) }),
-    updateGrade: grade => update("school_grades", grade, gradeToRow(grade)),
+    // A grade and its concepts are written together.
+    createGrade: (profileId, grade) => saveGrade({ id: grade.id, profile_id: profileId, ...gradeToRow(grade) }),
+    updateGrade: grade => saveGrade({ id: grade.id, revision: grade.revision, ...gradeToRow(grade) }),
     deleteGrade: grade => remove("school_grades", grade),
     createAdjustment: (profileId, adjustment) => create("coin_adjustments", { id: adjustment.id, profile_id: profileId, ...adjustmentToRow(adjustment) }),
     updateAdjustment: adjustment => update("coin_adjustments", adjustment, adjustmentToRow(adjustment)),

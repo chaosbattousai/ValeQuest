@@ -32,11 +32,8 @@ test("migration turns the old access rows into accounts and keeps what each one 
   await signIn(db, ids.adult);
   const adult = await access(db);
   assert.equal(adult.name, "Ana"); assert.equal(adult.role, "administrator"); assert.equal(adult.permissions.length, 9);
-  assert.deepEqual((await db.query("select * from public.valequest_accesos")).rows,
-    [{ perfil_id: ids.profile, usuario_id: ids.adult, rol: "adulto", editar_notas: true }], "older installed versions still find their access");
   await signIn(db, ids.readerAdult);
   assert.equal((await access(db)).role, "adult");
-  assert.equal((await db.query("select editar_notas from public.valequest_accesos")).rows[0].editar_notas, false);
   await db.close();
 });
 
@@ -119,12 +116,13 @@ test("accounts: a player is created with a game, a username and a password, and 
   await signIn(db, newUser);
   const { profiles: [profile], role } = await access(db);
   assert.equal(role, "player");
-  const [game] = (await db.query("select * from public.valequest_partidas")).rows;
-  assert.equal(game.perfil_id, profile.id);
-  assert.equal(Number(await call(db, "valequest_guardar_partida", profile.id, 1, game.datos, "[]")), 2);
-  await assert.rejects(call(db, "valequest_guardar_partida", ids.profile, 1, game.datos, "[]"), denied);
+  const { profile_id, game } = await call(db, "read_game");
+  assert.equal(profile_id, profile.id);
+  const sent = JSON.stringify({ ...game, earned_questions: [], mission_attempts: [], boss_attempts: [] });
+  assert.equal(Number(await call(db, "save_game", profile.id, 1, sent)), 2);
+  await assert.rejects(call(db, "save_game", ids.profile, 1, sent), denied);
   await signIn(db, ids.readerAdult);
-  assert.equal((await db.query("select * from public.valequest_partidas")).rows.length, 1, "other adults do not follow the new player");
+  await assert.rejects(call(db, "read_game", profile.id), denied, "other adults do not follow the new player");
   await db.close();
 });
 
@@ -181,7 +179,7 @@ test("accounts: a player is renamed, never changes role, and is deleted only wit
   await call(db, "delete_account", ids.player, 2, " VALE.2 ");
   assert.deepEqual((await access(db)).profiles.map(p => p.name), ["Sol"]);
   await signOut(db);
-  for (const [table, column] of [["public.valequest_partidas", "perfil_id"], ["valequest_privado.alias_jugadora", "perfil_id"], ["public.account_profiles", "profile_id"]]) {
+  for (const [table, column] of [["public.saved_games", "profile_id"], ["valequest_privado.alias_jugadora", "perfil_id"], ["public.account_profiles", "profile_id"]]) {
     assert.equal((await db.query(`select * from ${table} where ${column} = $1`, [ids.profile])).rows.length, 0, table);
   }
   await db.close();
@@ -226,19 +224,18 @@ test("roles: nobody gives, or manages someone with, a permission they lack", asy
 
 test("changing the permissions of a role changes at once what its accounts can do", async () => {
   const db = await open();
-  const grade = `insert into public.school_grades (profile_id, subject_id, term_id, graded_on, evaluation_type, score, max_score)
-    values ('${ids.profile}', 's', 't', '2026-12-01', 'Examen', 8, 10)`;
+  await db.exec("insert into public.subjects (id, name, final_boss_id) values ('s', 'S', 'dragon'); insert into public.terms (id, subject_id, name, boss_id) values ('t', 's', 'T', 'golem');");
+  const grade = () => call(db, "save_school_grade", JSON.stringify({ id: newUser, profile_id: ids.profile, subject_id: "s", term_id: "t", graded_on: "2026-12-01", evaluation_type: "Examen", score: 8, max_score: 10 }));
   const setPassword = () => call(db, "valequest_establecer_clave", ids.profile, "Prueba-fixtura3!");
   const renameSlot = "update public.store_slots set name = name returning id";
   await signIn(db, ids.readerAdult);
-  await assert.rejects(db.query(grade), denied); await setPassword();
+  await assert.rejects(grade(), denied); await setPassword();
   assert.equal((await db.query(renameSlot)).rows.length, 7);
   await signIn(db, ids.adult); await call(db, "save_role", "adult", 1, "Adulto", ["edit_grades"]);
   await signIn(db, ids.readerAdult);
-  await db.query(grade); await assert.rejects(setPassword(), denied); assert.equal((await db.query(renameSlot)).rows.length, 0);
+  await grade(); await assert.rejects(setPassword(), denied); assert.equal((await db.query(renameSlot)).rows.length, 0);
   assert.equal((await db.query("select * from public.store_slots")).rows.length, 7);
   await signIn(db, ids.player);
   assert.equal((await db.query(renameSlot)).rows.length, 0);
-  await assert.rejects(db.query(`insert into public.valequest_xp values ('${ids.profile}', 'q', 's')`), denied);
   await db.close();
 });

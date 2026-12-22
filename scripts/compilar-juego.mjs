@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { copyFileSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { imageSource, readContent } from "./content.mjs";
 import { validarCatalogo } from "./validar-contenido.mjs";
 import { normalizarSprites } from "../juego/sprites-loki.mjs";
 import { arteAccesorio, ranurasAccesorios } from "../juego/accesorios.mjs";
@@ -14,7 +15,6 @@ const recurso = (archivo, tipo) => urlDatos(readFileSync(ruta(archivo)), tipo);
 const serializar = valor => JSON.stringify(valor).replace(/</gu, "\\u003c");
 
 validarCatalogo();
-const catalogo = json("contenido/catalogo.json");
 const accesorios = json("contenido/tienda.json").map(accesorio => ({ ...accesorio, en_venta: false }));
 const idsAccesorios = new Set();
 for (const { id, nombre, ranura, arte, precio, agarre, escala = 1 } of accesorios) {
@@ -30,23 +30,12 @@ for (const { id, nombre, ranura, arte, precio, agarre, escala = 1 } of accesorio
   assert.ok(Number.isFinite(escala) && escala > 0, `Escala inválida: ${id}`);
   idsAccesorios.add(id);
 }
-const capitulos = Object.fromEntries(catalogo.materias.flatMap(materia =>
-  materia.capitulos.map(entrada => [entrada.id, json(`contenido/${entrada.archivo}`)])
-));
-for (const capitulo of Object.values(capitulos)) {
-  for (const visual of Object.values(capitulo.recursosVisuales ?? {})) {
-    assert.match(visual.archivo, /^assets\/educativos\/[a-z0-9/-]+\.(svg|png|webp|jpg)$/u, "Ruta de imagen no permitida");
-    const extension = visual.archivo.split('.').at(-1);
-    const tipo = { svg: 'image/svg+xml', png: 'image/png', webp: 'image/webp', jpg: 'image/jpeg' }[extension];
-    try {
-      visual.src = recurso(visual.archivo, tipo);
-    } catch (error) {
-      if (error.code !== "ENOENT") throw error;
-      // El texto educativo sigue disponible cuando falta un recurso opcional.
-    }
-    delete visual.archivo;
-  }
-}
+// The page carries the content for playing without connection. Sources and editor notes stay in the database.
+const { tables: { content_sources: _, ...tablas }, ...contenido } = readContent();
+contenido.tables = { ...tablas, questions: tablas.questions.map(({ editor_note: _, ...pregunta }) => pregunta) };
+const imagenes = Object.fromEntries(tablas.content_images.map(({ file }) => [file, imageSource(file)]));
+assert.doesNotMatch(JSON.stringify(contenido), /en tu prueba|errores de tu prueba|en la prueba marcaste|te equivocaste en la prueba|guía de estudios sociales de vale/iu,
+  "El contenido público contiene referencias a resultados personales.");
 const paraPages = process.argv.includes("--pages");
 const entornoElegido = process.argv.find(a => a.startsWith("--entorno="))?.slice(10) ?? "prod";
 const entornos = JSON.parse(leer("juego/entornos.json"));
@@ -55,31 +44,6 @@ const esDev = entornoElegido !== "prod";
 // En dev el sitio comparte origen (github.io) con prod: se separa el almacenamiento y se avisa en pantalla.
 const aislamientoDev = esDev ? `<script>(function(){var p="dev:",s=window.localStorage;Object.defineProperty(window,"localStorage",{value:{getItem:function(k){return s.getItem(p+k)},setItem:function(k,v){s.setItem(p+k,v)},removeItem:function(k){s.removeItem(p+k)}}})})();</script>` : "";
 const avisoDev = esDev ? `<div class="aviso-dev" role="note">ENTORNO DE PRUEBAS · no es el juego de Vale</div>` : "";
-if (paraPages) {
-  for (const capitulo of Object.values(capitulos)) {
-    for (const fuente of capitulo.fuentes ?? []) {
-      fuente.titulo = "Guía de estudio";
-      delete fuente.archivo;
-      delete fuente.sha256;
-      fuente.alcance = "Contenido educativo y claves de la guía de estudio.";
-    }
-    for (const tema of capitulo.temas) {
-      if (tema.id !== "sociales-parcial1-plu2") continue;
-      tema.tituloOriginal = "10. Conflictos y fin del período";
-      tema.explicacionHtml = tema.explicacionHtml
-        .replace("En tu prueba fallaste justo aquí: el", "Repasemos el")
-        .replace("Errores de tu prueba:", "Errores frecuentes:");
-      for (const pregunta of tema.preguntas) {
-        if (typeof pregunta.pistaOriginal === "string") {
-          pregunta.pistaOriginal = pregunta.pistaOriginal.replace(/ \(En la prueba marcaste [FV]\.\)/gu, "");
-        }
-      }
-    }
-  }
-  const contenido = JSON.stringify(capitulos);
-  assert.doesNotMatch(contenido, /en tu prueba|errores de tu prueba|en la prueba marcaste|te equivocaste en la prueba|guía de estudios sociales de vale/iu,
-    "El contenido público contiene referencias a resultados personales.");
-}
 function datosMascota(nombre) {
   const datos = json(`assets/${nombre}/states.json`);
   const { width, height } = datos.canvas;
@@ -166,7 +130,7 @@ const plantillaCompilada = leer("juego/plantilla.html")
   .replace("<!-- aislamiento -->", () => aislamientoDev)
   .replace("<!-- aviso-dev -->", () => avisoDev)
   .replace("<!-- estilos -->", () => `<style>\n${css}\n</style>`)
-  .replace("<!-- datos -->", () => `<script id="datos-valequest" type="application/json">${serializar({ supabase: { ...entornos[entornoElegido], entorno: entornoElegido }, catalogo, capitulos, sprites, avatar, dragon, golem, batalla, accesorios, haru })}</script>`)
+  .replace("<!-- datos -->", () => `<script id="datos-valequest" type="application/json">${serializar({ supabase: { ...entornos[entornoElegido], entorno: entornoElegido }, contenido, imagenes, sprites, avatar, dragon, golem, batalla, accesorios, haru })}</script>`)
   .replace("<!-- motor -->", () => `<script type="importmap">${serializar({ imports: importaciones })}</script>
   <script type="module">import "${entrada}";</script>`);
 

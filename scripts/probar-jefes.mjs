@@ -1,6 +1,6 @@
+import { gameContent } from "./content.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { elegirPreguntasTema, seleccionarJefe, programarRefuerzo, resultadoJefe } from "../juego/jefes.mjs";
 
 const barajar = lista => [...lista].reverse();
@@ -15,9 +15,9 @@ test("el simulacro selecciona tres preguntas diferentes o todas las disponibles"
 });
 
 test("cada tema publicado aporta tres preguntas al combate y al simulacro", () => {
-  const catalogo = JSON.parse(readFileSync(new URL("../contenido/catalogo.json", import.meta.url), "utf8"));
+  const { catalogo, capitulos } = gameContent();
   for (const materia of catalogo.materias) for (const capitulo of materia.capitulos) {
-    const datos = JSON.parse(readFileSync(new URL(`../contenido/${capitulo.archivo}`, import.meta.url), "utf8"));
+    const datos = capitulos[capitulo.id];
     const combate = seleccionarJefe(datos, barajar, preparar);
     assert.deepEqual(combate.insuficientes, [], capitulo.id);
     for (const t of datos.temas) {

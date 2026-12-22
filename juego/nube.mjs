@@ -1,5 +1,6 @@
 import { readAccess } from "./access.mjs";
 import { createAccountsData } from "./accounts-data.mjs";
+import { createContentData } from "./content-data.mjs";
 import { createFamilyRecords } from "./family-records.mjs";
 import { filtroIdsSeguros } from "./precios.mjs";
 // La compilación elige el entorno (prod o dev) y lo incluye en los datos del juego.
@@ -84,6 +85,7 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
   }
   const familyRecords = createFamilyRecords(api);
   const accounts = createAccountsData(api);
+  const content = createContentData(api);
   // Las notas y los ajustes viven en sus tablas; aquí se unen a la partida para calcular saldo y prioridades.
   // Un adulto puede seguir a varios jugadores e indica cuál; un jugador solo ve su partida.
   async function obtener(perfil) {
@@ -282,7 +284,7 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
     } finally { ocupado = false; }
     await enviar(obtenerDatos);
   }
-  return { conectar, reanudar, marcar, subirLocal, salir, familyRecords, accounts,
+  return { conectar, reanudar, marcar, subirLocal, salir, familyRecords, accounts, content,
     iniciarSesion, acceso, abrirPartida, leerPartida: obtener,
     leerTienda: () => api("/rest/v1/valequest_catalogo_tienda?select=id,nombre,ranura,precio,imagen,capa,en_venta&order=nombre,id"),
     leerRender: () => api("/rest/v1/valequest_render_accesorio?select=id,tipo,capas,config&order=id"),

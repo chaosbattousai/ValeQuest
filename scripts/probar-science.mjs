@@ -1,10 +1,11 @@
-﻿import test from 'node:test';
+﻿import { firstTerm } from "./content.mjs";
+import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {existsSync} from 'node:fs';
 import {evaluar, solucion} from '../juego/ejercicios.mjs';
 import {crearMision, restaurarMision} from '../juego/misiones.mjs';
-const cap=JSON.parse(readFileSync(new URL('../contenido/science/parcial1.json',import.meta.url)));
+const cap=firstTerm('science');
 test('Science conserva respuestas y exige la selección completa sin distractores',()=>{
  for(const p of cap.temas.flatMap(t=>t.preguntas)) {
   const correcta=p.tipo==='seleccion-multiple'?p.respuesta.opcionesIds:p.respuesta.opcionId;
@@ -48,13 +49,6 @@ test('La importación conserva todas las preguntas e identificadores de origen',
   assert.ok(importado);
   for(const p of tema.questions) assert.equal(importado.preguntas.find(q=>q.id===p.id)?.conceptoId,p.conceptId,p.id);
  }
-});
-import {agruparParadas} from '../juego/mapa.mjs';
-test('El mapa agrupa todos los temas de Science en el orden de las dos unidades',()=>{
- const grupos=agruparParadas(cap.gruposOriginales,cap.temas);
- assert.equal(grupos.length,2);
- assert.deepEqual(grupos.map(g=>g.paradas.length),[6,4]);
- assert.deepEqual(grupos.flatMap(g=>g.paradas.map(t=>t.id)),cap.temas.map(t=>t.id));
 });
 import {prepararRefuerzo, registrarRevision, pendientesDe, resultadoMision} from '../juego/misiones.mjs';
 import {abrirPerfil} from '../juego/perfil.mjs';

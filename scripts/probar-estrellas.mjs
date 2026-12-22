@@ -1,4 +1,5 @@
 // Estrellas por tema: cuántas preguntas distintas del banco ha acertado Vale (70 %, 85 %, 100 %).
+import { firstTerm } from "./content.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { UMBRALES, estrellasDe, estrellasDeTema, exitosDelTema, faltanParaSiguiente, preguntasParaEstrella, registrarEstrellas } from "../juego/estrellas.mjs";
@@ -74,7 +75,6 @@ test("registrarEstrellas ignora basura previa y no inventa temas", () => {
 });
 
 // --- Fusión entre dispositivos y validación del perfil ---
-import { readFileSync } from "node:fs";
 import { fusionarPartidas } from "../juego/fusion.mjs";
 import { abrirPerfil, clavePerfil } from "../juego/perfil.mjs";
 
@@ -90,7 +90,7 @@ test("la fusión conserva el máximo de estrellas por tema", () => {
 });
 
 test("el perfil acepta estrellasTema como objeto y rechaza otra forma", () => {
-  const { temas } = JSON.parse(readFileSync(new URL("../contenido/sociales/parcial1.json", import.meta.url), "utf8"));
+  const { temas } = firstTerm("sociales");
   const cargar = estrellasTema => {
     const valores = new Map();
     const avisos = [];

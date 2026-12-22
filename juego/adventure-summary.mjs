@@ -1,4 +1,5 @@
 // What home and the map show about the progress: plain data, no HTML.
+import { askable } from "./content-model.mjs";
 import { estadoDragon, estadoGolem, golemCompletoVencido } from "./candados.mjs";
 import { estrellasDeTema } from "./estrellas.mjs";
 import { evidenciasDe } from "./evidencias.mjs";
@@ -41,7 +42,7 @@ function topicProgress(game, topic, term, evidence, passed) {
   const samples = evidence.filter(d => d.temaId === topic.id);
   const info = evaluarTema(samples, missed);
   info.dominado &&= passed(topic.id); // mastered also needs the whole mission passed
-  const suggested = (term.prioridades ?? []).some(p => topic.preguntas.some(q => q.conceptoId === p.conceptoId) && !samples.some(d => d.conceptoId === p.conceptoId));
+  const suggested = (term.prioridades ?? []).some(p => askable(topic).some(q => q.conceptoId === p.conceptoId) && !samples.some(d => d.conceptoId === p.conceptoId));
   const prioridad = prioridadEntrenamiento(info, samples, missed);
   if (suggested && !info.dificultad) { prioridad.categoria = "Recomendación inicial"; prioridad.grupo = 2; }
   return { ...info, prioridad, suggested, passed: passed(topic.id), result: mission && resultadoMision(mission),

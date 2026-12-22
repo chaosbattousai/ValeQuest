@@ -1,5 +1,7 @@
 // Estrellas por tema: cuántas preguntas distintas del banco ha acertado Vale alguna vez.
 // Las estrellas nunca bajan: se guarda el máximo alcanzado en `datos.estrellasTema`.
+import { askable } from "./content-model.mjs";
+
 export const UMBRALES = [0.7, 0.85, 1];
 
 export const preguntasParaEstrella = (total, n) => Math.ceil(total * UMBRALES[n - 1]);
@@ -16,7 +18,7 @@ export function faltanParaSiguiente(exitos, total, desde = estrellasDe(exitos, t
 }
 
 export function exitosDelTema(xpIds, tema) {
-  const banco = new Set(tema.preguntas.map(pregunta => pregunta.id));
+  const banco = new Set(askable(tema).map(pregunta => pregunta.id));
   return new Set([...xpIds ?? []].filter(id => banco.has(id))).size;
 }
 
@@ -41,7 +43,7 @@ const valida = n => Number.isInteger(n) && n >= 0 && n <= 3;
 
 export function estrellasDeTema(datos, tema) {
   const exitos = exitosDelTema(datos.xpIds, tema);
-  const total = tema.preguntas.length;
+  const total = askable(tema).length;
   const guardada = guardadas(datos)[tema.id];
   const estrellas = Math.max(valida(guardada) ? guardada : 0, estrellasDe(exitos, total));
   return { estrellas, exitos, total, faltan: faltanParaSiguiente(exitos, total, estrellas) };

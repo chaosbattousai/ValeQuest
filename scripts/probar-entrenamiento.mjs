@@ -1,3 +1,4 @@
+import { firstTerm } from "./content.mjs";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
@@ -8,7 +9,7 @@ import { abrirPerfil, clavePerfil } from "../juego/perfil.mjs";
 import { conceptosParaRepaso, dominio } from "../juego/dominio.mjs";
 
 const leer = archivo => JSON.parse(readFileSync(new URL(archivo, import.meta.url), "utf8"));
-const { temas } = leer("../contenido/sociales/parcial1.json");
+const { temas } = firstTerm("sociales");
 const sprites = leer("../assets/loki/states.json");
 const [primerTema] = temas;
 const preguntas = temas.flatMap(tema => tema.preguntas);

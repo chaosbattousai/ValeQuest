@@ -1,4 +1,7 @@
 import { accessFromCopy, isPlayer, offlineCopy } from "./access.mjs";
+import { createContentCache } from "./content-cache.mjs";
+import { loadContent } from "./content-loader.mjs";
+import { setContent } from "./content-store.mjs";
 import { crearNube } from "./nube.mjs";
 import { abrirPanelAdulto } from "./panel-adulto.mjs";
 import { clavePerfil } from "./perfil.mjs";
@@ -14,7 +17,7 @@ const formulario = document.querySelector("#form-acceso");
 const aviso = document.querySelector("#aviso-acceso");
 const pantalla = document.querySelector("#acceso-valequest");
 const claveAcceso = "valequest.acceso-jugadora";
-const { sprites } = JSON.parse(document.querySelector("#datos-valequest").textContent);
+const { sprites, contenido: bundled, imagenes: bundledImages, supabase } = JSON.parse(document.querySelector("#datos-valequest").textContent);
 const lokiAcceso = document.querySelector("#acceso-loki");
 const fraseAcceso = document.querySelector("#acceso-frase");
 const claveCampo = document.querySelector("#acceso-clave");
@@ -46,7 +49,11 @@ function salir() {
   location.reload();
 }
 
+const contentCache = createContentCache(supabase.entorno);
+
 async function mostrar(acceso, sinConexion = false) {
+  // Before the game or the panel start: both read saved games against it.
+  setContent(await loadContent({ bundled, bundledImages, cache: contentCache, remote: nube.content, offline: sinConexion }));
   if (!isPlayer(acceso)) {
     almacenamiento.removeItem(claveAcceso);
     await abrirPanelAdulto(document.querySelector("#panel-adulto"), nube, acceso, salir);

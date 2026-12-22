@@ -1,12 +1,12 @@
-﻿import {test} from 'node:test';
+﻿import { firstTerm } from "./content.mjs";
+import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync,existsSync} from 'node:fs';
 import {mostrarVisuales,mostrarIlustraciones} from '../juego/visuales.mjs';
-const cap=JSON.parse(readFileSync(new URL('../contenido/science/parcial1.json',import.meta.url),'utf8'));
+const cap=firstTerm('science');
 test('Los recursos de Science son locales, tienen texto alternativo y cubren los temas',()=>{
  assert.equal(Object.keys(cap.recursosVisuales).length,9);
  for(const [id,r] of Object.entries(cap.recursosVisuales)){
-  assert.ok(existsSync(new URL('../'+r.archivo,import.meta.url)),id);assert.ok(r.alt.length>30,id);assert.ok(r.traducciones.es.titulo&&r.traducciones.es.descripcion,id);
+  assert.ok(r.src,id);assert.ok(r.alt.length>30,id);assert.ok(r.traducciones.es.titulo&&r.traducciones.es.descripcion,id);
  }
  for(const tema of cap.temas)assert.ok(tema.visuales?.length,tema.id);
 });

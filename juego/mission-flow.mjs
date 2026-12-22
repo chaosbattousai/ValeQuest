@@ -1,5 +1,6 @@
 // How a mission moves forward: stages, attempts, training and review. No screen or storage here.
 // `game` is the saved game; these functions change it and the caller saves it.
+import { askable } from "./content-model.mjs";
 import { conceptosParaRepaso } from "./dominio.mjs";
 import { crearMision, pendientesDe, prepararRefuerzo, registrarRevision, temaSuperado } from "./misiones.mjs";
 import { evaluarTema } from "./recomendaciones.mjs";
@@ -104,10 +105,10 @@ const dueConcepts = (game, evidence, now) => conceptosParaRepaso(evidence, game.
 export const reviewDue = (game, evidence, now = Date.now()) => dueConcepts(game, evidence, now).length > 0;
 // Spaced review of the first concept that is due. Returns its topic entry, or null.
 export function startReview(game, topics, evidence, now = Date.now()) {
-  const [concept] = dueConcepts(game, evidence, now);
-  const due = evidence.find(d => d.conceptoId === concept);
-  if (!due) return null;
-  const entry = topics.get(due.temaId), { tema } = entry;
+  const askedIn = concept => evidence.find(d => d.conceptoId === concept && askable(topics.get(d.temaId).tema).some(p => p.conceptoId === concept));
+  const concept = dueConcepts(game, evidence, now).find(askedIn);
+  if (!concept) return null;
+  const entry = topics.get(askedIn(concept).temaId), { tema } = entry;
   archive(game, tema.id);
   const mission = crearMision({ ...tema, preguntas: tema.preguntas.filter(p => p.conceptoId === concept) },
     evidence.map(d => d.preguntaId), Math.random, [concept]);

@@ -1,4 +1,4 @@
-import { can, canSeeAccounts } from "./access.mjs";
+import { can, canEditContent, canSeeAccounts } from "./access.mjs";
 import { escapar as e } from "./ayudas.mjs";
 
 // The illustrated portrait belongs to Vale; any other player gets an initial.
@@ -13,6 +13,7 @@ export function playerBadge({ profiles }, player, avatar) {
 // Fixed structure of the adult panel. Each part appears only with its permission.
 export function panelShell({ access, player, terms, avatar }) {
   const secciones = [["resumen", "Resumen", "🏠"], ["avance", "Avance del año", "📈"], ["notas", "Notas reales", "📝"], ["juego", "Juego", "🎮"],
+    ...canEditContent(access) ? [["contenido", "Contenido", "📚"]] : [],
     ...canSeeAccounts(access) ? [["cuentas", "Cuentas", "🔑"]] : []];
   return `<aside class="pa-lateral">
       <div class="pa-marca"><span class="pa-logo" aria-hidden="true">⚔️</span><div><strong>ValeQuest</strong><small>Panel de seguimiento</small></div></div>
@@ -60,6 +61,7 @@ export function panelShell({ access, player, terms, avatar }) {
             <label>Moneda <select name="unidad"><option value="1">de cobre</option><option value="10">de plata</option><option value="100">de oro</option></select></label>
             <label>Motivo del ajuste <input name="motivo" required maxlength="200"></label><div><button class="primary" type="submit">Guardar monedas</button> <button type="button" data-panel="new-adjustment">Nueva reposición</button></div><div class="panel-adjustments"></div></form></section>` : ""}
         </div>
+        ${canEditContent(access) ? '<div id="vista-contenido" role="tabpanel" aria-labelledby="pestana-contenido" hidden></div>' : ""}
         ${canSeeAccounts(access) ? '<div id="vista-cuentas" role="tabpanel" aria-labelledby="pestana-cuentas" hidden></div>' : ""}
       </div>
     </div>`;

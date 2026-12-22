@@ -1,3 +1,4 @@
+import { askable } from "./content-model.mjs";
 import { barajar, evaluar, secuenciaDeOpciones } from "./ejercicios.mjs";
 
 const formatos = ["opcion-multiple", "seleccion-multiple", "verdadero-falso", "unir", "clasificar", "escrita", "ordenar"];
@@ -27,11 +28,11 @@ function elegir(candidatas, cantidad, conceptosVistos = new Set()) {
 }
 
 export function crearMision(tema, anteriores = [], azar = Math.random, prioridades = []) {
-  const candidatas = barajar(tema.preguntas, azar);
+  const candidatas = barajar(askable(tema), azar);
   const usadas = new Set(anteriores);
   const preferidas = candidatas.filter(pregunta => !usadas.has(pregunta.id));
   const porFormato = formatos.map(tipo => preferidas.find(pregunta => pregunta.tipo === tipo)).filter(Boolean);
-  const cantidadPractica = Math.max(1, Math.min(tema.cantidadPreguntasMision ?? 8, tema.preguntas.length) - 2);
+  const cantidadPractica = Math.max(1, Math.min(tema.cantidadPreguntasMision ?? 8, candidatas.length) - 2);
   const prioritarias = prioridades.map(concepto => preferidas.find(pregunta => pregunta.conceptoId === concepto)).filter(Boolean);
   const practica = [...new Map([...prioritarias, ...porFormato].map(pregunta => [pregunta.id, pregunta])).values()].slice(0, cantidadPractica);
   const idsPractica = new Set(practica.map(pregunta => pregunta.id));
@@ -136,11 +137,12 @@ export function prepararRefuerzo(mision, banco, ahora = Date.now(), azar = Math.
     for (const ejercicio of ronda.ejercicios) seguir(ejercicio.preguntaId, ejercicio.ficha);
   }
 
+  const disponibles = askable({ preguntas: [...banco.values()] });
   const usadas = new Set();
   const ejercicios = [];
   for (const baseId of pendientesDe(mision).filter(id => !soloIds || soloIds.includes(id))) {
     const concepto = banco.get(baseId).conceptoId;
-    const opciones = barajar([...banco.values()].filter(p => p.conceptoId === concepto
+    const opciones = barajar(disponibles.filter(p => p.conceptoId === concepto
       && !usadas.has(p.id) && (!mision.preguntas[p.id]?.acertada)
       && (!vistos.has(p.id) || ahora - vistos.get(p.id) >= esperaParaRepetir)), azar);
     let pregunta = opciones.find(p => p.id !== baseId && !Object.hasOwn(mision.preguntas, p.id) && !vistos.has(p.id))
@@ -149,8 +151,8 @@ export function prepararRefuerzo(mision, banco, ahora = Date.now(), azar = Math.
       ?? opciones.find(p => p.id === baseId);
     // Si la misión ya abarca el banco entero, otra pregunta acertada sin ayuda
     // puede servir como comprobación, pero nunca se repite inmediatamente la fallada.
-    if (!pregunta && [...banco.keys()].every(id => Object.hasOwn(mision.preguntas, id))) {
-      pregunta = barajar([...banco.values()].filter(p => {
+    if (!pregunta && disponibles.every(p => Object.hasOwn(mision.preguntas, p.id))) {
+      pregunta = barajar(disponibles.filter(p => {
         const ficha = mision.preguntas[p.id];
         return p.id !== baseId && p.conceptoId === concepto && !usadas.has(p.id)
           && ficha?.acertada && ficha.ayudas.length === 0

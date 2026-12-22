@@ -1,4 +1,5 @@
 // Candados del gólem y del dragón, y oro del gólem de temas elegidos.
+import { firstTerm } from "./content.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { dragonVencido, estadoDragon, estadoGolem, golemCompletoVencido, misionesPendientes, oroPorTema, temasElegibles } from "../juego/candados.mjs";
@@ -185,12 +186,11 @@ test("el gólem elegido solo paga temas del parcial, sin repetir", () => {
 });
 
 // --- Perfil: un respaldo no debe traer un temasElegidos inválido ---
-import { readFileSync } from "node:fs";
 import { abrirPerfil, clavePerfil } from "../juego/perfil.mjs";
 import { secuenciaDeOpciones } from "../juego/ejercicios.mjs";
 
 test("el perfil acepta un gólem elegido válido y rechaza un temasElegidos que no es lista de textos", () => {
-  const sociales = JSON.parse(readFileSync(new URL("../contenido/sociales/parcial1.json", import.meta.url), "utf8"));
+  const sociales = firstTerm("sociales");
   const correctaDe = p => p.tipo === "opcion-multiple" ? p.respuesta.opcionId : p.tipo === "seleccion-multiple" ? p.respuesta.opcionesIds
     : p.tipo === "verdadero-falso" ? p.respuesta.valor : p.tipo === "escrita" ? p.respuesta.aceptadas[0]
       : p.tipo === "ordenar" ? p.respuesta.orden : p.respuesta.asignaciones;

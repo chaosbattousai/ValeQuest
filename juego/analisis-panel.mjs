@@ -1,4 +1,5 @@
 // Análisis de la partida para el panel adulto: actividad, evolución y puntos débiles. Funciones puras, sin DOM.
+import { askable } from "./content-model.mjs";
 import { dominio } from "./dominio.mjs";
 import { evidenciasDe } from "./evidencias.mjs";
 import { pendientesDe } from "./misiones.mjs";
@@ -88,8 +89,9 @@ export function analizarProgreso(datos, temas, { ahora = Date.now(), catalogoMat
   const detalleTemas = [...temas.values()].map(({ materia, modulo, tema }) => {
     const mias = muestras.filter(m => m.temaId === tema.id);
     const info = evaluarTema(mias, 0, ahora);
-    const vistas = new Set(mias.map(m => m.preguntaId)).size;
-    return { materiaId: materia.id, moduloId: modulo.id, tema, info, dominio: entero(info.conocimiento), vistas, total: tema.preguntas.length,
+    const banco = new Set(askable(tema).map(p => p.id));
+    const vistas = new Set(mias.map(m => m.preguntaId).filter(id => banco.has(id))).size;
+    return { materiaId: materia.id, moduloId: modulo.id, tema, info, dominio: entero(info.conocimiento), vistas, total: banco.size,
       errores: mias.filter(m => m.estado === "incorrecta").length, muestras: mias.length };
   });
   const finSemana = lunes => Date.parse(sumarDias(lunes, 7) + "T00:00:00Z") + ZONA - 1;

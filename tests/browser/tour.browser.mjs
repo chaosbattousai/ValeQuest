@@ -9,7 +9,7 @@ const firstDay = () => newGame({ simulacros: [], historial: {} });
 // Fills the open exercise, right or wrong, and submits it.
 async function solve({ page, snap }, good) {
   await page.evaluate(right => {
-    const { capitulos } = JSON.parse(document.querySelector("#datos-valequest").textContent);
+    const capitulos = window.testTerms;
     const id = document.querySelector("#escena").dataset.pregunta, form = document.querySelector("#ejercicio");
     const { tipo, respuesta } = Object.values(capitulos).flatMap(t => t.temas).flatMap(t => t.preguntas).find(p => p.id === id);
     const tell = control => control.dispatchEvent(new Event("input", { bubbles: true }));
@@ -65,7 +65,7 @@ const scenarios = {
     for (const action of ["etapa-refuerzo", "reforzar"]) if (await available(page, action)) { await press(action); break; }
     await finishMission(ui, () => true);
     if (await available(page, "continuar-campana")) await press("continuar-campana");
-    await press("inicio"); await press("continuar-materia"); await page.reload(); await page.waitForFunction(() => !document.querySelector("#juego").inert); await snap("reload");
+    await press("inicio"); await press("continuar-materia"); await page.reload(); await page.waitForFunction(() => { const game = document.querySelector("#juego"); return !game.hidden && !game.inert; }); await snap("reload");
     assert.ok((await saved()).xpIds.length > 3);
   }],
   "attempts": [firstDay(), async ui => {

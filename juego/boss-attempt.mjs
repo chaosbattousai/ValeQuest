@@ -2,9 +2,10 @@
 // `game` is the saved game; these functions change it and the caller saves it.
 import { estadoDragon, estadoGolem, temasElegibles } from "./candados.mjs";
 import { barajar, secuenciaDeOpciones } from "./ejercicios.mjs";
-import { cerrarPorCaida, cerrarPorVictoria, configuracionJefe, elegirPreguntasTema, programarRefuerzo, proteccionJefe, repartirDragon, resultadoJefe,
+import { reaches, rulesForAttempt, rulesOf } from "./game-rules.mjs";
+import { cerrarPorCaida, cerrarPorVictoria, elegirPreguntasTema, programarRefuerzo, proteccionJefe, repartirDragon, resultadoJefe,
   seleccionarJefe, vidasIniciales, vidasRestantes, victoriaAsegurada } from "./jefes.mjs";
-import { registrarEncuentro, registrarLogrosDragon } from "./logros.mjs";
+import { registrarEncuentro, registrarLogrosDragon } from "./achievements.mjs";
 import { idIntento } from "./misiones.mjs";
 import { premiarDragon, premiarRepeticiones } from "./premios.mjs";
 
@@ -36,7 +37,7 @@ export function createGolemAttempt({ subjectId, term, topicIds = null }) {
   const chosen = seleccionarJefe(scope, barajar, (question, topic) => newRecord(question, term.id, topic.id));
   if (!chosen.preguntas.length) return null;
   const attempt = { id: idIntento(), materiaId: subjectId, tipo: "jefe", seleccion: [term.id], ...chosen,
-    indice: 0, combate: true, reglasEstrellas: 2, ...(topicIds ? { temasElegidos: [...topicIds] } : {}) };
+    indice: 0, combate: true, reglasEstrellas: 2, rules: rulesForAttempt(), ...(topicIds ? { temasElegidos: [...topicIds] } : {}) };
   attempt.vidas = vidasIniciales(attempt.preguntas);
   return attempt;
 }
@@ -63,7 +64,7 @@ export function createDragonAttempt({ subjectId, termIds, terms, previousAttempt
   const questions = share.preguntas.sort((a, b) => termIds.indexOf(a.capituloId) - termIds.indexOf(b.capituloId));
   if (termIds.length > 1) addMixedPhase(questions, { termIds, terms, limit: share.limite });
   if (!questions.length) return null;
-  return { id: idIntento(), materiaId: subjectId, tipo: "dragon", seleccion: termIds, preguntas: questions, indice: 0,
+  return { id: idIntento(), materiaId: subjectId, tipo: "dragon", seleccion: termIds, preguntas: questions, indice: 0, rules: rulesForAttempt(),
     coberturaReducida: share.reducida, cobertura: { temas: share.temas, cubiertos: share.cubiertos }, vidas: vidasIniciales(questions) };
 }
 
@@ -111,7 +112,7 @@ export function answerQuestion(game, attempt, { evaluation, topic, now = new Dat
 }
 
 // Closes an attempt that was finished, lost, or ended once victory was certain: rewards and history.
-export function closeAttempt(game, attempt, { subject, terms, subjectOf, now = new Date() }) {
+export function closeAttempt(game, attempt, { subject, terms, subjectOf, achievements, now = new Date() }) {
   attempt.fecha = now.toISOString();
   if (attempt.tipo === "dragon") {
     // The Dragon pays at the end, so it does not reveal which answers were right.
@@ -124,11 +125,11 @@ export function closeAttempt(game, attempt, { subject, terms, subjectOf, now = n
   }
   premiarRepeticiones(game, attempt);
   (game.simulacros ??= []).push(attempt);
-  if (attempt.tipo === "dragon") registrarLogrosDragon(game, subject, terms, subjectOf);
+  if (attempt.tipo === "dragon") registrarLogrosDragon(game, subject, terms, subjectOf, achievements);
   game.simulacroActivo = null;
 }
 
-// Only once 80 % is certain; only what was answered counts.
+// Only once victory is certain; only what was answered counts.
 export function endWithVictory(attempt) {
   if (!attempt || !victoriaAsegurada(attempt)) return false;
   cerrarPorVictoria(attempt);
@@ -168,15 +169,16 @@ export function abandonAttempt(game, subjectOf) {
   game.simulacroActivo = null;
 }
 
-const phaseOf = attempt => attempt.combate ? Math.min(configuracionJefe.fases.length - 1,
-  Math.floor(attempt.indice * configuracionJefe.fases.length / Math.max(1, attempt.preguntas.filter(p => !p.refuerzo).length))) : 0;
+const phaseOf = (attempt, phases) => attempt.combate ? Math.min(phases - 1,
+  Math.floor(attempt.indice * phases / Math.max(1, attempt.preguntas.filter(p => !p.refuerzo).length))) : 0;
 
 // What the fight looks like now. `turn` is the last one, when its animation is still due: then `before` holds the state it starts from.
-export function battleStatus(attempt, turn = null) {
+// `phases` is how many the creature has.
+export function battleStatus(attempt, turn = null, phases = 1) {
   const previous = attempt.indice > 0 ? attempt.preguntas[attempt.indice - 1] : null;
   const withHearts = attempt.vidas > 0;
   const animated = turn && previous && turn.key === `${previous.id}:${attempt.indice - 1}` ? turn : null;
-  const status = { previous, withHearts, animated, phase: phaseOf(attempt), secured: victoriaAsegurada(attempt),
+  const status = { previous, withHearts, animated, phase: phaseOf(attempt, phases), secured: victoriaAsegurada(attempt),
     copper: attempt.combate ? (attempt.xpGanada ?? 0) / 10 + (attempt.cobreRepetido ?? 0) : null };
   if (!withHearts) return status;
   const health = proteccionJefe(attempt), hearts = { restantes: vidasRestantes(attempt), total: attempt.vidas };
@@ -193,7 +195,7 @@ export function attemptScore(attempt) {
   const golem = attempt.combate ? resultadoJefe(attempt) : null;
   const right = golem?.correctas ?? attempt.preguntas.filter(p => p.correcta).length;
   return { golem, right, total: golem?.total ?? attempt.previstas ?? attempt.preguntas.length,
-    passed: golem?.victoria ?? (!attempt.caido && right >= Math.ceil(attempt.preguntas.length * .8)) };
+    passed: golem?.victoria ?? (!attempt.caido && reaches(right, attempt.preguntas.length, rulesOf(attempt).winPercent)) };
 }
 // Best golem result among the attempts of the same term and kind (whole term, or chosen topics).
 export function bestGolemScore(attempts, attempt) {

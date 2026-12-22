@@ -21,18 +21,5 @@ export function textoMonedas(cobre) {
   return frases.length === 1 ? frases[0] : `${frases.slice(0, -1).join(", ")} y ${frases.at(-1)}`;
 }
 
-// Marcador de saldo: siempre las tres monedas, «3 oro 4 plata 7 cobre».
-export function marcadorMonedas(cobre) {
-  const { oro, plata, cobre: resto } = partirMonedas(cobre);
-  return `<strong>${oro}</strong> <span>oro</span> <strong>${plata}</strong> <span>plata</span> <strong>${resto}</strong> <span>cobre</span>`;
-}
-
-// Precio: solo las monedas que se pagan, «1 oro 5 plata».
-export function marcadorPrecio(cobre) {
-  const { oro, plata, cobre: resto } = partirMonedas(cobre);
-  const partes = [[oro, "oro"], [plata, "plata"], [resto, "cobre"]].filter(([cantidad]) => cantidad > 0);
-  return (partes.length ? partes : [[0, "cobre"]]).map(([cantidad, metal]) => `<strong>${cantidad}</strong> <span>${metal}</span>`).join(" ");
-}
-
 // Texto plano corto para paneles: «3 oro 4 plata 7 cobre».
 export const resumenMonedas = cobre => { const { oro, plata, cobre: resto } = partirMonedas(cobre); return `${oro} oro ${plata} plata ${resto} cobre`; };

@@ -1,9 +1,10 @@
 import { askable } from "./content-model.mjs";
 import { barajar, evaluar, secuenciaDeOpciones } from "./ejercicios.mjs";
+import { currentRules, neededFor, originalRules, validPassPercent } from "./game-rules.mjs";
 
 const formatos = ["opcion-multiple", "seleccion-multiple", "verdadero-falso", "unir", "clasificar", "escrita", "ordenar"];
 const etapas = ["leccion", "practica", "reto", "resumen", "refuerzo"];
-const esperaParaRepetir = 24 * 60 * 60 * 1000;
+const hour = 60 * 60 * 1000;
 export const registro = valor => valor !== null && typeof valor === "object" && !Array.isArray(valor);
 export const idIntento = () => Array.from(globalThis.crypto.getRandomValues(new Uint32Array(4)),
   numero => numero.toString(16).padStart(8, "0")).join("");
@@ -51,6 +52,7 @@ export function crearMision(tema, anteriores = [], azar = Math.random, prioridad
   return {
     id: idIntento(),
     repaso: false,
+    passPercent: currentRules().missionPassPercent, // the mission keeps the goal it started with
     fases: { practica: practica.sort(porDificultad).map(p => p.id), reto: reto.sort(porDificultad).map(p => p.id) },
     indices: { practica: 0, reto: 0 },
     etapa: "leccion",
@@ -101,7 +103,7 @@ export function contarRespondidas(mision, ids = [...mision.fases.practica, ...mi
 export function resultadoMision(mision) {
   const total = mision.fases.practica.length + mision.fases.reto.length;
   const aciertos = total - pendientesDe(mision).length;
-  const meta = Math.ceil(total * 0.8);
+  const meta = neededFor(total, mision.passPercent ?? originalRules.missionPassPercent);
   return { total, respondidas: contarRespondidas(mision), aciertos, meta, superada: total > 0 && aciertos >= meta };
 }
 
@@ -144,7 +146,7 @@ export function prepararRefuerzo(mision, banco, ahora = Date.now(), azar = Math.
     const concepto = banco.get(baseId).conceptoId;
     const opciones = barajar(disponibles.filter(p => p.conceptoId === concepto
       && !usadas.has(p.id) && (!mision.preguntas[p.id]?.acertada)
-      && (!vistos.has(p.id) || ahora - vistos.get(p.id) >= esperaParaRepetir)), azar);
+      && (!vistos.has(p.id) || ahora - vistos.get(p.id) >= currentRules().retryAfterHours * hour)), azar);
     let pregunta = opciones.find(p => p.id !== baseId && !Object.hasOwn(mision.preguntas, p.id) && !vistos.has(p.id))
       ?? opciones.find(p => p.id !== baseId && !vistos.has(p.id))
       ?? opciones.find(p => p.id !== baseId)
@@ -219,6 +221,7 @@ export function restaurarMision(tema, mision) {
   if (!etapas.includes(mision.etapa) || (mision.etapa === "reto" && !reto.length)
     || typeof mision.pausada !== "boolean" || !ayudasValidas(mision.ayudas)
     || (mision.id !== undefined && typeof mision.id !== "string")
+    || !validPassPercent(mision.passPercent)
     || (mision.repaso !== undefined && typeof mision.repaso !== "boolean")
     || (mision.etapa === "refuerzo" && !mision.refuerzo)) return null;
   if (!["practica", "reto"].every(etapa => {

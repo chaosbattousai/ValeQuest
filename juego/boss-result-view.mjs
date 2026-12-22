@@ -2,7 +2,7 @@
 import { escapar as e } from "./ayudas.mjs";
 import { attemptScore, copperOf, questionOf } from "./boss-attempt.mjs";
 import { permiteTraduccion, traduccion } from "./idiomas.mjs";
-import { configuracionJefe } from "./jefes.mjs";
+import { rulesOf } from "./game-rules.mjs";
 import { textoMonedas } from "./monedas.mjs";
 import { tituloDesafio } from "./pantallas-rpg.mjs";
 import { boton, icono, textoSolucion, textoSolucionTraducido } from "./vista.mjs";
@@ -13,14 +13,14 @@ export function victoryScreen({ attempt, creature, subject, firstWin }) {
   const { golem, right, total } = attemptScore(attempt);
   const copper = copperOf(attempt);
   const rewards = [attempt.xpGanada ? `${attempt.xpGanada} XP` : "", copper ? `Monedas del combate: ${textoMonedas(copper)}` : "",
-    firstWin ? `Premio por derrotar al ${creature.nombre} por primera vez: ${textoMonedas(firstWin.cantidad)}` : ""].filter(Boolean);
+    firstWin ? `Premio por derrotar al ${creature.name} por primera vez: ${textoMonedas(firstWin.cantidad)}` : ""].filter(Boolean);
   return `<header class="rpg-hero desafios-portada hero-compacto"><div class="shell encabezado-rpg">
-    <div><p class="chapter">${e(creature.nombre)} · ${e(subject.nombre)}</p><h1 id="titulo-rpg" tabindex="-1">¡Victoria!</h1></div></div></header>
+    <div><p class="chapter">${e(creature.name)} · ${e(subject.nombre)}</p><h1 id="titulo-rpg" tabindex="-1">¡Victoria!</h1></div></div></header>
     <div class="shell cierre-cuerpo"><section class="cierre-combate" data-cierre="victoria">
       <div class="grupo-escena" data-grupo="victory" role="img" aria-label="Vale, Loki y Haru celebran juntos"></div>
-      <div class="cierre-texto"><h2>¡Derrotaron al ${e(creature.nombre)}!</h2>
+      <div class="cierre-texto"><h2>¡Derrotaron al ${e(creature.name)}!</h2>
         <p>${right} de ${total} aciertos${golem ? ` ${starsHtml(golem.estrellas)}` : ""}</p>
-        ${attempt.anticipado ? "<p>Terminaste al asegurar el 80 %. Si pelean hasta el final, pueden ganar más estrellas.</p>" : ""}
+        ${attempt.anticipado ? `<p>Terminaste al asegurar el ${rulesOf(attempt).winPercent} %. Si pelean hasta el final, pueden ganar más estrellas.</p>` : ""}
         ${rewards.length ? `<ul class="cierre-premios">${rewards.map(text => `<li>${e(text)}</li>`).join("")}</ul>` : ""}
         <div class="backup-actions">${boton("ver-resultado-cierre", "Ver mi resultado", "primary", "arrow")}${boton("mapa-desafio", "Volver al mapa", "secondary", "back")}</div></div>
     </section></div>`;
@@ -29,10 +29,10 @@ export function victoryScreen({ attempt, creature, subject, firstWin }) {
 export function defeatScreen({ attempt, creature, subject }) {
   const failedTopics = new Set(attempt.preguntas.filter(p => !p.correcta).map(p => p.temaId)).size;
   return `<header class="rpg-hero desafios-portada hero-compacto"><div class="shell encabezado-rpg">
-    <div><p class="chapter">${e(creature.nombre)} · ${e(subject.nombre)}</p><h1 id="titulo-rpg" tabindex="-1">Descansemos un momento</h1></div></div></header>
+    <div><p class="chapter">${e(creature.name)} · ${e(subject.nombre)}</p><h1 id="titulo-rpg" tabindex="-1">Descansemos un momento</h1></div></div></header>
     <div class="shell cierre-cuerpo"><section class="cierre-combate" data-cierre="caida">
       <div class="grupo-escena" data-grupo="defeat" role="img" aria-label="Vale, Loki y Haru descansan agotados"></div>
-      <div class="cierre-texto"><h2>El ${e(creature.nombre)} ganó esta ronda</h2>
+      <div class="cierre-texto"><h2>El ${e(creature.name)} ganó esta ronda</h2>
         <p>Respondiste ${attempt.indice} preguntas. Todo lo que ganaste se queda contigo, y lo que falló te dice qué reforzar.</p>
         <p class="cierre-pregunta">¿Qué hacemos ahora?</p></div>
       <div class="cierre-opciones">
@@ -59,7 +59,7 @@ export function resultScreen({ attempt, subject, terms, topics, best, attemptNum
       ${e(question.enunciado)}</summary><div>${textoSolucion(question, false, terms[record.capituloId].recursosVisuales)}${translated ? `<div class="traduccion-resultado" hidden><div class="traduccion" lang="es">${e(traduccion(question).enunciado)}</div>${textoSolucionTraducido(question)}</div>` : ""}</div></details></li>`;
   }).join("");
   return `<header class="rpg-hero desafios-portada"><div class="shell encabezado-rpg">
-    <div><p class="chapter">${tituloDesafio(attempt.tipo)} · ${e(subject.nombre)}</p>
+    <div><p class="chapter">${e(tituloDesafio(attempt.tipo, subject))} · ${e(subject.nombre)}</p>
       <h1 id="titulo-rpg" tabindex="-1">${attempt.caido ? "Te quedaste sin corazones" : attempt.combate ? "Resultado del combate" : "Resultado del simulacro"}</h1></div>
     ${boton(justFinished ? "mapa-desafio" : "historial-simulacros", justFinished ? "Volver al mapa" : "Volver al historial", "secundario-oscuro", "back")}</div></header>
     <div class="shell resultado-cuerpo">
@@ -80,7 +80,7 @@ export function resultScreen({ attempt, subject, terms, topics, best, attemptNum
         ${attempt.insuficientes?.length ? `<p>Faltan preguntas en: ${attempt.insuficientes.map(t => `${e(topics.get(t.temaId)?.tema.nombre ?? t.temaId)} (${t.disponibles} disponibles)`).join(" · ")}.</p>` : ""}
         <p>Mejor resultado: ${Math.round(best.proporcion * 100)} % · ${best.estrellas} estrellas</p></section>` : ""}
       ${attempt.cobertura ? `<p>Temas cubiertos: ${attempt.cobertura.cubiertos} de ${attempt.cobertura.temas}.${attempt.coberturaReducida ? ` Por el límite de preguntas no entraron todas las de cada tema.` : ""}</p>`
-        : attempt.coberturaReducida ? `<p>El límite de ${configuracionJefe.maximoPreguntas} preguntas redujo la cobertura. Se evaluaron
+        : attempt.coberturaReducida ? `<p>El límite de ${rulesOf(attempt).maxQuestions} preguntas redujo la cobertura. Se evaluaron
         ${new Set(attempt.preguntas.map(p => p.temaId)).size} de ${attempt.seleccion.reduce((n, id) => n + (terms[id]?.temas.length ?? 0), 0)} temas.</p>` : ""}
       <section class="resultado-repaso"><h2>Conceptos para reforzar</h2>
         <p>${concepts.length ? concepts.map(e).join(" · ") : "Ninguno en este intento."}</p>
@@ -94,7 +94,7 @@ export function historyScreen({ attempts, topics }) {
   const rows = attempts.map((attempt, i) => {
     const { right, total } = attemptScore(attempt);
     return `<li><button type="button" data-action="resultado-simulacro" data-id="${i}" class="historial-intento">
-      <span>${tituloDesafio(attempt.tipo)}<small>${e(topics.get(attempt.preguntas[0].temaId)?.materia.nombre ?? "")} · ${e(new Date(attempt.fecha).toLocaleDateString("es-EC"))} · Intento ${i + 1}</small></span>
+      <span>${e(tituloDesafio(attempt.tipo, topics.get(attempt.preguntas[0].temaId)?.materia))}<small>${e(topics.get(attempt.preguntas[0].temaId)?.materia.nombre ?? "")} · ${e(new Date(attempt.fecha).toLocaleDateString("es-EC"))} · Intento ${i + 1}</small></span>
       <b>${right} / ${total}${attempt.caido ? " · cayó" : ""}</b>${icono("arrow")}</button></li>`;
   }).reverse().join("");
   return `<header class="rpg-hero desafios-portada"><div class="shell encabezado-rpg">

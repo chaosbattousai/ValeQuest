@@ -1,9 +1,8 @@
 // El saldo se cuenta en cobre: 1 por pregunta premiada (xpIds) más las bonificaciones de estudio.
 // Cada bonificación tiene un identificador por periodo o por logro: ese es su límite.
 // Cobre: aciertos. Plata: constancia (repaso diario, misión superada). Oro: grandes victorias (Gólem, Dragón).
+import { currentRules, reaches, rulesOf } from "./game-rules.mjs";
 import { resultadoJefe } from "./jefes.mjs";
-
-export const bonificaciones = { repaso: 50, dragon: 150, mision: 30, golem: 100, golemElegido: 0.8, aprobadoDragon: 0.8 };
 
 // Versión 2: la moneda pasa de «una moneda» a cobre/plata/oro. Los aciertos conservan su valor (1 de cobre)
 // y las bonificaciones del repaso y el Dragón se valoran de nuevo (×10: antes 5 y 15, ahora 50 y 150 de cobre).
@@ -38,13 +37,13 @@ function otorgar(datos, id, cantidad, momento) {
 
 // Un repaso espaciado premiado por día.
 export const premiarRepaso = (datos, ahora = Date.now()) =>
-  otorgar(datos, `repaso:${dia(new Date(ahora))}`, bonificaciones.repaso, ahora);
+  otorgar(datos, `repaso:${dia(new Date(ahora))}`, currentRules().dailyReviewReward, ahora);
 
 // Un Dragón aprobado y premiado por materia y semana.
 export function premiarDragon(datos, materiaId, intento, ahora = Date.now()) {
   const aciertos = intento.preguntas.filter(p => p.correcta).length;
-  if (aciertos < Math.ceil(intento.preguntas.length * bonificaciones.aprobadoDragon - 1e-9)) return 0;
-  return otorgar(datos, `dragon:${materiaId}:${semana(new Date(ahora))}`, bonificaciones.dragon, ahora);
+  if (!reaches(aciertos, intento.preguntas.length, rulesOf(intento).winPercent)) return 0;
+  return otorgar(datos, `dragon:${materiaId}:${semana(new Date(ahora))}`, currentRules().finalBossReward, ahora);
 }
 
 // Los aciertos de combate que ya habían dado una moneda (preguntas repetidas) pagan 1 de cobre al terminar.
@@ -53,17 +52,18 @@ export const premiarRepeticiones = (datos, intento, ahora = Date.now()) => inten
   ? otorgar(datos, `combate:${intento.fecha}`, intento.cobreRepetido, ahora) : 0;
 
 // Una vez por misión: la primera vez que se supera (plata). Una vez por parcial: la primera victoria contra su Gólem (oro).
-export const premiarMision = (datos, temaId, ahora = Date.now()) => otorgar(datos, `mision:${temaId}`, bonificaciones.mision, ahora);
+export const premiarMision = (datos, temaId, ahora = Date.now()) => otorgar(datos, `mision:${temaId}`, currentRules().missionReward, ahora);
 // El Gólem completo paga lo que falte hasta el premio completo: lo ya cobrado por temas elegidos de ese parcial se descuenta.
 export function premiarGolem(datos, capituloId, ahora = Date.now()) {
   const cobrado = (datos.premios ?? []).filter(premio => premio.id.startsWith(`golem-tema:${capituloId}:`))
     .reduce((suma, premio) => suma + premio.cantidad, 0);
-  const resto = bonificaciones.golem - cobrado;
+  const resto = currentRules().bossReward - cobrado;
   return resto > 0 ? otorgar(datos, `golem:${capituloId}`, resto, ahora) : 0;
 }
 
-// Gólem de temas elegidos: cada tema paga una porción del premio completo (80 %, redondeada hacia abajo), una sola vez.
-export const oroPorTema = totalTemas => totalTemas > 0 ? Math.floor(bonificaciones.golemElegido * bonificaciones.golem / totalTemas) : 0;
+// Gólem de temas elegidos: cada tema paga una porción del premio completo (redondeada hacia abajo), una sola vez.
+export const oroPorTema = (totalTemas, { bossReward, chosenTopicsPercent } = currentRules()) =>
+  totalTemas > 0 ? Math.floor(chosenTopicsPercent * bossReward / 100 / totalTemas) : 0;
 
 // No paga si el Gólem completo de ese parcial ya se cobró.
 export function premiarGolemElegido(datos, capituloId, temasElegidos, totalTemas, ahora = Date.now()) {

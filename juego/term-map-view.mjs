@@ -1,6 +1,6 @@
 // Map of a term: the route, the chosen stop and the training board. It only draws what it receives.
 import { escapar as e } from "./ayudas.mjs";
-import { etiquetaEstrellas, htmlEstrellas, mensajeFaltan } from "./estrellas.mjs";
+import { etiquetaEstrellas, htmlEstrellas, mensajeFaltan } from "./stars-view.mjs";
 import { puntosDeRuta, svgDeRuta } from "./mapa.mjs";
 import { icono } from "./vista.mjs";
 
@@ -48,7 +48,7 @@ function stopButton({ topic, info, finished, current }, i, point, selected) {
 }
 const termPicker = (subject, term) => subject.capitulos.length > 1 ? `<label class="mapa-selector">Parcial<select id="selector-capitulo-mapa">${subject.capitulos.map(c => `<option value="${e(c.id)}" ${c.id === term.id ? "selected" : ""}>${e(c.nombre)}</option>`).join("")}</select></label>` : `<span class="mapa-parcial">${e(term.nombre)}</span>`;
 
-export function termMapScreen(map, { avatar, lokiPortrait }) {
+export function termMapScreen(map, { avatar, lokiPortrait, passPercent }) {
   const { subject, term, stops, chosen } = map, { topic, info, mission } = chosen;
   const points = puntosDeRuta(stops.length), path = svgDeRuta(points);
   const stages = chosen.stages.map(({ stage, total, answered }) =>
@@ -77,7 +77,7 @@ export function termMapScreen(map, { avatar, lokiPortrait }) {
     </aside></div>
     <section class="mapa-entrenamientos" id="tablon-entrenamiento" aria-labelledby="titulo-entrenamientos" tabindex="-1"><div class="tablon-cabecera"><span class="tablon-emblema" aria-hidden="true">${icono("spark")}</span><div><p class="mapa-kicker">EL TABLÓN DE LOKI</p><h2 id="titulo-entrenamientos">Todas las misiones</h2></div><span class="tablon-cantidad">${map.board.length} misiones</span></div>
       <details class="tablon-todas"><summary>¿Cómo se calculan el avance y el dominio?</summary>
-        <p>El avance cuenta las preguntas que ya revisaste en este intento, incluidas las recuperadas en el refuerzo. Para superar la misión necesitas acertar al menos el 80 %.</p>
+        <p>El avance cuenta las preguntas que ya revisaste en este intento, incluidas las recuperadas en el refuerzo. Para superar la misión necesitas acertar al menos el ${passPercent} %.</p>
         <p>El dominio se estima a partir de tus respuestas en el tema, con un mínimo de 3 preguntas distintas. Los aciertos con ayuda cuentan la mitad y las respuestas recientes pesan más.</p></details>
       ${subject.capitulos.length > 1 ? `<label class="tablon-filtro">Parcial <select id="filtro-entrenamientos"><option value="">Todos los parciales</option>${subject.capitulos.map(c => `<option value="${e(c.id)}">${e(c.nombre)}</option>`).join("")}</select></label>` : ""}
       <ul class="tablon-lista tablon-lista-completa">${map.board.map(boardRow).join("")}</ul><p class="tablon-sin-filtro" hidden>No hay misiones en este parcial.</p>

@@ -8,8 +8,8 @@ const call = async (db, name, ...args) =>
   (await db.query(`select public.${name}(${args.map((_, i) => `$${i + 1}`).join(", ")}) as result`, args)).rows[0].result;
 const open = async () => { const db = await createTestDatabase(); await seedAccounts(db); return db; };
 
-const base = `insert into public.subjects (id, name) values ('art', 'Arte');
-  insert into public.terms (id, subject_id, name) values ('art-1', 'art', 'Primer parcial'), ('art-2', 'art', 'Segundo parcial');
+const base = `insert into public.subjects (id, name, final_boss_id) values ('art', 'Arte', 'dragon');
+  insert into public.terms (id, subject_id, name, boss_id) values ('art-1', 'art', 'Primer parcial', 'golem'), ('art-2', 'art', 'Segundo parcial', 'golem');
   insert into public.content_sources (id, term_id, title) values ('art-source', 'art-1', 'Cuaderno'), ('other-source', 'art-2', 'Libro');
   insert into public.concepts (id, term_id, name) values ('art-color', 'art-1', 'Color'), ('art-line', 'art-1', 'Línea');
   insert into public.help_sheets (id, term_id, title, label, html) values ('art-help', 'art-1', 'Colores', 'Ver colores', '<p>Rojo</p>'), ('other-help', 'art-2', 'Otra', 'Ver', '<p>x</p>');`;
@@ -79,7 +79,7 @@ test("each record is created, edited and deleted, and nothing with contents is d
     assert.equal(await one(`update public.${table} set ${column} = 'Tarde' where id = '${id}' and revision = 1 returning id`), undefined, table);
   }
   await assert.rejects(db.query("update public.terms set subject_id = 'x' where id = 'art-2'"), denied, "a term does not change subject");
-  await assert.rejects(db.query("insert into public.terms (subject_id, name) values ('art', 'Primer parcial')"), taken);
+  await assert.rejects(db.query("insert into public.terms (subject_id, name, boss_id) values ('art', 'Primer parcial', 'golem')"), taken);
   for (const [table, id] of [["subjects", "art"], ["terms", "art-1"], ["content_sources", "art-source"], ["concepts", "art-color"], ["help_sheets", "art-help"], ["topics", topicId]]) {
     await assert.rejects(db.query(`delete from public.${table} where id = '${id}'`), inUse, table);
   }
@@ -199,4 +199,52 @@ test("what the database exports can be loaded into an empty one, with the same v
   assert.deepEqual(await read(target), exported);
   assert.deepEqual(exported, readContent());
   await Promise.all([source.close(), target.close()]);
+});
+
+test("rules, creatures and achievements: who can change them and what the database refuses", async () => {
+  const db = await open();
+  await signIn(db, ids.adult);
+  await db.exec(base);
+  const rows = async sql => (await db.query(sql)).rows;
+  const badValue = { code: "23514" };
+
+  // Rules: one row, changed but never created or deleted.
+  assert.equal((await rows("update public.game_rules set win_percent = 75 where id = 'rules' returning revision")).length, 1);
+  await assert.rejects(db.query("insert into public.game_rules select * from public.game_rules"), denied);
+  await assert.rejects(db.query("delete from public.game_rules"), denied);
+  await assert.rejects(db.query("update public.game_rules set two_star_percent = 60"), badValue);
+  await assert.rejects(db.query("update public.game_rules set max_questions = 5"), badValue);
+
+  // Creatures: saved with their phases; the kind stays and one in use cannot be deleted.
+  const sphinx = await call(db, "save_creature", { kind: "golem", name: "Esfinge", short_name: "Esfinge", phases: [{ text: "Uno" }, { text: "Dos" }] });
+  await assert.rejects(call(db, "save_creature", { kind: "golem", name: "Vacía", short_name: "V", phases: [] }), invalid);
+  await call(db, "save_creature", { id: sphinx, revision: 1, kind: "golem", name: "Gran esfinge", short_name: "Esfinge", phases: [{ text: "Final" }] });
+  await assert.rejects(call(db, "save_creature", { id: sphinx, revision: 1, kind: "golem", name: "x", short_name: "x", phases: [{ text: "x" }] }), stale);
+  await assert.rejects(call(db, "save_creature", { id: sphinx, revision: 2, kind: "dragon", name: "x", short_name: "x" }), invalid);
+  const read = (await call(db, "read_content")).tables;
+  assert.deepEqual(read.creature_phases.filter(phase => phase.creature_id === sphinx).map(phase => phase.text), ["Final"]);
+  assert.equal(read.game_rules[0].win_percent, 75);
+  await assert.rejects(db.query("update public.subjects set final_boss_id = 'golem'"), invalid);
+  await assert.rejects(db.query("update public.terms set boss_id = 'dragon'"), invalid);
+  await db.query("update public.terms set boss_id = $1", [sphinx]);
+  await assert.rejects(db.query("delete from public.creatures where id = $1", [sphinx]), inUse);
+  assert.equal((await rows("delete from public.creatures where id = 'golem' returning id")).length, 1);
+
+  // Achievements: one per metric and goal.
+  const add = (metric, goal) => db.query("insert into public.achievements (metric, goal, icon, name, requirement) values ($1, $2, 'star', 'Nuevo', 'Algo.')", [metric, goal]);
+  await add("correct_answers", 200);
+  await assert.rejects(add("correct_answers", 200), taken);
+  await assert.rejects(add("boss_beaten", 2), badValue);
+  assert.equal((await rows("delete from public.achievements where goal = 200 returning id")).length, 1);
+
+  for (const user of [ids.player, ids.readerAdult]) {
+    await signIn(db, user);
+    assert.equal((await rows("select * from public.game_rules")).length, 1);
+    assert.equal((await rows("update public.game_rules set win_percent = 50 returning id")).length, 0);
+    assert.equal((await rows("delete from public.achievements returning id")).length, 0);
+    await assert.rejects(add("correct_answers", 5), denied);
+    await assert.rejects(call(db, "save_creature", { kind: "dragon", name: "x", short_name: "x" }), denied);
+  }
+  await signOut(db);
+  await db.close();
 });

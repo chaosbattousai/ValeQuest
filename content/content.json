@@ -1,18 +1,48 @@
 {
-  "schema": 1,
-  "version": "d4970953-6a10-4172-9ff5-68d8c775bbbc",
+  "schema": 2,
+  "version": "e970e793-2ce4-494a-8971-dcbd154a7c43",
   "tables": {
+    "game_rules": [
+      {"boss_reward":100,"chosen_topics_percent":80,"daily_review_reward":50,"final_boss_reward":150,"id":"rules","mastery_percent":80,"max_questions":60,"max_reinforcements":6,"mission_pass_percent":80,"mission_reward":30,"priority_percent":60,"questions_per_topic":3,"retry_after_hours":24,"review_after_days":7,"revision":1,"three_star_percent":95,"topic_one_star_percent":70,"topic_percent":80,"topic_three_star_percent":100,"topic_two_star_percent":85,"two_star_percent":90,"win_percent":80,"xp_per_level":100}
+    ],
+    "creatures": [
+      {"id":"golem","kind":"golem","name":"Gólem Ancestral","position":1,"revision":1,"short_name":"Gólem"},
+      {"id":"dragon","kind":"dragon","name":"Dragón Examen","position":2,"revision":1,"short_name":"Dragón"}
+    ],
+    "creature_phases": [
+      {"creature_id":"golem","position":1,"text":"Romper la armadura"},
+      {"creature_id":"golem","position":2,"text":"Encontrar sus debilidades"},
+      {"creature_id":"golem","position":3,"text":"Destruir el núcleo"}
+    ],
+    "achievements": [
+      {"goal":1,"icon":"star","id":"primer-acierto","metric":"correct_answers","name":"Primera respuesta acertada","position":1,"requirement":"Resuelve tu primera pregunta.","revision":1},
+      {"goal":10,"icon":"laurel","id":"diez-aciertos","metric":"correct_answers","name":"Diez preguntas distintas resueltas","position":2,"requirement":"Acierta diez preguntas diferentes.","revision":1},
+      {"goal":1,"icon":"trophy","id":"primer-simulacro","metric":"exams_finished","name":"Primer simulacro terminado","position":3,"requirement":"Completa un simulacro de principio a fin.","revision":1},
+      {"goal":100,"icon":"star","id":"cien-aciertos","metric":"correct_answers","name":"Cien preguntas distintas resueltas","position":4,"requirement":"Acierta cien preguntas diferentes.","revision":1},
+      {"goal":1,"icon":"book","id":"primer-repaso","metric":"reviews_passed","name":"Memoria de aventurera","position":5,"requirement":"Supera un repaso espaciado.","revision":1},
+      {"goal":1,"icon":"coin","id":"primera-compra","metric":"items_bought","name":"Primera compra en Haru","position":6,"requirement":"Compra un accesorio en la tienda.","revision":1},
+      {"goal":1,"icon":"castle","id":"mundo","metric":"subject_passed","name":"Mundo superado","position":7,"requirement":"Supera todas las misiones del mundo.","revision":1},
+      {"goal":1,"icon":"dragon","id":"enfrentar-dragon","metric":"final_boss_faced","name":"Cara a cara con el Dragón","position":8,"requirement":"Inicia un desafío contra el Dragón Examen.","revision":1},
+      {"goal":1,"icon":"trophy","id":"vencer-dragon","metric":"final_boss_beaten","name":"Dragón superado","position":9,"requirement":"Vence al Dragón Examen.","revision":1},
+      {"goal":3,"icon":"dragon","id":"dragon-veces-3","metric":"final_boss_faced","name":"Aprendiz de dragones","position":10,"requirement":"Enfrenta al Dragón 3 veces.","revision":1},
+      {"goal":10,"icon":"trophy","id":"dragon-veces-10","metric":"final_boss_faced","name":"Cazadora de dragones","position":11,"requirement":"Enfrenta al Dragón 10 veces.","revision":1},
+      {"goal":1,"icon":"book","id":"dragon-banco","metric":"final_boss_bank_seen","name":"Memoria de dragón","position":12,"requirement":"Ve todas las preguntas del banco del Dragón.","revision":1},
+      {"goal":1,"icon":"castle","id":"parcial","metric":"term_passed","name":"Parcial completado","position":13,"requirement":"Supera todas sus misiones.","revision":1},
+      {"goal":1,"icon":"shield","id":"enfrentar-jefe","metric":"boss_faced","name":"Cara a cara con el jefe","position":14,"requirement":"Inicia el combate del parcial.","revision":1},
+      {"goal":1,"icon":"trophy","id":"vencer-jefe","metric":"boss_beaten","name":"Jefe del parcial vencido","position":15,"requirement":"Termina un combate con victoria.","revision":1},
+      {"goal":1,"icon":"flag","id":"mision","metric":"topic_passed","name":"Misión superada","position":16,"requirement":"Supera la misión.","revision":1}
+    ],
     "subjects": [
-      {"id":"sociales","name":"Estudios Sociales","position":1,"revision":1},
-      {"id":"lenguaje","name":"Lengua y Literatura","position":2,"revision":1},
-      {"id":"ingles","name":"Inglés","position":3,"revision":1},
-      {"id":"science","name":"Science","position":4,"revision":1}
+      {"final_boss_id":"dragon","icon":"castle","id":"sociales","motto":"Historia y sociedad","name":"Estudios Sociales","position":1,"revision":3,"scene":"path","scene_x":50,"scene_y":38},
+      {"final_boss_id":"dragon","icon":"book","id":"lenguaje","motto":"Palabras y lecturas","name":"Lengua y Literatura","position":2,"revision":3,"scene":"library","scene_x":50,"scene_y":55},
+      {"final_boss_id":"dragon","icon":"globe","id":"ingles","motto":"Un idioma, muchos lugares","name":"Inglés","position":3,"revision":3,"scene":"refuge","scene_x":96,"scene_y":22,"scene_zoom":230},
+      {"final_boss_id":"dragon","icon":"flask","id":"science","motto":"Ciencia en acción","name":"Science","position":4,"revision":3,"scene":"valley","scene_x":82,"scene_y":72,"scene_zoom":260}
     ],
     "terms": [
-      {"id":"ingles-parcial1","name":"Primer parcial","position":1,"revision":1,"subject_id":"ingles"},
-      {"id":"lenguaje-parcial1","name":"Primer parcial","position":1,"revision":1,"subject_id":"lenguaje"},
-      {"id":"science-parcial1","name":"Primer parcial","position":1,"revision":1,"subject_id":"science","translation_language":"es"},
-      {"id":"sociales-parcial1","name":"Primer parcial","position":1,"revision":1,"subject_id":"sociales"}
+      {"boss_id":"golem","id":"ingles-parcial1","name":"Primer parcial","position":1,"revision":2,"subject_id":"ingles"},
+      {"boss_id":"golem","id":"lenguaje-parcial1","name":"Primer parcial","position":1,"revision":2,"subject_id":"lenguaje"},
+      {"boss_id":"golem","id":"science-parcial1","name":"Primer parcial","position":1,"revision":2,"subject_id":"science","translation_language":"es"},
+      {"boss_id":"golem","id":"sociales-parcial1","name":"Primer parcial","position":1,"revision":2,"subject_id":"sociales"}
     ],
     "content_sources": [
       {"id":"guia-ingles","position":1,"revision":1,"term_id":"ingles-parcial1","title":"Guía de estudio de Inglés"},

@@ -22,7 +22,7 @@ import { boton } from "./vista.mjs";
 const $ = selector => document.querySelector(selector);
 const { sprites, avatar, dragon, golem, batalla: battle, accesorios, haru, supabase } =
   JSON.parse($("#datos-valequest").textContent);
-const { catalogo: catalog, capitulos: terms } = currentContent();
+const { catalogo: catalog, capitulos: terms, achievements: achievementList } = currentContent();
 const topics = new Map(catalog.materias.flatMap(materia => materia.capitulos.flatMap(({ id }) =>
   terms[id].temas.map(tema => [tema.id, { materia, capitulo: terms[id], tema }]))));
 
@@ -52,7 +52,7 @@ const app = {
   root: $("#juego"), screen: $("#pantalla-rpg"), mapView: $("#mapa-global"), scroll: $("#desplazamiento"),
   dialogBox, glossary, dialog: crearDialogo({ dialogo: dialogBox, titulo: $("#titulo-consulta"), cuerpo: $("#cuerpo-consulta"), glosario: glossary }),
   narrow: matchMedia("(max-width: 800px), (max-height: 655px)"),
-  catalog, terms, topics, avatar, playerName, pets: { haru, loki: sprites }, accessories: [...accesorios],
+  catalog, terms, topics, achievementList, avatar, playerName, pets: { haru, loki: sprites }, accessories: [...accesorios],
   // Where the player is. `subject`, `term`, `topic` and `mission` are the open mission; the map can be showing another term.
   session: { atHome: false, onMap: false, subject: null, term: null, topic: null, mission: null, bank: null, glossary: null, mapSubject: null, mapTerm: null, mapChoice: null },
   game: () => store.datos,
@@ -91,7 +91,7 @@ app.missions = createMissionController(app);
 app.help = createHelpController(app);
 app.backup = createBackupController(app, { store, storage, profile });
 app.bosses = createBossController({
-  screen: app.screen, terms, topics, battle, art: { dragon, golem }, playerName, lokiPortrait: app.companion.portrait, dialog: app.dialog, dialogOpen: () => dialogBox.open,
+  screen: app.screen, terms, topics, achievementList, battle, art: { dragon, golem }, playerName, lokiPortrait: app.companion.portrait, dialog: app.dialog, dialogOpen: () => dialogBox.open,
   game: app.game, save: app.save, saveNotice: () => saveNotice, passed: app.passed, withAchievements: app.achievements.during, show: app.screens.show, goHome: app.navigation.goHome,
   place: () => { const { atHome, onMap, subject, term, mapSubject, mapTerm } = app.session; return { atHome, onMap, subject: onMap ? mapSubject : subject, term: onMap ? mapTerm : term }; },
   study(entry) {

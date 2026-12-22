@@ -2,7 +2,8 @@ import { escapar as e } from "./ayudas.mjs";
 import { bolsaOro, boton, icono } from "./vista.mjs";
 import { accesorioEquipable, miniaturaAccesorio, nombresMascotas, retratoMascota, vitrinaMedallas } from "./accesorios.mjs";
 import { saldoTienda, tieneAccesorio } from "./compras.mjs";
-import { marcadorMonedas, marcadorPrecio, textoMonedas } from "./monedas.mjs";
+import { marcadorMonedas, marcadorPrecio } from "./coins-view.mjs";
+import { textoMonedas } from "./monedas.mjs";
 import { capasDeAccesorio } from "./motor-equipo.mjs";
 
 export const indicadorTienda = cobre => `${bolsaOro(cobre)} <span class="saldo-monedas" data-cobre="${cobre}">Tienes ${marcadorMonedas(cobre)}</span>`;

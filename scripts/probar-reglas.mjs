@@ -1,4 +1,4 @@
-import { firstTerm } from "./content.mjs";
+import { firstTerm, gameContent } from "./content.mjs";
 import assert from "node:assert/strict";
 import { crearMision, prepararRefuerzo, registrarRevision, temaSuperado } from "../juego/misiones.mjs";
 import { evaluar } from "../juego/ejercicios.mjs";
@@ -8,7 +8,7 @@ import { fusionarPartidas } from "../juego/fusion.mjs";
 import { abrirPerfil } from "../juego/perfil.mjs";
 import { crearNube } from "../juego/nube.mjs";
 import { compraPara, saldoTienda } from "../juego/compras.mjs";
-import { galeriaDeLogros, registrarAvanceLogros, registrarEncuentro } from "../juego/logros.mjs";
+import { galeriaDeLogros, registrarAvanceLogros, registrarEncuentro } from "../juego/achievements.mjs";
 
 const capitulo = firstTerm("sociales");
 const tema = capitulo.temas[0];
@@ -227,7 +227,7 @@ const completadasLogros = new Set(["primera"]);
 const superaLogro = id => completadasLogros.has(id);
 const logrosDePrueba = () => galeriaDeLogros({
   catalogo: { materias: [mundoLogros] }, capitulos: capitulosLogros, datos: datosLogros,
-  superado: superaLogro, materiaDeIntento: intento => intento.materiaId
+  superado: superaLogro, materiaDeIntento: intento => intento.materiaId, achievements: gameContent().achievements
 }).mundos[0];
 assert.equal(registrarAvanceLogros(datosLogros, mundoLogros, capitulosLogros, superaLogro), true);
 assert.equal(registrarAvanceLogros(datosLogros, mundoLogros, capitulosLogros, superaLogro), false);

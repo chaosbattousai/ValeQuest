@@ -1,6 +1,8 @@
-// Turns the content tables into what the game plays: a catalogue of subjects and their terms, with the field names the engine uses.
+import { rulesFromRow } from "./game-rules.mjs";
+
+// Turns the content tables into what the game plays: a catalogue of subjects and their terms, with the field names the engine uses, the rules and the achievements.
 // `content` is { schema, version, tables }: the server answers it and the build embeds a copy of the same shape.
-export const CONTENT_SCHEMA = 1;
+export const CONTENT_SCHEMA = 2;
 
 export const questionTypes = { single_choice: "opcion-multiple", multiple_choice: "seleccion-multiple", true_false: "verdadero-falso",
   written: "escrita", match: "unir", classify: "clasificar", order: "ordenar" };
@@ -10,7 +12,7 @@ export const imageType = file => mimeTypes[file.split(".").at(-1)];
 
 // Content without questions cannot be played: the device keeps the copy it has.
 export const isContent = content => content?.schema === CONTENT_SCHEMA && typeof content.version === "string"
-  && Array.isArray(content.tables?.subjects) && content.tables.questions?.length > 0;
+  && Array.isArray(content.tables?.subjects) && content.tables.questions?.length > 0 && content.tables.game_rules?.length === 1;
 
 // Leaves out what has no value, as the engine expects.
 const compact = record => Object.fromEntries(Object.entries(record).filter(([, value]) => value !== undefined && value !== null && !(Array.isArray(value) && !value.length)));
@@ -51,7 +53,7 @@ function buildQuestion(question, parts, language) {
   }) };
 }
 
-function buildTerm(term, find, imageSource) {
+function buildTerm(term, find, imageSource, creature) {
   const language = term.translation_language;
   const translation = record => { const value = compact(record); return language && Object.keys(value).length ? { [language]: value } : null; };
   const rows = name => find(name, "term_id", term.id);
@@ -75,7 +77,7 @@ function buildTerm(term, find, imageSource) {
   const glossary = rows("glossary_entries");
   const concepts = rows("concepts");
   return compact({
-    materiaId: term.subject_id, id: term.id, nombre: term.name,
+    materiaId: term.subject_id, id: term.id, nombre: term.name, boss: creature(term.boss_id),
     conceptos: concepts.map(concept => compact({ id: concept.id, nombre: concept.name, visuales: concept.image_id ? [concept.image_id] : null,
       traducciones: translation({ nombre: concept.translated_name, definicion: concept.translated_definition }) })),
     glosario: Object.fromEntries(glossary.map(entry => [entry.word, entry.definition])),
@@ -101,14 +103,19 @@ export function buildContent({ tables }, imageSource = () => undefined) {
     if (!indexes.has(name)) indexes.set(name, groupBy(tables[name] ?? [], key));
     return indexes.get(name).get(value) ?? [];
   }
+  const creature = id => {
+    const { name, short_name: shortName } = tables.creatures.find(row => row.id === id);
+    return { name, shortName, phases: find("creature_phases", "creature_id", id).map(phase => phase.text) };
+  };
   const capitulos = {}, materias = [];
   for (const subject of tables.subjects) {
-    const terms = find("terms", "subject_id", subject.id).map(term => buildTerm(term, find, imageSource)).filter(term => term.temas);
+    const terms = find("terms", "subject_id", subject.id).map(term => buildTerm(term, find, imageSource, creature)).filter(term => term.temas);
     if (!terms.length) continue;
     for (const term of terms) capitulos[term.id] = term;
-    materias.push({ id: subject.id, nombre: subject.name, capitulos: terms.map(({ id, nombre }) => ({ id, nombre })) });
+    materias.push({ id: subject.id, nombre: subject.name, capitulos: terms.map(({ id, nombre }) => ({ id, nombre })), finalBoss: creature(subject.final_boss_id),
+      look: { motto: subject.motto, icon: subject.icon, scene: subject.scene, x: subject.scene_x, y: subject.scene_y, zoom: subject.scene_zoom } });
   }
-  return { catalogo: { materias }, capitulos };
+  return { catalogo: { materias }, capitulos, rules: rulesFromRow(tables.game_rules[0]), achievements: tables.achievements };
 }
 
 // Questions that can still be asked.

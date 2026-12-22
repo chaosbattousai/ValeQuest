@@ -1,6 +1,7 @@
 import { registro, restaurarMision } from "./misiones.mjs";
 import { evaluar } from "./ejercicios.mjs";
 import { ajustesOroValidos, migrarEconomia, premiosValidos, VERSION_ECONOMIA } from "./premios.mjs";
+import { validAttemptRules } from "./game-rules.mjs";
 import { comprasValidas, equipoValido } from "./compras.mjs";
 
 export const clavePerfil = "valequest.perfil";
@@ -49,7 +50,7 @@ function validarPerfil(perfil, temas) {
     || new Set(perfil.hitosLogros).size !== perfil.hitosLogros.length
     || !perfil.hitosLogros.every(id => typeof id === "string" && /^(mundo|parcial|enfrentar-jefe|enfrentar-dragon):[a-z0-9-]+$/u.test(id)))) return false;
   const validarSimulacro = (intento, activo) => registro(intento) && ["jefe", "dragon"].includes(intento.tipo)
-    && (intento.id === undefined || typeof intento.id === "string")
+    && (intento.id === undefined || typeof intento.id === "string") && validAttemptRules(intento.rules)
     && Array.isArray(intento.seleccion) && intento.seleccion.length > 0 && intento.seleccion.every(id => typeof id === "string")
     && Array.isArray(intento.preguntas) && intento.preguntas.length > 0
     && Number.isInteger(intento.indice) && (activo ? intento.indice >= 0 && intento.indice < intento.preguntas.length : intento.indice === intento.preguntas.length)

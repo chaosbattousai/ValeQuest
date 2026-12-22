@@ -14,7 +14,7 @@ export const gameContent = () => built ??= buildContent(readContent(), imageSour
 export const firstTerm = subject => structuredClone(gameContent().capitulos[gameContent().catalogo.materias.find(({ id }) => id === subject).capitulos[0].id]);
 
 // Each table after the ones it points to. The database answers them in another order.
-const tableOrder = ["subjects", "terms", "content_sources", "content_images", "concepts", "glossary_entries", "help_sheets", "topics", "topic_objectives",
+const tableOrder = ["game_rules", "creatures", "creature_phases", "achievements", "subjects", "terms", "content_sources", "content_images", "concepts", "glossary_entries", "help_sheets", "topics", "topic_objectives",
   "topic_help_sheets", "topic_images", "questions", "question_options", "question_items", "question_answers", "question_help_sheets"];
 function inOrder(tables) {
   const unknown = Object.keys(tables).filter(name => !tableOrder.includes(name));
@@ -34,6 +34,8 @@ export function contentSql({ version, tables }) {
   const defaults = { questions: { show_solution: false, in_exams: true } };
   return `begin;
 do $$ begin if exists (select 1 from public.subjects) then raise exception 'The database already has content'; end if; end $$;
+-- The migrations leave the first rules, creatures and achievements; the copy brings its own.
+delete from public.achievements; delete from public.creatures; delete from public.game_rules;
 ${inOrder(tables).filter(([, rows]) => rows.length).map(([name, rows]) => {
     const columns = [...new Set(rows.flatMap(row => Object.keys(row)))].join(", ");
     const complete = defaults[name] ? rows.map(row => ({ ...defaults[name], ...row })) : rows;

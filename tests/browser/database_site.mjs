@@ -30,7 +30,7 @@ export async function startSite(prepare = async () => {}) {
     catch (error) { return [error.code === "42501" ? 403 : 400, { code: error.code, message: error.message }]; }
   }
   // One-row writes, as PostgREST does them: the columns sent, filtered by id and revision.
-  const contentTables = new Set(["subjects", "terms", "content_sources", "content_images", "concepts", "glossary_entries", "help_sheets", "topics"]);
+  const contentTables = new Set(["subjects", "terms", "content_sources", "content_images", "concepts", "glossary_entries", "help_sheets", "topics", "creatures", "achievements", "game_rules"]);
   async function writeRow(token, table, method, query, data) {
     const columns = Object.keys(data ?? {}), values = Object.values(data ?? {});
     if (!columns.every(column => /^[a-z_]+$/u.test(column))) throw new Error("Unexpected column");

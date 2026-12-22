@@ -1,8 +1,10 @@
 // Plata y oro, premios por aciertos repetidos y cierre anticipado del combate al asegurar el 80 %.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { COBRE_POR_ORO, partirMonedas, textoMonedas, resumenMonedas, marcadorPrecio } from "../juego/monedas.mjs";
-import { bonificaciones, migrarEconomia, oroTotal, premiarGolem, premiarMision, premiarRepeticiones, VERSION_ECONOMIA } from "../juego/premios.mjs";
+import { COBRE_POR_ORO, partirMonedas, textoMonedas, resumenMonedas } from "../juego/monedas.mjs";
+import { marcadorPrecio } from "../juego/coins-view.mjs";
+import { originalRules } from "../juego/game-rules.mjs";
+import { migrarEconomia, oroTotal, premiarGolem, premiarMision, premiarRepeticiones, VERSION_ECONOMIA } from "../juego/premios.mjs";
 import { fusionarPartidas } from "../juego/fusion.mjs";
 import { compraPara, saldoTienda } from "../juego/compras.mjs";
 import { cerrarPorVictoria, victoriaAsegurada, resultadoJefe, proteccionJefe, vidasIniciales, vidasRestantes } from "../juego/jefes.mjs";
@@ -67,7 +69,7 @@ test("premios por logros: misión superada (plata) y Gólem (oro) una sola vez p
   assert.equal(premiarGolem(datos, "parcial1", 4), 100);
   assert.equal(premiarGolem(datos, "parcial1", 5), 0);
   assert.equal(oroTotal(datos), 160);
-  assert.deepEqual([bonificaciones.repaso, bonificaciones.dragon], [50, 150]);
+  assert.deepEqual([originalRules.dailyReviewReward, originalRules.finalBossReward], [50, 150]);
 });
 
 test("los aciertos repetidos del combate pagan 1 de cobre cada uno, una vez por intento", () => {

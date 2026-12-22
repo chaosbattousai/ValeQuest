@@ -105,10 +105,10 @@ const batalla = {
     return { id, nombre };
   }),
   posesEquipo: configBatalla.posesEquipo,
-  criaturas: Object.fromEntries(Object.entries(configBatalla.criaturas).map(([id, { nombre, carpeta, poses, escenario }]) => {
+  criaturas: Object.fromEntries(Object.entries(configBatalla.criaturas).map(([id, { carpeta, poses, escenario }]) => {
     for (const [pose, archivo] of Object.entries(poses)) imagenesBatalla[`${id}-${pose}`] = webp(`${carpeta}/${archivo}.webp`);
     imagenesBatalla[`escenario-${id}`] = webp(escenario);
-    return [id, { nombre, poses: Object.keys(poses) }];
+    return [id, { poses: Object.keys(poses) }];
   }))
 };
 for (const [pantalla, archivo] of Object.entries(configBatalla.grupo)) imagenesBatalla[`grupo-${pantalla}`] = webp(archivo);

@@ -2,7 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { askable, buildContent } from "../juego/content-model.mjs";
 import { loadContent } from "../juego/content-loader.mjs";
-import { answerParts, fieldValues, matches, missingField, newRecord, openRecord } from "../juego/content-forms.mjs";
+import { answerParts, fieldValues, matches, missingField, newRecord, openRecord, records } from "../juego/content-records.mjs";
+import { choiceName, fieldLabel, labels, missingText } from "../juego/content-labels.mjs";
 import { gameContent, readContent } from "../scripts/content.mjs";
 import { seleccionarJefe } from "../juego/jefes.mjs";
 import { crearMision, restaurarMision } from "../juego/misiones.mjs";
@@ -10,8 +11,11 @@ import { crearMision, restaurarMision } from "../juego/misiones.mjs";
 const image = `${"a".repeat(32)}.png`;
 const question = (id, extra = {}) => ({ id, topic_id: "t", concept_id: "c", source_id: "s", status: "active", type: "true_false", true_false_answer: true, difficulty: 1,
   statement: id, first_hint: "1", second_hint: "2", explanation: "e", show_solution: false, in_exams: true, position: 0, revision: 1, ...extra });
-const sample = (questions, { term = {}, ...tables } = {}) => ({ schema: 1, version: "v1", tables: {
-  subjects: [{ id: "m", name: "Materia" }, { id: "empty", name: "Vacía" }], terms: [{ id: "p", subject_id: "m", name: "P1", ...term }],
+const sample = (questions, { term = {}, ...tables } = {}) => ({ schema: 2, version: "v1", tables: {
+  game_rules: [{ id: "rules", win_percent: 75 }], achievements: [], creature_phases: [{ creature_id: "g", position: 1, text: "Fase" }],
+  creatures: [{ id: "g", kind: "golem", name: "Gólem", short_name: "G" }, { id: "d", kind: "dragon", name: "Dragón", short_name: "D" }],
+  subjects: [{ id: "m", name: "Materia", icon: "book", scene: "path", scene_x: 1, scene_y: 2, final_boss_id: "d" }, { id: "empty", name: "Vacía", final_boss_id: "d" }],
+  terms: [{ id: "p", subject_id: "m", name: "P1", boss_id: "g", ...term }],
   topics: [{ id: "t", term_id: "p", name: "Tema", summary: "r", explanation_html: "<p>x</p>", example_html: "<p>y</p>", mission_size: 3, translated_name: "Topic",
     translated_explanation_html: "<p>x</p>", translated_example_html: "<p>y</p>" }], concepts: [{ id: "c", term_id: "p", name: "C" }],
   content_images: [{ id: "i", term_id: "p", file: image, title: "I", description: "d", alt: "a" }], questions, ...tables } });
@@ -99,12 +103,15 @@ test("opening and saving any question of the course without touching it gives th
 
 test("typed fields become columns", () => {
   assert.deepEqual(fieldValues("concepts", { name: " Suma ", priority: "", position: "3", image_id: "" }), { name: "Suma", priority: null, image_id: null, position: 3 });
-  assert.equal(missingField("concepts", { name: null }), "Falta: Nombre.");
+  assert.equal(missingField("concepts", { name: null }), "name");
+  assert.equal(missingText("concepts", "name"), "Falta: Nombre.");
   assert.equal(missingField("concepts", { name: "x", priority: null }), null);
-  assert.equal(missingField("content_images", { title: "x" }, true), "Elige un archivo.");
+  assert.equal(missingField("content_images", { title: "x" }, true), "file");
   const { tables } = sample([question("a", { position: 7 })]);
   assert.deepEqual(newRecord("questions", "t", tables), { difficulty: 1, in_exams: true, topic_id: "t", position: 8 });
-  assert.deepEqual(newRecord("subjects", undefined, { subjects: [] }), { position: 1 });
+  assert.deepEqual(newRecord("subjects", undefined, { subjects: [] }), { scene_x: 50, scene_y: 38, position: 1 });
+  assert.equal(fieldValues("achievements", { metric: "boss_beaten", goal: "5" }).goal, 1, "a yes-or-no metric has no other goal");
+  assert.equal(fieldValues("achievements", { metric: "correct_answers", goal: "5" }).goal, 5);
   assert.ok(matches({ name: "Ángulos" }, "concepts", " áng"));
 });
 
@@ -124,4 +131,19 @@ test("a mission saved with a question that was retired later still opens, and ne
   topic.preguntas.find(q => q.id === id).retirada = true;
   assert.ok(restaurarMision(topic, JSON.parse(JSON.stringify(mission))));
   for (let i = 0; i < 20; i++) assert.ok(!Object.hasOwn(crearMision(topic).preguntas, id));
+});
+
+test("the content brings the creatures, how each subject looks and the rules", () => {
+  const { catalogo: { materias: [subject] }, capitulos, rules } = buildContent(sample([question("a")]));
+  assert.deepEqual(subject.look, { motto: undefined, icon: "book", scene: "path", x: 1, y: 2, zoom: undefined });
+  assert.deepEqual([subject.finalBoss.name, capitulos.p.boss], ["Dragón", { name: "Gólem", shortName: "G", phases: ["Fase"] }]);
+  assert.equal(rules.winPercent, 75);
+});
+
+test("every record, field and choice of the editor has its text", () => {
+  assert.deepEqual(Object.keys(labels), Object.keys(records));
+  for (const [table, { fields }] of Object.entries(records)) for (const { name, values } of fields) {
+    assert.ok(fieldLabel(table, name), `${table}.${name}`);
+    for (const value of values ?? []) assert.ok(choiceName(name, value), `${table}.${name}: ${value}`);
+  }
 });

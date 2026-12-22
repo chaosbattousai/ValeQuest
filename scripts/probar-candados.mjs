@@ -3,7 +3,8 @@ import { firstTerm } from "./content.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { dragonVencido, estadoDragon, estadoGolem, golemCompletoVencido, misionesPendientes, oroPorTema, temasElegibles } from "../juego/candados.mjs";
-import { bonificaciones, premiarGolem, premiarGolemElegido, premiarGolems } from "../juego/premios.mjs";
+import { originalRules } from "../juego/game-rules.mjs";
+import { premiarGolem, premiarGolemElegido, premiarGolems } from "../juego/premios.mjs";
 
 // Intento mínimo que `resultadoJefe` reconoce como victoria (todas correctas) o derrota.
 const intento = ({ seleccion = ["p1"], tipo = "jefe", combate = true, victoria = true, temasElegidos, materiaId = "m" } = {}) => {
@@ -62,7 +63,7 @@ test("quien ya ganó un Dragón puede volver a desafiarlo", () => {
 });
 
 test("oroPorTema: 80 % de la porción, redondeado hacia abajo", () => {
-  assert.equal(bonificaciones.golem, 100);
+  assert.equal(originalRules.bossReward, 100);
   assert.equal(oroPorTema(12), 6);
   assert.equal(oroPorTema(18), 4);
   assert.equal(oroPorTema(1), 80);
@@ -115,7 +116,7 @@ test("premiarGolems procesa los intentos en orden y no duplica", () => {
 // --- Tarjetas de la sala de desafíos ---
 import { htmlTarjetaDragon, htmlTarjetasGolem } from "../juego/vista-jefes.mjs";
 
-const baseGolem = { capitulo: { id: "p1", nombre: "Primer parcial", temas: [{ id: "a" }, { id: "b" }, { id: "c" }] }, oroCompleto: 100, oroPorTema: 6,
+const baseGolem = { capitulo: { boss: { name: "Gólem Ancestral" }, id: "p1", nombre: "Primer parcial", temas: [{ id: "a" }, { id: "b" }, { id: "c" }] }, oroCompleto: 100, oroPorTema: 6,
   maximoPreguntas: 60, temasEvaluados: 3, activo: false, arte: "" };
 
 test("gólem bloqueado: avisa cuántas misiones faltan, las enlaza y no ofrece iniciar", () => {
@@ -158,7 +159,7 @@ test("la sala sin temas evaluables no ofrece desafiar", () => {
 });
 
 test("dragón bloqueado nombra los parciales que faltan; habilitado deja iniciar", () => {
-  const entrada = { materia: { id: "m", nombre: "Materia", capitulos: [{ id: "p1" }, { id: "p2" }] }, nombreDe: id => ({ p1: "Primer parcial", p2: "Segundo <parcial>" })[id],
+  const entrada = { materia: { id: "m", finalBoss: { name: "Dragón Examen" }, nombre: "Materia", capitulos: [{ id: "p1" }, { id: "p2" }] }, nombre: "Dragón Examen", nombreDe: id => ({ p1: "Primer parcial", p2: "Segundo <parcial>" })[id],
     activo: false, arte: "", opciones: "<label>opciones</label>" };
   const bloqueado = htmlTarjetaDragon({ ...entrada, estado: { puede: false, faltan: ["p2"] } });
   assert.match(bloqueado, /Segundo &lt;parcial&gt;/u);
@@ -213,7 +214,7 @@ test("el perfil acepta un gólem elegido válido y rechaza un temasElegidos que 
 });
 
 test("la tarjeta del dragón explica que cubre todos los temas de los parciales elegidos", () => {
-  const entrada = { materia: { id: "m", nombre: "Materia", capitulos: [{ id: "p1" }] }, nombreDe: id => id, activo: false, arte: "", opciones: "<label>x</label>", maximoPreguntas: 60 };
+  const entrada = { materia: { id: "m", finalBoss: { name: "Dragón Examen" }, nombre: "Materia", capitulos: [{ id: "p1" }] }, nombre: "Dragón Examen", nombreDe: id => id, activo: false, arte: "", opciones: "<label>x</label>", maximoPreguntas: 60 };
   const listo = htmlTarjetaDragon({ ...entrada, estado: { puede: true, faltan: [] } });
   assert.match(listo, /todos los temas de los parciales que elijas/u);
   assert.match(listo, /al menos una pregunta de cada uno/u);

@@ -2,6 +2,7 @@
 import { startedAdventures, subjectMap, termMap, worldProgress } from "./adventure-summary.mjs";
 import { homeScreen, suggestion } from "./home-view.mjs";
 import { puntosMateria } from "./mapa.mjs";
+import { currentRules } from "./game-rules.mjs";
 import { golemText, landmark, lockIcon, termMapScreen } from "./term-map-view.mjs";
 import { htmlMapaMateria } from "./vista-mapa-materia.mjs";
 
@@ -52,7 +53,7 @@ export function createNavigation(app) {
     app.achievements.syncStars();
     const map = termMap({ game: app.game(), subject, term, terms, topics, passed: app.passed, chosenId });
     if (!map) return;
-    mapView.innerHTML = termMapScreen(map, { avatar, lokiPortrait: app.companion.portrait });
+    mapView.innerHTML = termMapScreen(map, { avatar, lokiPortrait: app.companion.portrait, passPercent: currentRules().missionPassPercent });
     app.screens.showArea("map");
     scroll.scrollTop = 0;
   }

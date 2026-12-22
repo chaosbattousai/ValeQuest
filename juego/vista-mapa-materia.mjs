@@ -20,9 +20,9 @@ export function htmlMapaMateria({ materia, parciales, dragon, seleccionado, punt
   const dragonElegido = seleccionado === "dragon";
   const nodoDragon = `<button type="button" class="mapa-nodo mapa-nodo-dragon ${dragon.puede ? "estado-disponible" : "estado-bloqueada"}${dragonElegido ? " seleccionado" : ""}"
       style="${posicion(puntos[total])}" data-action="seleccionar-parcial" data-id="dragon" aria-pressed="${dragonElegido}"
-      aria-label="Dragón Examen: ${dragon.puede ? "listo para enfrentarlo" : "bloqueado hasta vencer el gólem completo de cada parcial"}">
+      aria-label="${e(materia.finalBoss.name)}: ${dragon.puede ? "listo para enfrentarlo" : "bloqueado hasta vencer el gólem completo de cada parcial"}">
       <span class="mapa-hito">${dibujo(0, true)}<span class="mapa-sello" aria-hidden="true">${dragon.puede ? "!" : candado}</span></span>
-      <span class="mapa-nodo-titulo">Dragón Examen</span></button>`;
+      <span class="mapa-nodo-titulo">${e(materia.finalBoss.name)}</span></button>`;
 
   const indice = parciales.findIndex(parcial => parcial.id === seleccionado);
   const parcial = indice >= 0 ? parciales[indice] : null;
@@ -34,7 +34,7 @@ export function htmlMapaMateria({ materia, parciales, dragon, seleccionado, punt
       <p class="mapa-golem">${e(parcial.golemTexto)}</p>
       <button type="button" class="primary mapa-accion" data-action="entrar-parcial" data-id="${e(parcial.id)}">Entrar al parcial</button>
       <button type="button" class="plain mapa-secundaria" data-action="ir-golem" data-id="${e(parcial.id)}">Enfrentarse al gólem</button>`
-    : `<p class="mapa-kicker">FINAL DEL CAMINO</p><h2 id="mapa-parada-titulo">Dragón Examen</h2>
+    : `<p class="mapa-kicker">FINAL DEL CAMINO</p><h2 id="mapa-parada-titulo">${e(materia.finalBoss.name)}</h2>
       <p class="mapa-estado ${dragon.puede ? "estado-dorado" : "estado-cerrado"}">${dragon.puede ? "Listo para enfrentarlo" : "Bloqueado"}</p>
       ${dragon.puede ? `<p>Es el examen acumulativo de la materia.</p>
         <button type="button" class="primary mapa-accion" data-action="jefes" data-modo="dragon">Enfrentar al Dragón</button>`

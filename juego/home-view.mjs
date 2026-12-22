@@ -1,6 +1,6 @@
 // Home: the adventures in progress, a suggestion and the worlds. It only draws what it receives.
 import { escapar as e } from "./ayudas.mjs";
-import { mundoVisual } from "./mundos.mjs";
+import { subjectLook } from "./subject-look.mjs";
 import { icono } from "./vista.mjs";
 
 const stageNames = { leccion: "Lección", practica: "Práctica", reto: "Reto", refuerzo: "Refuerzo", resumen: "Resumen" };
@@ -22,9 +22,9 @@ function adventureCard(a) {
 }
 
 function worldCard({ subject, terms, missions, done }) {
-  const visual = mundoVisual(subject.id);
-  return `<button class="mundo-card" type="button" data-action="abrir-mundo" data-id="${e(subject.id)}" aria-label="Explorar ${e(subject.nombre)}" style="${visual.estilo}">
-      <span class="mundo-card-arte" aria-hidden="true"><svg viewBox="0 0 72 72">${visual.dibujo}</svg><span>${e(visual.lema)}</span></span>
+  const visual = subjectLook(subject.look);
+  return `<button class="mundo-card" type="button" data-action="abrir-mundo" data-id="${e(subject.id)}" aria-label="Explorar ${e(subject.nombre)}" style="${visual.style}">
+      <span class="mundo-card-arte" aria-hidden="true"><svg viewBox="0 0 72 72">${visual.drawing}</svg><span>${e(visual.motto)}</span></span>
       <span class="mundo-card-cuerpo"><span class="mundo-card-titulo"><b>${e(subject.nombre)}</b><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         <span class="mundo-card-detalle">${terms} ${terms === 1 ? "parcial" : "parciales"} · ${missions} ${missions === 1 ? "misión" : "misiones"}</span>
         <span class="mundo-card-progreso"><progress max="${missions || 1}" value="${done}" aria-label="${e(`Misiones superadas de ${subject.nombre}`)}"></progress><small>${done} de ${missions} misiones superadas · ${Math.round(done * 100 / Math.max(1, missions))} % explorado</small></span>

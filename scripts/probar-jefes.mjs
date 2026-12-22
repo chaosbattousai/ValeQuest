@@ -36,8 +36,8 @@ test("cobertura de tres por tema sin repetir y aviso de banco insuficiente", () 
 
 test("el refuerzo usa otra pregunta y respeta el límite", () => {
   const t = tema("a", 6), intento = { preguntas: t.preguntas.slice(0, 3).map(p => preparar(p, t)) };
-  assert.equal(programarRefuerzo(intento, t, preparar, barajar, { maximoRefuerzos: 1 }), true);
-  assert.equal(programarRefuerzo(intento, t, preparar, barajar, { maximoRefuerzos: 1 }), false);
+  assert.equal(programarRefuerzo(intento, t, preparar, barajar, { maxQuestions: 60, maxReinforcements: 1 }), true);
+  assert.equal(programarRefuerzo(intento, t, preparar, barajar, { maxQuestions: 60, maxReinforcements: 1 }), false);
   assert.equal(new Set(intento.preguntas.map(p => p.id)).size, 4);
 });
 

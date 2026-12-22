@@ -74,7 +74,7 @@ test("losing every heart ends the fight and keeps it in the history", () => {
   const game = golemGame(), attempt = game.simulacroActivo;
   let finished = false;
   while (!finished) ({ finished } = answer(game, false));
-  closeAttempt(game, attempt, { subject, terms, subjectOf });
+  closeAttempt(game, attempt, { subject, terms, subjectOf, achievements: [] });
   assert.equal(attempt.caido, true);
   assert.equal(attemptScore(attempt).passed, false);
   assert.deepEqual(game.simulacros, [attempt]);
@@ -88,7 +88,7 @@ test("the fight can only end early once 80 % is certain", () => {
   while (!battleStatus(attempt).secured) answer(game, true);
   assert.equal(keepFighting(attempt), true);
   assert.equal(endWithVictory(attempt), true);
-  closeAttempt(game, attempt, { subject, terms, subjectOf });
+  closeAttempt(game, attempt, { subject, terms, subjectOf, achievements: [] });
   assert.equal(attemptScore(attempt).passed, true);
 });
 
@@ -101,7 +101,7 @@ test("the dragon pays only at the end", () => {
     assert.deepEqual(game.xpIds, []);
     ({ finished } = answer(game, true));
   }
-  closeAttempt(game, attempt, { subject, terms, subjectOf });
+  closeAttempt(game, attempt, { subject, terms, subjectOf, achievements: [] });
   assert.equal(attempt.xpGanada, attempt.preguntas.length * 10);
   assert.equal(game.xpIds.length, attempt.preguntas.length);
 });

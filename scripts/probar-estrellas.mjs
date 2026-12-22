@@ -2,13 +2,14 @@
 import { firstTerm } from "./content.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { UMBRALES, estrellasDe, estrellasDeTema, exitosDelTema, faltanParaSiguiente, preguntasParaEstrella, registrarEstrellas } from "../juego/estrellas.mjs";
+import { originalRules } from "../juego/game-rules.mjs";
+import { estrellasDe, estrellasDeTema, exitosDelTema, faltanParaSiguiente, preguntasParaEstrella, registrarEstrellas } from "../juego/estrellas.mjs";
 
 const banco = n => Array.from({ length: n }, (_, i) => ({ id: `q${i}` }));
 const ids = (desde, hasta) => Array.from({ length: hasta - desde }, (_, i) => `q${desde + i}`);
 
 test("umbrales y redondeo hacia arriba", () => {
-  assert.deepEqual(UMBRALES, [0.7, 0.85, 1]);
+  assert.deepEqual([originalRules.topicOneStarPercent, originalRules.topicTwoStarPercent, originalRules.topicThreeStarPercent], [70, 85, 100]);
   assert.deepEqual([1, 2, 3].map(n => preguntasParaEstrella(16, n)), [12, 14, 16]);
   assert.deepEqual([1, 2, 3].map(n => preguntasParaEstrella(100, n)), [70, 85, 100]);
 });
@@ -106,7 +107,7 @@ test("el perfil acepta estrellasTema como objeto y rechaza otra forma", () => {
 });
 
 // --- Vista ---
-import { etiquetaEstrellas, textoEstrellas } from "../juego/estrellas.mjs";
+import { etiquetaEstrellas, textoEstrellas } from "../juego/stars-view.mjs";
 import { fichaAventurera } from "../juego/pantallas-rpg.mjs";
 
 test("textos de estrellas: símbolos y etiqueta accesible", () => {
@@ -128,7 +129,7 @@ test("la Ficha muestra las estrellas de cada tema con texto accesible", () => {
 });
 
 // --- Mensajes ---
-import { mensajeFaltan, mensajeGanada } from "../juego/estrellas.mjs";
+import { mensajeFaltan, mensajeGanada } from "../juego/stars-view.mjs";
 
 test("el aviso de Loki dice cuántas estrellas se ganaron", () => {
   assert.equal(mensajeGanada("Tema", 0, 1), "¡Ganaste una estrella en Tema!");

@@ -3,7 +3,6 @@ import { accesorioEquipable, piezasMedallero, repisaMedallas, vitrinaMedallas } 
 import { topicsToReinforce } from "./adventure-summary.mjs";
 import { saldoTienda, tieneAccesorio } from "./compras.mjs";
 import { evidenciasDe } from "./evidencias.mjs";
-import { medallasDeLogro } from "./logros.mjs";
 import { alternarLucida, normalizarLucidas } from "./medallero.mjs";
 import { missedQuestions, reviewDue } from "./mission-flow.mjs";
 import { fichaAventurera } from "./pantallas-rpg.mjs";
@@ -18,10 +17,10 @@ export function createSheetController(app) {
 
   // Medals: bought and earned; the player chooses up to three to show here and at home.
   const boughtMedals = () => accessories.filter(item => item.ranura === "medalla" && accesorioEquipable(item) && tieneAccesorio(app.game(), item.id));
-  const pieces = () => piezasMedallero(boughtMedals(), medallasDeLogro(app.achievements.all()), accessories);
+  const pieces = () => piezasMedallero(boughtMedals(), app.achievements.medals(), accessories);
   const owned = list => new Set(list.filter(piece => piece.poseida).map(piece => piece.clave));
   const shown = list => normalizarLucidas(preferences().medallasLucidas, owned(list));
-  const medalCase = () => vitrinaMedallas(boughtMedals(), undefined, medallasDeLogro(app.achievements.all()), accessories, { lucidas: shown(pieces()), interactivo: true });
+  const medalCase = () => vitrinaMedallas(boughtMedals(), undefined, app.achievements.medals(), accessories, { lucidas: shown(pieces()), interactivo: true });
   const shelf = () => { const list = pieces(); return repisaMedallas(list, shown(list)); };
   const backpack = () => mochilaTienda(pet, pets, app.companion.outfits(), accessories, app.game());
 

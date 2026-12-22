@@ -13,7 +13,7 @@ export function posesEnReposo({ restante, total }) {
 // Cada turno ataca un integrante, en orden; en el golpe final atacan los tres.
 export const quienAtaca = (equipo, turno) => equipo[((turno % equipo.length) + equipo.length) % equipo.length];
 
-// Siempre 5 corazones: cada error vacía una fracción, así el último queda vacío justo cuando ya no se puede llegar al 80 %.
+// Siempre 5 corazones: cada error vacía una fracción, así el último queda vacío justo cuando ya no se puede ganar.
 export const CORAZONES_VISIBLES = 5;
 const CORAZON = '<path d="M12 21.2S2.6 15.3 2.6 8.7C2.6 5.5 5 3.2 7.9 3.2c1.7 0 3.2.9 4.1 2.2.9-1.3 2.4-2.2 4.1-2.2 2.9 0 5.3 2.3 5.3 5.5 0 6.6-9.4 12.5-9.4 12.5Z"/>';
 export const llenadoCorazones = ({ restantes, total }) => Math.max(0, Math.min(1, restantes / Math.max(1, total))) * CORAZONES_VISIBLES;

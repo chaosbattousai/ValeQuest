@@ -1,15 +1,7 @@
 // Controller of the "Contenido" tab: lists, creates, edits and deletes the study content. `notify` shows the status line.
 import { answerFields, editorShell, recordForm, recordList, rowHtml } from "./content-editor-view.mjs";
-import { answerParts, fieldValues, matches, missingField, newRecord, openRecord, records } from "./content-forms.mjs";
-
-const maxImageBytes = 512 * 1024;
-const extensions = { "image/svg+xml": "svg", "image/png": "png", "image/webp": "webp", "image/jpeg": "jpg" };
-async function imageName(file) {
-  if (!extensions[file.type]) throw new Error("Usa una imagen PNG, WebP, JPG o SVG.");
-  if (file.size > maxImageBytes) throw new Error("La imagen pesa más de 512 KB.");
-  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", await file.arrayBuffer()));
-  return `${[...digest].map(byte => byte.toString(16).padStart(2, "0")).join("").slice(0, 32)}.${extensions[file.type]}`;
-}
+import { missingText } from "./content-labels.mjs";
+import { answerParts, fieldValues, matches, missingField, newRecord, objectiveRows, openRecord, phaseRows, records, withoutAnswer } from "./content-records.mjs";
 
 export function mountContentEditor(root, { data, images: known, notify, dialogs = window }) {
   const images = { ...known };
@@ -19,7 +11,9 @@ export function mountContentEditor(root, { data, images: known, notify, dialogs 
   const under = (name, column, id) => tables[name].filter(row => row[column] === id);
   const parentId = () => ({ subject_id: place.subject, term_id: place.term, topic_id: place.topic })[records[table].parent];
   const language = () => tables.terms.find(term => term.id === place.term)?.translation_language;
-  const choices = name => under(name, "term_id", place.term);
+  const choices = ({ table: name, only }) => only ? tables[name].filter(row => Object.entries(only).every(([column, value]) => row[column] === value))
+    : under(name, "term_id", place.term);
+  const showPhases = kind => { const group = $('[data-rows="phases"]'); if (group) group.hidden = kind === "dragon"; }; // a dragon has none
 
   // Keeps the chosen subject, term and topic when they still exist; otherwise the first one.
   function settle() {
@@ -29,16 +23,16 @@ export function mountContentEditor(root, { data, images: known, notify, dialogs 
     place.topic = pick(under("topics", "term_id", place.term), place.topic);
   }
   function paintList() {
-    const { parent } = records[table];
+    const { parent, single } = records[table];
     const rows = tables[table].filter(row => (!parent || row[parent] === parentId()) && matches(row, table, search));
-    $(".ce-list").innerHTML = recordList({ table, images, canCreate: !parent || Boolean(parentId()),
+    $(".ce-list").innerHTML = recordList({ table, images, canCreate: !single && (!parent || Boolean(parentId())),
       rows: rows.sort((a, b) => Number(a.status === "retired") - Number(b.status === "retired")) });
     for (const picture of table === "content_images" ? rows.filter(row => !images[row.file]) : []) void loadImage(picture.file);
   }
   function paint() {
     settle();
     editing = null;
-    root.innerHTML = editorShell({ table, place, search, subjects: tables.subjects, terms: under("terms", "subject_id", place.subject), topics: choices("topics") });
+    root.innerHTML = editorShell({ table, place, search, subjects: tables.subjects, terms: under("terms", "subject_id", place.subject), topics: under("topics", "term_id", place.term) });
     paintList();
   }
   async function loadImage(file) {
@@ -51,6 +45,7 @@ export function mountContentEditor(root, { data, images: known, notify, dialogs 
   function open(record) {
     editing = record;
     $(".ce-form").innerHTML = recordForm({ table, record, language: language(), choices, images });
+    showPhases(record.kind);
     $(".ce-list").hidden = true;
     $("#content-form").querySelector("input, select, textarea").focus();
   }
@@ -102,25 +97,24 @@ export function mountContentEditor(root, { data, images: known, notify, dialogs 
     for (const box of form.querySelectorAll("input[type=checkbox][name]")) typed[box.name] = box.checked;
     const row = fieldValues(table, typed), file = form.elements.file?.files[0];
     const problem = missingField(table, row, table === "content_images" && !editing.id && !file);
-    if (problem) throw new Error(problem);
+    if (problem) throw new Error(missingText(table, problem));
     const { id, revision } = editing, key = id ? { id, revision } : {};
     if (table === "topics") {
-      const objectives = rowsOf("objectives").filter(item => item.text.trim()).map(item => ({ text: item.text.trim(), ...(item.translated_text?.trim() ? { translated_text: item.translated_text.trim() } : {}) }));
-      await data.saveTopic({ ...editing, ...row, ...key, objectives, help_sheets: values.getAll("help_sheets"), images: values.getAll("images") });
+      await data.saveTopic({ ...editing, ...row, ...key, objectives: objectiveRows(rowsOf("objectives")), help_sheets: values.getAll("help_sheets"), images: values.getAll("images") });
+      return;
+    }
+    if (table === "creatures") {
+      await data.saveCreature({ ...editing, ...row, ...key, phases: phaseRows(rowsOf("phases")) });
       return;
     }
     if (table === "questions") {
       const { type, ...rest } = row, optionGroup = { classify: "categories", multiple_choice: "multiple" }[type] ?? "single";
       const parts = answerParts(type, { options: rowsOf(optionGroup), pairs: rowsOf("pairs"), items: rowsOf(type === "order" ? "ordered" : "sorted"), answers: rowsOf("answers"),
         trueFalse: values.get("trueFalse"), ignoreAccents: values.has("ignoreAccents") });
-      const { options: _, items: __, answers: ___, true_false_answer: ____, ignore_accents: _____, ...kept } = editing; // the old answer key goes away
-      const savedId = await data.saveQuestion({ ...kept, ...rest, ...parts, ...key, type, status, help_sheets: values.getAll("help_sheets") });
+      const savedId = await data.saveQuestion({ ...withoutAnswer(editing), ...rest, ...parts, ...key, type, status, help_sheets: values.getAll("help_sheets") });
       return id && savedId !== id ? "Guardada como pregunta nueva. La anterior quedó retirada." : status === "draft" ? "Borrador guardado." : undefined;
     }
-    if (file) {
-      row.file = await imageName(file);
-      await data.uploadImage(row.file, file);
-    }
+    if (file) row.file = await data.uploadImage(file);
     const { parent } = records[table];
     if (id) await data.update(table, key, row);
     else await data.create(table, { ...row, ...(parent ? { [parent]: parentId() } : {}) });
@@ -153,6 +147,7 @@ export function mountContentEditor(root, { data, images: known, notify, dialogs 
     const { name, value, dataset } = event.target;
     if ("contentPick" in dataset) { place[name] = value; paint(); $(`.ce-place [name="${name}"]`)?.focus(); }
     else if (table === "questions" && name === "type") $(".ce-answer").innerHTML = answerFields(value, value === editing.type ? editing : {}, language());
+    else if (table === "creatures" && name === "kind") showPhases(value);
     else if (event.target.closest('[data-rows="categories"]')) refreshCategories();
   });
   root.addEventListener("input", event => {

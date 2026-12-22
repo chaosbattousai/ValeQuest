@@ -1,14 +1,13 @@
 // Screens of a boss fight before and during it: the challenge room, the battle and its dialogs. They only draw what they receive.
 import { escapar as e } from "./ayudas.mjs";
 import { escenaHtml, posesEnReposo, quienAtaca } from "./escena-batalla.mjs";
-import { configuracionJefe } from "./jefes.mjs";
+import { rulesOf } from "./game-rules.mjs";
 import { textoMonedas } from "./monedas.mjs";
 import { arteColeccion, tituloDesafio } from "./pantallas-rpg.mjs";
-import { bonificaciones, oroPorTema } from "./premios.mjs";
 import { boton, controles, icono, textoSolucion } from "./vista.mjs";
 import { htmlTarjetaDragon, htmlTarjetasGolem } from "./vista-jefes.mjs";
 
-export function challengeRoom({ subject, term, terms, mode, active, others, dragonState, golemState, availableTopics, backLabel, art, lokiPortrait }) {
+export function challengeRoom({ subject, term, terms, mode, active, others, dragonState, golemState, availableTopics, rules, topicReward, backLabel, art, lokiPortrait }) {
   const options = subject.capitulos.map(({ id }) =>
     `<label><input type="checkbox" name="parcial-examen" value="${e(id)}" ${id === term.id ? "checked" : ""}> ${e(terms[id].nombre)}</label>`).join("");
   const askedTopics = term.temas.filter(t => t.preguntas.some(p => p.aptaParaSimulacro !== false)).length;
@@ -17,29 +16,28 @@ export function challengeRoom({ subject, term, terms, mode, active, others, drag
       <h1 id="titulo-rpg" tabindex="-1">Sala de desafíos</h1>
       <p>Cada acierto le quita vida al jefe y cada error te quita un corazón. El Dragón guarda las soluciones para el final.</p></div>${boton("volver-rpg", backLabel, "secundario-oscuro", "back")}</div></header>
     <div class="shell sala-desafios">
-      ${active ? `<div class="desafio-reanudar"><div><b>${tituloDesafio(active.tipo)} en pausa</b><p>${active.indice} de ${active.preguntas.length} respuestas registradas</p></div>
+      ${active ? `<div class="desafio-reanudar"><div><b>${e(tituloDesafio(active.tipo, subject))} en pausa</b><p>${active.indice} de ${active.preguntas.length} respuestas registradas</p></div>
         ${boton("reanudar-simulacro", "Continuar simulacro", "primary", "arrow")}</div>` : ""}
-      ${others.map(({ attempt, index }) => `<div class="desafio-reanudar"><div><b>${tituloDesafio(attempt.tipo)} en pausa</b>
+      ${others.map(({ attempt, index }) => `<div class="desafio-reanudar"><div><b>${e(tituloDesafio(attempt.tipo, subject))} en pausa</b>
         <p>${attempt.indice} de ${attempt.preguntas.length} respuestas registradas · Otro intento sincronizado</p></div>
         <button type="button" class="secondary" data-action="reanudar-alternativo" data-id="${index}">Continuar este intento</button></div>`).join("")}
       <div class="desafios-grid">
         ${mode === "dragon"
           ? htmlTarjetaDragon({ materia: subject, nombreDe: id => terms[id].nombre, estado: dragonState,
-            activo: Boolean(active), arte: art.dragon, opciones: options, maximoPreguntas: configuracionJefe.maximoPreguntas })
+            activo: Boolean(active), arte: art.dragon, nombre: subject.finalBoss.name, opciones: options, maximoPreguntas: rules.maxQuestions })
           : htmlTarjetasGolem({ capitulo: term, estado: golemState,
-            elegibles: availableTopics, oroCompleto: bonificaciones.golem, oroPorTema: oroPorTema(term.temas.length),
-            maximoPreguntas: configuracionJefe.maximoPreguntas, temasEvaluados: askedTopics, activo: Boolean(active), arte: art.golem })}
+            elegibles: availableTopics, oroCompleto: rules.bossReward, oroPorTema: topicReward, porTema: rules.questionsPerTopic,
+            maximoPreguntas: rules.maxQuestions, temasEvaluados: askedTopics, activo: Boolean(active), arte: art.golem })}
       </div>
       <footer class="sala-pie"><span>${lokiPortrait("encourage")}<span><b>Loki</b> · Tómate tu tiempo. Estoy contigo.</span></span>
         ${boton("historial-simulacros", "Historial de simulacros", "secondary", "book")}</footer>
     </div>`;
 }
 
-const shortName = attempt => attempt.tipo === "dragon" ? "Dragón" : "Gólem";
 const encouragement = attempt => attempt.combate ? "Cada intento te ayuda a aprender." : "Lee con calma. Las soluciones estarán al final.";
 
-function turnNotice(attempt, status, attacker) {
-  const { previous, animated } = status, boss = shortName(attempt);
+function turnNotice(status, attacker, boss) {
+  const { previous, animated } = status;
   if (!previous) return "";
   if (animated?.final) return "¡Golpe final! Vale, Loki y Haru atacan juntos.";
   if (status.health.restante === 0) return previous.correcta ? "¡Bien! Ganas 1 de cobre y sumas para tus estrellas." : "Esta no salió, pero la victoria ya es tuya.";
@@ -48,10 +46,10 @@ function turnNotice(attempt, status, attacker) {
 }
 
 // The turn-based scene. `status` comes from battleStatus.
-function battleScene({ attempt, status, phaseName, battle }) {
+function battleScene({ attempt, status, phaseName, battle, creature }) {
   const id = attempt.tipo === "dragon" ? "dragon" : "golem";
-  const notice = turnNotice(attempt, status, quienAtaca(battle.equipo, attempt.indice - 1));
-  return `<div class="shell escena-envoltura">${escenaHtml({ criatura: id, nombreCriatura: battle.criaturas[id].nombre, nombreCorto: shortName(attempt), equipo: battle.equipo,
+  const notice = turnNotice(status, quienAtaca(battle.equipo, attempt.indice - 1), creature.shortName);
+  return `<div class="shell escena-envoltura">${escenaHtml({ criatura: id, nombreCriatura: creature.name, nombreCorto: creature.shortName, equipo: battle.equipo,
     fase: status.phase, etiquetaFase: phaseName,
     pregunta: { numero: attempt.indice + 1, total: attempt.preguntas.length, respondidas: attempt.indice },
     vida: status.before.health, corazones: status.before.hearts, aviso: notice, golpe: status.hit || (notice ? "jefe" : ""), poses: posesEnReposo(status.before.health) })}</div>`;
@@ -64,19 +62,19 @@ export function turnAnimation({ attempt, status, battle }) {
 }
 
 // Attempts from before hearts existed keep their simple header.
-const plainHeader = ({ attempt, status, phaseName, art }) => `<header class="rpg-hero encuentro-portada"><div class="shell encabezado-rpg">
+const plainHeader = ({ attempt, status, phaseName, art, creature }) => `<header class="rpg-hero encuentro-portada"><div class="shell encabezado-rpg">
     <div><p class="chapter">${e(phaseName)}</p>
-      <h1 id="titulo-rpg" tabindex="-1">${attempt.combate ? "Gólem Ancestral" : tituloDesafio(attempt.tipo)}</h1>
+      <h1 id="titulo-rpg" tabindex="-1">${e(attempt.combate || attempt.tipo === "dragon" ? creature.name : tituloDesafio(attempt.tipo))}</h1>
       <label class="medidor-rpg global-rpg"><span>Pregunta ${attempt.indice + 1} de ${attempt.preguntas.length}</span>
         <progress max="${attempt.preguntas.length}" value="${attempt.indice}" aria-label="Preguntas respondidas"></progress></label></div>
-    <div class="encuentro-arte" data-fase="${status.phase}">${attempt.tipo === "dragon" ? `<img src="${art.dragon}" alt="">` : art.golem ? `<img src="${art.golem}" alt="">` : arteColeccion("castillo")}</div></div></header>`;
+    <div class="encuentro-arte" data-fase="${status.phase}">${attempt.tipo === "dragon" ? `<img src="${art.dragon}" alt="">` : art.golem ? `<img src="${art.golem}" alt="">` : arteColeccion("castle")}</div></div></header>`;
 const plainSide = ({ attempt, saveNotice, lokiPortrait }) => `<aside class="loki-desafio">${lokiPortrait("idle")}<div><b>Loki</b><p>${attempt.combate ? "Cada intento te ayuda a aprender." : "Lee con calma. Las soluciones estarán al final."}</p>
         <p id="aviso-guardado-examen" role="status">${e(saveNotice)}</p></div></aside>`;
 
-// With 80 % secured the player chooses: finish and collect, or go on for more coins and stars.
+// With victory secured the player chooses: finish and collect, or go on for more coins and stars.
 const victoryChoice = ({ attempt, status, playerName }) => `<section class="reto-rpg decision-combate" aria-labelledby="titulo-decision">
         <h2 id="titulo-decision">¡Combate ganado!</h2>
-        <p>Ya conseguiste el 80 % de aciertos, ${e(playerName)}. Puedes terminar ahora y quedarte con tu premio, o seguir luchando:
+        <p>Ya conseguiste el ${rulesOf(attempt).winPercent} % de aciertos, ${e(playerName)}. Puedes terminar ahora y quedarte con tu premio, o seguir luchando:
           cada acierto te da 1 moneda de cobre y puedes ganar más estrellas.</p>
         <p class="decision-resumen">Quedan ${attempt.preguntas.length - attempt.indice} preguntas${status.copper === null ? "" : ` · Llevas ${textoMonedas(status.copper)} en este combate`}.</p>
         <div class="backup-actions">${boton("pausar-simulacro", "Pausar", "secondary", "pause")}
@@ -96,9 +94,9 @@ const questionForm = ({ attempt, status, record, question, review }) => `<form c
           <button type="submit" class="primary">${attempt.indice + 1 === attempt.preguntas.length ? "Entregar simulacro" : status.withHearts ? "Atacar" : "Responder y continuar"} ${icono("arrow")}</button></div>
       </form>`;
 
-export function battleScreen({ attempt, status, record, question, review, termName, art, battle, playerName, saveNotice, lokiPortrait }) {
-  const phaseName = attempt.combate ? configuracionJefe.fases[status.phase] : record.fase ?? termName;
-  const header = status.withHearts ? battleScene({ attempt, status, phaseName, battle }) : plainHeader({ attempt, status, phaseName, art });
+export function battleScreen({ attempt, status, record, question, review, termName, art, battle, creature, playerName, saveNotice, lokiPortrait }) {
+  const phaseName = attempt.combate ? creature.phases[status.phase] : record.fase ?? termName;
+  const header = status.withHearts ? battleScene({ attempt, status, phaseName, battle, creature }) : plainHeader({ attempt, status, phaseName, art, creature });
   const footer = status.withHearts
     ? `<p class="escena-nota">${encouragement(attempt)} <span id="aviso-guardado-examen" role="status">${e(saveNotice)}</span></p>`
     : plainSide({ attempt, saveNotice, lokiPortrait });

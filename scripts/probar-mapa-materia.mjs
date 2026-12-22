@@ -32,7 +32,7 @@ test("los pueblos siguen el orden del camino (de la esquina inferior izquierda a
 });
 
 const parcial = (id, extra = {}) => ({ id, nombre: `Parcial <${id}>`, superadas: 2, total: 5, estrellas: 7, estrellasMax: 15, golemVencido: false, golemTexto: "Te faltan 3 misiones", ...extra });
-const base = { materia: { id: "m", nombre: "Estudios <Sociales>" }, dragon: { puede: false, faltan: ["a"], nombres: ["Parcial <a>"] }, seleccionado: "a",
+const base = { materia: { finalBoss: { name: "Dragón Examen" }, id: "m", nombre: "Estudios <Sociales>" }, dragon: { puede: false, faltan: ["a"], nombres: ["Parcial <a>"] }, seleccionado: "a",
   dibujo: i => `<svg data-i="${i}"></svg>`, companeros: "" };
 
 test("el mapa muestra un nodo por parcial y uno para el dragón, con nombres escapados", () => {

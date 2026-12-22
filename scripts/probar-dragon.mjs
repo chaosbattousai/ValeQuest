@@ -1,14 +1,15 @@
 // El Dragón mantiene su tope de preguntas (60), pero siempre cubre todos los temas de los parciales elegidos.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { configuracionJefe, repartirDragon } from "../juego/jefes.mjs";
+import { originalRules } from "../juego/game-rules.mjs";
+import { repartirDragon } from "../juego/jefes.mjs";
 
 // Un parcial de `temas` temas, cada uno con `preguntas` fichas elegidas (como las arma la sala de desafíos).
 const parcial = (prefijo, temas, preguntas = 3) => Array.from({ length: temas }, (_, t) =>
   Array.from({ length: preguntas }, (_, p) => ({ id: `${prefijo}-t${t}-q${p}`, temaId: `${prefijo}-t${t}` })));
 
 test("con el tope de 60 cubre todos los temas mientras no pasen de 60", () => {
-  assert.equal(configuracionJefe.maximoPreguntas, 60);
+  assert.equal(originalRules.maxQuestions, 60);
   for (const [parciales, temasPorParcial] of [[1, 12], [3, 12], [3, 18], [5, 12], [2, 30]]) {
     const grupos = Array.from({ length: parciales }, (_, i) => parcial(`p${i}`, temasPorParcial));
     const r = repartirDragon(grupos);
@@ -49,11 +50,11 @@ test("la cobertura reducida solo avisa cuando se quedaron preguntas fuera, no te
 });
 
 test("con otro tope de configuración se aplica la misma regla", () => {
-  const r = repartirDragon([parcial("a", 4)], { ...configuracionJefe, maximoPreguntas: 6 });
+  const r = repartirDragon([parcial("a", 4)], { ...originalRules, maxQuestions: 6 });
   assert.equal(r.limite, 6);
   assert.equal(r.cubiertos, 4);
   assert.equal(r.preguntas.length, 6);
-  const r2 = repartirDragon([parcial("a", 9)], { ...configuracionJefe, maximoPreguntas: 6 });
+  const r2 = repartirDragon([parcial("a", 9)], { ...originalRules, maxQuestions: 6 });
   assert.equal(r2.limite, 9);
   assert.equal(r2.cubiertos, 9);
 });

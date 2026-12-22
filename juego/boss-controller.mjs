@@ -7,6 +7,8 @@ import { abandonDialog, battleScreen, challengeRoom, lockedDialog, pauseDialog, 
 import { estadoDragon, estadoGolem, temasElegibles } from "./candados.mjs";
 import { evaluar } from "./ejercicios.mjs";
 import { jugarTurno } from "./escena-batalla.mjs";
+import { currentRules } from "./game-rules.mjs";
+import { oroPorTema } from "./premios.mjs";
 import { tableroOrden } from "./vista.mjs";
 
 const bossScreens = ["desafios", "encuentro", "resultado", "historial"];
@@ -14,9 +16,10 @@ const modeOf = attempt => attempt.tipo === "dragon" ? "dragon" : "golem";
 
 // `app` is what the rest of the game offers: the saved game (`game()`, `save()`), the content (`terms`, `topics`), and the navigation.
 export function createBossController(app) {
-  const { screen, terms, topics, battle, art, playerName, lokiPortrait, dialog } = app;
+  const { screen, terms, topics, achievementList, battle, art, playerName, lokiPortrait, dialog } = app;
   const $ = selector => screen.querySelector(selector);
   const subjectOf = attempt => subjectIdOf(attempt, topics);
+  const creatureOf = attempt => attempt.tipo === "dragon" ? subject.finalBoss : term.boss;
   let subject, term;    // the ones of the room or the fight on screen
   let mode = "golem";   // room of the term (whole golem and chosen topics) or of the Dragon
   let pendingTurn = null; // last turn still to animate; never saved
@@ -39,7 +42,7 @@ export function createBossController(app) {
       active: game.simulacroActivo ?? game.simulacrosMateria?.[subject.id],
       others: (game.simulacrosAlternativos ?? []).map((attempt, index) => ({ attempt, index })).filter(({ attempt }) => subjectOf(attempt) === subject.id),
       dragonState: estadoDragon(subject, game.simulacros, subjectOf), golemState: estadoGolem(term, app.passed, game.simulacros),
-      availableTopics: temasElegibles(term, app.passed), backLabel: place.onMap ? "Volver al mapa" : "Volver" }), origin);
+      availableTopics: temasElegibles(term, app.passed), rules: currentRules(), topicReward: oroPorTema(term.temas.length), backLabel: place.onMap ? "Volver al mapa" : "Volver" }), origin);
   }
 
   // Returns false when the challenge is locked.
@@ -72,10 +75,10 @@ export function createBossController(app) {
     const question = questionOf(terms, record);
     if (!question) { mode = modeOf(attempt); return; }
     const entry = follow(attempt, record);
-    const status = battleStatus(attempt, pendingTurn);
+    const creature = creatureOf(attempt), status = battleStatus(attempt, pendingTurn, creature.phases.length);
     pendingTurn = null;
     const review = attempt.combate && status.previous && !status.previous.correcta ? questionOf(terms, status.previous) : null;
-    app.show("encuentro", battleScreen({ attempt, status, record, question, review, termName: entry.capitulo.nombre, art, battle, playerName,
+    app.show("encuentro", battleScreen({ attempt, status, record, question, review, termName: entry.capitulo.nombre, art, battle, creature, playerName,
       saveNotice: app.saveNotice(), lokiPortrait }), null);
     if (status.animated) animate(turnAnimation({ attempt, status, battle }));
   }
@@ -107,11 +110,11 @@ export function createBossController(app) {
     showBattle();
   }
   function finish(attempt) {
-    closeAttempt(app.game(), attempt, { subject: topics.get(attempt.preguntas[0].temaId).materia, terms, subjectOf });
+    closeAttempt(app.game(), attempt, { subject: topics.get(attempt.preguntas[0].temaId).materia, terms, subjectOf, achievements: achievementList });
     app.save();
     if (!(attempt.vidas > 0)) return showResult(attempt, true);
     follow(attempt);
-    const creature = battle.criaturas[modeOf(attempt)];
+    const creature = creatureOf(attempt);
     app.show("resultado", attempt.caido ? defeatScreen({ attempt, creature, subject })
       : victoryScreen({ attempt, creature, subject, firstWin: firstWinReward(app.game().premios, attempt) }), null);
   }

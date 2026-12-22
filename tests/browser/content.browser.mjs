@@ -105,6 +105,24 @@ try {
   await button("Glosario").click(); await button("Editar compás").click(); await field("Significado").fill("Otra cosa."); await save();
   await button("Eliminar compás").click(); await list.getByText("compás").waitFor({ state: "detached" });
 
+  // Creatures, how a subject looks, achievements and rules.
+  await button("Jefes").click(); await button("Nuevo jefe").click(); await field("Nombre").fill("Esfinge"); await field("Nombre corto").fill("Esfinge");
+  await save("Guardar", "Escribe al menos una fase."); await cell("Fase", 0).fill("Primer acertijo"); await add(0); await cell("Fase", 1).fill("Segundo acertijo"); await shot("content-creature"); await save();
+  await button("Nuevo jefe").click(); await choice("Tipo").selectOption({ label: "Dragón (final)" }); assert.equal(await cell("Fase", 0).isVisible(), false);
+  await field("Nombre").fill("Hidra"); await field("Nombre corto").fill("Hidra"); await save();
+  await button("Editar Esfinge").click(); assert.equal(await cell("Fase", 1).inputValue(), "Segundo acertijo"); assert.equal(await choice("Tipo").count(), 0); await button("Cancelar", form).click();
+  await button("Parciales").click(); await button("Editar Primer parcial").click(); await choice("Jefe").selectOption({ label: "Esfinge" }); await save();
+  await button("Materias").click(); await button("Editar Música").click(); await field("Lema").fill("Sonidos y pausas"); await choice("Paisaje").selectOption({ label: "Valle" });
+  assert.deepEqual(await choice("Jefe final").locator("option").allTextContents(), ["Dragón Examen", "Hidra"]); await choice("Jefe final").selectOption({ label: "Hidra" }); await shot("content-subject"); await save();
+  await button("Jefes").click(); await button("Eliminar Hidra").click(); await saved("Está en uso. No se puede eliminar.");
+  await button("Logros").click(); await button("Nuevo logro").click(); await field("Nombre").fill("Imparable"); await field("Requisito").fill("Acierta 200 preguntas diferentes.");
+  await field("Meta").fill("100"); await save("Guardar", "Ya existe."); await field("Meta").fill("200"); await save();
+  await button("Eliminar Imparable").click(); await list.getByText("Imparable").waitFor({ state: "detached" });
+  await button("Reglas").click(); assert.equal(await list.getByRole("button").count(), 1, "the rules are only edited");
+  await button("Editar Reglas").click(); await field("Jefe: 2 estrellas (%)").fill("70"); await save("Guardar", "fuera de rango");
+  await field("Jefe: 2 estrellas (%)").fill("90"); await field("XP por nivel").fill("50"); await shot("content-rules"); await save();
+  assert.deepEqual(await query("select xp_per_level from public.game_rules"), [{ xp_per_level: 50 }]);
+
   // Two editors: the second one is told, and nothing is overwritten.
   await button("Materias").click(); await button("Editar Música").click();
   await query("update public.subjects set name = 'Canto' where name = 'Música'");
@@ -112,7 +130,7 @@ try {
   await button("Cancelar", form).click(); await page.getByRole("button", { name: "🔄 Actualizar" }).click(); await list.getByText("Canto").waitFor();
 
   await page.setViewportSize({ width: 390, height: 844 });
-  for (const name of ["Preguntas", "Temas"]) {
+  for (const name of ["Preguntas", "Temas", "Reglas"]) {
     await button(name).click(); await list.getByRole("button", { name: /^Editar /u }).first().click();
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `no sideways scroll on a phone: ${name}`);
     await shot(`content-mobile-${name}`);
@@ -122,6 +140,7 @@ try {
   passwords.set("player@example.invalid", "Prueba-fixtura2!");
   const game = await enter("player@example.invalid", "Prueba-fixtura2!");
   await game.getByText("Canto").first().waitFor();
+  await game.getByText("Sonidos y pausas").first().waitFor();
   if (screenshots) await game.screenshot({ path: `${screenshots}/content-player.png` });
   assert.equal(await game.locator("#pestana-contenido").count(), 0);
   assert.deepEqual(errors, []);

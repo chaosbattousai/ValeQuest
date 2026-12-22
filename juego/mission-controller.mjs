@@ -2,7 +2,7 @@
 import { draftFromControl, moveCard } from "./answer-draft.mjs";
 import { ayudasUtiles } from "./ayudas-loki.mjs";
 import { evaluar } from "./ejercicios.mjs";
-import { mensajeGanada } from "./estrellas.mjs";
+import { mensajeGanada } from "./stars-view.mjs";
 import { evidenciasDe } from "./evidencias.mjs";
 import { permiteTraduccion } from "./idiomas.mjs";
 import { pendientesDe, resultadoMision } from "./misiones.mjs";

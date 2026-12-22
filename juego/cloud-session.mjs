@@ -23,7 +23,6 @@ export function createCloudSession(app, { store, storage, profile, supabase }) {
   let synced, catalogueShown;
 
   const cloud = crearNube({ almacenamiento: storage, fusionar: (local, remote) => fusionarPartidas(local, remote, app.subjectOf),
-    preguntas: new Map([...topics.values()].flatMap(({ materia, tema }) => tema.preguntas.map(question => [question.id, materia.id]))),
     estado(text) {
       const status = document.querySelector("#estado-nube");
       status.textContent = text;

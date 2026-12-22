@@ -126,7 +126,7 @@ try {
   }
 
   // The player: buys the cap, wears it, and it can no longer be deleted.
-  await query("update public.valequest_partidas set datos = datos || jsonb_build_object('premios', '[{\"id\":\"repaso:1\",\"cantidad\":50,\"momento\":1}]'::jsonb) where perfil_id = $1", [ids.profile]);
+  await query("insert into public.rewards (profile_id, position, kind, day, amount) values ($1, 0, 'review', '2026-12-01', 50)", [ids.profile]);
   passwords.set("player@example.invalid", "Prueba-fixtura2!");
   const game = await enter("player@example.invalid", "Prueba-fixtura2!");
   await game.waitForFunction(() => document.querySelector("#juego") && !document.querySelector("#juego").inert);
@@ -139,7 +139,7 @@ try {
   await game.getByRole("button", { name: "Ver mochila" }).click(); await game.locator('[data-action="alternar-accesorio-tienda"]').click();
   await game.locator(`.equipo-prueba-retrato [data-capa-accesorio="${hat}"]`).first().waitFor({ state: "attached" });
   await game.getByText("Medalla de Sociales").first().waitFor();
-  for (let i = 0; i < 40 && !(await query("select 1 from public.valequest_partidas where datos->'compras' <> '[]'")).length; i++) await game.waitForTimeout(200);
+  for (let i = 0; i < 40 && !(await query("select 1 from public.purchases")).length; i++) await game.waitForTimeout(200);
   await page.setViewportSize({ width: 1366, height: 900 });
   await button("Cancelar", form).click(); await button("Eliminar Gorra roja").click(); await saved("Alguien ya lo compró. Quítalo de la venta.");
   assert.deepEqual(errors, []);

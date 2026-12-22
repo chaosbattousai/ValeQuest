@@ -2,6 +2,7 @@ import { readAccess } from "./access.mjs";
 import { createAccountsData } from "./accounts-data.mjs";
 import { createContentData } from "./content-data.mjs";
 import { createFamilyRecords } from "./family-records.mjs";
+import { gameFrom, recordsOf } from "./game-records.mjs";
 import { createStoreData } from "./store-data.mjs";
 // La compilación elige el entorno (prod o dev) y lo incluye en los datos del juego.
 const entornoCompilado = (() => {
@@ -11,7 +12,7 @@ const sesionClave = "valequest.sesion.nube";
 const estadoClave = "valequest.estado.nube";
 
 // La contraseña solo se usa en la petición de inicio; nunca se almacena.
-export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas, fusionar, entorno = entornoCompilado }) {
+export function crearNube({ almacenamiento, solicitar = fetch, estado, fusionar, entorno = entornoCompilado }) {
   let sesion = null, conexion = null, pendiente = false, ocupado = false, pausa = false;
   let temporizador = null, demora = 2000, importarActual, obtenerDatosActual, renovacion;
   const iguales = (a, b) => {
@@ -90,11 +91,9 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
   // Las notas y los ajustes viven en sus tablas; aquí se unen a la partida para calcular saldo y prioridades.
   // Un adulto puede seguir a varios jugadores e indica cuál; un jugador solo ve su partida.
   async function obtener(perfil) {
-    const filtro = perfil ? `&perfil_id=eq.${encodeURIComponent(perfil)}` : "";
-    const partidas = await api(`/rest/v1/valequest_partidas?select=perfil_id,datos,revision${filtro}`);
-    if (partidas.length !== 1) throw new Error("La cuenta no tiene exactamente una partida vinculada. Contacta al adulto administrador.");
-    const [partida] = partidas;
-    return { ...partida, datos: { ...partida.datos, ...await familyRecords.list(partida.perfil_id) } };
+    const partida = await api("/rest/v1/rpc/read_game", { method: "POST", body: JSON.stringify(perfil ? { p_profile: perfil } : {}) });
+    if (!partida) throw new Error("La cuenta no tiene una partida vinculada. Contacta al adulto administrador.");
+    return { perfil_id: partida.profile_id, revision: partida.revision, datos: { ...gameFrom(partida.game), ...await familyRecords.list(partida.profile_id) } };
   }
   const acceso = async () => readAccess(await api("/rest/v1/rpc/my_access", { method: "POST", body: "{}" }));
   async function iniciarSesion(usuario, contrasena) {
@@ -136,24 +135,19 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
         const datosActuales = JSON.parse(JSON.stringify(datosDeJuego(obtenerDatos())));
         const datos = conexion.envio ? datosDeJuego(conexion.envio.datos) : datosActuales;
         if (!iguales(datos, datosActuales)) pendiente = true;
-        const xp = (datos.xpIds ?? []).map(id => {
-          const materia = preguntas.get(id);
-          if (!materia) throw new Error("Hay una pregunta incompatible con este catálogo.");
-          return { pregunta_id: id, materia_id: materia };
-        });
         // Conservar la carga enviada permite reconocer una respuesta perdida tras el commit.
         if (!conexion.envio) { conexion.envio = { revision: conexion.revision, datos }; escribir(estadoClave, conexion); }
         let revision;
         try {
-          revision = await api("/rest/v1/rpc/valequest_guardar_partida", {
-            method: "POST", body: JSON.stringify({ p_perfil: conexion.perfil, p_revision: conexion.revision, p_datos: datos, p_xp: xp })
+          revision = await api("/rest/v1/rpc/save_game", {
+            method: "POST", body: JSON.stringify({ p_profile: conexion.perfil, p_revision: conexion.revision, p_game: recordsOf(datos) })
           });
         } catch (error) {
           // VQ001: un adulto redujo monedas y una compra de este dispositivo ya no se cubre; la fusión la retira.
           if (!["40001", "VQ001"].includes(error.codigo) || !conexion.envio) throw error;
           const remota = await obtener();
           if (remota.perfil_id !== conexion.perfil) throw error;
-          if (remota.revision !== conexion.envio.revision + 1 || !iguales(datosDeJuego(remota.datos), datos)) {
+          if (remota.revision !== conexion.envio.revision + 1 || !iguales(gameFrom(recordsOf(datosDeJuego(remota.datos))), gameFrom(recordsOf(datos)))) {
             // Otro dispositivo avanzó: se combinan ambas partidas y se vuelve a enviar.
             if (!fusionar || !importarActual || fusiones++ >= 2) throw error;
             const unida = fusionar(JSON.parse(JSON.stringify(obtenerDatos())), remota.datos);

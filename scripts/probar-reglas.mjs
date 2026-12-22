@@ -7,6 +7,7 @@ import { oroTotal, premiarDragon, premiarRepaso, premiosValidos } from "../juego
 import { fusionarPartidas } from "../juego/fusion.mjs";
 import { abrirPerfil } from "../juego/perfil.mjs";
 import { crearNube } from "../juego/nube.mjs";
+import { gameFrom, recordsOf } from "../juego/game-records.mjs";
 import { compraPara, saldoTienda } from "../juego/compras.mjs";
 import { galeriaDeLogros, registrarAvanceLogros, registrarEncuentro } from "../juego/achievements.mjs";
 
@@ -163,14 +164,14 @@ const almacen = new Map();
 let remoto = base(), revision = 1, estado = "", actual;
 const nube = crearNube({ entorno: { url: "https://test.invalid", clave: "k" },
   almacenamiento: { getItem: k => almacen.get(k) ?? null, setItem: (k, v) => almacen.set(k, v), removeItem: k => almacen.delete(k) },
-  preguntas: new Map(tema.preguntas.map(p => [p.id, "sociales"])), estado: t => { estado = t; }, fusionar: fusionarPartidas,
+  estado: t => { estado = t; }, fusionar: fusionarPartidas,
   solicitar: async (url, opciones) => {
     if (url.includes("/auth/")) return Response.json({ access_token: "a", refresh_token: "r" });
-    if (url.includes("/valequest_partidas?")) return Response.json([{ perfil_id: "p", datos: remoto, revision }]);
+    if (url.includes("/read_game")) return Response.json({ profile_id: "p", revision, game: recordsOf(remoto) });
     if (/\/(school_grades|coin_adjustments)\?/u.test(url)) return Response.json([]);
     const carga = JSON.parse(opciones.body);
     if (carga.p_revision !== revision) return Response.json({ code: "40001" }, { status: 409 });
-    remoto = carga.p_datos;
+    remoto = gameFrom(carga.p_game);
     return Response.json(++revision);
   }
 });
@@ -190,7 +191,7 @@ assert.match(estado, /combinó/);
 // Dos dispositivos pueden intentar gastar el mismo oro antes de sincronizar.
 const chapita = { id: "chapita-lunar", price: 20 }; // precio en cobre
 const panuelo = { id: "panuelo-azul", price: 20 };
-const carteraTienda = { ...base(), premios: Array.from({ length: 4 }, (_, i) => ({ id: `repaso:${i}`, cantidad: 5, momento: i })) };
+const carteraTienda = { ...base(), premios: Array.from({ length: 4 }, (_, i) => ({ id: `repaso:2026-11-0${i + 1}`, cantidad: 5, momento: i })) };
 const localCompra = compraPara(carteraTienda, chapita, "compra-local", 1);
 const remotaCompra = compraPara(carteraTienda, panuelo, "compra-remota", 2);
 assert.equal(compraPara(base(), chapita, "sin-saldo", 1), null);

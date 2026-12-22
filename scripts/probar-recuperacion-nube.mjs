@@ -1,33 +1,34 @@
 import assert from "node:assert/strict";
 import { crearNube } from "../juego/nube.mjs";
+import { gameFrom, recordsOf } from "../juego/game-records.mjs";
 const almacen = new Map();
 const almacenamiento = { getItem: k => almacen.get(k) ?? null, setItem: (k,v) => almacen.set(k,v), removeItem: k => almacen.delete(k) };
-let remoto = { xpIds: [], valor: 0 }, revision = 1, perderRespuesta = false, falloLectura = false, resolverLectura;
+let remoto = { economia: 1 }, revision = 1, perderRespuesta = false, falloLectura = false, resolverLectura;
 const solicitar = async (url, opciones) => {
   if (url.includes("/auth/")) return Response.json({ access_token: "a", refresh_token: "r" });
-  if (url.includes("/valequest_partidas?")) {
+  if (url.includes("/read_game")) {
     if (falloLectura) throw new TypeError("sin red");
     if (resolverLectura) await new Promise(resolve => { resolverLectura(resolve); });
-    return Response.json([{ perfil_id: "p", datos: remoto, revision }]);
+    return Response.json({ profile_id: "p", revision, game: recordsOf(remoto) });
   }
   if (/\/(school_grades|coin_adjustments)\?/u.test(url)) return Response.json([]);
   const carga = JSON.parse(opciones.body);
   if (carga.p_revision !== revision) return Response.json({ code: "40001" }, { status: 409 });
-  remoto = carga.p_datos; revision++;
+  remoto = gameFrom(carga.p_game); revision++;
   if (perderRespuesta) { perderRespuesta = false; throw new TypeError("respuesta perdida"); }
   return Response.json(revision);
 };
 let local, estado;
-const args = { entorno: { url: "https://test.invalid", clave: "k" }, almacenamiento, solicitar, preguntas: new Map(), estado: s => { estado = s; } };
+const args = { entorno: { url: "https://test.invalid", clave: "k" }, almacenamiento, solicitar, estado: s => { estado = s; } };
 const nube = crearNube(args);
 await nube.conectar("a", "b", d => { local = d; }, () => local);
-local.valor = 1; perderRespuesta = true; nube.marcar(() => local);
+local.economia = 2; perderRespuesta = true; nube.marcar(() => local);
 await new Promise(r => setTimeout(r, 0));
 assert.match(estado, /Sin sincronizar/);
-local.valor = 2;
+local.economia = 3;
 nube.reintentar(() => local);
 await new Promise(r => setTimeout(r, 20));
-assert.equal(remoto.valor, 2, "Recupera una respuesta perdida y envía los cambios posteriores");
+assert.equal(remoto.economia, 3, "Recupera una respuesta perdida y envía los cambios posteriores");
 assert.equal(revision, 3);
 nube.salir();
 await nube.conectar("a", "b", d => { local = d; }, () => local);
@@ -39,11 +40,11 @@ let liberar;
 resolverLectura = resolve => { liberar = resolve; };
 const reanudacion = nube.reanudar(d => { local = d; }, () => local);
 await new Promise(r => setTimeout(r, 0));
-local.valor = 3; nube.marcar(() => local);
+local.economia = 4; nube.marcar(() => local);
 resolverLectura = null; liberar();
 await reanudacion;
 await new Promise(r => setTimeout(r, 20));
-assert.equal(remoto.valor, 3, "Una lectura tardía no sobrescribe cambios locales");
-assert.equal(local.valor, 3);
+assert.equal(remoto.economia, 4, "Una lectura tardía no sobrescribe cambios locales");
+assert.equal(local.economia, 4);
 nube.salir();
 console.log("Recuperación de respuesta perdida y lectura concurrente verificadas.");

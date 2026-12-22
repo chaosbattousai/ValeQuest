@@ -7,6 +7,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { firstTerm, readContent } from "../../scripts/content.mjs";
 import { buildContent } from "../../juego/content-model.mjs";
+import { gameFrom, recordsOf } from "../../juego/game-records.mjs";
 import { crearMision, registrarRevision } from "../../juego/misiones.mjs";
 import { evaluar, secuenciaDeOpciones } from "../../juego/ejercicios.mjs";
 import { seleccionarJefe, vidasIniciales } from "../../juego/jefes.mjs";
@@ -61,9 +62,9 @@ async function play(scenario, game, steps, store) {
     if (request.method() === "OPTIONS") return route.fulfill({ status: 204, headers: cors });
     if (url.pathname.includes("acceso-vale")) return send({ access_token: "t", refresh_token: "r", user: { id: "player" } });
     if (url.pathname.endsWith("my_access")) return send({ user_id: "player", name: "Vale", role: "player", permissions: ["play", "view_progress"], profiles: [{ id: "p", name: "Vale" }] });
-    if (url.pathname.endsWith("valequest_partidas")) return send([{ perfil_id: "p", revision, datos: game }]);
+    if (url.pathname.endsWith("read_game")) return send({ profile_id: "p", revision, game: recordsOf(game) });
     if (url.pathname.endsWith("read_content_version")) return send(contentVersion);
-    if (url.pathname.endsWith("valequest_guardar_partida")) { game = request.postDataJSON().p_datos; return send(++revision); }
+    if (url.pathname.endsWith("save_game")) { game = gameFrom(request.postDataJSON().p_game); return send(++revision); }
     if (url.pathname.endsWith("read_store")) return send(store);
     return send([]);
   });

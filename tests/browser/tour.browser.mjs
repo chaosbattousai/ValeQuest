@@ -86,7 +86,7 @@ const scenarios = {
     await press("ficha"); await press("tienda"); await page.locator('[data-accesorio="test-hat"]').waitFor(); await snap("catalogue");
     await page.locator("#categoria-tienda").selectOption("medal"); await snap("medals"); await page.locator("#categoria-tienda").selectOption(""); await snap("all");
     await press("probar-accesorio", "test-hat"); await page.locator('[name="probador-mascota"][value="loki"]').check(); await snap("try on Loki"); await closeDialog(ui);
-    await press("comprar-accesorio", "test-hat"); await press("cancelar-compra"); assert.equal((await saved()).compras, undefined);
+    await press("comprar-accesorio", "test-hat"); await press("cancelar-compra"); assert.deepEqual((await saved()).compras, []);
     for (const id of ["test-hat", "test-medal"]) { await press("comprar-accesorio", id); await press("confirmar-compra", id); }
     assert.deepEqual((await saved()).compras.map(c => c.accesorio), ["test-hat", "test-medal"]);
     assert.match(await text("#aviso-compra-tienda"), /está en tu mochila/u);

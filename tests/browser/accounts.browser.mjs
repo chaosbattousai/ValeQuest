@@ -105,7 +105,7 @@ try {
   await button("Eliminar rol Profesora").click(); await button("Eliminar rol Profesora").waitFor({ state: "detached" });
   await signOut(db);
   assert.deepEqual((await db.query("select display_name from public.accounts order by 1")).rows.map(row => row.display_name), ["Anita", "Eva", "Leo", "Vale"]);
-  assert.equal((await db.query("select count(*)::int as n from public.valequest_partidas")).rows[0].n, 2);
+  assert.equal((await db.query("select count(*)::int as n from public.saved_games")).rows[0].n, 2);
   assert.deepEqual(errors, []);
   console.log("Accounts: players, adults and roles created, edited and deleted in Chrome against the real migrations.");
 } finally { await browser.close(); await close(); }

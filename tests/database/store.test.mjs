@@ -4,7 +4,7 @@ import { createTestDatabase, ids, seedAccounts, signIn, signOut } from "./test_d
 
 const denied = { code: "42501" }, invalid = { code: "22023" }, stale = { code: "VQ002" }, outOfRange = { code: "23514" };
 const call = async (db, name, ...args) => (await db.query(`select public.${name}(${args.map((_, i) => `$${i + 1}`).join(", ")}) as result`, args)).rows[0].result;
-const open = async game => { const db = await createTestDatabase(); await seedAccounts(db, game); await signIn(db, ids.adult); return db; };
+const open = async () => { const db = await createTestDatabase(); await seedAccounts(db); await signIn(db, ids.adult); return db; };
 const read = db => call(db, "read_store");
 const hat = { slot_id: "head", name: "Gorra", price: 50, for_sale: true, kind: "simple", icon: "items/a.png", layers: [] };
 const subject = "insert into public.subjects (id, name, final_boss_id) values ('sociales', 'Sociales', 'dragon')";
@@ -76,7 +76,7 @@ test("what somebody bought is not deleted", async () => {
   const db = await open();
   const id = await call(db, "save_store_item", hat);
   await signOut(db);
-  await db.query(`update public.valequest_partidas set datos = datos || jsonb_build_object('compras', jsonb_build_array(jsonb_build_object('id', 'c', 'accesorio', $1::text, 'precio', 5))) where perfil_id = $2`, [id, ids.otherProfile]);
+  await db.query("insert into public.purchases (profile_id, purchase_key, position, item_id, price) values ($2, 'c', 0, $1, 5)", [id, ids.otherProfile]);
   await signIn(db, ids.adult);
   await assert.rejects(db.query("delete from public.store_items"), { code: "VQ003" });
   await call(db, "save_store_item", { ...hat, id, revision: 1, for_sale: false });

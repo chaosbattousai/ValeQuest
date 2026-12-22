@@ -21,17 +21,18 @@ test("the offline copy opens the game as the same player, also when an older ver
 });
 
 test("signing in asks the server for the access, and the panel asks for one player", async () => {
-  const paths = [];
+  const paths = [], asked = [];
   const nube = crearNube({ entorno: { url: "https://db.invalid", clave: "k" }, almacenamiento: { getItem: () => null, setItem() {}, removeItem() {} }, estado() {},
-    solicitar: async url => {
+    solicitar: async (url, options) => {
       paths.push(url.replace("https://db.invalid", ""));
       if (url.includes("/token")) return Response.json({ access_token: "a", refresh_token: "r", user: { id: "u" } });
       if (url.includes("my_access")) return Response.json(row);
-      return Response.json(url.includes("valequest_partidas") ? [{ perfil_id: "p", datos: {}, revision: 1 }] : []);
+      if (url.includes("read_game")) { asked.push(JSON.parse(options.body)); return Response.json({ profile_id: "p", revision: 1, game: { schema: 1 } }); }
+      return Response.json([]);
     } });
   assert.equal((await nube.iniciarSesion("a@example.invalid", "x")).name, "Ana");
   await nube.leerPartida("p");
-  assert.ok(paths.some(path => path.includes("valequest_partidas") && path.endsWith("&perfil_id=eq.p")));
+  assert.deepEqual(asked, [{ p_profile: "p" }]);
 });
 
 test("each operation sends only what belongs to that kind of account", async () => {

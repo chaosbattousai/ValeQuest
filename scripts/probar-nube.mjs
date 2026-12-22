@@ -11,12 +11,8 @@ const solicitar = async (url, opciones) => {
   if (offline) throw new TypeError("offline");
   if (url.includes("/auth/v1/token")) return new Response(JSON.stringify({ access_token: "access", refresh_token: "refresh" }));
   if (url.includes("/valequest_partidas?")) return Response.json([{ perfil_id: perfil, datos: remoto, revision }]);
+  if (/\/(school_grades|coin_adjustments)\?/u.test(url)) return Response.json([]);
   const carga = JSON.parse(opciones.body);
-  if (url.endsWith("/valequest_guardar_nota")) {
-    assert.equal(carga.p_perfil, perfil);
-    assert.equal(carga.p_nota.id, "nota");
-    return Response.json(null);
-  }
   assert.equal(carga.p_datos.notasReales, undefined, "El guardado del juego no envía notas escolares");
   assert.equal(carga.p_datos.notasLocales, undefined, "Una edición pendiente solo se envía al guardar la nota");
   envios++;
@@ -24,11 +20,11 @@ const solicitar = async (url, opciones) => {
   remoto = carga.p_datos; revision++;
   return new Response(JSON.stringify(revision));
 };
-const argumentos = { almacenamiento, solicitar, preguntas: new Map([["p1", "materia"]]), estado: texto => { estado = texto; } };
+const argumentos = { entorno: { url: "https://test.invalid", clave: "k" }, almacenamiento, solicitar, preguntas: new Map([["p1", "materia"]]), estado: texto => { estado = texto; } };
 const nube = crearNube(argumentos);
 let local;
 await nube.conectar("adulto@example.com", "secreto", datos => { local = datos; }, () => local);
-assert.deepEqual(local, remoto);
+assert.deepEqual(local, { ...remoto, notasReales: [], ajustesOro: [] });
 local.xpIds.push("p1");
 nube.marcar(() => local);
 await new Promise(resolve => setTimeout(resolve, 0));
@@ -73,7 +69,6 @@ await recuperada.conectar("adulto@example.com", "secreto", datos => { local = da
 assert.equal(local.preferencias.color, "verde", "Al reconectar conserva los cambios pendientes");
 assert.equal(remoto.preferencias.color, "verde", "El progreso pendiente se sincroniza al reconectar");
 assert.equal(recuperada.conectado(), true);
-await recuperada.guardarNota({ id: "nota" }, null);
 local.notasReales = [{ id: "nota" }];
 local.notasLocales = [{ nota: { id: "borrador" } }];
 local.preferencias.color = "dorado";

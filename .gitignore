@@ -26,3 +26,6 @@ ValeQuest-respaldo*.zip
 
 # Zona de descarga y descompresión local
 /temp/
+
+# Dependencias de las pruebas
+/node_modules/

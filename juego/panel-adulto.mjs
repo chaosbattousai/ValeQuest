@@ -1,64 +1,9 @@
 import { escapar as e } from "./ayudas.mjs";
-import { dominio } from "./dominio.mjs";
-import { evidenciasDe } from "./evidencias.mjs";
-import { pendientesDe } from "./misiones.mjs";
-import { evaluarTema, compararEntrenamientos, prioridadEntrenamiento } from "./recomendaciones.mjs";
-import { saldoTienda } from "./compras.mjs";
 import { crearCatalogoTienda } from "./catalogo-tienda.mjs";
 import { montarEditorEquipo } from "./editor-equipo.mjs";
 import { montarPrecios } from "./panel-precios.mjs";
-import { analizarProgreso } from "./analisis-panel.mjs";
-import { vistaResumen, vistaAvance, vistaJuego } from "./panel-vistas.mjs";
-
-const fechaLocal = new Intl.DateTimeFormat("es-EC", { dateStyle: "medium", timeZone: "America/Guayaquil" });
-const porcentaje = (valor, maximo) => Math.round(100 * valor / maximo);
-const escala = valor => {
-  const numero = Number.parseInt(valor, 10);
-  return Number.isFinite(numero) ? `<meter min="0" max="100" value="${numero}" aria-label="Dominio: ${numero} %"></meter> <strong>${numero} %</strong>` : "Sin evaluar";
-};
-
-export function analizarPartida(datos, temas, ahora = Date.now()) {
-  const evidencias = evidenciasDe(datos, temas);
-  const temasAnalizados = [...temas.values()].map(({ materia, modulo, tema }) => {
-    const muestras = evidencias.filter(m => m.temaId === tema.id);
-    const mision = datos.misiones[tema.id];
-    const pendientes = mision ? pendientesDe(mision).filter(id => mision.preguntas[id]?.revisiones.some(r => r.estado === "incorrecta")).length : 0;
-    const info = evaluarTema(muestras, pendientes, ahora);
-    const conceptos = new Set(info.conceptos);
-    for (const nota of datos.notasReales ?? []) {
-      if (nota.capituloId === modulo.id) for (const concepto of nota.conceptos ?? []) {
-        if (tema.preguntas.some(p => p.conceptoId === concepto)) conceptos.add(concepto);
-      }
-    }
-    return { materia, modulo, tema, info, conceptos, prioridad: prioridadEntrenamiento(info, muestras, pendientes) };
-  });
-  const refuerzos = temasAnalizados.filter(t => t.info.dificultad || t.conceptos.size).sort(compararEntrenamientos);
-  const semanas = new Map();
-  for (const muestra of evidenciasDe(datos, temas, { historial: true })) {
-    // Ecuador continental mantiene UTC−05:00 durante todo el año.
-    const fecha = new Date(muestra.momento - 5 * 3600000);
-    fecha.setUTCDate(fecha.getUTCDate() - (fecha.getUTCDay() + 6) % 7);
-    const lunes = fecha.toISOString().slice(0, 10);
-    const semana = semanas.get(lunes) ?? { total: 0, aciertos: 0 };
-    semana.total++;
-    if (muestra.estado === "correcta") semana.aciertos++;
-    semanas.set(lunes, semana);
-  }
-  return { evidencias, temasAnalizados, refuerzos, semanas: [...semanas].sort(([a], [b]) => a.localeCompare(b)).slice(-8) };
-}
-
-function resultados(datos, modulos, puedeEditar) {
-  const notas = [...(datos.notasReales ?? [])].sort((a, b) => b.fecha.localeCompare(a.fecha));
-  return notas.length ? `<ul class="panel-lista">${notas.map(nota => {
-    const simulacro = (datos.simulacros ?? []).filter(i => i.seleccion.length === 1 && i.seleccion[0] === nota.capituloId && i.temasElegidos === undefined
-      && typeof i.fecha === "string" && i.fecha.slice(0, 10) <= nota.fecha).sort((a, b) => b.fecha.localeCompare(a.fecha))[0];
-    const comparacion = simulacro ? `Simulacro anterior ${porcentaje(simulacro.preguntas.filter(p => p.correcta).length, simulacro.preguntas.length)} %` : "Sin simulacro comparable";
-    return `<li><strong>${e(modulos.get(nota.capituloId)?.etiqueta ?? nota.capituloId)}</strong> · ${e(nota.fecha)} · ${e(nota.formato)}
-      <p>Nota real ${nota.nota}/${nota.maximo} (${porcentaje(nota.nota, nota.maximo)} %) · ${comparacion}</p>
-      ${nota.observaciones ? `<p>${e(nota.observaciones)}</p>` : ""}
-      ${puedeEditar ? `<button type="button" data-nota="${e(nota.id)}">Editar nota</button>` : ""}</li>`;
-  }).join("")}</ul>` : "<p>Aún no hay notas reales registradas.</p>";
-}
+import { analizarPartida, analizarProgreso } from "./analisis-panel.mjs";
+import { adjustmentsView, vistaAvance, vistaJuego, vistaNotas, vistaResumen } from "./panel-vistas.mjs";
 
 export async function abrirPanelAdulto(raiz, nube, acceso, salir) {
   const { catalogo, capitulos, supabase, sprites, haru, avatar } = JSON.parse(document.querySelector("#datos-valequest").textContent);
@@ -100,7 +45,7 @@ export async function abrirPanelAdulto(raiz, nube, acceso, salir) {
         <div id="vista-resumen" role="tabpanel" aria-labelledby="pestana-resumen" class="panel-resumen"></div>
         <div id="vista-avance" role="tabpanel" aria-labelledby="pestana-avance" class="panel-avance" hidden></div>
         <div id="vista-notas" role="tabpanel" aria-labelledby="pestana-notas" hidden>
-          <section class="pa-tarjeta"><header class="pa-tarjeta-cab"><div><h2>Notas reales</h2><p>Resultados del colegio, separados de la nota del juego</p></div></header>
+          <section class="pa-tarjeta"><header class="pa-tarjeta-cab"><div><h2>Notas reales</h2></div></header>
           <div class="panel-resultados"></div>
           ${puedeEditar ? `<details id="panel-editar-nota"><summary>Registrar o editar una nota</summary>
           <form id="panel-nota" class="adult-form"><label>Parcial <select name="parcial">${opciones}</select></label>
@@ -115,15 +60,15 @@ export async function abrirPanelAdulto(raiz, nube, acceso, salir) {
         </div>
         <div id="vista-juego" role="tabpanel" aria-labelledby="pestana-juego" hidden>
           <div class="panel-juego"></div>
-          <section class="pa-tarjeta"><details id="panel-editor-equipo"><summary><span><h2>Editor de equipamiento</h2><p>Ajusta cómo se ven los accesorios sobre Loki y Haru. Se guarda en Supabase y se refleja en todas las pantallas.</p></span></summary>
+          <section class="pa-tarjeta"><details id="panel-editor-equipo"><summary><span><h2>Editor de equipamiento</h2></span></summary>
             <div class="eq-raiz"></div></details></section>
-          <section class="pa-tarjeta"><details id="panel-precios"><summary><span><h2>Precios de la tienda</h2><p>Cambia el precio de un artículo o de toda una categoría. Lo que Vale ya compró no cambia.</p></span></summary>
+          <section class="pa-tarjeta"><details id="panel-precios"><summary><span><h2>Precios de la tienda</h2></span></summary>
             <div class="pp-raiz"></div></details></section>
           <section class="pa-tarjeta"><header class="pa-tarjeta-cab"><div><h2>Cuenta de Vale</h2><p>Usuario del juego <strong>Vale</strong></p></div></header>
-          <div class="panel-gestion"><form id="panel-oro" class="adult-form"><h3>Reponer monedas</h3><p class="pa-nota">Hasta 10 000 de cobre (100 de oro) por ajuste.</p>
+          <div class="panel-gestion"><form id="panel-oro" class="adult-form"><h3>Reponer monedas</h3>
             <label>Cantidad <input name="cantidad" type="number" min="1" max="10000" required></label>
             <label>Moneda <select name="unidad"><option value="1">de cobre</option><option value="10">de plata</option><option value="100">de oro</option></select></label>
-            <label>Motivo del ajuste <input name="motivo" required maxlength="200"></label><button class="primary" type="submit">Añadir monedas</button></form>
+            <label>Motivo del ajuste <input name="motivo" required maxlength="200"></label><div><button class="primary" type="submit">Guardar monedas</button> <button type="button" data-panel="new-adjustment">Nueva reposición</button></div><div class="panel-adjustments"></div></form>
           <form id="panel-clave" class="adult-form"><h3>Contraseña de Vale</h3>
             <label>Nueva contraseña <input name="clave" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>
             <label>Repetir contraseña <input name="repetir" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>
@@ -137,6 +82,7 @@ export async function abrirPanelAdulto(raiz, nube, acceso, salir) {
   let anterior = null;
   let nuevaId = null;
   let ajusteId = null;
+  let editedAdjustment = null;
 
   const mascotas = { loki: sprites, haru };
   let editorEquipo = null;
@@ -148,6 +94,7 @@ export async function abrirPanelAdulto(raiz, nube, acceso, salir) {
 
   function pintarJuego() {
     if (!analisis) return;
+    $(".panel-adjustments").innerHTML = adjustmentsView(datos.ajustesOro ?? []);
     $(".panel-juego").innerHTML = vistaJuego(analisis, datos, { mascotas, catalogo: catalogoTienda.articulos() });
   }
   function graficas() {
@@ -155,7 +102,7 @@ export async function abrirPanelAdulto(raiz, nube, acceso, salir) {
     analisis = analizarProgreso(datos, temas, { catalogoMaterias: catalogo.materias });
     $(".panel-resumen").innerHTML = vistaResumen(analisis, refuerzos);
     $(".panel-avance").innerHTML = vistaAvance(analisis);
-    $(".panel-resultados").innerHTML = resultados(datos, modulos, puedeEditar);
+    $(".panel-resultados").innerHTML = vistaNotas(datos, modulos, puedeEditar);
     const { diasDesdeUltima } = analisis.actividad;
     $(".pa-perfil-estado").textContent = diasDesdeUltima === null ? "Aún no practica" : diasDesdeUltima === 0 ? "Practicó hoy" : diasDesdeUltima === 1 ? "Practicó ayer" : `Última práctica hace ${diasDesdeUltima} días`;
     pintarJuego();
@@ -200,12 +147,42 @@ export async function abrirPanelAdulto(raiz, nube, acceso, salir) {
     }
     conceptosNota(nota?.conceptos);
   }
+  const coinForm = $("#panel-oro");
+  function editAdjustment(adjustment) {
+    editedAdjustment = adjustment ?? null;
+    ajusteId = null;
+    coinForm.reset();
+    if (!adjustment) return;
+    coinForm.elements.cantidad.value = adjustment.cantidad;
+    coinForm.elements.unidad.value = "1";
+    coinForm.elements.motivo.value = adjustment.motivo;
+    coinForm.elements.cantidad.focus();
+  }
+  async function removeRecord(question, operation, afterwards) {
+    if (!window.confirm(question)) return;
+    estado.textContent = "Eliminando…";
+    try {
+      await operation();
+      afterwards();
+      await actualizar(); graficas();
+      estado.textContent = "Eliminado.";
+    } catch (error) { estado.textContent = error.message; }
+  }
   notaForm?.elements.parcial.addEventListener("change", () => conceptosNota());
   if (notaForm) conceptosNota();
   raiz.addEventListener("click", async evento => {
     const boton = evento.target.closest("button");
     if (boton?.dataset.nota) editarNota(datos.notasReales.find(n => n.id === boton.dataset.nota));
     if (boton?.dataset.panel === "nota-nueva") editarNota();
+    if (boton?.dataset.panel === "new-adjustment") editAdjustment();
+    const findAdjustment = id => datos.ajustesOro.find(x => x.id === id);
+    if (boton?.dataset.editAdjustment) editAdjustment(findAdjustment(boton.dataset.editAdjustment));
+    if (boton?.dataset.deleteAdjustment) {
+      await removeRecord("¿Eliminar esta reposición?", () => nube.familyRecords.deleteAdjustment(findAdjustment(boton.dataset.deleteAdjustment)), () => editAdjustment());
+    }
+    if (boton?.dataset.deleteGrade) {
+      await removeRecord("¿Eliminar esta nota?", () => nube.familyRecords.deleteGrade(datos.notasReales.find(n => n.id === boton.dataset.deleteGrade)), () => editarNota());
+    }
     if (boton?.dataset.panel === "salir") salir();
     if (boton?.dataset.panel === "actualizar") {
       boton.disabled = true;
@@ -230,14 +207,17 @@ export async function abrirPanelAdulto(raiz, nube, acceso, salir) {
           fecha: valores.get("fecha"), formato: valores.get("formato").trim(), nota: Number(valores.get("nota")),
           maximo: Number(valores.get("maximo")), conceptos: valores.getAll("conceptos"), observaciones: valores.get("observaciones").trim() };
         if (nota.nota > nota.maximo || !nota.formato) throw new Error("Revisa el tipo de evaluación y la escala de la nota.");
-        await nube.operarPerfil("valequest_guardar_nota", { p_perfil, p_nota: nota, p_anterior: anterior });
+        if (anterior) await nube.familyRecords.updateGrade({ ...nota, revision: anterior.revision });
+        else await nube.familyRecords.createGrade(p_perfil, nota);
         editarNota();
         $("#panel-editar-nota").open = false;
       } else if (form.id === "panel-oro") {
-        await nube.operarPerfil("valequest_reponer_oro", { p_perfil, p_id: ajusteId ??= crypto.randomUUID(),
-          p_cantidad: Number(valores.get("cantidad")) * Number(valores.get("unidad") ?? 1), p_motivo: valores.get("motivo").trim() });
-        form.reset();
-        ajusteId = null;
+        const cantidad = Number(valores.get("cantidad")) * Number(valores.get("unidad") ?? 1);
+        const motivo = valores.get("motivo").trim();
+        if (cantidad > 10000 || !motivo) throw new Error(motivo ? "Máximo: 100 de oro por reposición." : "Escribe el motivo.");
+        if (editedAdjustment) await nube.familyRecords.updateAdjustment({ ...editedAdjustment, cantidad, motivo });
+        else await nube.familyRecords.createAdjustment(p_perfil, { id: ajusteId ??= crypto.randomUUID(), cantidad, motivo });
+        editAdjustment();
       } else if (form.id === "panel-clave") {
         if (valores.get("clave") !== valores.get("repetir")) throw new Error("Las contraseñas no coinciden.");
         await nube.operarPerfil("valequest_establecer_clave", { p_perfil, p_clave: valores.get("clave") });

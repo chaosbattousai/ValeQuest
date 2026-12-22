@@ -137,6 +137,12 @@ export function createBossController(app) {
     if (resumeAttempt(app.game(), subject?.id)) app.save();
     showBattle();
   }
+  // Opening a subject goes on with its paused fight.
+  function continuePaused(subjectId) {
+    if (!resumeAttempt(app.game(), subjectId)) return;
+    app.save();
+    showBattle();
+  }
   function resumeAnother(origin) {
     if (!resumeOther(app.game(), Number(origin.dataset.id))) return;
     app.save();
@@ -216,7 +222,7 @@ export function createBossController(app) {
     "examen-agregar-ficha": origin => order(origin, true), "examen-quitar-ficha": origin => order(origin, false),
     "terminar-combate": () => app.withAchievements(endEarly), "seguir-combate": goOn };
   return {
-    openRoom, showBattle, subjectOf,
+    openRoom, showBattle, continuePaused, subjectOf,
     // Where the map should open when leaving the room or a result.
     destination: () => ({ subject, term, mode }),
     allowedDuringBattle: action => Object.hasOwn(duringBattle, action),

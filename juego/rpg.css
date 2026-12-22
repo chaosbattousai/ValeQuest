@@ -420,6 +420,7 @@
 .encuentro-arte[data-fase="2"] img { filter: brightness(1.25) saturate(1.4) drop-shadow(0 0 14px #d78eff); }
 .mapa-aviso-entrenamientos { display: flex; align-items: center; gap: .55rem; min-height: 42px; margin: 0 0 .8rem; padding: .3rem .75rem; border: 1px solid #dfc99e; border-radius: .7rem; background: #fff9eecf; color: #4b3559; font-size: .85rem; }
 .campana-progreso > button { grid-column: 2; grid-row: 3; }
+.campana-progreso > [data-action="mapa-materia"] { grid-row: 4; }
 .campana-progreso .mapa-selector, .campana-progreso .mapa-parcial { grid-column: 1; grid-row: 3; justify-self: start; }
 .campana-progreso progress { grid-column: 1 / -1; grid-row: 2; }
 .campana-progreso > div { grid-column: 1 / -1; grid-row: 1; }

@@ -1,7 +1,7 @@
 // The rules of the game can be edited: what was already won stays won.
 import assert from "node:assert/strict";
 import test, { afterEach } from "node:test";
-import { galeriaDeLogros, medallasDeLogro } from "../juego/achievements.mjs";
+import { galeriaDeLogros, medalAwards } from "../juego/achievements.mjs";
 import { currentRules, levelOf, neededFor, originalRules, reaches, rulesForAttempt, rulesFromRow, rulesOf, setRules, validAttemptRules } from "../juego/game-rules.mjs";
 import { resultadoJefe, vidasIniciales } from "../juego/jefes.mjs";
 import { crearMision, resultadoMision, restaurarMision } from "../juego/misiones.mjs";
@@ -61,6 +61,8 @@ test("deleting achievements from the list changes the gallery, not the medals", 
   assert.equal(galeriaDeLogros(state).generales.length, 6);
   const none = galeriaDeLogros({ ...state, achievements: [] });
   assert.deepEqual([none.generales, none.mundos[0].principales, none.mundos[0].parciales[0].misiones], [[], [], []]);
-  assert.deepEqual(medallasDeLogro({ ...state, achievements: [] }), medallasDeLogro(state));
-  assert.ok(medallasDeLogro(state)[0].veces > 0);
+  const items = [{ id: "m", earnedBy: "term_passed", subject: catalogo.materias[0].id }, { id: "g", earnedBy: "boss_beaten", subject: null }];
+  assert.deepEqual(medalAwards({ ...state, achievements: [], items }), medalAwards({ ...state, items }));
+  assert.deepEqual(medalAwards({ ...state, items }).map(({ id, times }) => [id, times]), [["m", catalogo.materias[0].capitulos.length], ["g", 0]]);
+  assert.deepEqual(medalAwards({ ...state, items: [] }), [], "without a medal for it, nothing is given");
 });

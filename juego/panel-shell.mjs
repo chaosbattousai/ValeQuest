@@ -53,8 +53,8 @@ export function panelShell({ access, player, terms, avatar }) {
           <div class="panel-juego"></div>
           ${can(access, "edit_equipment") ? `<section class="pa-tarjeta"><details id="panel-editor-equipo"><summary><span><h2>Editor de equipamiento</h2></span></summary>
             <div class="eq-raiz"></div></details></section>` : ""}
-          ${can(access, "edit_store") ? `<section class="pa-tarjeta"><details id="panel-precios"><summary><span><h2>Precios de la tienda</h2></span></summary>
-            <div class="pp-raiz"></div></details></section>` : ""}
+          ${can(access, "edit_store") ? `<section class="pa-tarjeta"><details id="panel-tienda"><summary><span><h2>Tienda</h2></span></summary>
+            <div class="store-editor"></div></details></section>` : ""}
           ${can(access, "adjust_coins") ? `<section class="pa-tarjeta"><header class="pa-tarjeta-cab"><div><h2>Reponer monedas</h2></div></header>
           <form id="panel-oro" class="adult-form">
             <label>Cantidad <input name="cantidad" type="number" min="1" max="10000" required></label>

@@ -146,22 +146,23 @@
   .panel-gestion { grid-template-columns: 1fr; }
 }
 
-/* Precios de la tienda */
-.pp-categoria { border-top: 1px solid var(--pa-linea); padding: 6px 0; }
-.pp-categoria > summary { cursor: pointer; padding: 8px 0; }
-.pp-categoria > summary small { display: block; color: var(--pa-suave); font-weight: normal; }
-.pp-lote { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; margin: 8px 0 12px; padding: 10px 12px; border-radius: 12px; background: var(--pa-fondo); }
-.pp-lote label, .pp-campo { display: grid; gap: 3px; font-size: .88rem; }
-.pp-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.pp-lista li { display: grid; grid-template-columns: minmax(150px, 1.4fr) auto minmax(120px, 160px) minmax(130px, 1fr) auto; grid-template-areas: "n m c v b"; gap: 6px 12px; align-items: center; padding: 6px 4px; border-bottom: 1px solid var(--pa-linea); }
-.pp-lista .pp-nombre { grid-area: n; } .pp-lista .pp-ajustado { grid-area: m; } .pp-lista .pp-campo { grid-area: c; } .pp-lista .pp-vista { grid-area: v; } .pp-lista button { grid-area: b; }
-.pp-nombre { font-weight: bold; }
-.pp-ajustado { background: #fbefd0; color: #6b4a00; border-radius: 8px; padding: 1px 8px; font-size: .78rem; }
-.pp-vista { color: var(--pa-suave); font-size: .86rem; }
-.pp-campo input[aria-invalid="true"] { border-color: #b3261e; outline: 2px solid #b3261e55; }
-.pp-pie { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: flex-end; padding: 12px 0 2px; background: var(--pa-tarjeta); }
-.pp-estado { margin: 0 auto 0 0; color: var(--pa-suave); min-height: 1.2em; }
-@media (max-width: 700px) { .pp-lista li { grid-template-columns: 1fr auto; grid-template-areas: "n n" "m m" "c b" "v v"; } }
+/* Tienda */
+.se-tools { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-bottom: 14px; padding: 12px; border-radius: 12px; background: var(--pa-fondo); }
+.panel-adulto .se-tools form { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin: 0; }
+.se-tools input { width: 9.5rem; }
+.se-tools input[type="number"] { width: 6rem; }
+.se-icon svg, .se-image { display: block; width: 56px; height: 56px; }
+.se-price { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-left: auto !important; }
+.se-price input { width: 6.5rem; min-height: 44px; padding: 4px 8px; border: 1px solid #a58eb8; border-radius: 9px; font: inherit; }
+.se-price input[aria-invalid] { border-color: #b3261e; outline: 2px solid #b3261e55; }
+.se-price output { min-width: 11rem; color: var(--pa-suave); font-size: .86rem; }
+.panel-adulto .se-price + .ce-actions { margin-left: 0 !important; }
+.se-pending { position: sticky; bottom: 0; padding: 12px 0 4px; text-align: right; background: var(--pa-tarjeta); }
+.se-file { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; min-width: 0; }
+.se-file label { flex: 1 1 200px; min-width: 0; }
+.se-file input { width: 100%; }
+.se-layers { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px 16px; }
+@media (max-width: 700px) { .se-price { margin-left: 0 !important; } }
 
 /* Cuentas y roles */
 .ac-scroll { overflow-x: auto; margin-bottom: 12px; }

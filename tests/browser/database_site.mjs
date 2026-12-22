@@ -30,7 +30,7 @@ export async function startSite(prepare = async () => {}) {
     catch (error) { return [error.code === "42501" ? 403 : 400, { code: error.code, message: error.message }]; }
   }
   // One-row writes, as PostgREST does them: the columns sent, filtered by id and revision.
-  const contentTables = new Set(["subjects", "terms", "content_sources", "content_images", "concepts", "glossary_entries", "help_sheets", "topics", "creatures", "achievements", "game_rules"]);
+  const contentTables = new Set(["subjects", "terms", "content_sources", "content_images", "concepts", "glossary_entries", "help_sheets", "topics", "creatures", "achievements", "game_rules", "store_slots", "store_items"]);
   async function writeRow(token, table, method, query, data) {
     const columns = Object.keys(data ?? {}), values = Object.values(data ?? {});
     if (!columns.every(column => /^[a-z_]+$/u.test(column))) throw new Error("Unexpected column");
@@ -90,7 +90,7 @@ export async function startSite(prepare = async () => {}) {
       const profile = url.searchParams.get("perfil_id")?.slice(3) ?? null;
       return send([200, await runAs(token, "select perfil_id, datos, revision::int from public.valequest_partidas where $1::uuid is null or perfil_id = $1", [profile])]);
     }
-    if (url.pathname.includes("/lesson-images/")) return storage(request, name, token, route, send);
+    if (/\/(lesson-images|valequest-tienda)\//u.test(url.pathname)) return storage(request, name, token, route, send);
     if (contentTables.has(name)) return send(await writeRow(token, name, request.method(), url.searchParams, data));
     return send([200, []]);
   }

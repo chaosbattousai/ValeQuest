@@ -33,7 +33,8 @@ async function migrate(beforeMigration) {
     grant usage on schema auth to anon, authenticated;
     create table storage.buckets (id text primary key, name text, public boolean, file_size_limit bigint, allowed_mime_types text[]);
     create table storage.objects (id uuid, bucket_id text, name text);
-    alter table storage.objects enable row level security;`);
+    alter table storage.objects enable row level security;
+    grant usage on schema storage to authenticated; grant select, insert on storage.objects to authenticated;`);
   for (const name of readdirSync(migrationsUrl).sort()) {
     await beforeMigration(name, db);
     await db.exec(readFileSync(new URL(name, migrationsUrl), "utf8"));

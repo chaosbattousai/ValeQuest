@@ -2,8 +2,10 @@
 import assert from "node:assert/strict";
 import { newGame, openMap, passedMission, runScenarios, term } from "./player.mjs";
 
-const item = (id, nombre, ranura, precio) => ({ id, nombre, ranura, precio, imagen: `${id}.png`, capa: `${id}.png`, en_venta: true });
-const store = [item("test-hat", "Gorro de prueba", "cabeza", 20), item("test-medal", "Medalla de prueba", "medalla", 30), item("test-crown", "Corona de prueba", "cabeza", 90000)];
+const item = (id, name, slot, price) => ({ id, name, slot_id: slot, price, kind: "simple", icon: `${id}.png`, for_sale: true, layers: [], revision: 1 });
+const slots = Object.entries({ head: "Sombreros", neck: "Pañuelos", backpack: "Mochilas", medal: "Medallas", shield: "Escudos", wings: "Alas", aura: "Auras" });
+const store = { schema: 1, slots: slots.map(([id, name], i) => ({ id, name, position: i + 1, revision: 1 })), fits: [],
+  items: [item("test-crown", "Corona de prueba", "head", 90000), item("test-hat", "Gorro de prueba", "head", 20), item("test-medal", "Medalla de prueba", "medal", 30)] };
 const firstDay = () => newGame({ simulacros: [], historial: {} });
 
 // Fills the open exercise, right or wrong, and submits it.
@@ -82,7 +84,7 @@ const scenarios = {
   "sheet and store": [newGame(), async ui => {
     const { page, press, snap, saved, text } = ui;
     await press("ficha"); await press("tienda"); await page.locator('[data-accesorio="test-hat"]').waitFor(); await snap("catalogue");
-    await page.locator("#categoria-tienda").selectOption("medalla"); await snap("medals"); await page.locator("#categoria-tienda").selectOption(""); await snap("all");
+    await page.locator("#categoria-tienda").selectOption("medal"); await snap("medals"); await page.locator("#categoria-tienda").selectOption(""); await snap("all");
     await press("probar-accesorio", "test-hat"); await page.locator('[name="probador-mascota"][value="loki"]').check(); await snap("try on Loki"); await closeDialog(ui);
     await press("comprar-accesorio", "test-hat"); await press("cancelar-compra"); assert.equal((await saved()).compras, undefined);
     for (const id of ["test-hat", "test-medal"]) { await press("comprar-accesorio", id); await press("confirmar-compra", id); }

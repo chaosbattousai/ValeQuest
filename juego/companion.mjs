@@ -1,6 +1,7 @@
 // Loki beside the mission: his dock, the help buttons, what he wears and his visit to the help dialog.
-import { capasMascota, equipoMascota, retratoMascota } from "./accesorios.mjs";
+import { outfitOf } from "./compras.mjs";
 import { crearLoki } from "./loki.mjs";
+import { outfitLayers, petPortrait } from "./pet-view.mjs";
 import { boton } from "./vista.mjs";
 
 const $ = selector => document.querySelector(selector);
@@ -9,16 +10,18 @@ export function createCompanion(app) {
   const { root, pets, accessories, narrow } = app;
   const dock = $("#loki"), helps = $("#loki-ayudas"), control = $("#loki-control"), sprite = $("#loki-sprite"), visit = $("#loki-consulta");
   const layered = sprite.parentElement, home = layered.parentElement;
-  const outfit = pet => equipoMascota(app.game(), pet);
+  const outfit = pet => outfitOf(app.game(), pet);
 
   function paint(pose = dock.dataset.pose ?? "idle") {
-    layered.querySelector(".capas-loki-fondo").innerHTML = capasMascota(pets.loki, pose, outfit("loki"), accessories, true);
-    layered.querySelector(".capas-loki").innerHTML = capasMascota(pets.loki, pose, outfit("loki"), accessories);
+    const { behind, front } = outfitLayers(pets.loki, pose, outfit("loki"), accessories);
+    layered.querySelector(".capas-loki-fondo").innerHTML = behind;
+    layered.querySelector(".capas-loki").innerHTML = front;
   }
   function paintPortrait(portrait) {
     const { mascota: pet, poseMascota: pose } = portrait.dataset;
-    portrait.querySelector(".capas-mascota-fondo").innerHTML = capasMascota(pets[pet], pose, outfit(pet), accessories, true);
-    portrait.querySelector(".capas-mascota").innerHTML = capasMascota(pets[pet], pose, outfit(pet), accessories);
+    const { behind, front } = outfitLayers(pets[pet], pose, outfit(pet), accessories);
+    portrait.querySelector(".capas-mascota-fondo").innerHTML = behind;
+    portrait.querySelector(".capas-mascota").innerHTML = front;
   }
   const loki = crearLoki({ raiz: dock, imagen: sprite, frase: $("#loki-frase"), recursos: pets.loki,
     movimientoReducido: matchMedia("(prefers-reduced-motion: reduce)"), alCambiarPose: paint });
@@ -37,7 +40,7 @@ export function createCompanion(app) {
   return {
     loki, paint, restorePreference, outfit,
     outfits: () => ({ haru: outfit("haru"), loki: outfit("loki") }),
-    portrait: (pose, options) => retratoMascota(pets.loki, pose, outfit("loki"), accessories, options),
+    portrait: (pose, options) => petPortrait(pets.loki, pose, outfit("loki"), accessories, options),
     paintPortrait,
     paintPortraits(selector) { for (const portrait of root.querySelectorAll(selector)) paintPortrait(portrait); },
     start() {

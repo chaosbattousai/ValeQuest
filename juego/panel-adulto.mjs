@@ -3,9 +3,9 @@ import { mountAccounts } from "./accounts-panel.mjs";
 import { escapar as e } from "./ayudas.mjs";
 import { mountContentEditor } from "./content-editor.mjs";
 import { currentContent } from "./content-store.mjs";
-import { crearCatalogoTienda } from "./catalogo-tienda.mjs";
-import { montarEditorEquipo } from "./editor-equipo.mjs";
-import { montarPrecios } from "./panel-precios.mjs";
+import { mountEquipmentEditor } from "./equipment-editor.mjs";
+import { createStoreCatalogue } from "./store-catalogue.mjs";
+import { mountStoreEditor } from "./store-editor.mjs";
 import { analizarPartida, analizarProgreso } from "./analisis-panel.mjs";
 import { panelShell, playerBadge } from "./panel-shell.mjs";
 import { adjustmentsView, vistaAvance, vistaJuego, vistaNotas, vistaResumen } from "./panel-vistas.mjs";
@@ -43,17 +43,16 @@ export async function abrirPanelAdulto(raiz, nube, access, salir) {
   let editedAdjustment = null;
 
   const mascotas = { loki: sprites, haru };
-  let editorEquipo = null;
-  let editorPrecios = null;
+  let equipmentEditor = null, storeEditor = null;
   const almacen = (() => { try { window.localStorage.getItem("valequest.editor"); return window.localStorage; } catch { return { getItem: () => null, setItem() {}, removeItem() {} }; } })();
-  const catalogoTienda = crearCatalogoTienda({ nube, almacenamiento: almacen, espacio: `${supabase.entorno}:${nube.usuarioSesion()}:editor`,
-    url: supabase.url, raiz, actualizarVista: () => { editorEquipo?.refrescar(); editorPrecios?.refrescar(); pintarJuego(); } });
+  const catalogue = createStoreCatalogue({ data: nube.store, storage: almacen, space: `${supabase.entorno}:${nube.usuarioSesion()}:editor`,
+    url: supabase.url, root: raiz, onChange: () => { equipmentEditor?.refresh(); storeEditor?.refresh(); pintarJuego(); } });
   let analisis = null;
 
   function pintarJuego() {
     if (!analisis) return;
     if (adjustsCoins) $(".panel-adjustments").innerHTML = adjustmentsView(datos.ajustesOro ?? []);
-    $(".panel-juego").innerHTML = vistaJuego(analisis, datos, { mascotas, catalogo: catalogoTienda.articulos() });
+    $(".panel-juego").innerHTML = vistaJuego(analisis, datos, { mascotas, catalogo: catalogue.items() });
   }
   function graficas() {
     const { refuerzos } = analizarPartida(datos, temas);
@@ -147,7 +146,7 @@ export async function abrirPanelAdulto(raiz, nube, access, salir) {
     if (boton?.dataset.panel === "salir") salir();
     if (boton?.dataset.panel === "actualizar") {
       boton.disabled = true;
-      try { await refreshAccess(); await Promise.all([actualizar(), accountsPanel?.reload(access), contentEditor?.reload()]); graficas(); estado.textContent = "Partida actualizada."; }
+      try { await refreshAccess(); await Promise.all([actualizar(), accountsPanel?.reload(access), contentEditor?.reload(), catalogue.reload()]); graficas(); estado.textContent = "Partida actualizada."; }
       catch (error) { estado.textContent = error.message; }
       finally { boton.disabled = false; }
     }
@@ -217,20 +216,16 @@ export async function abrirPanelAdulto(raiz, nube, access, salir) {
   const contentEditor = canEditContent(access)
     ? mountContentEditor($("#vista-contenido"), { data: nube.content, images, notify: text => { estado.textContent = text; } }) : null;
   contentEditor?.reload().catch(error => { estado.textContent = error.message; });
-  const detallesEditor = $("#panel-editor-equipo");
-  detallesEditor?.addEventListener("toggle", () => {
-    if (!detallesEditor.open || editorEquipo) return;
-    editorEquipo = montarEditorEquipo(detallesEditor.querySelector(".eq-raiz"), { mascotas, catalogoTienda, nube, avisar: () => {} });
-    void catalogoTienda.actualizar();
+  const equipmentSection = $("#panel-editor-equipo"), storeSection = $("#panel-tienda");
+  equipmentSection?.addEventListener("toggle", () => {
+    if (equipmentSection.open) equipmentEditor ??= mountEquipmentEditor(equipmentSection.querySelector(".eq-raiz"), { pets: mascotas, catalogue, data: nube.store });
   });
-  const detallesPrecios = $("#panel-precios");
-  detallesPrecios?.addEventListener("toggle", () => {
-    if (!detallesPrecios.open || editorPrecios) return;
-    editorPrecios = montarPrecios(detallesPrecios.querySelector(".pp-raiz"), { catalogoTienda, nube });
-    void catalogoTienda.actualizar();
+  storeSection?.addEventListener("toggle", () => {
+    if (storeSection.open) storeEditor ??= mountStoreEditor(storeSection.querySelector(".store-editor"), { data: nube.store, catalogue,
+      subjects: catalogo.materias.map(({ id, nombre }) => ({ id, name: nombre })), notify: text => { estado.textContent = text; } });
   });
   graficas();
-  void catalogoTienda.actualizar();
+  void catalogue.refresh();
   try { const guardada = sessionStorage.getItem("valequest.panel-pestana"); if (guardada && raiz.querySelector(`#pestana-${guardada}`)) elegirPestana(guardada); } catch {}
   raiz.hidden = false;
   $("h1").focus();

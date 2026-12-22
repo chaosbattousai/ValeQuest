@@ -73,7 +73,7 @@ export function resultScreen({ attempt, subject, terms, topics, best, attemptNum
           <p>${e(attempt.seleccion.map(id => terms[id]?.nombre).filter(Boolean).join(" · "))}
             ${attemptNumber > 0 ? ` · Intento ${attemptNumber} · ${e(new Date(attempt.fecha).toLocaleDateString("es-EC"))}` : ""}</p></div>
         ${!golem && attempt.xpGanada !== undefined ? `<p>${attempt.xpGanada} XP · ${textoMonedas(copperOf(attempt))}${attempt.oroBono ? " (incluye el premio semanal del Dragón)" : ""}</p>` : ""}
-        ${lokiPortrait(passed ? "celebrate" : "encourage", { clase: passed && justFinished ? "loki-resultado loki-festejo" : "loki-resultado" })}</section>
+        ${lokiPortrait(passed ? "celebrate" : "encourage", { className: passed && justFinished ? "loki-resultado loki-festejo" : "loki-resultado" })}</section>
       ${golem ? `<section class="resultado-repaso"><h2>Tu aventura por temas</h2>
         <p>${golem.estrellas ? `${golem.estrellas} de 3 estrellas · ` : ""}${attempt.xpGanada ?? 0} XP · ${textoMonedas((attempt.xpGanada ?? 0) / 10 + (attempt.cobreRepetido ?? 0))} · ${golem.refuerzosCorrectos} aciertos de refuerzo</p>
         <ul>${golem.porTema.map(t => `<li>${e(topics.get(t.id)?.tema.nombre ?? t.id)}: ${t.correctas} de ${t.total} correctas en preguntas iniciales</li>`).join("")}</ul>

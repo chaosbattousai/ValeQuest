@@ -34,8 +34,8 @@ test("el saldo guardado se cuenta en cobre: cada pregunta premiada vale 1", () =
 test("la tienda cobra el precio en cobre y el cambio sale solo", () => {
   const datos = { xpIds: Array.from({ length: 180 }, (_, i) => `p${i}`), premios: [], compras: [{ id: "vieja", accesorio: "viejo", precio: 20, momento: 1 }] };
   assert.equal(saldoTienda(datos), 160);
-  assert.equal(compraPara({ ...datos, xpIds: datos.xpIds.slice(0, 120) }, { id: "medalla", precio: 150 }, "c1", 5), null, "no alcanza");
-  const compra = compraPara(datos, { id: "medalla", precio: 150 }, "c1", 5);
+  assert.equal(compraPara({ ...datos, xpIds: datos.xpIds.slice(0, 120) }, { id: "medalla", price: 150 }, "c1", 5), null, "no alcanza");
+  const compra = compraPara(datos, { id: "medalla", price: 150 }, "c1", 5);
   assert.deepEqual(compra, { id: "c1", accesorio: "medalla", precio: 150, momento: 5 });
   assert.equal(textoMonedas(saldoTienda({ ...datos, compras: [...datos.compras, compra] })), "1 moneda de plata", "160 - 150 = 10 de cobre = 1 de plata");
 });

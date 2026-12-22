@@ -64,7 +64,7 @@ async function play(scenario, game, steps, store) {
     if (url.pathname.endsWith("valequest_partidas")) return send([{ perfil_id: "p", revision, datos: game }]);
     if (url.pathname.endsWith("read_content_version")) return send(contentVersion);
     if (url.pathname.endsWith("valequest_guardar_partida")) { game = request.postDataJSON().p_datos; return send(++revision); }
-    if (url.pathname.endsWith("valequest_catalogo_tienda")) return send(store);
+    if (url.pathname.endsWith("read_store")) return send(store);
     return send([]);
   });
   const page = await context.newPage(), errors = [];
@@ -109,7 +109,7 @@ async function play(scenario, game, steps, store) {
 export const openMap = async ({ page }) => { await page.getByRole("button", { name: /Estudios Sociales/u }).first().click(); await page.locator('[data-action="ir-golem"]').first().waitFor(); };
 
 
-export async function runScenarios(label, scenarios, store = []) {
+export async function runScenarios(label, scenarios, store = { schema: 1, slots: [], items: [], fits: [] }) {
   try {
     // Each scenario has its own browser context, so they run at the same time.
     const results = await Promise.allSettled(Object.entries(scenarios).map(([name, [game, steps]]) => play(name, game, steps, store)));

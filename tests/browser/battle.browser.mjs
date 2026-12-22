@@ -63,7 +63,8 @@ const scenarios = {
     await press("seguir-combate"); await answer(false, () => true);
     await press("terminar-combate"); assert.equal(await title(), "¡Victoria!");
     const last = (await saved()).simulacros.at(-1); assert.ok(last.anticipado && last.xpGanada > 0);
-    await press("ver-resultado-cierre"); await press("historial-simulacros"); await press("resultado-simulacro", "0"); await press("historial-simulacros"); await press("jefes"); await press("volver-rpg");
+    await press("ver-resultado-cierre"); assert.equal(await page.locator(".loki-resultado.loki-festejo").count(), 1, "Loki celebrates a new victory");
+    await press("historial-simulacros"); await press("resultado-simulacro", "0"); await press("historial-simulacros"); await press("jefes"); await press("volver-rpg");
   }],
   "chosen topics abandoned": [newGame(), async ui => {
     const { page, press, saved } = ui, answer = (...options) => answerFight(ui, ...options);

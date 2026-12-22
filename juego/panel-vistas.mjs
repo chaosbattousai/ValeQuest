@@ -1,7 +1,9 @@
 // Vistas del panel adulto: HTML de resumen, avance y juego, con gráficos SVG pequeños. Sin dependencias.
 import { escapar as e } from "./ayudas.mjs";
-import { retratoMascota, nombresMascotas, equipoMascota } from "./accesorios.mjs";
+import { outfitOf } from "./compras.mjs";
 import { resumenMonedas, textoMonedas } from "./monedas.mjs";
+import { petPortrait } from "./pet-view.mjs";
+import { petNames } from "./store-model.mjs";
 
 const fecha = new Intl.DateTimeFormat("es-EC", { dateStyle: "medium", timeZone: "America/Guayaquil" });
 const fechaCorta = new Intl.DateTimeFormat("es-EC", { day: "numeric", month: "short", timeZone: "America/Guayaquil" });
@@ -183,10 +185,10 @@ export function vistaAvance(a) {
 
 export function vistaJuego(a, datos, { mascotas, catalogo }) {
   const { oro } = a;
-  const nombres = new Map(catalogo.map(x => [x.id, x.nombre]));
+  const nombres = new Map(catalogo.map(x => [x.id, x.name]));
   const ajustes = datos.ajustesOro ?? [];
-  const retratos = catalogo.length ? Object.entries(nombresMascotas).map(([id, nombre]) =>
-    `<figure class="pv-mascota">${retratoMascota(mascotas[id], "idle", equipoMascota(datos, id), catalogo, { alt: `${nombre} con su equipo actual` })}<figcaption>${nombre}</figcaption></figure>`).join("")
+  const retratos = catalogo.length ? Object.entries(petNames).map(([id, nombre]) =>
+    `<figure class="pv-mascota">${petPortrait(mascotas[id], "idle", outfitOf(datos, id), catalogo, { alt: `${nombre} con su equipo actual` })}<figcaption>${nombre}</figcaption></figure>`).join("")
     : "<p class=\"pa-nota\">Cargando el catálogo para mostrar el equipo…</p>";
   return `<div class="pa-kpis">
       ${kpi({ icono: "🪙", tono: "oro", titulo: "Saldo", valor: `${resumenMonedas(oro.saldo)}`, detalle: `ganado ${resumenMonedas(oro.total)} · gastado ${resumenMonedas(oro.gastado)}` })}

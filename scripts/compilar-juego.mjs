@@ -4,7 +4,6 @@ import { copyFileSync, mkdirSync, readFileSync, readdirSync, writeFileSync } fro
 import { imageSource, readContent } from "./content.mjs";
 import { validarCatalogo } from "./validar-contenido.mjs";
 import { normalizarSprites } from "../juego/sprites-loki.mjs";
-import { arteAccesorio, ranurasAccesorios } from "../juego/accesorios.mjs";
 
 const raiz = new URL("../", import.meta.url);
 const ruta = archivo => new URL(archivo, raiz);
@@ -15,21 +14,6 @@ const recurso = (archivo, tipo) => urlDatos(readFileSync(ruta(archivo)), tipo);
 const serializar = valor => JSON.stringify(valor).replace(/</gu, "\\u003c");
 
 validarCatalogo();
-const accesorios = json("contenido/tienda.json").map(accesorio => ({ ...accesorio, en_venta: false }));
-const idsAccesorios = new Set();
-for (const { id, nombre, ranura, arte, precio, agarre, escala = 1 } of accesorios) {
-  assert.match(id, /^[a-z0-9-]+$/u);
-  assert.ok(!idsAccesorios.has(id), `Accesorio duplicado: ${id}`);
-  assert.ok(typeof nombre === "string" && nombre.trim() && ranurasAccesorios.includes(ranura), `Accesorio inválido: ${id}`);
-  assert.ok(arteAccesorio(arte), `Ilustración inválida: ${id}`);
-  assert.ok(Number.isSafeInteger(precio) && precio > 0, `Precio inválido: ${id}`);
-  if (agarre !== undefined) {
-    assert.ok(Array.isArray(agarre) && agarre.length === 2
-      && agarre.every(n => Number.isFinite(n) && n >= 0 && n <= 96), `Agarre inválido: ${id}`);
-  }
-  assert.ok(Number.isFinite(escala) && escala > 0, `Escala inválida: ${id}`);
-  idsAccesorios.add(id);
-}
 // The page carries the content for playing without connection. Sources and editor notes stay in the database.
 const { tables: { content_sources: _, ...tablas }, ...contenido } = readContent();
 contenido.tables = { ...tablas, questions: tablas.questions.map(({ editor_note: _, ...pregunta }) => pregunta) };
@@ -130,7 +114,7 @@ const plantillaCompilada = leer("juego/plantilla.html")
   .replace("<!-- aislamiento -->", () => aislamientoDev)
   .replace("<!-- aviso-dev -->", () => avisoDev)
   .replace("<!-- estilos -->", () => `<style>\n${css}\n</style>`)
-  .replace("<!-- datos -->", () => `<script id="datos-valequest" type="application/json">${serializar({ supabase: { ...entornos[entornoElegido], entorno: entornoElegido }, contenido, imagenes, sprites, avatar, dragon, golem, batalla, accesorios, haru })}</script>`)
+  .replace("<!-- datos -->", () => `<script id="datos-valequest" type="application/json">${serializar({ supabase: { ...entornos[entornoElegido], entorno: entornoElegido }, contenido, imagenes, sprites, avatar, dragon, golem, batalla, haru })}</script>`)
   .replace("<!-- motor -->", () => `<script type="importmap">${serializar({ imports: importaciones })}</script>
   <script type="module">import "${entrada}";</script>`);
 

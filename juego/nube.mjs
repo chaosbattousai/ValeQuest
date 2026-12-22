@@ -2,7 +2,7 @@ import { readAccess } from "./access.mjs";
 import { createAccountsData } from "./accounts-data.mjs";
 import { createContentData } from "./content-data.mjs";
 import { createFamilyRecords } from "./family-records.mjs";
-import { filtroIdsSeguros } from "./precios.mjs";
+import { createStoreData } from "./store-data.mjs";
 // La compilación elige el entorno (prod o dev) y lo incluye en los datos del juego.
 const entornoCompilado = (() => {
   try { return JSON.parse(globalThis.document?.querySelector("#datos-valequest")?.textContent ?? "null")?.supabase; } catch { return null; }
@@ -86,6 +86,7 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
   const familyRecords = createFamilyRecords(api);
   const accounts = createAccountsData(api);
   const content = createContentData(api);
+  const store = createStoreData(api);
   // Las notas y los ajustes viven en sus tablas; aquí se unen a la partida para calcular saldo y prioridades.
   // Un adulto puede seguir a varios jugadores e indica cuál; un jugador solo ve su partida.
   async function obtener(perfil) {
@@ -284,21 +285,8 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
     } finally { ocupado = false; }
     await enviar(obtenerDatos);
   }
-  return { conectar, reanudar, marcar, subirLocal, salir, familyRecords, accounts, content,
+  return { conectar, reanudar, marcar, subirLocal, salir, familyRecords, accounts, content, store,
     iniciarSesion, acceso, abrirPartida, leerPartida: obtener,
-    leerTienda: () => api("/rest/v1/valequest_catalogo_tienda?select=id,nombre,ranura,precio,imagen,capa,en_venta&order=nombre,id"),
-    leerRender: () => api("/rest/v1/valequest_render_accesorio?select=id,tipo,capas,config&order=id"),
-    leerAjustes: () => api("/rest/v1/valequest_render_ajustes?select=clave,valores&order=clave"),
-    leerPrecios: () => api("/rest/v1/valequest_precios_tienda?select=id,precio&order=id"),
-    guardarPrecios: filas => api("/rest/v1/valequest_precios_tienda?on_conflict=id", {
-      method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify(filas) }),
-    borrarPrecios: ids => { const filtro = filtroIdsSeguros(ids); return filtro ? api(`/rest/v1/valequest_precios_tienda?id=${filtro}`, { method: "DELETE" }) : Promise.resolve(); },
-    guardarAjustes: filas => api("/rest/v1/valequest_render_ajustes?on_conflict=clave", {
-      method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify(filas) }),
-    borrarAjuste: clave => api(`/rest/v1/valequest_render_ajustes?clave=eq.${encodeURIComponent(clave)}`, { method: "DELETE" }),
-    descargarImagenTienda: ruta => api(
-      "/storage/v1/object/authenticated/valequest-tienda/" + ruta.split("/").map(encodeURIComponent).join("/"),
-      { cache: "no-store" }, true),
     tieneSesion: () => Boolean(sesion),
     usuarioSesion: () => sesion?.user?.id,
     compraPendiente: id => Boolean(conexion?.pendiente && !conexion.comprasConfirmadas?.includes(id)),

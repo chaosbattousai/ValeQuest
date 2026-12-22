@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createTestDatabase, ids, seedAccounts, signIn, signOut } from "./test_database.mjs";
+import { createTestDatabase, ids, seedAccounts, seedLegacyAccounts, signIn, signOut } from "./test_database.mjs";
 
 const newGrade = (profile = ids.profile, score = 8) => `insert into public.school_grades
   (profile_id, subject_id, term_id, graded_on, evaluation_type, score, max_score, concept_ids, remarks)
@@ -73,7 +73,7 @@ test("migration moves the existing records out of the saved game without touchin
   const adjustmentId = "a1000000-0000-0000-0000-000000000001";
   const game = JSON.stringify({ version: 2, xpIds: [], ajustesOro: [{ id: adjustmentId, cantidad: 7, motivo: "Antes", momento: 1764547200000 }],
     notasReales: [{ id: "legacy", materiaId: "sociales", capituloId: "sociales-parcial1", fecha: "2026-11-20", formato: "Oral", nota: 7.5, maximo: 10, conceptos: ["c1"], observaciones: "ok" }] });
-  const db = await createTestDatabase(async (name, open) => { if (name.includes("_family_records")) await seedAccounts(open, game); });
+  const db = await createTestDatabase(async (name, open) => { if (name.includes("_family_records")) await seedLegacyAccounts(open, game); });
   const adjustment = (await db.query("select * from public.coin_adjustments where profile_id = $1", [ids.profile])).rows;
   // The seed repeats the same adjustment id in both profiles: ids stay unique and no record is lost.
   assert.equal(adjustment.length, 1);
@@ -100,8 +100,7 @@ test("the client can no longer write the unused legacy tables", async () => {
 });
 
 test("the adult sets the player's password and only the access function verifies it", async () => {
-  const db = await createTestDatabase(async (name, open) => { if (name.includes("_panel_adulto_")) {
-    await seedAccounts(open); await open.exec(`delete from public.valequest_accesos where perfil_id = '${ids.otherProfile}'`); } });
+  const db = await createTestDatabase(); await seedAccounts(db);
   const setPassword = `select public.valequest_establecer_clave('${ids.profile}', 'Prueba-fixtura3!')`;
   const verify = password => db.query("select public.valequest_verificar_alias('Vale', $1) as email", [password]);
   for (const user of [ids.player, ids.stranger]) {

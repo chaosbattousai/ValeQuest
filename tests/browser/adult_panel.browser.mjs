@@ -23,7 +23,8 @@ async function backend(route) {
   if (method === "OPTIONS") return route.fulfill({ status: 204, headers: cors });
   if (url.pathname.includes("/token")) return send({ access_token: "t", refresh_token: "r", user: { id: "adult" } });
   const name = url.pathname.split("/").at(-1);
-  if (name === "valequest_accesos") return send([{ perfil_id: "p", usuario_id: "adult", rol: "adulto", editar_notas: true }]);
+  // No account management here: tests/browser/accounts.browser.mjs covers it against the real database.
+  if (name === "my_access") return send({ user_id: "adult", name: "Ana", role: "r", permissions: ["view_progress", "edit_grades", "adjust_coins"], profiles: [{ id: "p", name: "Vale" }] });
   if (name === "valequest_partidas") return send([{ perfil_id: "p", revision: 1, datos: { version: 2, economia: 2, temaActivo: null, misiones: {}, historial: {}, preferencias: {}, xpIds: [] } }]);
   if (!tables[name]) return send([]);
   if (method === "GET") return send(tables[name]);
@@ -74,6 +75,7 @@ try {
   await page.getByText("Aún no hay notas reales registradas.").waitFor();
 
   await page.click("#pestana-juego");
+  assert.equal(await page.locator("#panel-precios, #panel-editor-equipo, #pestana-cuentas").count(), 0, "what is not permitted is not shown");
   await page.getByLabel("Cantidad", { exact: true }).fill("3");
   await page.locator("#panel-oro [name=unidad]").selectOption("10");
   await page.getByLabel("Motivo del ajuste").fill("Prueba");

@@ -169,7 +169,7 @@ export function vistaAvance(a) {
         <td>${t.vistas}/${t.total}</td><td>${t.errores}</td></tr>`).join("")}</tbody></table>
       ${m.temasDetalle.some(t => t.muestras === 0) ? `<details class="pv-sin-empezar"><summary>${plural(m.temasDetalle.filter(t => t.muestras === 0).length, "tema sin empezar", "temas sin empezar")}</summary>
         <ul class="pv-lista">${m.temasDetalle.filter(t => t.muestras === 0).map(t => `<li>${e(t.tema.nombre)} <small>${t.total} preguntas</small></li>`).join("")}</ul></details>` : ""}</details>`).join("")
-      : "<p class=\"pa-nota\">Cuando Vale practique, aquí verás cada tema.</p>", { sub: "Temas con práctica" })}
+      : "<p class=\"pa-nota\">Aún no hay temas practicados.</p>", { sub: "Temas con práctica" })}
     <div class="pa-rejilla pa-dos">
       ${lista("Se le dan bien", "Tres aciertos seguidos sin ayuda", a.fuertes, "Aún no hay conceptos con tres aciertos seguidos sin ayuda.", true)}
       ${lista("Le cuestan", "Al menos 2 errores y la última respuesta incorrecta", a.debiles, "No hay conceptos con errores repetidos.")}

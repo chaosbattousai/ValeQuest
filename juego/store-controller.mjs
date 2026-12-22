@@ -1,8 +1,7 @@
 // Haru's store: catalogue, trying on and buying.
-import { accesorioEquipable } from "./accesorios.mjs";
 import { compraPara, saldoTienda, tieneAccesorio } from "./compras.mjs";
 import { idIntento } from "./misiones.mjs";
-import { actualizarProbador, confirmarAccesorio, indicadorTienda, listaTienda, pantallaTienda, probadorAccesorio } from "./tienda.mjs";
+import { balanceBadge, categoryOptions, fittingPreview, fittingRoom, poseOptions, posesOf, purchaseDialog, storeScreen, storeShelves } from "./store-view.mjs";
 
 const $ = selector => document.querySelector(selector);
 
@@ -10,16 +9,16 @@ export function createStoreController(app) {
   const { screen, scroll, pets, accessories } = app;
   let notice = "", buying = null, category = "", catalogueVersion = 0;
   let back = null; // screen to restore when leaving the store
-  const find = (id, valid) => accessories.find(item => item.id === id && valid(item));
-  const forSale = item => item.en_venta;
+  const find = id => accessories.find(item => item.id === id);
+  const findForSale = id => accessories.find(item => item.id === id && item.forSale);
   const isPending = id => app.cloud.isPending(id);
   const status = () => app.cloud.catalogueStatus();
+  const state = () => ({ slots: app.cloud.slots(), items: accessories, game: app.game(), isPending, category, status: status() });
 
   function open(origin) {
     if (app.screens.isOpen("tienda")) return;
     if (app.screens.isOpen()) back = { view: screen.dataset.vista, content: [...screen.childNodes], position: scroll.scrollTop, origin };
-    app.screens.show("tienda", pantallaTienda({ accesorios: accessories, datos: app.game(), haru: pets.haru, equipo: app.companion.outfit("haru"),
-      pendiente: isPending, aviso: notice, categoria: category, estado: status() }), origin);
+    app.screens.show("tienda", storeScreen({ ...state(), haru: pets.haru, outfit: app.companion.outfit("haru"), notice }), origin);
     pose("welcome", 2400);
     app.cloud.refreshCatalogue();
   }
@@ -47,35 +46,35 @@ export function createStoreController(app) {
     const showcase = $(".tienda-vitrina");
     if (!showcase) return;
     const game = app.game(), balance = $(".tienda-saldo"), message = $("#aviso-compra-tienda"), gold = saldoTienda(game);
-    if (Number(balance.querySelector("[data-cobre]")?.dataset.cobre) !== gold) balance.innerHTML = indicadorTienda(gold);
+    if (Number(balance.querySelector("[data-cobre]")?.dataset.cobre) !== gold) balance.innerHTML = balanceBadge(gold);
     if (message.textContent !== notice) message.textContent = notice;
-    const state = JSON.stringify([gold, category, catalogueVersion, status(), (game.compras ?? []).map(item => [item.accesorio, isPending(item.id)])]);
-    if (showcase.dataset.estado === state) return;
+    const drawn = JSON.stringify([gold, category, catalogueVersion, status(), (game.compras ?? []).map(item => [item.accesorio, isPending(item.id)])]);
+    if (showcase.dataset.estado === drawn) return;
     const focused = showcase.contains(document.activeElement) ? document.activeElement.dataset : null;
-    showcase.dataset.estado = state;
-    showcase.innerHTML = listaTienda(game, accessories, isPending, category, status());
+    showcase.dataset.estado = drawn;
+    showcase.innerHTML = storeShelves(state());
     if (focused?.action) showcase.querySelector(`[data-action="${CSS.escape(focused.action)}"][data-id="${CSS.escape(focused.id)}"]`)?.focus({ preventScroll: true });
   }
 
   function askPurchase(origin) {
-    const item = find(origin.dataset.id, forSale), balance = saldoTienda(app.game());
-    if (!item || tieneAccesorio(app.game(), item.id) || balance < item.precio) return;
+    const item = findForSale(origin.dataset.id), balance = saldoTienda(app.game());
+    if (!item || tieneAccesorio(app.game(), item.id) || balance < item.price) return;
     buying = item.id;
     pose("selling");
-    app.dialog.mostrar("Confirmar compra", confirmarAccesorio(item, balance), origin, {
+    app.dialog.mostrar("Confirmar compra", purchaseDialog(item, balance), origin, {
       alCerrar() { if ($("#haru-tienda")?.dataset.poseMascota === "selling") pose("idle"); }
     });
   }
   function buy({ dataset: { id } }) {
     if (!app.dialogBox.open || !$("#haru-tienda") || buying !== id) return;
-    const game = app.game(), item = find(buying, forSale), purchase = compraPara(game, item, idIntento(), Date.now());
+    const game = app.game(), item = findForSale(buying), purchase = compraPara(game, item, idIntento(), Date.now());
     buying = null;
     if (!purchase) notice = "El saldo o la mochila cambiaron. Revisa el catálogo.";
     else {
       const before = game.compras;
       game.compras = [...(before ?? []), purchase];
       if (app.save()) {
-        notice = `${item.nombre} está en tu mochila.`;
+        notice = `${item.name} está en tu mochila.`;
         pose("celebrate", 2400);
       } else {
         if (before) game.compras = before;
@@ -89,8 +88,23 @@ export function createStoreController(app) {
     (card?.querySelector(".tienda-estado-objeto[tabindex], [data-action='comprar-accesorio']") ?? $("[data-action='mochila-desde-tienda']")).focus({ preventScroll: true });
   }
   function tryOn(origin) {
-    const item = find(origin.dataset.id, accesorioEquipable);
-    if (item) app.dialog.mostrar(item.nombre, probadorAccesorio(item, pets, app.companion.outfits(), accessories), origin);
+    const item = find(origin.dataset.id);
+    if (item) app.dialog.mostrar(item.name, fittingRoom(item, pets, app.companion.outfits(), accessories), origin);
+  }
+
+  function redrawFitting(room) {
+    const item = find(room.dataset.accesorio), chosen = name => room.querySelector(`[name="${name}"]:checked`).value;
+    if (!item) return;
+    const pet = chosen("probador-mascota"), poses = room.querySelector('[name="probador-pose"]');
+    if (poses.dataset.mascota !== pet) {
+      const pose = posesOf(pets[pet]).includes(poses.value) ? poses.value : "idle";
+      poses.dataset.mascota = pet;
+      poses.innerHTML = poseOptions(pets[pet], pose);
+    }
+    const { portrait, medals, note } = fittingPreview(item, { pet, pose: poses.value, alone: chosen("probador-vista") === "solo" }, pets, app.companion.outfits(), accessories);
+    room.querySelector(".probador-retrato").innerHTML = portrait;
+    room.querySelector(".probador-vitrina").innerHTML = medals;
+    room.querySelector(".probador-nota").textContent = note;
   }
 
   screen.addEventListener("change", ({ target }) => {
@@ -99,14 +113,18 @@ export function createStoreController(app) {
     refresh();
   });
   app.dialogBox.addEventListener("change", ({ target }) => {
-    const fitting = target.closest(".probador"), item = fitting && accessories.find(accessory => accessory.id === fitting.dataset.accesorio);
-    if (item) actualizarProbador(fitting, item, pets, app.companion.outfits(), accessories);
+    const fitting = target.closest(".probador");
+    if (fitting) redrawFitting(fitting);
   });
 
   return {
     open, refresh,
     forgetReturn() { back = null; },
-    catalogueChanged() { catalogueVersion++; },
+    catalogueChanged() {
+      catalogueVersion++;
+      const picker = $("#categoria-tienda");
+      if (picker) picker.innerHTML = categoryOptions(state());
+    },
     // Purchases undone because the same gold was spent on another device.
     warnUndone(count) {
       notice = count === 1 ? "Una compra quedó sin efecto porque el oro se gastó en otro dispositivo."

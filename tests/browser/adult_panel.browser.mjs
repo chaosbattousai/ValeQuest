@@ -75,7 +75,7 @@ try {
   await page.getByText("Aún no hay notas reales registradas.").waitFor();
 
   await page.click("#pestana-juego");
-  assert.equal(await page.locator("#panel-precios, #panel-editor-equipo, #pestana-cuentas").count(), 0, "what is not permitted is not shown");
+  assert.equal(await page.locator("#panel-tienda, #panel-editor-equipo, #pestana-cuentas").count(), 0, "what is not permitted is not shown");
   await page.getByLabel("Cantidad", { exact: true }).fill("3");
   await page.locator("#panel-oro [name=unidad]").selectOption("10");
   await page.getByLabel("Motivo del ajuste").fill("Prueba");

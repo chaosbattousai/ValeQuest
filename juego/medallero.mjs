@@ -18,3 +18,18 @@ export function alternarLucida(lista, clave, poseidas) {
   if (actual.length >= MAX_LUCIDAS) return { lista: actual, lleno: true };
   return { lista: [...actual, clave], lleno: false };
 }
+
+// What the medal case shows: bought medals and the ones that are won (already or not yet).
+// A medal of a term is there once per term won; each piece has its own stable key.
+export function medalPieces(bought, awards = [], items = []) {
+  const won = awards.flatMap(award => {
+    const medal = items.find(item => item.id === award.id);
+    // One bought before they stopped being sold stays, although it is not won yet.
+    if (!medal || (award.times === 0 && bought.some(item => item.id === award.id))) return [];
+    if (!award.won) return [{ medal, award }];
+    // Without any term won, the first one is shown in grey.
+    return (award.won.length ? award.won : [{ number: 1 }]).map(({ number, text, subject }) => ({ medal, award, number, text, subject }));
+  });
+  return [...bought.filter(item => !won.some(({ medal }) => medal.id === item.id)).map(medal => ({ medal })), ...won]
+    .map(piece => ({ ...piece, key: claveMedalla(piece.medal.id, piece.number, piece.subject), owned: !piece.award || piece.award.times > 0 }));
+}

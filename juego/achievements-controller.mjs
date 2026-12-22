@@ -1,6 +1,6 @@
 // Achievements, rewards and stars: what was earned since the last look, and the notices for it.
 import { estrellasDeTema, registrarEstrellas } from "./estrellas.mjs";
-import { galeriaDeLogros, logrosObtenidos, medallasDeLogro, registrarAvanceLogros, registrarLogrosDragon } from "./achievements.mjs";
+import { galeriaDeLogros, logrosObtenidos, medalAwards, registrarAvanceLogros, registrarLogrosDragon } from "./achievements.mjs";
 import { textoMonedas } from "./monedas.mjs";
 import { crearAvisosLogros } from "./pantallas-rpg.mjs";
 import { currentRules } from "./game-rules.mjs";
@@ -17,7 +17,7 @@ export function createAchievements(app) {
 
   return {
     all, earnedIds, announceSince,
-    medals: () => medallasDeLogro(state()),
+    medals: () => medalAwards({ ...state(), items: app.accessories }),
     // Runs an action and announces the achievements it earned.
     during(action) {
       const before = earnedIds();

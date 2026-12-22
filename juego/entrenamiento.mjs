@@ -20,7 +20,7 @@ import { createStoreController } from "./store-controller.mjs";
 import { boton } from "./vista.mjs";
 
 const $ = selector => document.querySelector(selector);
-const { sprites, avatar, dragon, golem, batalla: battle, accesorios, haru, supabase } =
+const { sprites, avatar, dragon, golem, batalla: battle, haru, supabase } =
   JSON.parse($("#datos-valequest").textContent);
 const { catalogo: catalog, capitulos: terms, achievements: achievementList } = currentContent();
 const topics = new Map(catalog.materias.flatMap(materia => materia.capitulos.flatMap(({ id }) =>
@@ -52,7 +52,7 @@ const app = {
   root: $("#juego"), screen: $("#pantalla-rpg"), mapView: $("#mapa-global"), scroll: $("#desplazamiento"),
   dialogBox, glossary, dialog: crearDialogo({ dialogo: dialogBox, titulo: $("#titulo-consulta"), cuerpo: $("#cuerpo-consulta"), glosario: glossary }),
   narrow: matchMedia("(max-width: 800px), (max-height: 655px)"),
-  catalog, terms, topics, achievementList, avatar, playerName, pets: { haru, loki: sprites }, accessories: [...accesorios],
+  catalog, terms, topics, achievementList, avatar, playerName, pets: { haru, loki: sprites }, accessories: [],
   // Where the player is. `subject`, `term`, `topic` and `mission` are the open mission; the map can be showing another term.
   session: { atHome: false, onMap: false, subject: null, term: null, topic: null, mission: null, bank: null, glossary: null, mapSubject: null, mapTerm: null, mapChoice: null },
   game: () => store.datos,

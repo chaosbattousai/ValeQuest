@@ -1,3 +1,4 @@
+import { savedSlots, slotKey } from "./equipment-slots.mjs";
 import { oroTotal } from "./premios.mjs";
 
 export const saldoTienda = datos => oroTotal(datos)
@@ -17,8 +18,8 @@ export function comprasValidas(datos) {
 }
 
 export function compraPara(datos, accesorio, id, momento) {
-  if (!accesorio || tieneAccesorio(datos, accesorio.id) || saldoTienda(datos) < accesorio.precio) return null;
-  return { id, accesorio: accesorio.id, precio: accesorio.precio, momento };
+  if (!accesorio || tieneAccesorio(datos, accesorio.id) || saldoTienda(datos) < accesorio.price) return null;
+  return { id, accesorio: accesorio.id, precio: accesorio.price, momento };
 }
 
 export function fusionarCompras(datos, locales = [], remotas = []) {
@@ -37,8 +38,16 @@ export function fusionarCompras(datos, locales = [], remotas = []) {
 }
 
 export const mascotasEquipo = ["haru", "loki"];
-export const ranurasEquipo = ["aura", "alas", "mochila", "cabeza", "cuello", "medalla", "escudo"];
-const clavesEquipo = mascotasEquipo.flatMap(animal => ranurasEquipo.map(ranura => `${animal}-${ranura}`));
+const clavesEquipo = mascotasEquipo.flatMap(pet => Object.keys(savedSlots).map(slot => slotKey(pet, slot)));
+
+// What a pet wears: slot -> item id, or `null`.
+export function outfitOf(datos, pet) {
+  const worn = datos.preferencias.equipoTienda;
+  return Object.fromEntries(Object.keys(savedSlots).map(slot => {
+    const id = worn?.[slotKey(pet, slot)]?.id;
+    return [slot, tieneAccesorio(datos, id) ? id : null];
+  }));
+}
 
 export function equipoValido(datos) {
   const equipo = datos.preferencias.equipoTienda;

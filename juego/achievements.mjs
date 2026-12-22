@@ -102,24 +102,24 @@ export function galeriaDeLogros({ catalogo, capitulos, datos, superado, materiaD
   };
 }
 
-// Las medallas académicas y de combate no se compran: se ganan. No guardan nada nuevo, se calculan de la partida.
-const medallaDeMateria = { sociales: "medals-social-studies", lenguaje: "medals-language", ingles: "medals-english",
-  science: "medals-science", matematicas: "medals-math", frances: "medals-french" };
-
-export function medallasDeLogro({ catalogo: { materias }, capitulos, datos, superado, materiaDeIntento }) {
+// Medals that are won, not bought. Nothing new is saved: they come from the game. `items` says which medal each thing gives.
+export function medalAwards({ catalogo: { materias }, capitulos, datos, superado, materiaDeIntento, items }) {
   const { subject, term } = measures({ capitulos, datos, superado, materiaDeIntento });
-  // Las medallas de parcial (materia y Gólem) llevan el número del parcial en el rombo.
-  const ganadas = (materia, metric) => materia.capitulos.flatMap(({ id }, indice) =>
-    term(id)[metric]().earned ? [Number(/parcial(\d+)$/u.exec(id)?.[1] ?? indice + 1)] : []);
-  const porParcial = (id, lista, requisito) => ({ id, veces: lista.length, ganadas: lista, requisito, unidad: ["parcial", "parciales"] });
-  const academicas = materias.filter(({ id }) => medallaDeMateria[id]).map(materia => porParcial(medallaDeMateria[materia.id],
-    ganadas(materia, "term_passed").map(numero => ({ numero, texto: `parcial ${numero}` })), `Completa el parcial 1 de ${materia.nombre}.`));
-  const golem = porParcial("medals-boss-victory", materias.flatMap(materia =>
-    ganadas(materia, "boss_beaten").map(numero => ({ numero, mundo: materia.id, texto: `${materia.nombre}, parcial ${numero}` }))), "Vence al jefe de un parcial.");
-  return [...academicas, golem,
-    // El Dragón es del año completo: una sola medalla.
-    { id: "medals-dragon-victory", veces: materias.filter(materia => subject(materia).final_boss_beaten().earned).length,
-      requisito: "Vence a un Dragón.", unidad: ["Dragón", "Dragones"] }];
+  // The medals of a term carry its number.
+  const wonTerms = (materia, metric) => materia.capitulos.flatMap(({ id }, index) =>
+    term(id)[metric]().earned ? [Number(/parcial(\d+)$/u.exec(id)?.[1] ?? index + 1)] : []);
+  const medal = (metric, subjectId = null) => items.find(item => item.earnedBy === metric && item.subject === subjectId);
+  const perTerm = (item, won, requirement) => item ? [{ id: item.id, times: won.length, won, requirement, unit: ["parcial", "parciales"] }] : [];
+  const final = medal("final_boss_beaten");
+  return [
+    ...materias.flatMap(materia => perTerm(medal("term_passed", materia.id),
+      wonTerms(materia, "term_passed").map(number => ({ number, text: `parcial ${number}` })), `Completa el parcial 1 de ${materia.nombre}.`)),
+    ...perTerm(medal("boss_beaten"), materias.flatMap(materia =>
+      wonTerms(materia, "boss_beaten").map(number => ({ number, subject: materia.id, text: `${materia.nombre}, parcial ${number}` }))), "Vence al jefe de un parcial."),
+    // The final boss closes the whole year: a single medal.
+    ...(final ? [{ id: final.id, times: materias.filter(materia => subject(materia).final_boss_beaten().earned).length,
+      requirement: "Vence a un Dragón.", unit: ["Dragón", "Dragones"] }] : [])
+  ];
 }
 
 export function logrosObtenidos({ generales, mundos }) {

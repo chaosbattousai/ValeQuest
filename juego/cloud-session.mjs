@@ -1,10 +1,10 @@
 // Keeps the game of this browser and the one in the cloud in step, and loads the store catalogue.
 import { earlierCopyKey } from "./backup-controller.mjs";
-import { crearCatalogoTienda } from "./catalogo-tienda.mjs";
 import { tieneAccesorio } from "./compras.mjs";
 import { fusionarPartidas } from "./fusion.mjs";
 import { crearNube } from "./nube.mjs";
 import { VERSION_ECONOMIA } from "./premios.mjs";
+import { createStoreCatalogue } from "./store-catalogue.mjs";
 
 // What the player did; grades and coin adjustments have their own tables.
 const progressOf = ({ notasLocales, notasReales, ajustesOro, ...game }) => JSON.stringify(game);
@@ -19,7 +19,7 @@ export function pendingGrades(local, remote, currentProfile, profile) {
 }
 
 export function createCloudSession(app, { store, storage, profile, supabase }) {
-  const { accessories, topics } = app, included = accessories.length;
+  const { accessories, topics } = app;
   let synced, catalogueShown;
 
   const cloud = crearNube({ almacenamiento: storage, fusionar: (local, remote) => fusionarPartidas(local, remote, app.subjectOf),
@@ -31,13 +31,13 @@ export function createCloudSession(app, { store, storage, profile, supabase }) {
       status.classList.toggle("estado-nube-guardando", /^Guardando/.test(text));
       app.store.refresh();
     } });
-  const catalogue = crearCatalogoTienda({ nube: cloud, almacenamiento: storage, espacio: `${supabase.entorno}:${cloud.usuarioSesion()}:${profile}`,
-    url: supabase.url, raiz: document.body, actualizarVista: showCatalogue });
+  const catalogue = createStoreCatalogue({ data: cloud.store, storage, space: `${supabase.entorno}:${cloud.usuarioSesion()}:${profile}`,
+    url: supabase.url, root: document.body, onChange: showCatalogue });
   function showCatalogue() {
-    const items = catalogue.articulos(), current = JSON.stringify([items, [...catalogue.ajustes()]]);
+    const current = JSON.stringify(catalogue.rows());
     if (current !== catalogueShown) {
       catalogueShown = current;
-      accessories.splice(included, Infinity, ...items);
+      accessories.splice(0, Infinity, ...catalogue.items());
       app.store.catalogueChanged();
       app.companion.paint();
       app.companion.paintPortraits(".retrato-mascota");
@@ -84,7 +84,7 @@ export function createCloudSession(app, { store, storage, profile, supabase }) {
     saved, start, showCatalogue,
     begin() { synced = progressOf(app.game()); },
     isConnected: () => cloud.conectado(), isPending: id => cloud.compraPendiente(id), signOut: () => cloud.salir(),
-    catalogueStatus: () => catalogue.estado(), refreshCatalogue: () => void catalogue.actualizar(),
+    catalogueStatus: () => catalogue.status(), slots: () => catalogue.slots(), refreshCatalogue: () => void catalogue.refresh(),
     retry: () => cloud.reintentar(app.game)
   };
 }

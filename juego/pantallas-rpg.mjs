@@ -4,7 +4,7 @@ import { dominio } from "./dominio.mjs";
 import { bolsaOro, boton, icono } from "./vista.mjs";
 import { marcadorMonedas } from "./coins-view.mjs";
 import { levelOf } from "./game-rules.mjs";
-import { retratoMascota } from "./accesorios.mjs";
+import { petPortrait } from "./pet-view.mjs";
 
 const figuras = {
   star: '<path d="m32 10 6 13 15 2-11 10 3 15-13-7-13 7 3-15-11-10 15-2Z"/>',
@@ -134,7 +134,7 @@ export function fichaAventurera({ catalogo, capitulos, evidencias, xpIds, oro, a
   <div class="shell ficha-cuerpo">
     <aside class="ficha-identidad"><div class="ficha-retratos">
       ${nombreJugador === "Vale" ? `<div class="marco-vale-rpg"><img class="retrato-vale-rpg" src="${avatar}" alt=""></div>` : ""}
-      ${retratoMascota(sprites, "idle", equipoLoki, accesorios, { alt: "Loki, compañero husky", clase: "retrato-loki-rpg", alineacion: "xMidYMax" })}
+      ${petPortrait(sprites, "idle", equipoLoki, accesorios, { alt: "Loki, compañero husky", className: "retrato-loki-rpg", align: "xMidYMax" })}
       <div id="repisa-rpg">${repisa}</div>
     </div><div class="ficha-identidad-texto">
       <div class="ficha-nivel"><span class="emblema-nivel">${nivel}</span><div><h2>${e(nombreJugador)}</h2><small>Nivel ${nivel} · ${xp} XP globales</small></div></div>
@@ -153,7 +153,7 @@ export function fichaAventurera({ catalogo, capitulos, evidencias, xpIds, oro, a
       ${mostrarLogros(logros)}
       <section><h2>Atributos por asignatura</h2>${catalogo.materias.map(m => atributo(m, capitulos, evidencias, xpIds, superado, errores, estrellasDe)).join("")}
         <details class="dominio-nota"><summary>Cómo se calcula el dominio</summary><p>Requiere tres preguntas distintas. Se ponderan hasta doce respuestas, con mayor peso para las más recientes. Un acierto sin ayuda vale un punto y un acierto con ayuda vale medio.</p></details></section>
-      <section class="ficha-repaso">${retratoMascota(sprites, "idle", equipoLoki, accesorios)}<div><h2>Loki recomienda</h2>
+      <section class="ficha-repaso">${petPortrait(sprites, "idle", equipoLoki, accesorios)}<div><h2>Loki recomienda</h2>
         <p>${recomendaciones.length ? "Puedes volver a practicar estos temas." : "Cuando practiques, aquí podrás encontrar temas para repasar."}</p>
         <div class="backup-actions">${recomendaciones.map(({ id, nombre }) => `<button type="button" class="secondary" data-action="cambiar-tema" data-id="${e(id)}">${e(nombre)} ${icono("arrow")}</button>`).join("")}
         ${repaso ? boton("repaso-espaciado", "Repasar conceptos anteriores") : ""}</div></div></section>

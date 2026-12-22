@@ -1,12 +1,14 @@
 // Character sheet: progress, backpack of the pets and medals.
-import { accesorioEquipable, piezasMedallero, repisaMedallas, vitrinaMedallas } from "./accesorios.mjs";
 import { topicsToReinforce } from "./adventure-summary.mjs";
 import { saldoTienda, tieneAccesorio } from "./compras.mjs";
 import { evidenciasDe } from "./evidencias.mjs";
-import { alternarLucida, normalizarLucidas } from "./medallero.mjs";
+import { slotKey } from "./equipment-slots.mjs";
+import { medalCase, medalShelf } from "./medal-case-view.mjs";
+import { alternarLucida, medalPieces, normalizarLucidas } from "./medallero.mjs";
 import { missedQuestions, reviewDue } from "./mission-flow.mjs";
 import { fichaAventurera } from "./pantallas-rpg.mjs";
-import { indicadorTienda, mochilaTienda } from "./tienda.mjs";
+import { isWorn } from "./store-model.mjs";
+import { backpack, balanceBadge } from "./store-view.mjs";
 
 const $ = selector => document.querySelector(selector);
 
@@ -16,13 +18,13 @@ export function createSheetController(app) {
   const preferences = () => app.game().preferencias;
 
   // Medals: bought and earned; the player chooses up to three to show here and at home.
-  const boughtMedals = () => accessories.filter(item => item.ranura === "medalla" && accesorioEquipable(item) && tieneAccesorio(app.game(), item.id));
-  const pieces = () => piezasMedallero(boughtMedals(), app.achievements.medals(), accessories);
-  const owned = list => new Set(list.filter(piece => piece.poseida).map(piece => piece.clave));
+  const boughtMedals = () => accessories.filter(item => !isWorn(item) && tieneAccesorio(app.game(), item.id));
+  const pieces = () => medalPieces(boughtMedals(), app.achievements.medals(), accessories);
+  const owned = list => new Set(list.filter(piece => piece.owned).map(piece => piece.key));
   const shown = list => normalizarLucidas(preferences().medallasLucidas, owned(list));
-  const medalCase = () => vitrinaMedallas(boughtMedals(), undefined, app.achievements.medals(), accessories, { lucidas: shown(pieces()), interactivo: true });
-  const shelf = () => { const list = pieces(); return repisaMedallas(list, shown(list)); };
-  const backpack = () => mochilaTienda(pet, pets, app.companion.outfits(), accessories, app.game());
+  const medals = () => medalCase(boughtMedals(), undefined, app.achievements.medals(), accessories, { shown: shown(pieces()), interactive: true });
+  const shelf = () => { const list = pieces(); return medalShelf(list, shown(list)); };
+  const packed = () => backpack(pet, pets, app.companion.outfits(), accessories, app.game());
 
   function open(origin) {
     app.achievements.registerAll();
@@ -30,22 +32,22 @@ export function createSheetController(app) {
     const game = app.game(), evidence = evidenciasDe(game, topics);
     app.screens.show("ficha", fichaAventurera({
       nombreJugador: app.playerName, catalogo: catalog, capitulos: terms, evidencias: evidence, xpIds: new Set(game.xpIds), oro: saldoTienda(game),
-      medallero: medalCase(), repisa: shelf(), estrellasDe: id => app.achievements.starsOf(topics.get(id).tema).estrellas, avatar, sprites: pets.loki,
+      medallero: medals(), repisa: shelf(), estrellasDe: id => app.achievements.starsOf(topics.get(id).tema).estrellas, avatar, sprites: pets.loki,
       superado: app.passed, repaso: reviewDue(game, evidence), recomendaciones: topicsToReinforce(game, topics), equipoLoki: app.companion.outfit("loki"),
-      accesorios: accessories, mochilaCompras: backpack(), logros: app.achievements.all(), errores: id => missedQuestions(game.misiones[id]).length
+      accesorios: accessories, mochilaCompras: packed(), logros: app.achievements.all(), errores: id => missedQuestions(game.misiones[id]).length
     }), origin);
   }
 
   function drawBackpack(origin) {
     const area = $("#mochila-tienda");
     if (!area) return;
-    area.innerHTML = backpack();
+    area.innerHTML = packed();
     if (origin) area.querySelector(`[data-action="${CSS.escape(origin.dataset.action)}"][data-id="${CSS.escape(origin.dataset.id)}"]`)?.focus({ preventScroll: true });
   }
   function toggleAccessory(origin) {
     const item = accessories.find(accessory => accessory.id === origin.dataset.id);
-    if (!accesorioEquipable(item) || !tieneAccesorio(app.game(), item.id)) return;
-    const worn = (preferences().equipoTienda ??= {}), slot = `${pet}-${item.ranura}`, before = worn[slot];
+    if (!isWorn(item) || !tieneAccesorio(app.game(), item.id)) return;
+    const worn = (preferences().equipoTienda ??= {}), slot = slotKey(pet, item.slot), before = worn[slot];
     worn[slot] = { id: before?.id === item.id ? null : item.id, momento: Math.max(Date.now(), (before?.momento ?? 0) + 1) };
     app.save();
     drawBackpack(origin);
@@ -68,14 +70,14 @@ export function createSheetController(app) {
     $(`#medallero-rpg [data-clave="${CSS.escape(key)}"]`)?.focus({ preventScroll: true });
   }
   function drawMedals() {
-    $("#medallero-rpg").innerHTML = medalCase();
+    $("#medallero-rpg").innerHTML = medals();
     $("#repisa-rpg").innerHTML = shelf();
   }
 
   return {
     shelf, drawBackpack,
     refreshAfterStore() {
-      $(".ficha-oro").innerHTML = indicadorTienda(saldoTienda(app.game()));
+      $(".ficha-oro").innerHTML = balanceBadge(saldoTienda(app.game()));
       drawBackpack();
       drawMedals();
     },

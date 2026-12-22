@@ -229,18 +229,16 @@ test("changing the permissions of a role changes at once what its accounts can d
   const grade = `insert into public.school_grades (profile_id, subject_id, term_id, graded_on, evaluation_type, score, max_score)
     values ('${ids.profile}', 's', 't', '2026-12-01', 'Examen', 8, 10)`;
   const setPassword = () => call(db, "valequest_establecer_clave", ids.profile, "Prueba-fixtura3!");
-  const setPrice = "insert into public.valequest_precios_tienda (id, precio) values ('gorra', 5)";
-  await db.exec("insert into public.valequest_catalogo_tienda values ('gorra', 'Gorra', 'cabeza', 9, 'a.png', 'b.png')");
+  const renameSlot = "update public.store_slots set name = name returning id";
   await signIn(db, ids.readerAdult);
-  await assert.rejects(db.query(grade), denied); await setPassword(); await db.query(setPrice);
-  assert.equal((await db.query("delete from public.valequest_precios_tienda returning id")).rows.length, 1);
+  await assert.rejects(db.query(grade), denied); await setPassword();
+  assert.equal((await db.query(renameSlot)).rows.length, 7);
   await signIn(db, ids.adult); await call(db, "save_role", "adult", 1, "Adulto", ["edit_grades"]);
   await signIn(db, ids.readerAdult);
-  await db.query(grade); await assert.rejects(setPassword(), denied); await assert.rejects(db.query(setPrice), denied);
-  assert.equal((await db.query("select * from public.valequest_catalogo_tienda")).rows.length, 1);
+  await db.query(grade); await assert.rejects(setPassword(), denied); assert.equal((await db.query(renameSlot)).rows.length, 0);
+  assert.equal((await db.query("select * from public.store_slots")).rows.length, 7);
   await signIn(db, ids.player);
-  await assert.rejects(db.query(setPrice), denied);
-  await assert.rejects(db.query("insert into public.valequest_render_ajustes (clave, valores) values ('cat:cabeza', '{}')"), denied);
+  assert.equal((await db.query(renameSlot)).rows.length, 0);
   await assert.rejects(db.query(`insert into public.valequest_xp values ('${ids.profile}', 'q', 's')`), denied);
   await db.close();
 });

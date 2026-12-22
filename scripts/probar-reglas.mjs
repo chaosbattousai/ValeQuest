@@ -161,12 +161,13 @@ assert.equal(enDosEquipos.simulacrosAlternativos[0].id, "otro");
 // Nube: ante un conflicto combina y guarda.
 const almacen = new Map();
 let remoto = base(), revision = 1, estado = "", actual;
-const nube = crearNube({
+const nube = crearNube({ entorno: { url: "https://test.invalid", clave: "k" },
   almacenamiento: { getItem: k => almacen.get(k) ?? null, setItem: (k, v) => almacen.set(k, v), removeItem: k => almacen.delete(k) },
   preguntas: new Map(tema.preguntas.map(p => [p.id, "sociales"])), estado: t => { estado = t; }, fusionar: fusionarPartidas,
   solicitar: async (url, opciones) => {
     if (url.includes("/auth/")) return Response.json({ access_token: "a", refresh_token: "r" });
     if (url.includes("/valequest_partidas?")) return Response.json([{ perfil_id: "p", datos: remoto, revision }]);
+    if (/\/(school_grades|coin_adjustments)\?/u.test(url)) return Response.json([]);
     const carga = JSON.parse(opciones.body);
     if (carga.p_revision !== revision) return Response.json({ code: "40001" }, { status: 409 });
     remoto = carga.p_datos;

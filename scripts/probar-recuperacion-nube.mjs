@@ -10,6 +10,7 @@ const solicitar = async (url, opciones) => {
     if (resolverLectura) await new Promise(resolve => { resolverLectura(resolve); });
     return Response.json([{ perfil_id: "p", datos: remoto, revision }]);
   }
+  if (/\/(school_grades|coin_adjustments)\?/u.test(url)) return Response.json([]);
   const carga = JSON.parse(opciones.body);
   if (carga.p_revision !== revision) return Response.json({ code: "40001" }, { status: 409 });
   remoto = carga.p_datos; revision++;
@@ -17,7 +18,7 @@ const solicitar = async (url, opciones) => {
   return Response.json(revision);
 };
 let local, estado;
-const args = { almacenamiento, solicitar, preguntas: new Map(), estado: s => { estado = s; } };
+const args = { entorno: { url: "https://test.invalid", clave: "k" }, almacenamiento, solicitar, preguntas: new Map(), estado: s => { estado = s; } };
 const nube = crearNube(args);
 await nube.conectar("a", "b", d => { local = d; }, () => local);
 local.valor = 1; perderRespuesta = true; nube.marcar(() => local);

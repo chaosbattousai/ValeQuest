@@ -1,17 +1,16 @@
+import { createFamilyRecords } from "./family-records.mjs";
 import { filtroIdsSeguros } from "./precios.mjs";
 // La compilación elige el entorno (prod o dev) y lo incluye en los datos del juego.
 const entornoCompilado = (() => {
   try { return JSON.parse(globalThis.document?.querySelector("#datos-valequest")?.textContent ?? "null")?.supabase; } catch { return null; }
 })();
-const url = entornoCompilado?.url ?? "https://pwollvbqihznoorrbuyn.supabase.co";
-const clave = entornoCompilado?.clave ?? "sb_publishable_ARUKSjCGPP9g0WdvLC-HuQ_Tj2NIHRZ";
 const sesionClave = "valequest.sesion.nube";
 const estadoClave = "valequest.estado.nube";
 
 // La contraseña solo se usa en la petición de inicio; nunca se almacena.
-export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas, fusionar }) {
+export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas, fusionar, entorno = entornoCompilado }) {
   let sesion = null, conexion = null, pendiente = false, ocupado = false, pausa = false;
-  let temporizador = null, demora = 2000, importarActual, obtenerDatosActual, renovacion, guardandoNota = false;
+  let temporizador = null, demora = 2000, importarActual, obtenerDatosActual, renovacion;
   const iguales = (a, b) => {
     const ordenar = valor => Array.isArray(valor) ? valor.map(ordenar) : valor && typeof valor === "object"
       ? Object.fromEntries(Object.keys(valor).sort().map(k => [k, ordenar(valor[k])])) : valor;
@@ -31,12 +30,13 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
   conexion = leer(estadoClave);
   const avisar = texto => estado(texto);
   async function peticion(ruta, opciones = {}, autenticar = true, comoImagen = false) {
-    const headers = { apikey: clave, "Content-Type": "application/json", ...opciones.headers };
+    if (!entorno?.url || !entorno?.clave) throw new Error("Falta la configuración del entorno.");
+    const headers = { apikey: entorno.clave, "Content-Type": "application/json", ...opciones.headers };
     if (autenticar) headers.Authorization = `Bearer ${sesion.access_token}`;
     const controlador = new AbortController();
     const limite = setTimeout(() => controlador.abort(), 12000);
     let respuesta;
-    try { respuesta = await solicitar(`${url}${ruta}`, { ...opciones, headers, signal: controlador.signal }); }
+    try { respuesta = await solicitar(`${entorno.url}${ruta}`, { ...opciones, headers, signal: controlador.signal }); }
     finally { clearTimeout(limite); }
     if (respuesta.ok && comoImagen) return respuesta.blob();
     const resultado = await respuesta.json().catch(() => null);
@@ -80,10 +80,13 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
       return peticion(ruta, opciones, true, comoImagen);
     }
   }
+  const familyRecords = createFamilyRecords(api);
+  // Las notas y los ajustes viven en sus tablas; aquí se unen a la partida para calcular saldo y prioridades.
   async function obtener() {
     const partidas = await api("/rest/v1/valequest_partidas?select=perfil_id,datos,revision");
     if (partidas.length !== 1) throw new Error("La cuenta no tiene exactamente una partida vinculada. Contacta al adulto administrador.");
-    return partidas[0];
+    const [partida] = partidas;
+    return { ...partida, datos: { ...partida.datos, ...await familyRecords.list(partida.perfil_id) } };
   }
   async function acceso() {
     const roles = await api("/rest/v1/valequest_accesos?select=usuario_id,perfil_id,rol,editar_notas");
@@ -145,7 +148,8 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
             method: "POST", body: JSON.stringify({ p_perfil: conexion.perfil, p_revision: conexion.revision, p_datos: datos, p_xp: xp })
           });
         } catch (error) {
-          if (error.codigo !== "40001" || !conexion.envio) throw error;
+          // VQ001: un adulto redujo monedas y una compra de este dispositivo ya no se cubre; la fusión la retira.
+          if (!["40001", "VQ001"].includes(error.codigo) || !conexion.envio) throw error;
           const remota = await obtener();
           if (remota.perfil_id !== conexion.perfil) throw error;
           if (remota.revision !== conexion.envio.revision + 1 || !iguales(datosDeJuego(remota.datos), datos)) {
@@ -181,7 +185,7 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
     } finally { ocupado = false; }
   }
   async function conectar(correo, contrasena, importar, obtenerDatos) {
-    if (ocupado || guardandoNota) throw new Error("Espera a que termine la sincronización y vuelve a intentar.");
+    if (ocupado) throw new Error("Espera a que termine la sincronización y vuelve a intentar.");
     const sesionPrevia = sesion;
     ocupado = true;
     try {
@@ -221,8 +225,8 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
       if (conexion.pendiente) { pendiente = true; return; }
       // Sin cambios remotos no se recarga la pantalla en la que está estudiando.
       const local = obtenerDatosActual();
-      if (partida.revision !== conexion.revision || !iguales(partida.datos.notasReales, local.notasReales)
-        || !iguales(partida.datos.ajustesOro, local.ajustesOro)) {
+      if (partida.revision !== conexion.revision || !iguales(partida.datos.notasReales, local.notasReales ?? [])
+        || !iguales(partida.datos.ajustesOro, local.ajustesOro ?? [])) {
         pausa = true;
         try { importarActual(partida.datos, conexion.perfil); } finally { pausa = false; }
       }
@@ -240,7 +244,7 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
     }
   }
   function salir() {
-    if (ocupado || guardandoNota) {
+    if (ocupado) {
       avisar("Se está enviando el progreso. Espera un momento y vuelve a intentar.");
       return false;
     }
@@ -280,25 +284,7 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
     } finally { ocupado = false; }
     await enviar(obtenerDatos);
   }
-  async function guardarNota(nota, anterior) {
-    if (!sesion || !conexion) throw new Error("Inicia sesión con la cuenta adulta para sincronizar la nota.");
-    if (guardandoNota) throw new Error("Espera a que termine el guardado de la nota.");
-    guardandoNota = true;
-    try {
-      return await api("/rest/v1/rpc/valequest_guardar_nota", {
-        method: "POST", body: JSON.stringify({ p_perfil: conexion.perfil, p_nota: nota, p_anterior: anterior ?? null })
-      });
-    } catch (error) {
-      if (error.codigo === "40001") {
-        const partida = await obtener().catch(() => null);
-        if (partida?.perfil_id === conexion.perfil) {
-          error.notaActual = partida.datos.notasReales?.find(n => n.id === nota.id) ?? null;
-        }
-      }
-      throw error;
-    } finally { guardandoNota = false; }
-  }
-  return { conectar, reanudar, marcar, subirLocal, guardarNota, salir,
+  return { conectar, reanudar, marcar, subirLocal, salir, familyRecords,
     iniciarSesion, acceso, abrirPartida, leerPartida: obtener, operarPerfil,
     leerTienda: () => api("/rest/v1/valequest_catalogo_tienda?select=id,nombre,ranura,precio,imagen,capa,en_venta&order=nombre,id"),
     leerRender: () => api("/rest/v1/valequest_render_accesorio?select=id,tipo,capas,config&order=id"),

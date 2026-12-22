@@ -1,7 +1,8 @@
 // Análisis de la partida para el panel adulto: actividad, evolución y puntos débiles. Funciones puras, sin DOM.
 import { dominio } from "./dominio.mjs";
 import { evidenciasDe } from "./evidencias.mjs";
-import { evaluarTema } from "./recomendaciones.mjs";
+import { pendientesDe } from "./misiones.mjs";
+import { compararEntrenamientos, evaluarTema, prioridadEntrenamiento } from "./recomendaciones.mjs";
 import { oroTotal } from "./premios.mjs";
 import { saldoTienda } from "./compras.mjs";
 
@@ -175,4 +176,35 @@ export function analizarProgreso(datos, temas, { ahora = Date.now(), catalogoMat
   }
   return { muestras: muestras.length, actividad, precision, materias, temas: detalleTemas, conceptos, dificiles, simulacros, oro, atencion,
     debiles: conceptos.filter(c => c.debil).sort((a, b) => b.errores - a.errores), fuertes: conceptos.filter(c => c.fuerte) };
+}
+
+// Temas por reforzar, con los conceptos que un adulto marcó en las notas reales.
+export function analizarPartida(datos, temas, ahora = Date.now()) {
+  const evidencias = evidenciasDe(datos, temas);
+  const temasAnalizados = [...temas.values()].map(({ materia, modulo, tema }) => {
+    const muestras = evidencias.filter(m => m.temaId === tema.id);
+    const mision = datos.misiones[tema.id];
+    const pendientes = mision ? pendientesDe(mision).filter(id => mision.preguntas[id]?.revisiones.some(r => r.estado === "incorrecta")).length : 0;
+    const info = evaluarTema(muestras, pendientes, ahora);
+    const conceptos = new Set(info.conceptos);
+    for (const nota of datos.notasReales ?? []) {
+      if (nota.capituloId === modulo.id) for (const concepto of nota.conceptos ?? []) {
+        if (tema.preguntas.some(p => p.conceptoId === concepto)) conceptos.add(concepto);
+      }
+    }
+    return { materia, modulo, tema, info, conceptos, prioridad: prioridadEntrenamiento(info, muestras, pendientes) };
+  });
+  const refuerzos = temasAnalizados.filter(t => t.info.dificultad || t.conceptos.size).sort(compararEntrenamientos);
+  const semanas = new Map();
+  for (const muestra of evidenciasDe(datos, temas, { historial: true })) {
+    // Ecuador continental mantiene UTC−05:00 durante todo el año.
+    const fecha = new Date(muestra.momento - 5 * 3600000);
+    fecha.setUTCDate(fecha.getUTCDate() - (fecha.getUTCDay() + 6) % 7);
+    const lunes = fecha.toISOString().slice(0, 10);
+    const semana = semanas.get(lunes) ?? { total: 0, aciertos: 0 };
+    semana.total++;
+    if (muestra.estado === "correcta") semana.aciertos++;
+    semanas.set(lunes, semana);
+  }
+  return { evidencias, temasAnalizados, refuerzos, semanas: [...semanas].sort(([a], [b]) => a.localeCompare(b)).slice(-8) };
 }

@@ -184,7 +184,7 @@ export function vistaAvance(a) {
 export function vistaJuego(a, datos, { mascotas, catalogo }) {
   const { oro } = a;
   const nombres = new Map(catalogo.map(x => [x.id, x.nombre]));
-  const ajustes = [...(datos.ajustesOro ?? [])].reverse();
+  const ajustes = datos.ajustesOro ?? [];
   const retratos = catalogo.length ? Object.entries(nombresMascotas).map(([id, nombre]) =>
     `<figure class="pv-mascota">${retratoMascota(mascotas[id], "idle", equipoMascota(datos, id), catalogo, { alt: `${nombre} con su equipo actual` })}<figcaption>${nombre}</figcaption></figure>`).join("")
     : "<p class=\"pa-nota\">Cargando el catálogo para mostrar el equipo…</p>";
@@ -198,6 +198,26 @@ export function vistaJuego(a, datos, { mascotas, catalogo }) {
       ${tarjeta("Cómo van vestidos", `<div class="pv-mascotas">${retratos}</div>`, { sub: "Equipo actual de cada uno" })}
       ${tarjeta("Origen de las monedas", dona([{ nombre: "Por preguntas", valor: oro.porPreguntas }, { nombre: "Bonos de estudio", valor: oro.bonos }, { nombre: "Repuesto por adultos", valor: oro.repuesto }], oro.total, "Origen de las monedas"), { sub: "De dónde viene lo que ha ganado" })}
     </div>
-    ${tarjeta("Compras", `${oro.compras.length ? `<ul class="pv-lista">${oro.compras.map(c => `<li>${e(nombres.get(c.accesorio) ?? c.accesorio)} <small>${textoMonedas(c.precio)} · ${e(fecha.format(c.momento))}</small></li>`).join("")}</ul>` : "<p class=\"pa-nota\">Aún no ha comprado accesorios.</p>"}
-      ${ajustes.length ? `<details><summary>Historial de reposiciones</summary><ul class="pv-lista">${ajustes.map(x => `<li>+${x.cantidad} · ${e(x.motivo)} · ${e(fecha.format(x.momento))}</li>`).join("")}</ul></details>` : ""}`, { sub: "Accesorios que ha adquirido" })}`;
+    ${tarjeta("Compras", `${oro.compras.length ? `<ul class="pv-lista">${oro.compras.map(c => `<li>${e(nombres.get(c.accesorio) ?? c.accesorio)} <small>${textoMonedas(c.precio)} · ${e(fecha.format(c.momento))}</small></li>`).join("")}</ul>` : "<p class=\"pa-nota\">Aún no ha comprado accesorios.</p>"}`, { sub: "Accesorios que ha adquirido" })}`;
+}
+
+const porcentajeNota = (valor, maximo) => Math.round(100 * valor / maximo);
+export function vistaNotas(datos, modulos, puedeEditar) {
+  const notas = [...(datos.notasReales ?? [])].sort((a, b) => b.fecha.localeCompare(a.fecha));
+  if (!notas.length) return "<p>Aún no hay notas reales registradas.</p>";
+  return `<ul class="panel-lista">${notas.map(nota => {
+    const simulacro = (datos.simulacros ?? []).filter(i => i.seleccion.length === 1 && i.seleccion[0] === nota.capituloId && i.temasElegidos === undefined
+      && typeof i.fecha === "string" && i.fecha.slice(0, 10) <= nota.fecha).sort((a, b) => b.fecha.localeCompare(a.fecha))[0];
+    const comparacion = simulacro ? `Simulacro anterior ${porcentajeNota(simulacro.preguntas.filter(p => p.correcta).length, simulacro.preguntas.length)} %` : "Sin simulacro comparable";
+    return `<li><strong>${e(modulos.get(nota.capituloId)?.etiqueta ?? nota.capituloId)}</strong> · ${e(nota.fecha)} · ${e(nota.formato)}
+      <p>Nota real ${e(nota.nota)}/${e(nota.maximo)} (${porcentajeNota(nota.nota, nota.maximo)} %) · ${comparacion}</p>
+      ${nota.observaciones ? `<p>${e(nota.observaciones)}</p>` : ""}
+      ${puedeEditar ? `<button type="button" data-nota="${e(nota.id)}">Editar nota</button> <button type="button" data-delete-grade="${e(nota.id)}">Eliminar nota</button>` : ""}</li>`;
+  }).join("")}</ul>`;
+}
+
+export function adjustmentsView(adjustments) {
+  if (!adjustments.length) return "";
+  return `<h3>Reposiciones</h3><ul class="pv-lista">${[...adjustments].reverse().map(x => `<li>+${textoMonedas(x.cantidad)} · ${e(x.motivo)} · ${e(fecha.format(x.momento))}
+    <button type="button" data-edit-adjustment="${e(x.id)}">Editar</button> <button type="button" data-delete-adjustment="${e(x.id)}">Eliminar</button></li>`).join("")}</ul>`;
 }

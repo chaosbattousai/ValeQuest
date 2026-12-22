@@ -78,6 +78,7 @@ export function createSheetController(app) {
     refreshAfterStore() {
       $(".ficha-oro").innerHTML = indicadorTienda(saldoTienda(app.game()));
       drawBackpack();
+      drawMedals();
     },
     actions: {
       ficha: open, "mochila-desde-tienda": origin => { open(origin); $("#titulo-equipo-tienda").focus(); },

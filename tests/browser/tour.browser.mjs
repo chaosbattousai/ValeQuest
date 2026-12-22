@@ -90,8 +90,7 @@ const scenarios = {
     assert.match(await text("#aviso-compra-tienda"), /está en tu mochila/u);
     await press("volver-tienda"); await press("elegir-mascota-equipo", "haru"); await press("alternar-accesorio-tienda", "test-hat");
     await press("elegir-mascota-equipo", "loki"); await press("alternar-accesorio-tienda", "test-hat"); await press("alternar-accesorio-tienda", "test-hat"); await press("alternar-accesorio-tienda", "test-hat");
-    await press("ficha");
-    await page.locator('[data-action="lucir-medalla"]').first().click(); await page.waitForTimeout(100); await snap("show medal");
+    await page.locator('[data-action="lucir-medalla"][data-clave*="test-medal"]').first().click(); await page.waitForTimeout(100); await snap("show medal");
     assert.equal((await saved()).preferencias.medallasLucidas.length, 1);
     await press("tienda"); await press("mochila-desde-tienda"); await press("volver-rpg"); await press("tienda"); await press("volver-tienda");
   }],

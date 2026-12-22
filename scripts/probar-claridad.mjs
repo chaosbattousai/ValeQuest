@@ -1,11 +1,11 @@
 // Que cada pregunta diga qué hay que hacer. Guarda la auditoría de claridad del 2026-12-04 contra regresiones.
+import { firstTerm } from "./content.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { complementoDe, evaluar } from "../juego/ejercicios.mjs";
 import { retroalimentacion } from "../juego/vista.mjs";
 
-const cargar = materia => JSON.parse(readFileSync(new URL(`../contenido/${materia}/parcial1.json`, import.meta.url), "utf8").replace(/^﻿/u, ""));
+const cargar = firstTerm;
 const preguntas = materia => cargar(materia).temas.flatMap(tema => tema.preguntas.map(pregunta => ({ ...pregunta, tema: tema.id.split("-").at(-1) })));
 const empiezaConOrden = /^\W*(?:[\u{1F300}-\u{1FAFF}☀-➿️‍\s]*)(elige|escribe|completa|une|ordena|clasifica|selecciona|marca|indica|relaciona|identifica|decide|lee|observa|copia|cambia|responde|encuentra|busca|di|se[ñn]ala)\b/iu;
 const dice = pregunta => Boolean(pregunta.instruccion) || Boolean(pregunta.contexto) || pregunta.enunciado.includes("?") || empiezaConOrden.test(pregunta.enunciado);

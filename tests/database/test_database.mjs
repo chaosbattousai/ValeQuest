@@ -15,7 +15,14 @@ export const ids = {
 };
 
 // `beforeMigration(name, db)` runs before each file, to seed data an older version would have left.
-export async function createTestDatabase(beforeMigration = async () => {}) {
+// Without it, the migrated database is built once per file and copied: running every migration takes seconds.
+let migrated;
+export async function createTestDatabase(beforeMigration) {
+  if (beforeMigration) return migrate(beforeMigration);
+  migrated ??= migrate(async () => {}).then(async db => { const copy = await db.dumpDataDir("none"); await db.close(); return copy; });
+  return PGlite.create({ extensions: { pgcrypto }, loadDataDir: await migrated });
+}
+async function migrate(beforeMigration) {
   const db = await PGlite.create({ extensions: { pgcrypto } });
   await db.exec(`
     create role anon; create role authenticated; create role service_role bypassrls;

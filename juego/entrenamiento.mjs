@@ -5,6 +5,7 @@ import { crearDialogo, crearGlosario, escapar as e } from "./ayudas.mjs";
 import { createBackupController } from "./backup-controller.mjs";
 import { createBossController } from "./boss-controller.mjs";
 import { createCloudSession } from "./cloud-session.mjs";
+import { currentContent } from "./content-store.mjs";
 import { createCompanion } from "./companion.mjs";
 import { espacioPartida } from "./espacio-partida.mjs";
 import { createHelpController } from "./help-controller.mjs";
@@ -19,8 +20,9 @@ import { createStoreController } from "./store-controller.mjs";
 import { boton } from "./vista.mjs";
 
 const $ = selector => document.querySelector(selector);
-const { catalogo: catalog, capitulos: terms, sprites, avatar, dragon, golem, batalla: battle, accesorios, haru, supabase } =
+const { sprites, avatar, dragon, golem, batalla: battle, accesorios, haru, supabase } =
   JSON.parse($("#datos-valequest").textContent);
+const { catalogo: catalog, capitulos: terms } = currentContent();
 const topics = new Map(catalog.materias.flatMap(materia => materia.capitulos.flatMap(({ id }) =>
   terms[id].temas.map(tema => [tema.id, { materia, capitulo: terms[id], tema }]))));
 

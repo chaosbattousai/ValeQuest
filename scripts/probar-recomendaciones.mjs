@@ -1,9 +1,9 @@
+import { firstTerm } from "./content.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { evaluarTema, prioridadEntrenamiento, compararEntrenamientos } from "../juego/recomendaciones.mjs";
 import { anotarAyuda, crearMision, registrarRevision, restaurarMision, resultadoMision } from "../juego/misiones.mjs";
 import { evaluar } from "../juego/ejercicios.mjs";
-import { readFileSync } from "node:fs";
 
 const muestra = (conceptoId, estado, momento) => ({ conceptoId, estado, momento, ayudas: [] });
 test("un tema sin evidencia no se presenta como una dificultad", () => {
@@ -27,7 +27,7 @@ test("el dominio suficiente y la práctica antigua se distinguen de una dificult
 });
 
 test("un entrenamiento breve se recupera con el tema completo", () => {
-  const capitulo = JSON.parse(readFileSync(new URL("../contenido/ingles/parcial1.json", import.meta.url), "utf8"));
+  const capitulo = firstTerm("ingles");
   const tema = capitulo.temas[0];
   const mision = crearMision({ ...tema, cantidadPreguntasMision: 3 });
   mision.etapa = "practica";
@@ -36,7 +36,7 @@ test("un entrenamiento breve se recupera con el tema completo", () => {
 });
 
 test("en la quinta pregunta de una misión de 13, el avance y el dominio se calculan por separado", () => {
-  const { temas: [tema] } = JSON.parse(readFileSync(new URL("../contenido/ingles/parcial1.json", import.meta.url), "utf8"));
+  const { temas: [tema] } = firstTerm("ingles");
   const mision = crearMision(tema);
   const banco = new Map(tema.preguntas.map(p => [p.id, p]));
   mision.etapa = "practica";

@@ -31,7 +31,7 @@ test("migration turns the old access rows into accounts and keeps what each one 
   assert.deepEqual(await access(db), { user_id: ids.player, name: "Vale", role: "player", permissions: ["play", "view_progress"], profiles: [{ id: ids.profile, name: "Vale" }] });
   await signIn(db, ids.adult);
   const adult = await access(db);
-  assert.equal(adult.name, "Ana"); assert.equal(adult.role, "administrator"); assert.equal(adult.permissions.length, 8);
+  assert.equal(adult.name, "Ana"); assert.equal(adult.role, "administrator"); assert.equal(adult.permissions.length, 9);
   assert.deepEqual((await db.query("select * from public.valequest_accesos")).rows,
     [{ perfil_id: ids.profile, usuario_id: ids.adult, rol: "adulto", editar_notas: true }], "older installed versions still find their access");
   await signIn(db, ids.readerAdult);
@@ -95,7 +95,7 @@ test("the administrator sees only the accounts of their own players", async () =
   const { accounts, roles, permissions } = await overview(db);
   assert.deepEqual(accounts.map(a => [a.name, a.login, a.role_id]), [["Vale", "vale", "player"], ["Ana", "adult@example.invalid", "administrator"], ["Leo", "reader@example.invalid", "adult"]]);
   assert.deepEqual(roles.map(r => [r.id, r.is_locked, r.account_count, r.can_assign]), [["administrator", true, 2, true], ["player", true, 1, false], ["adult", false, 1, true]]);
-  assert.equal(permissions.length, 8);
+  assert.equal(permissions.length, 9);
   await assert.rejects(update(db, ids.stranger, { profiles: [ids.otherProfile] }), denied);
   await assert.rejects(call(db, "delete_account", ids.stranger, 1, null), denied);
   await assert.rejects(update(db, ids.readerAdult, { profiles: [ids.profile, ids.otherProfile] }), invalid);
@@ -156,7 +156,7 @@ test("accounts: nobody locks themselves out or loses the last administrator", as
   await update(db, ids.adult, { name: "Anita", role: "administrator" });
   await assert.rejects(update(db, ids.adult, { revision: 2 }), invalid);
   await assert.rejects(call(db, "delete_account", ids.adult, 2, null), invalid);
-  const helper = await call(db, "save_role", null, null, "Ayudante", ["edit_grades", "adjust_coins", "edit_store", "edit_equipment", "reset_player_password", "manage_accounts", "manage_roles"]);
+  const helper = await call(db, "save_role", null, null, "Ayudante", ["edit_grades", "adjust_coins", "edit_store", "edit_equipment", "reset_player_password", "manage_accounts", "manage_roles", "edit_content"]);
   await update(db, ids.readerAdult, { role: helper });
   await signOut(db); await db.exec(`delete from auth.users where id = '${ids.stranger}'`);
   await signIn(db, ids.readerAdult);

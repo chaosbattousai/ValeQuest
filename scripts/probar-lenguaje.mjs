@@ -1,13 +1,13 @@
-﻿import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+﻿import { firstTerm } from "./content.mjs";
+import assert from 'node:assert/strict';
 import { crearMision, restaurarMision, resultadoMision } from '../juego/misiones.mjs';
 import { evaluar } from '../juego/ejercicios.mjs';
-const cap=JSON.parse(readFileSync(new URL('../contenido/lenguaje/parcial1.json',import.meta.url),'utf8'));
+const cap=firstTerm('lenguaje');
 assert.equal(cap.temas.length,13);
 assert.equal(cap.temas.reduce((n,t)=>n+t.preguntas.length,0),275);
 for(const tema of cap.temas){
   const mision=crearMision(tema);
-  assert.equal(resultadoMision(mision).total,tema.preguntasPorSeccionOriginal);
+  assert.equal(resultadoMision(mision).total,tema.cantidadPreguntasMision);
   assert.ok(restaurarMision(tema,JSON.parse(JSON.stringify(mision))));
   for(const p of tema.preguntas){
     const r=p.respuesta;

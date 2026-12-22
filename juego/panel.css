@@ -180,3 +180,36 @@
   .ac-scroll tr { display: grid; padding: 8px 0; border-bottom: 1px solid var(--pa-linea); }
   .ac-scroll th, .ac-scroll td { padding: 2px 0; border: 0; overflow-wrap: anywhere; }
 }
+
+/* Contenido */
+.ce-sections { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.panel-adulto .ce-sections button { min-height: 44px; padding: 6px 14px; border-radius: 999px; }
+.panel-adulto .ce-sections button[aria-current] { background: var(--pa-marca); color: #fff; border-color: var(--pa-marca); }
+.ce-place, .ce-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px 16px; align-items: end; margin-bottom: 14px; }
+.ce-place select, .ce-fields select { width: 100%; }
+.ce-wide, .ce-fields fieldset { grid-column: 1 / -1; min-width: 0; }
+.ce-form form { padding: 16px; background: #faf6fd; border: 1px solid var(--pa-linea); border-radius: 10px; }
+.ce-form h3 { margin-top: 0; }
+.ce-fields textarea { font: inherit; font-weight: normal; }
+.panel-adulto .ce-fields .ce-html { font-family: Consolas, monospace; font-size: .9rem; }
+.panel-adulto .ce-rows { list-style: none; padding: 0; }
+.ce-rows li { display: flex; align-items: center; gap: 12px; }
+.panel-adulto .ce-rows li > span { margin: 0; font-size: 1rem; color: inherit; overflow-wrap: anywhere; min-width: 0; }
+.ce-rows img { width: 56px; height: 56px; object-fit: contain; flex: none; }
+.ce-retired > span:first-child { opacity: .7; }
+.ce-status { margin-left: 6px; padding: 1px 8px; border-radius: 8px; font-size: .78rem; background: #fbefd0; color: #6b4a00; }
+.ce-actions { margin-left: auto !important; display: flex; gap: 6px; flex: none; }
+.ce-preview { max-width: 220px; max-height: 160px; object-fit: contain; }
+.adult-form .ce-check { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.adult-form .ce-check input, .ce-rows-edit input[type="radio"], .ce-rows-edit input[type="checkbox"] { width: 22px; min-height: 22px; flex: none; }
+.ce-rows-edit { margin: 0 0 12px; padding: 8px 12px 12px; border: 1px solid var(--pa-linea); border-radius: 9px; }
+.ce-rows-edit legend { padding: 0 4px; font-weight: bold; }
+.ce-rows-edit ul, .ce-rows-edit ol { margin: 0 0 8px; padding: 0; list-style: none; display: grid; gap: 8px; }
+.ce-rows-edit li { display: flex; align-items: center; gap: 8px; }
+.ce-rows-edit li > :is(input:not([type="radio"], [type="checkbox"]), select) { flex: 1 1 0; min-width: 0; }
+.ce-rows-edit li button { flex: none; min-width: 44px; }
+@media (max-width: 600px) {
+  .ce-rows li { flex-wrap: wrap; }
+  .ce-rows-edit li { flex-wrap: wrap; padding-bottom: 8px; border-bottom: 1px solid var(--pa-linea); }
+  .ce-rows-edit li > :is(input:not([type="radio"], [type="checkbox"]), select) { flex-basis: 60%; }
+}

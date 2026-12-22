@@ -1,4 +1,5 @@
 // Help beside the question (hints, concept, tables, example, solution) and the library.
+import { askable } from "./content-model.mjs";
 import { ayudasUtiles } from "./ayudas-loki.mjs";
 import { prepararTablas } from "./ayudas.mjs";
 import { solucion } from "./ejercicios.mjs";
@@ -39,7 +40,7 @@ export function createHelpController(app) {
   function example(origin) {
     const { term, topic, mission } = session, question = exercise()?.pregunta;
     // Same type, not in this mission and with another answer, so it does not give this one away.
-    const candidates = question ? topic.preguntas.filter(p => p.tipo === question.tipo && !Object.hasOwn(mission.preguntas, p.id)
+    const candidates = question ? askable(topic).filter(p => p.tipo === question.tipo && !Object.hasOwn(mission.preguntas, p.id)
       && solucion(p).join("\n") !== solucion(question).join("\n")) : [];
     const similar = candidates.find(p => p.conceptoId === question.conceptoId) ?? candidates[0];
     open("Ejemplo resuelto", exampleHelp({ similar, topic, term, translate: translating(question ? "practica" : "leccion") }), origin, { kind: "ejemplo" });

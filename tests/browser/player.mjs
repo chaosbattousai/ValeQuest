@@ -5,6 +5,8 @@ import { chromium } from "playwright-core";
 import { createServer } from "node:http";
 import { readFileSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
+import { firstTerm, readContent } from "../../scripts/content.mjs";
+import { buildContent } from "../../juego/content-model.mjs";
 import { crearMision, registrarRevision } from "../../juego/misiones.mjs";
 import { evaluar, secuenciaDeOpciones } from "../../juego/ejercicios.mjs";
 import { seleccionarJefe, vidasIniciales } from "../../juego/jefes.mjs";
@@ -19,7 +21,9 @@ const server = createServer((request, response) => {
 await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
 
 // A player who already passed every mission of Sociales and beat its golem: every challenge is open.
-export const term = JSON.parse(readFileSync(new URL("contenido/sociales/parcial1.json", root), "utf8").replace(/^\uFEFF/u, ""));
+export const term = firstTerm("sociales");
+const content = readContent(), contentVersion = content.version;
+const { capitulos: terms } = buildContent(content); // the steps look up the right answers here
 export const right = ({ tipo, respuesta }) => ({ "opcion-multiple": respuesta.opcionId, "seleccion-multiple": respuesta.opcionesIds, "verdadero-falso": respuesta.valor,
   escrita: respuesta.aceptadas?.[0], ordenar: respuesta.orden })[tipo] ?? respuesta.asignaciones;
 let seed = 1;
@@ -58,7 +62,8 @@ async function play(scenario, game, steps, store) {
     if (url.pathname.includes("acceso-vale")) return send({ access_token: "t", refresh_token: "r", user: { id: "player" } });
     if (url.pathname.endsWith("my_access")) return send({ user_id: "player", name: "Vale", role: "player", permissions: ["play", "view_progress"], profiles: [{ id: "p", name: "Vale" }] });
     if (url.pathname.endsWith("valequest_partidas")) return send([{ perfil_id: "p", revision, datos: game }]);
-    if (url.pathname.includes("/rpc/")) { game = request.postDataJSON().p_datos; return send(++revision); }
+    if (url.pathname.endsWith("read_content_version")) return send(contentVersion);
+    if (url.pathname.endsWith("valequest_guardar_partida")) { game = request.postDataJSON().p_datos; return send(++revision); }
     if (url.pathname.endsWith("valequest_catalogo_tienda")) return send(store);
     return send([]);
   });
@@ -71,6 +76,7 @@ async function play(scenario, game, steps, store) {
     Math.random = () => (state = state * 16807 % 2147483647) / 2147483647;
     crypto.getRandomValues = list => { for (let i = 0; i < list.length; i++) list[i] = Math.floor(Math.random() * 4294967296); return list; };
   });
+  await page.addInitScript(value => { window.testTerms = value; }, terms);
   const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem(Object.keys(localStorage).find(key => /valequest\.perfil(?!\.)/u.test(key)))));
   async function snap(step) {
     if (!traceFile) return;

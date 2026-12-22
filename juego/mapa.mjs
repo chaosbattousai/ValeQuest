@@ -53,13 +53,6 @@ export function svgDeRuta(puntos) {
   return d;
 }
 
-// Conserva el orden y los nombres del material, sin ocultar temas pendientes.
-export function agruparParadas(grupos, paradas) {
-  const porId = new Map(paradas.map(parada => [parada.id, parada]));
-  return grupos.map(grupo => ({ titulo: grupo.titulo,
-    paradas: grupo.temaIds.map(id => porId.get(id)).filter(Boolean) }));
-}
-
 // ---- Mapa global de la materia: ilustración assets/escenarios/mapa-materia.webp (3:2) ----
 // Camino pintado, de la esquina inferior izquierda a la entrada del refugio del dragón, en fracciones del lienzo.
 export const rutaMateria = [

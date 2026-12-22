@@ -1,10 +1,10 @@
-﻿import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+﻿import { firstTerm } from "./content.mjs";
+import assert from 'node:assert/strict';
 import { crearMision, restaurarMision, resultadoMision } from '../juego/misiones.mjs';
 import { evaluar } from '../juego/ejercicios.mjs';
-const cap=JSON.parse(readFileSync(new URL('../contenido/ingles/parcial1.json',import.meta.url),'utf8'));
+const cap=firstTerm('ingles');
 assert.equal(cap.temas.length,18);
-for(const [id,r] of Object.entries(cap.recursosVisuales)){assert.ok(existsSync(new URL('../'+r.archivo,import.meta.url)),id);assert.ok(r.alt.length>20,id);assert.ok(['Ilustración de vocabulario','Ilustración con partes numeradas'].includes(r.titulo),id);}
+for(const [id,r] of Object.entries(cap.recursosVisuales)){assert.ok(r.src,id);assert.ok(r.alt.length>20,id);assert.ok(['Ilustración de vocabulario','Ilustración con partes numeradas'].includes(r.titulo),id);}
 for(const p of cap.temas.flatMap(t=>t.preguntas).filter(p=>p.ilustraciones))assert.ok(p.ilustraciones.every(i=>cap.recursosVisuales[i]),p.id);
 assert.equal(cap.temas.reduce((n,t)=>n+t.preguntas.length,0),403);
 for(const tema of cap.temas){

@@ -9,7 +9,7 @@ async function answerFight({ page, snap, scenario }, correct, until = () => fals
       const game = JSON.parse(localStorage.getItem(Object.keys(localStorage).find(key => /valequest\.perfil(?!\.)/u.test(key))));
       const attempt = game.simulacroActivo, form = document.querySelector("#formulario-examen");
       if (!attempt || !form) return null;
-      const { capitulos } = JSON.parse(document.querySelector("#datos-valequest").textContent);
+      const capitulos = window.testTerms;
       const record = attempt.preguntas[attempt.indice], good = wanted === null ? attempt.indice % 2 === 0 : wanted;
       const { tipo, respuesta } = capitulos[record.capituloId].temas.find(t => t.id === record.temaId).preguntas.find(p => p.id === record.id);
       const tell = control => control.dispatchEvent(new Event("input", { bubbles: true }));

@@ -1,6 +1,8 @@
-import { can, canSeeAccounts } from "./access.mjs";
+import { can, canEditContent, canSeeAccounts } from "./access.mjs";
 import { mountAccounts } from "./accounts-panel.mjs";
 import { escapar as e } from "./ayudas.mjs";
+import { mountContentEditor } from "./content-editor.mjs";
+import { currentContent } from "./content-store.mjs";
 import { crearCatalogoTienda } from "./catalogo-tienda.mjs";
 import { montarEditorEquipo } from "./editor-equipo.mjs";
 import { montarPrecios } from "./panel-precios.mjs";
@@ -9,7 +11,8 @@ import { panelShell, playerBadge } from "./panel-shell.mjs";
 import { adjustmentsView, vistaAvance, vistaJuego, vistaNotas, vistaResumen } from "./panel-vistas.mjs";
 
 export async function abrirPanelAdulto(raiz, nube, access, salir) {
-  const { catalogo, capitulos, supabase, sprites, haru, avatar } = JSON.parse(document.querySelector("#datos-valequest").textContent);
+  const { supabase, sprites, haru, avatar } = JSON.parse(document.querySelector("#datos-valequest").textContent);
+  const { catalogo, capitulos, images } = currentContent();
   const modulos = new Map();
   const temas = new Map();
   for (const materia of catalogo.materias) for (const cap of materia.capitulos) {
@@ -144,7 +147,7 @@ export async function abrirPanelAdulto(raiz, nube, access, salir) {
     if (boton?.dataset.panel === "salir") salir();
     if (boton?.dataset.panel === "actualizar") {
       boton.disabled = true;
-      try { await refreshAccess(); await Promise.all([actualizar(), accountsPanel?.reload(access)]); graficas(); estado.textContent = "Partida actualizada."; }
+      try { await refreshAccess(); await Promise.all([actualizar(), accountsPanel?.reload(access), contentEditor?.reload()]); graficas(); estado.textContent = "Partida actualizada."; }
       catch (error) { estado.textContent = error.message; }
       finally { boton.disabled = false; }
     }
@@ -211,6 +214,9 @@ export async function abrirPanelAdulto(raiz, nube, access, salir) {
   const accountsPanel = canSeeAccounts(access)
     ? mountAccounts($("#vista-cuentas"), { data: nube.accounts, access, notify: text => { estado.textContent = text; }, onChange: refreshAccess }) : null;
   accountsPanel?.reload().catch(error => { estado.textContent = error.message; });
+  const contentEditor = canEditContent(access)
+    ? mountContentEditor($("#vista-contenido"), { data: nube.content, images, notify: text => { estado.textContent = text; } }) : null;
+  contentEditor?.reload().catch(error => { estado.textContent = error.message; });
   const detallesEditor = $("#panel-editor-equipo");
   detallesEditor?.addEventListener("toggle", () => {
     if (!detallesEditor.open || editorEquipo) return;

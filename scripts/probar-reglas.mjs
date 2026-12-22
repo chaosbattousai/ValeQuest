@@ -1,5 +1,5 @@
+import { firstTerm } from "./content.mjs";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { crearMision, prepararRefuerzo, registrarRevision, temaSuperado } from "../juego/misiones.mjs";
 import { evaluar } from "../juego/ejercicios.mjs";
 import { proteccionJefe, repartirPreguntas, resultadoJefe, seleccionarJefe } from "../juego/jefes.mjs";
@@ -10,7 +10,7 @@ import { crearNube } from "../juego/nube.mjs";
 import { compraPara, saldoTienda } from "../juego/compras.mjs";
 import { galeriaDeLogros, registrarAvanceLogros, registrarEncuentro } from "../juego/logros.mjs";
 
-const capitulo = JSON.parse(readFileSync(new URL("../contenido/sociales/parcial1.json", import.meta.url), "utf8").replace(/^﻿/, ""));
+const capitulo = firstTerm("sociales");
 const tema = capitulo.temas[0];
 const temas = new Map(capitulo.temas.map(t => [t.id, t]));
 const correcta = p => p.tipo === "opcion-multiple" ? p.respuesta.opcionId : p.tipo === "seleccion-multiple" ? p.respuesta.opcionesIds

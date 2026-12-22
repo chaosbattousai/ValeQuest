@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { contentSql, readContent } from "../../scripts/content.mjs";
+import { contentSql, formatContent, readContent } from "../../scripts/content.mjs";
 import { createTestDatabase, ids, seedAccounts, signIn, signOut } from "./test_database.mjs";
 
 const denied = { code: "42501" }, invalid = { code: "22023" }, stale = { code: "VQ002" }, taken = { code: "23505" }, inUse = error => ["23503", "23001"].includes(error.code);
@@ -187,4 +187,16 @@ test("any change renews the version, and reading does not", async () => {
     last = next;
   }
   await db.close();
+});
+
+test("what the database exports can be loaded into an empty one, with the same version", async () => {
+  const [source, target] = await Promise.all([open(), open()]);
+  await source.exec(contentSql(readContent()));
+  const read = async db => (await db.query("select valequest_privado.content_rows() as content")).rows[0].content;
+  const exported = await read(source);
+  assert.notDeepEqual(Object.keys(exported.tables), Object.keys(readContent().tables), "the database gives the tables in another order");
+  await target.exec(contentSql(JSON.parse(formatContent(exported))));
+  assert.deepEqual(await read(target), exported);
+  assert.deepEqual(exported, readContent());
+  await Promise.all([source.close(), target.close()]);
 });

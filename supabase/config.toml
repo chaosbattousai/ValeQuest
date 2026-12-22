@@ -1,3 +1,7 @@
 [functions.acceso-vale]
 # Este endpoint autentica el alias antes de emitir una sesión de Supabase.
 verify_jwt = false
+
+[functions.accounts]
+# La función comprueba la sesión con Supabase Auth y la base decide los permisos.
+verify_jwt = false

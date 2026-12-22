@@ -1,11 +1,14 @@
+import { can, canSeeAccounts } from "./access.mjs";
+import { mountAccounts } from "./accounts-panel.mjs";
 import { escapar as e } from "./ayudas.mjs";
 import { crearCatalogoTienda } from "./catalogo-tienda.mjs";
 import { montarEditorEquipo } from "./editor-equipo.mjs";
 import { montarPrecios } from "./panel-precios.mjs";
 import { analizarPartida, analizarProgreso } from "./analisis-panel.mjs";
+import { panelShell, playerBadge } from "./panel-shell.mjs";
 import { adjustmentsView, vistaAvance, vistaJuego, vistaNotas, vistaResumen } from "./panel-vistas.mjs";
 
-export async function abrirPanelAdulto(raiz, nube, acceso, salir) {
+export async function abrirPanelAdulto(raiz, nube, access, salir) {
   const { catalogo, capitulos, supabase, sprites, haru, avatar } = JSON.parse(document.querySelector("#datos-valequest").textContent);
   const modulos = new Map();
   const temas = new Map();
@@ -15,67 +18,19 @@ export async function abrirPanelAdulto(raiz, nube, acceso, salir) {
     for (const tema of modulo.temas) temas.set(tema.id, { materia, modulo, tema });
   }
   let datos;
+  let profileId = access.profiles[0].id;
+  try { const saved = sessionStorage.getItem("valequest.panel-player"); if (access.profiles.some(p => p.id === saved)) profileId = saved; } catch {}
+  const player = () => access.profiles.find(p => p.id === profileId);
   async function actualizar() {
-    const partida = await nube.leerPartida();
-    if (partida.perfil_id !== acceso.perfil_id) throw new Error("La partida no corresponde a este acceso.");
-    datos = partida.datos;
+    const requested = profileId;
+    const partida = await nube.leerPartida(requested);
+    if (partida.perfil_id !== requested) throw new Error("La partida no corresponde a este acceso.");
+    if (requested === profileId) datos = partida.datos;
   }
   await actualizar();
-  const puedeEditar = acceso.editar_notas;
-  const opciones = [...modulos].map(([id, cap]) => `<option value="${e(id)}">${e(cap.etiqueta)}</option>`).join("");
-  const secciones = [["resumen", "Resumen", "🏠"], ["avance", "Avance del año", "📈"], ["notas", "Notas reales", "📝"], ["juego", "Juego", "🎮"]];
-  raiz.innerHTML = `<aside class="pa-lateral">
-      <div class="pa-marca"><span class="pa-logo" aria-hidden="true">⚔️</span><div><strong>ValeQuest</strong><small>Panel de seguimiento</small></div></div>
-      <nav class="pv-pestanas" role="tablist" aria-orientation="vertical" aria-label="Secciones del panel">
-        ${secciones.map(([id, nombre, icono], i) =>
-          `<button type="button" role="tab" id="pestana-${id}" aria-controls="vista-${id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-pestana="${id}"><span aria-hidden="true">${icono}</span> ${nombre}</button>`).join("")}
-      </nav>
-      <div class="pa-lateral-pie">
-        <button type="button" data-panel="actualizar">🔄 Actualizar</button>
-        <button type="button" data-panel="salir">🚪 Cerrar sesión</button>
-      </div>
-    </aside>
-    <div class="pa-principal">
-      <header class="pa-superior">
-        <div><h1 tabindex="-1">Seguimiento de Vale</h1><p class="pa-migas">Panel <span aria-hidden="true">/</span> <span id="pa-seccion">Resumen</span></p></div>
-        <div class="pa-perfil">${avatar ? `<img src="${e(avatar)}" alt="">` : '<span class="pa-perfil-inicial" aria-hidden="true">V</span>'}<span><strong>Vale</strong><small class="pa-perfil-estado"></small></span></div>
-      </header>
-      <p class="panel-estado" role="status"></p>
-      <div class="pa-contenido">
-        <div id="vista-resumen" role="tabpanel" aria-labelledby="pestana-resumen" class="panel-resumen"></div>
-        <div id="vista-avance" role="tabpanel" aria-labelledby="pestana-avance" class="panel-avance" hidden></div>
-        <div id="vista-notas" role="tabpanel" aria-labelledby="pestana-notas" hidden>
-          <section class="pa-tarjeta"><header class="pa-tarjeta-cab"><div><h2>Notas reales</h2></div></header>
-          <div class="panel-resultados"></div>
-          ${puedeEditar ? `<details id="panel-editar-nota"><summary>Registrar o editar una nota</summary>
-          <form id="panel-nota" class="adult-form"><label>Parcial <select name="parcial">${opciones}</select></label>
-            <label>Fecha <input name="fecha" type="date" required></label>
-            <label>Tipo de evaluación <input name="formato" required maxlength="80" placeholder="Examen, parcial o prueba"></label>
-            <div class="panel-notas-escala"><label>Nota obtenida <input name="nota" type="number" min="0" step="any" required></label>
-            <label>Nota máxima <input name="maximo" type="number" min="0.01" step="any" value="10" required></label></div>
-            <label>Conceptos por reforzar <select name="conceptos" multiple></select></label>
-            <label>Observaciones <textarea name="observaciones" maxlength="1000" rows="3"></textarea></label>
-            <div><button type="submit" class="primary">Guardar nota</button> <button type="button" data-panel="nota-nueva">Nueva nota</button></div>
-          </form></details>` : ""}</section>
-        </div>
-        <div id="vista-juego" role="tabpanel" aria-labelledby="pestana-juego" hidden>
-          <div class="panel-juego"></div>
-          <section class="pa-tarjeta"><details id="panel-editor-equipo"><summary><span><h2>Editor de equipamiento</h2></span></summary>
-            <div class="eq-raiz"></div></details></section>
-          <section class="pa-tarjeta"><details id="panel-precios"><summary><span><h2>Precios de la tienda</h2></span></summary>
-            <div class="pp-raiz"></div></details></section>
-          <section class="pa-tarjeta"><header class="pa-tarjeta-cab"><div><h2>Cuenta de Vale</h2><p>Usuario del juego <strong>Vale</strong></p></div></header>
-          <div class="panel-gestion"><form id="panel-oro" class="adult-form"><h3>Reponer monedas</h3>
-            <label>Cantidad <input name="cantidad" type="number" min="1" max="10000" required></label>
-            <label>Moneda <select name="unidad"><option value="1">de cobre</option><option value="10">de plata</option><option value="100">de oro</option></select></label>
-            <label>Motivo del ajuste <input name="motivo" required maxlength="200"></label><div><button class="primary" type="submit">Guardar monedas</button> <button type="button" data-panel="new-adjustment">Nueva reposición</button></div><div class="panel-adjustments"></div></form>
-          <form id="panel-clave" class="adult-form"><h3>Contraseña de Vale</h3>
-            <label>Nueva contraseña <input name="clave" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>
-            <label>Repetir contraseña <input name="repetir" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>
-            <button class="primary" type="submit">Establecer contraseña</button></form></div></section>
-        </div>
-      </div>
-    </div>`;
+  const puedeEditar = can(access, "edit_grades");
+  const adjustsCoins = can(access, "adjust_coins");
+  raiz.innerHTML = panelShell({ access, player: player(), terms: [...modulos].map(([id, { etiqueta }]) => ({ id, name: etiqueta })), avatar });
   const $ = selector => raiz.querySelector(selector);
   const estado = $(".panel-estado");
   const notaForm = $("#panel-nota");
@@ -94,7 +49,7 @@ export async function abrirPanelAdulto(raiz, nube, acceso, salir) {
 
   function pintarJuego() {
     if (!analisis) return;
-    $(".panel-adjustments").innerHTML = adjustmentsView(datos.ajustesOro ?? []);
+    if (adjustsCoins) $(".panel-adjustments").innerHTML = adjustmentsView(datos.ajustesOro ?? []);
     $(".panel-juego").innerHTML = vistaJuego(analisis, datos, { mascotas, catalogo: catalogoTienda.articulos() });
   }
   function graficas() {
@@ -103,9 +58,12 @@ export async function abrirPanelAdulto(raiz, nube, acceso, salir) {
     $(".panel-resumen").innerHTML = vistaResumen(analisis, refuerzos);
     $(".panel-avance").innerHTML = vistaAvance(analisis);
     $(".panel-resultados").innerHTML = vistaNotas(datos, modulos, puedeEditar);
+    paintActivity();
+    pintarJuego();
+  }
+  function paintActivity() {
     const { diasDesdeUltima } = analisis.actividad;
     $(".pa-perfil-estado").textContent = diasDesdeUltima === null ? "Aún no practica" : diasDesdeUltima === 0 ? "Practicó hoy" : diasDesdeUltima === 1 ? "Practicó ayer" : `Última práctica hace ${diasDesdeUltima} días`;
-    pintarJuego();
   }
   function elegirPestana(id, enfocar = false) {
     for (const boton of raiz.querySelectorAll("[data-pestana]")) {
@@ -151,7 +109,7 @@ export async function abrirPanelAdulto(raiz, nube, acceso, salir) {
   function editAdjustment(adjustment) {
     editedAdjustment = adjustment ?? null;
     ajusteId = null;
-    coinForm.reset();
+    coinForm?.reset();
     if (!adjustment) return;
     coinForm.elements.cantidad.value = adjustment.cantidad;
     coinForm.elements.unidad.value = "1";
@@ -186,18 +144,17 @@ export async function abrirPanelAdulto(raiz, nube, acceso, salir) {
     if (boton?.dataset.panel === "salir") salir();
     if (boton?.dataset.panel === "actualizar") {
       boton.disabled = true;
-      try { await actualizar(); graficas(); estado.textContent = "Partida actualizada."; }
+      try { await refreshAccess(); await Promise.all([actualizar(), accountsPanel?.reload(access)]); graficas(); estado.textContent = "Partida actualizada."; }
       catch (error) { estado.textContent = error.message; }
       finally { boton.disabled = false; }
     }
   });
-  $("#panel-oro").addEventListener("input", () => { ajusteId = null; });
+  coinForm?.addEventListener("input", () => { ajusteId = null; });
   raiz.addEventListener("submit", async evento => {
     evento.preventDefault();
     const form = evento.target;
     const boton = form.querySelector("button[type=submit], button.primary");
     const valores = new FormData(form);
-    const p_perfil = acceso.perfil_id;
     boton.disabled = true;
     estado.textContent = "Guardando…";
     try {
@@ -208,7 +165,7 @@ export async function abrirPanelAdulto(raiz, nube, acceso, salir) {
           maximo: Number(valores.get("maximo")), conceptos: valores.getAll("conceptos"), observaciones: valores.get("observaciones").trim() };
         if (nota.nota > nota.maximo || !nota.formato) throw new Error("Revisa el tipo de evaluación y la escala de la nota.");
         if (anterior) await nube.familyRecords.updateGrade({ ...nota, revision: anterior.revision });
-        else await nube.familyRecords.createGrade(p_perfil, nota);
+        else await nube.familyRecords.createGrade(profileId, nota);
         editarNota();
         $("#panel-editar-nota").open = false;
       } else if (form.id === "panel-oro") {
@@ -216,12 +173,8 @@ export async function abrirPanelAdulto(raiz, nube, acceso, salir) {
         const motivo = valores.get("motivo").trim();
         if (cantidad > 10000 || !motivo) throw new Error(motivo ? "Máximo: 100 de oro por reposición." : "Escribe el motivo.");
         if (editedAdjustment) await nube.familyRecords.updateAdjustment({ ...editedAdjustment, cantidad, motivo });
-        else await nube.familyRecords.createAdjustment(p_perfil, { id: ajusteId ??= crypto.randomUUID(), cantidad, motivo });
+        else await nube.familyRecords.createAdjustment(profileId, { id: ajusteId ??= crypto.randomUUID(), cantidad, motivo });
         editAdjustment();
-      } else if (form.id === "panel-clave") {
-        if (valores.get("clave") !== valores.get("repetir")) throw new Error("Las contraseñas no coinciden.");
-        await nube.operarPerfil("valequest_establecer_clave", { p_perfil, p_clave: valores.get("clave") });
-        form.reset();
       }
       estado.textContent = "Cambios guardados.";
       try { await actualizar(); graficas(); }
@@ -229,14 +182,43 @@ export async function abrirPanelAdulto(raiz, nube, acceso, salir) {
     } catch (error) { estado.textContent = error.message; }
     finally { boton.disabled = false; }
   });
+  function paintHeader() {
+    $(".pa-perfil").innerHTML = playerBadge(access, player(), avatar);
+    $("h1").textContent = `Seguimiento de ${player().name}`;
+    paintActivity();
+  }
+  // Accounts and players can change while the panel is open.
+  async function refreshAccess() {
+    access = await nube.acceso();
+    if (!player()) { profileId = access.profiles[0].id; await actualizar(); clearForms(); graficas(); }
+    paintHeader();
+    return access;
+  }
+  function clearForms() { if (notaForm) editarNota(); editAdjustment(); }
+  $(".pa-perfil").addEventListener("change", async event => {
+    const previous = profileId;
+    profileId = event.target.value;
+    event.target.disabled = true;
+    try {
+      await actualizar();
+      clearForms(); graficas();
+      try { sessionStorage.setItem("valequest.panel-player", profileId); } catch {}
+      estado.textContent = "";
+    } catch (error) { profileId = previous; estado.textContent = error.message; }
+    paintHeader();
+    $(".pa-perfil select")?.focus();
+  });
+  const accountsPanel = canSeeAccounts(access)
+    ? mountAccounts($("#vista-cuentas"), { data: nube.accounts, access, notify: text => { estado.textContent = text; }, onChange: refreshAccess }) : null;
+  accountsPanel?.reload().catch(error => { estado.textContent = error.message; });
   const detallesEditor = $("#panel-editor-equipo");
-  detallesEditor.addEventListener("toggle", () => {
+  detallesEditor?.addEventListener("toggle", () => {
     if (!detallesEditor.open || editorEquipo) return;
     editorEquipo = montarEditorEquipo(detallesEditor.querySelector(".eq-raiz"), { mascotas, catalogoTienda, nube, avisar: () => {} });
     void catalogoTienda.actualizar();
   });
   const detallesPrecios = $("#panel-precios");
-  detallesPrecios.addEventListener("toggle", () => {
+  detallesPrecios?.addEventListener("toggle", () => {
     if (!detallesPrecios.open || editorPrecios) return;
     editorPrecios = montarPrecios(detallesPrecios.querySelector(".pp-raiz"), { catalogoTienda, nube });
     void catalogoTienda.actualizar();

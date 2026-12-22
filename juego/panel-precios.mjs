@@ -43,7 +43,7 @@ export function htmlPrecios({ articulos, base, ajustes, editados, guardando = fa
         <button type="button" class="secondary" data-precios="restablecer-categoria" data-ranura="${e(ranura)}">Restablecer la categoría</button></form>
       <ul class="pp-lista">${filas}</ul></details>`;
   }).join("");
-  return `<p class="pa-nota">Los precios están en monedas de cobre (10 de cobre = 1 de plata; 10 de plata = 1 de oro). Lo que Vale ya compró no cambia.</p>
+  return `<p class="pa-nota">Los precios están en monedas de cobre (10 de cobre = 1 de plata; 10 de plata = 1 de oro). Lo ya comprado no cambia.</p>
     ${secciones}
     <div class="pp-pie"><p role="status" class="pp-estado">${guardando ? "Guardando…" : textoPendientes(pendientes)}</p>
       <button type="button" class="secondary" data-precios="descartar"${pendientes && !guardando ? "" : " disabled"}>Descartar</button>
@@ -161,7 +161,7 @@ export function montarPrecios(raiz, { catalogoTienda, nube }) {
         // Solo se descartan los cambios enviados; lo que se escribió mientras se guardaba se conserva.
         for (const { id, precio } of guardar) if (editados.get(id) === precio) editados.delete(id);
         for (const id of borrar) if (editados.get(id) === null || editados.get(id) === base().get(id)) editados.delete(id);
-        mensaje = "Precios guardados. Vale los verá la próxima vez que abra la tienda.";
+        mensaje = "Precios guardados.";
         catalogoTienda.fijarPrecios([...vigentes].map(([id, precio]) => ({ id, precio })));
       } catch (error) {
         mensaje = `No se pudieron guardar los precios (${error.message}). Tus cambios siguen aquí; vuelve a intentarlo.`;

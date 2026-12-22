@@ -1,3 +1,5 @@
+import { readAccess } from "./access.mjs";
+import { createAccountsData } from "./accounts-data.mjs";
 import { createFamilyRecords } from "./family-records.mjs";
 import { filtroIdsSeguros } from "./precios.mjs";
 // La compilación elige el entorno (prod o dev) y lo incluye en los datos del juego.
@@ -81,20 +83,17 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
     }
   }
   const familyRecords = createFamilyRecords(api);
+  const accounts = createAccountsData(api);
   // Las notas y los ajustes viven en sus tablas; aquí se unen a la partida para calcular saldo y prioridades.
-  async function obtener() {
-    const partidas = await api("/rest/v1/valequest_partidas?select=perfil_id,datos,revision");
+  // Un adulto puede seguir a varios jugadores e indica cuál; un jugador solo ve su partida.
+  async function obtener(perfil) {
+    const filtro = perfil ? `&perfil_id=eq.${encodeURIComponent(perfil)}` : "";
+    const partidas = await api(`/rest/v1/valequest_partidas?select=perfil_id,datos,revision${filtro}`);
     if (partidas.length !== 1) throw new Error("La cuenta no tiene exactamente una partida vinculada. Contacta al adulto administrador.");
     const [partida] = partidas;
     return { ...partida, datos: { ...partida.datos, ...await familyRecords.list(partida.perfil_id) } };
   }
-  async function acceso() {
-    const roles = await api("/rest/v1/valequest_accesos?select=usuario_id,perfil_id,rol,editar_notas");
-    if (roles.length !== 1 || !["adulto", "jugadora"].includes(roles[0].rol)) {
-      throw Object.assign(new Error("La cuenta no tiene acceso a ValeQuest."), { status: 403 });
-    }
-    return roles[0];
-  }
+  const acceso = async () => readAccess(await api("/rest/v1/rpc/my_access", { method: "POST", body: "{}" }));
   async function iniciarSesion(usuario, contrasena) {
     await autenticar(usuario, contrasena, true);
     try { return await acceso(); }
@@ -112,7 +111,6 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
     importarActual = importar; obtenerDatosActual = obtenerDatos;
     avisar("Progreso cargado de Supabase.");
   }
-  const operarPerfil = (operacion, datos) => api(`/rest/v1/rpc/${operacion}`, { method: "POST", body: JSON.stringify(datos) });
   function marcar(datos) {
     if (!conexion || pausa) return;
     conexion.pendiente = true;
@@ -284,8 +282,8 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
     } finally { ocupado = false; }
     await enviar(obtenerDatos);
   }
-  return { conectar, reanudar, marcar, subirLocal, salir, familyRecords,
-    iniciarSesion, acceso, abrirPartida, leerPartida: obtener, operarPerfil,
+  return { conectar, reanudar, marcar, subirLocal, salir, familyRecords, accounts,
+    iniciarSesion, acceso, abrirPartida, leerPartida: obtener,
     leerTienda: () => api("/rest/v1/valequest_catalogo_tienda?select=id,nombre,ranura,precio,imagen,capa,en_venta&order=nombre,id"),
     leerRender: () => api("/rest/v1/valequest_render_accesorio?select=id,tipo,capas,config&order=id"),
     leerAjustes: () => api("/rest/v1/valequest_render_ajustes?select=clave,valores&order=clave"),
@@ -301,7 +299,6 @@ export function crearNube({ almacenamiento, solicitar = fetch, estado, preguntas
       { cache: "no-store" }, true),
     tieneSesion: () => Boolean(sesion),
     usuarioSesion: () => sesion?.user?.id,
-    nombreSesion: () => typeof sesion?.user?.user_metadata?.name === "string" ? sesion.user.user_metadata.name.trim().slice(0, 40) || "Vale" : "Vale",
     compraPendiente: id => Boolean(conexion?.pendiente && !conexion.comprasConfirmadas?.includes(id)),
     perfil: () => conexion?.perfil ?? null,
     reintentar: datos => { cancelar(); void reanudar(importarActual, datos); },

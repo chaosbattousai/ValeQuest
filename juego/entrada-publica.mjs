@@ -1,3 +1,4 @@
+import { accessFromCopy, isPlayer, offlineCopy } from "./access.mjs";
 import { crearNube } from "./nube.mjs";
 import { abrirPanelAdulto } from "./panel-adulto.mjs";
 import { clavePerfil } from "./perfil.mjs";
@@ -46,16 +47,15 @@ function salir() {
 }
 
 async function mostrar(acceso, sinConexion = false) {
-  if (acceso.rol === "adulto") {
+  if (!isPlayer(acceso)) {
     almacenamiento.removeItem(claveAcceso);
     await abrirPanelAdulto(document.querySelector("#panel-adulto"), nube, acceso, salir);
   } else {
-    const { perfil_id: perfil, usuario_id: usuario } = acceso;
-    document.body.dataset.perfilJuego = perfil;
-    document.body.dataset.nombreJugador = nube.nombreSesion();
+    document.body.dataset.perfilJuego = acceso.profiles[0].id;
+    document.body.dataset.nombreJugador = acceso.name;
     document.body.dataset.sinConexion = String(sinConexion);
     await import("./entrenamiento.mjs");
-    if (!sinConexion) almacenamiento.setItem(claveAcceso, JSON.stringify({ perfil, usuario }));
+    if (!sinConexion) almacenamiento.setItem(claveAcceso, JSON.stringify(offlineCopy(acceso)));
     document.querySelector("#juego").hidden = false;
   }
   pantalla.hidden = true;
@@ -93,7 +93,7 @@ if (nube.tieneSesion()) {
       if ((error.status && error.status < 500) || !cache?.usuario || !cache?.perfil || cache.usuario !== nube.usuarioSesion()) throw error;
       const espacio = espacioPartida(cache.perfil, almacenamiento);
       if (!espacio.getItem(clavePerfil)) throw error;
-      acceso = { rol: "jugadora", perfil_id: cache.perfil, usuario_id: cache.usuario };
+      acceso = accessFromCopy(cache);
       sinConexion = true;
     }
     await mostrar(acceso, sinConexion);

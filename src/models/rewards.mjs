@@ -1,95 +1,95 @@
-// El saldo se cuenta en cobre: 1 por pregunta premiada (xpIds) más las bonificaciones de estudio.
-// Cada bonificación tiene un identificador por periodo o por logro: ese es su límite.
-// Cobre: aciertos. Plata: constancia (repaso diario, misión superada). Oro: grandes victorias (Gólem, Dragón).
+// The balance is counted in copper: 1 for each rewarded question (xpIds) plus the study bonuses.
+// Each bonus has an identifier for its period or its achievement: that is its limit.
+// Copper: right answers. Silver: constancy (daily review, mission passed). Gold: great victories (Golem, Dragon).
 import { currentRules, reaches, rulesOf } from "./game-rules.mjs";
-import { resultadoJefe } from "./boss-rules.mjs";
+import { bossResult } from "./boss-rules.mjs";
 
-// Versión 2: la moneda pasa de «una moneda» a cobre/plata/oro. Los aciertos conservan su valor (1 de cobre)
-// y las bonificaciones del repaso y el Dragón se valoran de nuevo (×10: antes 5 y 15, ahora 50 y 150 de cobre).
-export const VERSION_ECONOMIA = 2;
-export function migrarEconomia(datos) {
-  if (!datos || typeof datos !== "object" || (datos.economia ?? 1) >= VERSION_ECONOMIA) return datos;
-  const premios = Array.isArray(datos.premios)
-    ? datos.premios.map(premio => /^(repaso|dragon):/u.test(premio?.id) ? { ...premio, cantidad: premio.cantidad * 10 } : premio) : datos.premios;
-  return { ...datos, ...(premios === undefined ? {} : { premios }), economia: VERSION_ECONOMIA };
+// Version 2: from a single coin to copper, silver and gold. Right answers keep their value (1 copper)
+// and the bonuses of the review and the Dragon are valued again (×10: 5 and 15 before, 50 and 150 copper now).
+export const ECONOMY_VERSION = 2;
+export function migrateEconomy(data) {
+  if (!data || typeof data !== "object" || (data.economy ?? 1) >= ECONOMY_VERSION) return data;
+  const rewards = Array.isArray(data.rewards)
+    ? data.rewards.map(reward => /^(review|dragon):/u.test(reward?.id) ? { ...reward, count: reward.count * 10 } : reward) : data.rewards;
+  return { ...data, ...(rewards === undefined ? {} : { rewards }), economy: ECONOMY_VERSION };
 }
 
-const dos = n => String(n).padStart(2, "0");
-const dia = fecha => `${fecha.getFullYear()}-${dos(fecha.getMonth() + 1)}-${dos(fecha.getDate())}`;
-// La semana se identifica por su lunes, en hora local.
-const semana = fecha => dia(new Date(fecha.getFullYear(), fecha.getMonth(), fecha.getDate() - (fecha.getDay() + 6) % 7));
+const two = n => String(n).padStart(2, "0");
+const day = date => `${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())}`;
+// A week is identified by its Monday, in local time.
+const week = date => day(new Date(date.getFullYear(), date.getMonth(), date.getDate() - (date.getDay() + 6) % 7));
 
-export const oroTotal = datos => (datos.xpIds?.length ?? 0)
-  + (datos.premios ?? []).reduce((suma, premio) => suma + premio.cantidad, 0)
-  + (datos.ajustesOro ?? []).reduce((suma, ajuste) => suma + ajuste.cantidad, 0);
+export const totalCoins = data => (data.xpIds?.length ?? 0)
+  + (data.rewards ?? []).reduce((sum, reward) => sum + reward.count, 0)
+  + (data.coinAdjustments ?? []).reduce((sum, adjustment) => sum + adjustment.count, 0);
 
-export const ajustesOroValidos = lista => Array.isArray(lista)
-  && new Set(lista.map(ajuste => ajuste?.id)).size === lista.length
-  && lista.every(ajuste => typeof ajuste?.id === "string" && Number.isSafeInteger(ajuste.cantidad)
-    && ajuste.cantidad > 0 && typeof ajuste.motivo === "string" && Number.isSafeInteger(ajuste.momento));
+export const validCoinAdjustments = list => Array.isArray(list)
+  && new Set(list.map(adjustment => adjustment?.id)).size === list.length
+  && list.every(adjustment => typeof adjustment?.id === "string" && Number.isSafeInteger(adjustment.count)
+    && adjustment.count > 0 && typeof adjustment.reason === "string" && Number.isSafeInteger(adjustment.moment));
 
-function otorgar(datos, id, cantidad, momento) {
-  const lista = datos.premios ??= [];
-  if (lista.some(premio => premio.id === id)) return 0;
-  lista.push({ id, cantidad, momento });
-  return cantidad;
+function grant(data, id, count, moment) {
+  const list = data.rewards ??= [];
+  if (list.some(reward => reward.id === id)) return 0;
+  list.push({ id, count, moment });
+  return count;
 }
 
-// Un repaso espaciado premiado por día.
-export const premiarRepaso = (datos, ahora = Date.now()) =>
-  otorgar(datos, `repaso:${dia(new Date(ahora))}`, currentRules().dailyReviewReward, ahora);
+// One spaced review rewarded each day.
+export const rewardReview = (data, now = Date.now()) =>
+  grant(data, `review:${day(new Date(now))}`, currentRules().dailyReviewReward, now);
 
-// Un Dragón aprobado y premiado por materia y semana.
-export function premiarDragon(datos, materiaId, intento, ahora = Date.now()) {
-  const aciertos = intento.preguntas.filter(p => p.correcta).length;
-  if (!reaches(aciertos, intento.preguntas.length, rulesOf(intento).winPercent)) return 0;
-  return otorgar(datos, `dragon:${materiaId}:${semana(new Date(ahora))}`, currentRules().finalBossReward, ahora);
+// One passed Dragon rewarded for each subject and week.
+export function rewardDragon(data, subjectId, attempt, now = Date.now()) {
+  const rightCount = attempt.questions.filter(p => p.correct).length;
+  if (!reaches(rightCount, attempt.questions.length, rulesOf(attempt).winPercent)) return 0;
+  return grant(data, `dragon:${subjectId}:${week(new Date(now))}`, currentRules().finalBossReward, now);
 }
 
-// Los aciertos de combate que ya habían dado una moneda (preguntas repetidas) pagan 1 de cobre al terminar.
-// Un premio por intento: su identificador es la fecha de cierre, así que sincronizar o repetir no lo duplica.
-export const premiarRepeticiones = (datos, intento, ahora = Date.now()) => intento.cobreRepetido > 0
-  ? otorgar(datos, `combate:${intento.fecha}`, intento.cobreRepetido, ahora) : 0;
+// Right answers of a fight that had already given a coin (repeated questions) pay 1 copper at the end.
+// One reward per attempt: its identifier is the closing date, so syncing or repeating does not duplicate it.
+export const rewardRepeats = (data, attempt, now = Date.now()) => attempt.repeatedCopper > 0
+  ? grant(data, `fight:${attempt.date}`, attempt.repeatedCopper, now) : 0;
 
-// Una vez por misión: la primera vez que se supera (plata). Una vez por parcial: la primera victoria contra su Gólem (oro).
-export const premiarMision = (datos, temaId, ahora = Date.now()) => otorgar(datos, `mision:${temaId}`, currentRules().missionReward, ahora);
-// El Gólem completo paga lo que falte hasta el premio completo: lo ya cobrado por temas elegidos de ese parcial se descuenta.
-export function premiarGolem(datos, capituloId, ahora = Date.now()) {
-  const cobrado = (datos.premios ?? []).filter(premio => premio.id.startsWith(`golem-tema:${capituloId}:`))
-    .reduce((suma, premio) => suma + premio.cantidad, 0);
-  const resto = currentRules().bossReward - cobrado;
-  return resto > 0 ? otorgar(datos, `golem:${capituloId}`, resto, ahora) : 0;
+// Once per mission: the first time it is passed (silver). Once per term: the first victory against its Golem (gold).
+export const rewardMission = (data, topicId, now = Date.now()) => grant(data, `mission:${topicId}`, currentRules().missionReward, now);
+// The whole Golem pays what is left up to the full reward: what the chosen topics of that term already paid is taken off.
+export function rewardGolem(data, termId, now = Date.now()) {
+  const claimed = (data.rewards ?? []).filter(reward => reward.id.startsWith(`golem-topic:${termId}:`))
+    .reduce((sum, reward) => sum + reward.count, 0);
+  const rest = currentRules().bossReward - claimed;
+  return rest > 0 ? grant(data, `golem:${termId}`, rest, now) : 0;
 }
 
-// Gólem de temas elegidos: cada tema paga una porción del premio completo (redondeada hacia abajo), una sola vez.
-export const oroPorTema = (totalTemas, { bossReward, chosenTopicsPercent } = currentRules()) =>
-  totalTemas > 0 ? Math.floor(chosenTopicsPercent * bossReward / 100 / totalTemas) : 0;
+// Golem of chosen topics: each topic pays a part of the full reward (rounded down), only once.
+export const goldPerTopic = (topicTotal, { bossReward, chosenTopicsPercent } = currentRules()) =>
+  topicTotal > 0 ? Math.floor(chosenTopicsPercent * bossReward / 100 / topicTotal) : 0;
 
-// No paga si el Gólem completo de ese parcial ya se cobró.
-export function premiarGolemElegido(datos, capituloId, temasElegidos, totalTemas, ahora = Date.now()) {
-  if ((datos.premios ?? []).some(premio => premio.id === `golem:${capituloId}`)) return 0;
-  const parte = oroPorTema(totalTemas);
-  if (!parte) return 0;
-  return temasElegidos.reduce((suma, temaId) => suma + otorgar(datos, `golem-tema:${capituloId}:${temaId}`, parte, ahora), 0);
+// It pays nothing when the whole Golem of that term was already collected.
+export function rewardChosenGolem(data, termId, chosenTopics, topicTotal, now = Date.now()) {
+  if ((data.rewards ?? []).some(reward => reward.id === `golem:${termId}`)) return 0;
+  const part = goldPerTopic(topicTotal);
+  if (!part) return 0;
+  return chosenTopics.reduce((sum, topicId) => sum + grant(data, `golem-topic:${termId}:${topicId}`, part, now), 0);
 }
 
-// Recorre en orden las victorias contra el Gólem de un parcial y devuelve los premios nuevos. Repetirlo no duplica.
-// `temas` es la lista de ids de tema del parcial (o solo cuántos son); con la lista, los temas elegidos que no son del parcial no pagan.
-export function premiarGolems(datos, capituloId, temas, simulacros, ahora = Date.now()) {
-  const ids = Array.isArray(temas) ? temas : null;
-  const totalTemas = ids ? ids.length : temas;
-  const antes = (datos.premios ?? []).length;
-  for (const intento of simulacros ?? []) {
-    if (!intento.combate || !intento.seleccion?.includes(capituloId) || !resultadoJefe(intento).victoria) continue;
-    if (intento.temasElegidos === undefined) premiarGolem(datos, capituloId, ahora);
-    else if (Array.isArray(intento.temasElegidos)) {
-      const propios = ids ? intento.temasElegidos.filter(id => ids.includes(id)) : intento.temasElegidos;
-      premiarGolemElegido(datos, capituloId, [...new Set(propios)], totalTemas, ahora);
+// Goes through the victories against the Golem of a term in order and returns the new rewards. Repeating it duplicates nothing.
+// `topics` is the list of topic ids of the term (or just how many there are); with the list, chosen topics of other terms do not pay.
+export function rewardGolems(data, termId, topics, exams, now = Date.now()) {
+  const ids = Array.isArray(topics) ? topics : null;
+  const topicTotal = ids ? ids.length : topics;
+  const before = (data.rewards ?? []).length;
+  for (const attempt of exams ?? []) {
+    if (!attempt.fight || !attempt.selection?.includes(termId) || !bossResult(attempt).victory) continue;
+    if (attempt.chosenTopics === undefined) rewardGolem(data, termId, now);
+    else if (Array.isArray(attempt.chosenTopics)) {
+      const own = ids ? attempt.chosenTopics.filter(id => ids.includes(id)) : attempt.chosenTopics;
+      rewardChosenGolem(data, termId, [...new Set(own)], topicTotal, now);
     }
   }
-  return (datos.premios ?? []).slice(antes).map(({ id, cantidad }) => ({ id, cantidad }));
+  return (data.rewards ?? []).slice(before).map(({ id, count }) => ({ id, count }));
 }
 
-export const premiosValidos = lista => Array.isArray(lista)
-  && new Set(lista.map(p => p?.id)).size === lista.length
-  && lista.every(p => typeof p?.id === "string" && Number.isInteger(p.cantidad) && p.cantidad > 0 && Number.isSafeInteger(p.momento));
+export const validRewards = list => Array.isArray(list)
+  && new Set(list.map(p => p?.id)).size === list.length
+  && list.every(p => typeof p?.id === "string" && Number.isInteger(p.count) && p.count > 0 && Number.isSafeInteger(p.moment));

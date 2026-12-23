@@ -1,7 +1,7 @@
-import { escapar as e } from "./dialogs.mjs";
+import { escape as e } from "./dialogs.mjs";
 import { can } from "../models/access.mjs";
 
-const card = (title, body) => `<section class="pa-tarjeta"><header class="pa-tarjeta-cab"><div><h2>${title}</h2></div></header>${body}</section>`;
+const card = (title, body) => `<section class="pa-card"><header class="pa-card-head"><div><h2>${title}</h2></div></header>${body}</section>`;
 const option = (id, name, selected) => `<option value="${e(id)}"${id === selected ? " selected" : ""}>${e(name)}</option>`;
 const passwordField = (label, name, required = true) =>
   `<label>${label} <input name="${name}" type="password" autocomplete="new-password" minlength="8" maxlength="72"${required ? " required" : ""}></label>`;
@@ -16,7 +16,7 @@ function accountRow(account, { roles, access }) {
 }
 
 export function accountsList({ accounts, roles }, access) {
-  return `<div class="ac-scroll"><table class="pv-tabla"><thead><tr><th scope="col">Nombre</th><th scope="col">Usuario</th><th scope="col">Rol</th><th scope="col">Acciones</th></tr></thead>
+  return `<div class="ac-scroll"><table class="pv-table"><thead><tr><th scope="col">Nombre</th><th scope="col">Usuario</th><th scope="col">Rol</th><th scope="col">Acciones</th></tr></thead>
     <tbody>${accounts.map(account => accountRow(account, { roles, access })).join("")}</tbody></table></div>
     <button type="button" class="primary" data-accounts="new-account">Nueva cuenta</button>`;
 }
@@ -39,7 +39,7 @@ export function accountForm({ roles }, access, account, role) {
 
 export function rolesList({ roles, permissions }) {
   const names = role => role.id === "player" ? "Jugar" : permissions.filter(item => role.permission_ids.includes(item.id)).map(item => item.name).join(", ");
-  return `<ul class="pv-lista ac-roles">${roles.map(role => `<li><strong>${e(role.name)}</strong><p>${e(names(role))}</p>
+  return `<ul class="pv-list ac-roles">${roles.map(role => `<li><strong>${e(role.name)}</strong><p>${e(names(role))}</p>
     ${role.is_locked ? "" : `<button type="button" data-edit-role="${e(role.id)}" aria-label="Editar rol ${e(role.name)}">Editar</button>
       <button type="button" data-delete-role="${e(role.id)}" aria-label="Eliminar rol ${e(role.name)}">Eliminar</button>`}</li>`).join("")}</ul>
     <button type="button" class="primary" data-accounts="new-role">Nuevo rol</button>`;

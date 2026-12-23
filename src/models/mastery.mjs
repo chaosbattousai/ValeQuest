@@ -1,22 +1,22 @@
 import { currentRules } from "./game-rules.mjs";
 
-export function dominio(muestras) {
-  if (muestras.length < 3) return "Sin evaluar";
-  const ordenadas = [...muestras].sort((a, b) => a.momento - b.momento).slice(-12);
-  let peso = 0;
-  let puntos = 0;
-  ordenadas.forEach((muestra, i) => {
+export function mastery(samples) {
+  if (samples.length < 3) return "Sin evaluar";
+  const ordered = [...samples].sort((a, b) => a.moment - b.moment).slice(-12);
+  let weight = 0;
+  let points = 0;
+  ordered.forEach((sample, i) => {
     const factor = i + 1;
-    peso += factor;
-    puntos += factor * (muestra.estado === "correcta" ? (muestra.ayudas.length ? .5 : 1) : 0);
+    weight += factor;
+    points += factor * (sample.status === "correct" ? (sample.helps.length ? .5 : 1) : 0);
   });
-  return `${Math.round(100 * puntos / peso)} %`;
+  return `${Math.round(100 * points / weight)} %`;
 }
 
-export function conceptosParaRepaso(datos, repasos, ahora, { reviewAfterDays, masteryPercent } = currentRules()) {
-  return [...new Set(datos.map(d => d.conceptoId))].filter(id => {
-    const evidencia = datos.filter(d => d.conceptoId === id);
-    const ultima = Math.max(...evidencia.map(d => d.momento), repasos[id] ?? 0);
-    return Number.parseInt(dominio(evidencia), 10) >= masteryPercent && ahora - ultima >= reviewAfterDays * 86400000;
+export function conceptsForReview(data, reviews, now, { reviewAfterDays, masteryPercent } = currentRules()) {
+  return [...new Set(data.map(d => d.conceptId))].filter(id => {
+    const evidence = data.filter(d => d.conceptId === id);
+    const last = Math.max(...evidence.map(d => d.moment), reviews[id] ?? 0);
+    return Number.parseInt(mastery(evidence), 10) >= masteryPercent && now - last >= reviewAfterDays * 86400000;
   });
 }

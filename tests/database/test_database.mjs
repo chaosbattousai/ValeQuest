@@ -42,13 +42,13 @@ async function migrate(beforeMigration) {
   return db;
 }
 
-const seedUsers = `insert into auth.users values ('${ids.player}', 'player@example.invalid', now()), ('${ids.adult}', 'adult@example.invalid', now()),
+const seedUsers = profiles => `insert into auth.users values ('${ids.player}', 'player@example.invalid', now()), ('${ids.adult}', 'adult@example.invalid', now()),
   ('${ids.readerAdult}', 'reader@example.invalid', now()), ('${ids.stranger}', 'stranger@example.invalid', now());
-  insert into public.valequest_perfiles (id) values ('${ids.profile}'), ('${ids.otherProfile}');`;
+  insert into public.${profiles} (id) values ('${ids.profile}'), ('${ids.otherProfile}');`;
 
 // Accounts as they were before roles existed, to test the migrations over existing data.
 export async function seedLegacyAccounts(db, game = '{"version":2,"xpIds":[]}') {
-  await db.exec(`${seedUsers}
+  await db.exec(`${seedUsers("valequest_perfiles")}
     insert into public.valequest_accesos values ('${ids.profile}', '${ids.player}', 'jugadora', false),
       ('${ids.profile}', '${ids.adult}', 'adulto', true), ('${ids.profile}', '${ids.readerAdult}', 'adulto', false),
       ('${ids.otherProfile}', '${ids.stranger}', 'adulto', true);`);
@@ -56,13 +56,13 @@ export async function seedLegacyAccounts(db, game = '{"version":2,"xpIds":[]}') 
 }
 
 export async function seedAccounts(db) {
-  await db.exec(`${seedUsers}
+  await db.exec(`${seedUsers("profiles")}
     insert into public.accounts (user_id, display_name, role_id) values ('${ids.player}', 'Vale', 'player'),
       ('${ids.adult}', 'Ana', 'administrator'), ('${ids.readerAdult}', 'Leo', 'adult'), ('${ids.stranger}', 'Eva', 'administrator');
     insert into public.account_profiles (user_id, profile_id, is_player) values ('${ids.player}', '${ids.profile}', true),
       ('${ids.adult}', '${ids.profile}', false), ('${ids.readerAdult}', '${ids.profile}', false), ('${ids.stranger}', '${ids.otherProfile}', false);
-    insert into valequest_privado.alias_jugadora (perfil_id, alias) values ('${ids.profile}', 'vale');
-    insert into public.saved_games (profile_id, economy) select id, 2 from public.valequest_perfiles;`);
+    insert into private.player_logins (profile_id, login) values ('${ids.profile}', 'vale');
+    insert into public.saved_games (profile_id, economy) select id, 2 from public.profiles;`);
 }
 
 export const signIn = (db, userId) => db.exec(`reset role; set role authenticated;

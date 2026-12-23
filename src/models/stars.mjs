@@ -1,50 +1,50 @@
-// Estrellas por tema: cuántas preguntas distintas del banco ha acertado Vale alguna vez.
-// Las estrellas nunca bajan: se guarda el máximo alcanzado en `datos.estrellasTema`.
+// Stars of a topic: how many different questions of its bank the player has ever answered right.
+// The stars never go down: the best ever is saved in `topicStars`.
 import { askable } from "./content-model.mjs";
 import { currentRules, neededFor } from "./game-rules.mjs";
 
-export const preguntasParaEstrella = (total, n, { topicOneStarPercent, topicTwoStarPercent, topicThreeStarPercent } = currentRules()) =>
+export const questionsForStar = (total, n, { topicOneStarPercent, topicTwoStarPercent, topicThreeStarPercent } = currentRules()) =>
   neededFor(total, [topicOneStarPercent, topicTwoStarPercent, topicThreeStarPercent][n - 1]);
 
-export function estrellasDe(exitos, total) {
+export function starsOf(successes, total) {
   if (!(total > 0)) return 0;
-  return [3, 2, 1].find(n => exitos >= preguntasParaEstrella(total, n)) ?? 0;
+  return [3, 2, 1].find(n => successes >= questionsForStar(total, n)) ?? 0;
 }
 
-// Preguntas que faltan para la siguiente estrella; `null` si ya tiene las 3 o no hay banco.
-export function faltanParaSiguiente(exitos, total, desde = estrellasDe(exitos, total)) {
-  if (!(total > 0) || desde >= 3) return null;
-  return Math.max(0, preguntasParaEstrella(total, desde + 1) - exitos);
+// Questions left for the next star; `null` with the 3 stars or without a bank.
+export function missingForNext(successes, total, from = starsOf(successes, total)) {
+  if (!(total > 0) || from >= 3) return null;
+  return Math.max(0, questionsForStar(total, from + 1) - successes);
 }
 
-export function exitosDelTema(xpIds, tema) {
-  const banco = new Set(askable(tema).map(pregunta => pregunta.id));
-  return new Set([...xpIds ?? []].filter(id => banco.has(id))).size;
+export function topicSuccesses(xpIds, topic) {
+  const bank = new Set(askable(topic).map(question => question.id));
+  return new Set([...xpIds ?? []].filter(id => bank.has(id))).size;
 }
 
-const guardadas = datos => datos.estrellasTema !== null && typeof datos.estrellasTema === "object" && !Array.isArray(datos.estrellasTema)
-  ? datos.estrellasTema : {};
-const valida = n => Number.isInteger(n) && n >= 0 && n <= 3;
+const savedStars = data => data.topicStars !== null && typeof data.topicStars === "object" && !Array.isArray(data.topicStars)
+  ? data.topicStars : {};
+const valid = n => Number.isInteger(n) && n >= 0 && n <= 3;
 
-export function estrellasDeTema(datos, tema) {
-  const exitos = exitosDelTema(datos.xpIds, tema);
-  const total = askable(tema).length;
-  const guardada = guardadas(datos)[tema.id];
-  const estrellas = Math.max(valida(guardada) ? guardada : 0, estrellasDe(exitos, total));
-  return { estrellas, exitos, total, faltan: faltanParaSiguiente(exitos, total, estrellas) };
+export function topicStarsOf(data, topic) {
+  const successes = topicSuccesses(data.xpIds, topic);
+  const total = askable(topic).length;
+  const saved = savedStars(data)[topic.id];
+  const stars = Math.max(valid(saved) ? saved : 0, starsOf(successes, total));
+  return { stars, successes, total, missing: missingForNext(successes, total, stars) };
 }
 
-// Sube el máximo guardado de cada tema y devuelve los que subieron.
-export function registrarEstrellas(datos, temas) {
-  const subidas = [];
-  for (const tema of temas) {
-    const previa = guardadas(datos)[tema.id];
-    const desde = valida(previa) ? previa : 0;
-    const { estrellas } = estrellasDeTema(datos, tema);
-    if (estrellas <= desde) continue;
-    if (guardadas(datos) !== datos.estrellasTema) datos.estrellasTema = {};
-    datos.estrellasTema[tema.id] = estrellas;
-    subidas.push({ temaId: tema.id, desde, hasta: estrellas });
+// Raises the saved best of each topic and returns the ones that went up.
+export function recordStars(data, topics) {
+  const uploads = [];
+  for (const topic of topics) {
+    const previous = savedStars(data)[topic.id];
+    const from = valid(previous) ? previous : 0;
+    const { stars } = topicStarsOf(data, topic);
+    if (stars <= from) continue;
+    if (savedStars(data) !== data.topicStars) data.topicStars = {};
+    data.topicStars[topic.id] = stars;
+    uploads.push({ topicId: topic.id, from, until: stars });
   }
-  return subidas;
+  return uploads;
 }

@@ -1,8 +1,8 @@
 // Reads what the player typed or chose in one control of a question. Undefined when the control is not part of the answer.
 export function draftFromControl(control, question, previous) {
-  if (control.type === "radio") return question.tipo === "verdadero-falso" ? control.value === "true" : control.value;
-  if (control.type === "checkbox" && question.tipo === "seleccion-multiple") {
-    return [...control.form.querySelectorAll('input[name="opcion"]:checked')].map(input => input.value);
+  if (control.type === "radio") return question.type === "true_false" ? control.value === "true" : control.value;
+  if (control.type === "checkbox" && question.type === "multiple_choice") {
+    return [...control.form.querySelectorAll('input[name="option"]:checked')].map(input => input.value);
   }
   if (control.type === "text") return control.value;
   if (control.tagName === "SELECT") return { ...previous, [control.name]: control.value };

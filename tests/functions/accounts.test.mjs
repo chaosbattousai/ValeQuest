@@ -63,7 +63,7 @@ test("needs a valid session and valid data", async () => {
   assert.equal(calls.length, 0);
   assert.equal((await setup({ "GET /auth/v1/user": [401, {}] }).post(player)).status, 401);
   assert.equal((await setup({ "GET /auth/v1/user": [502, {}] }).post(player)).status, 503);
-  for (const input of [null, {}, { action: "constructor" }, { ...adult, email: "sol" }, { ...adult, password: "corta" }, { ...adult, password: "ñ".repeat(40) },
+  for (const input of [null, {}, { action: "constructor" }, { ...adult, email: "sol" }, { ...adult, password: "short" }, { ...adult, password: "ñ".repeat(40) },
     { ...adult, name: 5 }, { action: "change_login", user_id: "../x", password: adult.password }, { action: "change_login", user_id: userId }]) {
     const { status, message } = await setup().post(input);
     assert.equal(status, 400, JSON.stringify(input)); assert.ok(message);

@@ -1,14 +1,14 @@
-export function normalizarSprites(recursos) {
-  const states = Object.fromEntries(Object.entries(recursos.states).map(([nombre, pose]) => [
-    nombre, typeof pose === "string" ? { src: pose } : { ...pose }
+export function normalizeSprites(resources) {
+  const states = Object.fromEntries(Object.entries(resources.states).map(([name, pose]) => [
+    name, typeof pose === "string" ? { src: pose } : { ...pose }
   ]));
-  const reposo = states[recursos.fallback ?? "idle"] ?? states.idle;
-  if (!reposo?.src) throw new Error("Falta la pose de reposo de Loki.");
-  if (!states.blink) states.blink = { ...reposo };
+  const rest = states[resources.fallback ?? "idle"] ?? states.idle;
+  if (!rest?.src) throw new Error("Falta la pose de reposo de Loki.");
+  if (!states.blink) states.blink = { ...rest };
   return {
-    ...recursos,
-    width: recursos.width ?? recursos.canvas?.width,
-    height: recursos.height ?? recursos.canvas?.height,
+    ...resources,
+    width: resources.width ?? resources.canvas?.width,
+    height: resources.height ?? resources.canvas?.height,
     states
   };
 }

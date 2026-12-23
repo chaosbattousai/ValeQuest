@@ -1,33 +1,33 @@
-export function evidenciasDe(datos, temas, { historial = false } = {}) {
-  const resultado = new Map();
-  for (const [id, entrada] of temas) {
-    const bancoTema = new Map(entrada.tema.preguntas.map(p => [p.id, p]));
-    const intentos = [datos.misiones[id], ...(datos.historial[id] ?? [])].filter(Boolean);
-    for (const intento of intentos) {
-      const fichas = [...Object.entries(intento.preguntas),
-        ...[...(intento.refuerzosAnteriores ?? []), intento.refuerzo].filter(Boolean).flatMap(r => r.ejercicios.map(ej => [ej.preguntaId, ej.ficha]))];
-      for (const [preguntaId, ficha] of fichas) {
-        const primera = ficha.revisiones[0];
-        if (!primera || !bancoTema.has(preguntaId)) continue;
-        const clave = historial ? `${preguntaId}:${primera.momento}` : preguntaId;
-        const previa = resultado.get(clave);
-        if (!previa || primera.momento > previa.momento) resultado.set(clave, {
-          ...primera, preguntaId, temaId: id, conceptoId: bancoTema.get(preguntaId).conceptoId, materiaId: entrada.materia.id
+export function evidenceOf(data, topics, { history = false } = {}) {
+  const result = new Map();
+  for (const [id, entry] of topics) {
+    const topicBank = new Map(entry.topic.questions.map(p => [p.id, p]));
+    const attempts = [data.missions[id], ...(data.history[id] ?? [])].filter(Boolean);
+    for (const attempt of attempts) {
+      const cards = [...Object.entries(attempt.questions),
+        ...[...(attempt.previousReinforcements ?? []), attempt.reinforcement].filter(Boolean).flatMap(r => r.exercises.map(example => [example.questionId, example.card]))];
+      for (const [questionId, card] of cards) {
+        const first = card.checks[0];
+        if (!first || !topicBank.has(questionId)) continue;
+        const key = history ? `${questionId}:${first.moment}` : questionId;
+        const previous = result.get(key);
+        if (!previous || first.moment > previous.moment) result.set(key, {
+          ...first, questionId, topicId: id, conceptId: topicBank.get(questionId).conceptId, subjectId: entry.subject.id
         });
       }
     }
   }
-  for (const intento of datos.simulacros ?? []) {
-    for (const ficha of intento.preguntas) {
-      const fecha = Date.parse(ficha.fecha ?? intento.fecha);
-      const entrada = temas.get(ficha.temaId);
-      const modulo = entrada?.capitulo ?? entrada?.modulo;
-      const pregunta = modulo?.id === ficha.capituloId ? entrada.tema.preguntas.find(p => p.id === ficha.id) : null;
-      const clave = historial ? `${ficha.id}:${fecha}` : ficha.id;
-      if (!entrada || !pregunta || !fecha || (resultado.get(clave)?.momento ?? 0) >= fecha) continue;
-      resultado.set(clave, { preguntaId: ficha.id, temaId: ficha.temaId, conceptoId: pregunta.conceptoId,
-        materiaId: entrada.materia.id, estado: ficha.correcta ? "correcta" : "incorrecta", ayudas: [], momento: fecha });
+  for (const attempt of data.exams ?? []) {
+    for (const card of attempt.questions) {
+      const date = Date.parse(card.date ?? attempt.date);
+      const entry = topics.get(card.topicId);
+      const module = entry?.term ?? entry?.module;
+      const question = module?.id === card.termId ? entry.topic.questions.find(p => p.id === card.id) : null;
+      const key = history ? `${card.id}:${date}` : card.id;
+      if (!entry || !question || !date || (result.get(key)?.moment ?? 0) >= date) continue;
+      result.set(key, { questionId: card.id, topicId: card.topicId, conceptId: question.conceptId,
+        subjectId: entry.subject.id, status: card.correct ? "correct" : "incorrect", helps: [], moment: date });
     }
   }
-  return [...resultado.values()];
+  return [...result.values()];
 }

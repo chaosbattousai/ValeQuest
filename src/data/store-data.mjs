@@ -8,11 +8,11 @@ export function createStoreData(request) {
   const { rpc, update, remove, upload } = createTableRequests(request);
   return {
     read: () => rpc("read_store"),
-    image: path => request(`${bucket}/authenticated/valequest-tienda/${path.split("/").map(encodeURIComponent).join("/")}`, { cache: "no-store" }, true),
+    image: path => request(`${bucket}/authenticated/store-images/${path.split("/").map(encodeURIComponent).join("/")}`, { cache: "no-store" }, true),
     async uploadImage(file) {
       if (file.type !== "image/png") throw new Error("Usa una imagen PNG.");
       const path = `items/${await imageName(file, maxImageBytes)}`;
-      await upload(`${bucket}/valequest-tienda/${path}`, file);
+      await upload(`${bucket}/store-images/${path}`, file);
       return path;
     },
     saveSlot: ({ id, revision, name, position }) => update("store_slots", { id, revision }, { name, position }),

@@ -1,100 +1,101 @@
 // The shape of the saved game: which games are valid, how older ones are brought up to date and what a copy file holds.
-import { registro, restaurarMision } from "./missions.mjs";
-import { evaluar } from "./exercises.mjs";
-import { ajustesOroValidos, migrarEconomia, premiosValidos, VERSION_ECONOMIA } from "./rewards.mjs";
+import { record, restoreMission } from "./missions.mjs";
+import { evaluate } from "./exercises.mjs";
+import { validCoinAdjustments, migrateEconomy, validRewards, ECONOMY_VERSION } from "./rewards.mjs";
 import { validAttemptRules } from "./game-rules.mjs";
-import { comprasValidas, equipoValido } from "./purchases.mjs";
+import { validPurchases, validEquipment } from "./purchases.mjs";
+import { currentCopy } from "./legacy-game.mjs";
 
-const formato = "valequest-progreso";
+const format = "valequest-progress";
 const version = 2;
-export const nuevoPerfil = () => ({ version, economia: VERSION_ECONOMIA, temaActivo: null, misiones: {}, historial: {}, preferencias: {} });
+export const newGame = () => ({ version, economy: ECONOMY_VERSION, activeTopicId: null, missions: {}, history: {}, preferences: {} });
 
-function migrarV1(anterior, temas, ahora) {
-  if (!registro(anterior.misiones)) return null;
-  for (const [id, mision] of Object.entries(anterior.misiones)) {
-    if (!registro(mision?.preguntas)) return null;
-    const banco = new Map(temas.get(id)?.preguntas.map(p => [p.id, p]) ?? []);
-    mision.ayudas = [];
-    mision.refuerzo = null;
-    mision.refuerzosAnteriores = [];
-    for (const [preguntaId, ficha] of Object.entries(mision.preguntas)) {
-      if (!registro(ficha)) return null;
-      ficha.ayudas = Number.isInteger(ficha.pistasVistas) && ficha.pistasVistas > 0
-        ? Array.from({ length: Math.min(ficha.pistasVistas, 2) }, (_, i) => `pista-${i + 1}`) : [];
-      if (banco.get(preguntaId)?.mostrarSolucionAlFallar && ficha.revision?.estado === "incorrecta") {
-        ficha.ayudas.push("solucion");
+function migrateV1(previous, topics, now) {
+  if (!record(previous.missions)) return null;
+  for (const [id, mission] of Object.entries(previous.missions)) {
+    if (!record(mission?.questions)) return null;
+    const bank = new Map(topics.get(id)?.questions.map(p => [p.id, p]) ?? []);
+    mission.helps = [];
+    mission.reinforcement = null;
+    mission.previousReinforcements = [];
+    for (const [questionId, card] of Object.entries(mission.questions)) {
+      if (!record(card)) return null;
+      card.helps = Number.isInteger(card.hintsSeen) && card.hintsSeen > 0
+        ? Array.from({ length: Math.min(card.hintsSeen, 2) }, (_, i) => `hint-${i + 1}`) : [];
+      if (bank.get(questionId)?.showSolutionOnMiss && card.check?.status === "incorrect") {
+        card.helps.push("solution");
       }
-      ficha.ayudaEn = ficha.ayudas.length ? ahora : 0;
-      ficha.revisiones = ficha.revision ? [{ ...ficha.revision, ayudas: [...ficha.ayudas], momento: ahora }] : [];
+      card.helpedAt = card.helps.length ? now : 0;
+      card.checks = card.check ? [{ ...card.check, helps: [...card.helps], moment: now }] : [];
     }
   }
-  return { ...anterior, version, historial: {}, preferencias: {} };
+  return { ...previous, version, history: {}, preferences: {} };
 }
 
-export function validarPerfil(perfil, temas) {
-  if (!registro(perfil) || perfil.version !== version || !registro(perfil.misiones) || !registro(perfil.historial)
-    || !registro(perfil.preferencias)
-    || [perfil.preferencias.lokiMovil, perfil.preferencias.lokiEscritorio].some(valor => valor !== undefined && typeof valor !== "boolean")
-    || (perfil.temaActivo !== null && (typeof perfil.temaActivo !== "string" || !Object.hasOwn(perfil.misiones, perfil.temaActivo)))) return false;
-  const preguntas = new Map([...temas.values()].flatMap(tema => tema.preguntas.map(p => [p.id, { pregunta: p, temaId: tema.id }])));
-  if (perfil.xpIds !== undefined && (!Array.isArray(perfil.xpIds)
-    || new Set(perfil.xpIds).size !== perfil.xpIds.length || !perfil.xpIds.every(id => preguntas.has(id)))) return false;
-  if (perfil.estrellasTema !== undefined && !registro(perfil.estrellasTema)) return false; // los valores fuera de rango se descartan al leer
-  if (perfil.economia !== undefined && perfil.economia !== VERSION_ECONOMIA) return false;
-  if (perfil.premios !== undefined && !premiosValidos(perfil.premios)) return false;
-  if (perfil.ajustesOro !== undefined && !ajustesOroValidos(perfil.ajustesOro)) return false;
-  if (!comprasValidas(perfil) || !equipoValido(perfil)) return false;
-  if (perfil.hitosLogros !== undefined && (!Array.isArray(perfil.hitosLogros)
-    || new Set(perfil.hitosLogros).size !== perfil.hitosLogros.length
-    || !perfil.hitosLogros.every(id => typeof id === "string" && /^(mundo|parcial|enfrentar-jefe|enfrentar-dragon):[a-z0-9-]+$/u.test(id)))) return false;
-  const validarSimulacro = (intento, activo) => registro(intento) && ["jefe", "dragon"].includes(intento.tipo)
-    && (intento.id === undefined || typeof intento.id === "string") && validAttemptRules(intento.rules)
-    && Array.isArray(intento.seleccion) && intento.seleccion.length > 0 && intento.seleccion.every(id => typeof id === "string")
-    && Array.isArray(intento.preguntas) && intento.preguntas.length > 0
-    && Number.isInteger(intento.indice) && (activo ? intento.indice >= 0 && intento.indice < intento.preguntas.length : intento.indice === intento.preguntas.length)
-    && (activo || typeof intento.fecha === "string")
-    && (intento.temasElegidos === undefined || (Array.isArray(intento.temasElegidos) && intento.temasElegidos.every(id => typeof id === "string")))
-    && intento.preguntas.every((ficha, i) => {
-      const entrada = preguntas.get(ficha?.id);
-      if (!entrada || entrada.temaId !== ficha.temaId || typeof ficha.capituloId !== "string" || !Array.isArray(ficha.opciones)) return false;
-      const opciones = entrada.pregunta.opciones?.map(o => o.id) ?? [];
-      if (ficha.opciones.length !== opciones.length || new Set(ficha.opciones).size !== opciones.length
-        || !ficha.opciones.every(id => opciones.includes(id))) return false;
-      const elementos = entrada.pregunta.elementos?.map(o => o.id) ?? [];
-      if (elementos.length && (!Array.isArray(ficha.elementos) || ficha.elementos.length !== elementos.length
-        || new Set(ficha.elementos).size !== elementos.length || !ficha.elementos.every(id => elementos.includes(id)))) return false;
-      if (i >= intento.indice) return ficha.respuesta === null && ficha.correcta === null;
-      return typeof ficha.correcta === "boolean" && evaluar(entrada.pregunta, ficha.respuesta).estado === (ficha.correcta ? "correcta" : "incorrecta");
+export function validateProfile(profile, topics) {
+  if (!record(profile) || profile.version !== version || !record(profile.missions) || !record(profile.history)
+    || !record(profile.preferences)
+    || [profile.preferences.lokiPhone, profile.preferences.lokiDesktop].some(value => value !== undefined && typeof value !== "boolean")
+    || (profile.activeTopicId !== null && (typeof profile.activeTopicId !== "string" || !Object.hasOwn(profile.missions, profile.activeTopicId)))) return false;
+  const questions = new Map([...topics.values()].flatMap(topic => topic.questions.map(p => [p.id, { question: p, topicId: topic.id }])));
+  if (profile.xpIds !== undefined && (!Array.isArray(profile.xpIds)
+    || new Set(profile.xpIds).size !== profile.xpIds.length || !profile.xpIds.every(id => questions.has(id)))) return false;
+  if (profile.topicStars !== undefined && !record(profile.topicStars)) return false; // values out of range are left out when they are read
+  if (profile.economy !== undefined && profile.economy !== ECONOMY_VERSION) return false;
+  if (profile.rewards !== undefined && !validRewards(profile.rewards)) return false;
+  if (profile.coinAdjustments !== undefined && !validCoinAdjustments(profile.coinAdjustments)) return false;
+  if (!validPurchases(profile) || !validEquipment(profile)) return false;
+  if (profile.achievementMilestones !== undefined && (!Array.isArray(profile.achievementMilestones)
+    || new Set(profile.achievementMilestones).size !== profile.achievementMilestones.length
+    || !profile.achievementMilestones.every(id => typeof id === "string" && /^(subject|term|face-boss|face-dragon):[a-z0-9-]+$/u.test(id)))) return false;
+  const validateExam = (attempt, active) => record(attempt) && ["boss", "dragon"].includes(attempt.type)
+    && (attempt.id === undefined || typeof attempt.id === "string") && validAttemptRules(attempt.rules)
+    && Array.isArray(attempt.selection) && attempt.selection.length > 0 && attempt.selection.every(id => typeof id === "string")
+    && Array.isArray(attempt.questions) && attempt.questions.length > 0
+    && Number.isInteger(attempt.index) && (active ? attempt.index >= 0 && attempt.index < attempt.questions.length : attempt.index === attempt.questions.length)
+    && (active || typeof attempt.date === "string")
+    && (attempt.chosenTopics === undefined || (Array.isArray(attempt.chosenTopics) && attempt.chosenTopics.every(id => typeof id === "string")))
+    && attempt.questions.every((card, i) => {
+      const entry = questions.get(card?.id);
+      if (!entry || entry.topicId !== card.topicId || typeof card.termId !== "string" || !Array.isArray(card.options)) return false;
+      const options = entry.question.options?.map(o => o.id) ?? [];
+      if (card.options.length !== options.length || new Set(card.options).size !== options.length
+        || !card.options.every(id => options.includes(id))) return false;
+      const items = entry.question.items?.map(o => o.id) ?? [];
+      if (items.length && (!Array.isArray(card.items) || card.items.length !== items.length
+        || new Set(card.items).size !== items.length || !card.items.every(id => items.includes(id)))) return false;
+      if (i >= attempt.index) return card.answer === null && card.correct === null;
+      return typeof card.correct === "boolean" && evaluate(entry.question, card.answer).status === (card.correct ? "correct" : "incorrect");
     });
-  if (perfil.simulacroActivo != null && !validarSimulacro(perfil.simulacroActivo, true)) return false;
-  if (perfil.simulacrosMateria !== undefined && (!registro(perfil.simulacrosMateria) ||
-    !Object.values(perfil.simulacrosMateria).every(intento => validarSimulacro(intento, true)))) return false;
-  if (perfil.simulacrosAlternativos !== undefined && (!Array.isArray(perfil.simulacrosAlternativos) ||
-    !perfil.simulacrosAlternativos.every(intento => validarSimulacro(intento, true)))) return false;
-  if (perfil.simulacrosAbandonados !== undefined && (!Array.isArray(perfil.simulacrosAbandonados) ||
-    !perfil.simulacrosAbandonados.every(id => typeof id === "string"))) return false;
-  if (perfil.simulacros !== undefined && (!Array.isArray(perfil.simulacros) || !perfil.simulacros.every(i => validarSimulacro(i, false)))) return false;
-  const notaValida = n => registro(n) && ["id", "materiaId", "capituloId", "fecha", "formato", "observaciones"].every(campo => typeof n[campo] === "string")
-    && Number.isFinite(n.nota) && Number.isFinite(n.maximo) && n.maximo > 0 && n.nota >= 0 && n.nota <= n.maximo
-    && (n.conceptos === undefined || Array.isArray(n.conceptos) && n.conceptos.every(id => typeof id === "string"));
-  if (perfil.notasReales !== undefined && (!Array.isArray(perfil.notasReales) || !perfil.notasReales.every(notaValida))) return false;
-  if (perfil.notasLocales !== undefined && (!Array.isArray(perfil.notasLocales)
-    || !perfil.notasLocales.every(n => registro(n) && typeof n.perfil === "string" && notaValida(n.nota)
-      && (n.anterior == null || notaValida(n.anterior))))) return false;
-  return Object.entries(perfil.misiones).every(([id, mision]) => temas.has(id) && restaurarMision(temas.get(id), mision))
-    && Object.entries(perfil.historial).every(([id, misiones]) => temas.has(id) && Array.isArray(misiones)
-      && misiones.every(mision => restaurarMision(temas.get(id), mision)));
+  if (profile.activeExam != null && !validateExam(profile.activeExam, true)) return false;
+  if (profile.examsBySubject !== undefined && (!record(profile.examsBySubject) ||
+    !Object.values(profile.examsBySubject).every(attempt => validateExam(attempt, true)))) return false;
+  if (profile.otherExams !== undefined && (!Array.isArray(profile.otherExams) ||
+    !profile.otherExams.every(attempt => validateExam(attempt, true)))) return false;
+  if (profile.abandonedExams !== undefined && (!Array.isArray(profile.abandonedExams) ||
+    !profile.abandonedExams.every(id => typeof id === "string"))) return false;
+  if (profile.exams !== undefined && (!Array.isArray(profile.exams) || !profile.exams.every(i => validateExam(i, false)))) return false;
+  const validGrade = n => record(n) && ["id", "subjectId", "termId", "date", "format", "remarks"].every(field => typeof n[field] === "string")
+    && Number.isFinite(n.grade) && Number.isFinite(n.max) && n.max > 0 && n.grade >= 0 && n.grade <= n.max
+    && (n.concepts === undefined || Array.isArray(n.concepts) && n.concepts.every(id => typeof id === "string"));
+  if (profile.schoolGrades !== undefined && (!Array.isArray(profile.schoolGrades) || !profile.schoolGrades.every(validGrade))) return false;
+  if (profile.localGrades !== undefined && (!Array.isArray(profile.localGrades)
+    || !profile.localGrades.every(n => record(n) && typeof n.profile === "string" && validGrade(n.grade)
+      && (n.previous == null || validGrade(n.previous))))) return false;
+  return Object.entries(profile.missions).every(([id, mission]) => topics.has(id) && restoreMission(topics.get(id), mission))
+    && Object.entries(profile.history).every(([id, missions]) => topics.has(id) && Array.isArray(missions)
+      && missions.every(mission => restoreMission(topics.get(id), mission)));
 }
 
-export function leer(texto, temas, ahora, perfilId) {
-  const valor = JSON.parse(texto);
-  if (perfilId && valor?.formato === formato && valor.perfilId && valor.perfilId !== perfilId) {
+export function read(text, topics, now, profileId) {
+  const value = currentCopy(JSON.parse(text));
+  if (profileId && value?.format === format && value.profileId && value.profileId !== profileId) {
     throw new Error("La copia pertenece a otra cuenta de ValeQuest.");
   }
-  const base = valor?.formato === formato ? valor.perfil : valor;
-  const perfil = migrarEconomia(base?.version === 1 ? migrarV1(base, temas, ahora) : base);
-  if (!validarPerfil(perfil, temas)) throw new Error("La copia es incompatible o está dañada.");
-  return perfil;
+  const base = value?.format === format ? value.profile : value;
+  const profile = migrateEconomy(base?.version === 1 ? migrateV1(base, topics, now) : base);
+  if (!validateProfile(profile, topics)) throw new Error("La copia es incompatible o está dañada.");
+  return profile;
 }
 
-export const exportar = (perfil, perfilId) => JSON.stringify({ formato, perfilId, perfil }, null, 2);
+export const exportGame = (profile, profileId) => JSON.stringify({ format, profileId, profile }, null, 2);

@@ -51,7 +51,7 @@ test("every table is closed until a permission opens it", async () => {
   await signOut(db); await db.query("insert into auth.users values ($1, 'x@example.invalid', now())", [newUser]);
   const tables = (await db.query("select tablename from pg_tables where schemaname = 'public'")).rows.map(row => row.tablename);
   assert.ok(tables.length > 15);
-  assert.equal((await db.query("select count(*)::int as n from pg_tables where schemaname in ('public', 'valequest_privado') and not rowsecurity")).rows[0].n, 0);
+  assert.equal((await db.query("select count(*)::int as n from pg_tables where schemaname in ('public', 'private') and not rowsecurity")).rows[0].n, 0);
   for (const role of ["account", "anon"]) {
     if (role === "anon") await db.exec("reset role; set role anon;"); else await signIn(db, newUser);
     for (const table of tables) {
@@ -106,11 +106,11 @@ test("accounts: a player is created with a game, a username and a password, and 
   assert.equal((await db.query("select count(*)::int as n from public.accounts")).rows[0].n, 4, "without a user it only validates");
   await assert.rejects(register(db, { username: "VALE" }), taken);
   await assert.rejects(register(db, { username: "año" }), invalid);
-  await assert.rejects(register(db, { password: "corta" }), invalid);
+  await assert.rejects(register(db, { password: "short" }), invalid);
   await assert.rejects(register(db, { name: "  " }), invalid);
   await assert.rejects(register(db, { actor: ids.readerAdult }), denied);
   await register(db, { username: " Sol " });
-  assert.equal((await db.query("select public.valequest_verificar_alias('SOL', 'Prueba-fixtura3!') as email")).rows[0].email, `${newUser}@example.invalid`);
+  assert.equal((await db.query("select public.verify_player_password('SOL', 'Prueba-fixtura3!') as email")).rows[0].email, `${newUser}@example.invalid`);
   await signIn(db, ids.adult);
   assert.deepEqual((await access(db)).profiles.map(p => p.name), ["Sol", "Vale"]);
   await signIn(db, newUser);
@@ -179,7 +179,7 @@ test("accounts: a player is renamed, never changes role, and is deleted only wit
   await call(db, "delete_account", ids.player, 2, " VALE.2 ");
   assert.deepEqual((await access(db)).profiles.map(p => p.name), ["Sol"]);
   await signOut(db);
-  for (const [table, column] of [["public.saved_games", "profile_id"], ["valequest_privado.alias_jugadora", "perfil_id"], ["public.account_profiles", "profile_id"]]) {
+  for (const [table, column] of [["public.saved_games", "profile_id"], ["private.player_logins", "profile_id"], ["public.account_profiles", "profile_id"]]) {
     assert.equal((await db.query(`select * from ${table} where ${column} = $1`, [ids.profile])).rows.length, 0, table);
   }
   await db.close();
@@ -226,7 +226,7 @@ test("changing the permissions of a role changes at once what its accounts can d
   const db = await open();
   await db.exec("insert into public.subjects (id, name, final_boss_id) values ('s', 'S', 'dragon'); insert into public.terms (id, subject_id, name, boss_id) values ('t', 's', 'T', 'golem');");
   const grade = () => call(db, "save_school_grade", JSON.stringify({ id: newUser, profile_id: ids.profile, subject_id: "s", term_id: "t", graded_on: "2026-12-01", evaluation_type: "Examen", score: 8, max_score: 10 }));
-  const setPassword = () => call(db, "valequest_establecer_clave", ids.profile, "Prueba-fixtura3!");
+  const setPassword = () => call(db, "set_player_password", ids.profile, "Prueba-fixtura3!");
   const renameSlot = "update public.store_slots set name = name returning id";
   await signIn(db, ids.readerAdult);
   await assert.rejects(grade(), denied); await setPassword();

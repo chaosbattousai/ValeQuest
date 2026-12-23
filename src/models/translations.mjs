@@ -1,18 +1,18 @@
-﻿/** Lectura de traducciones opcionales sin modificar las claves ni los datos originales. */
-export function traduccion(registro, idioma = 'es') {
-  const valor = registro?.traducciones?.[idioma];
-  return valor && typeof valor === 'object' && !Array.isArray(valor) ? valor : null;
+/** Reads the optional translations without changing the keys or the original data. */
+export function translation(record, language = 'es') {
+  const value = record?.translations?.[language];
+  return value && typeof value === 'object' && !Array.isArray(value) ? value : null;
 }
 
-/** Las políticas se definen por capítulo y actividad; una evaluación es cerrada por defecto. */
-export function permiteTraduccion(capitulo, actividad, idioma = 'es') {
-  const politica = capitulo?.asistenciaIdiomas?.[idioma];
-  if (!politica || typeof politica !== 'object') return false;
-  return politica[actividad] === true;
+/** What is allowed is defined by term and activity; without a definition there is no translation. */
+export function allowsTranslation(term, activity, language = 'es') {
+  const policy = term?.languageSupport?.[language];
+  if (!policy || typeof policy !== 'object') return false;
+  return policy[activity] === true;
 }
 
-/** Las opciones traducidas se indexan por el ID original, nunca por su posición barajada. */
-export function textoOpcion(pregunta, opcionId, idioma = 'es') {
-  const texto = traduccion(pregunta, idioma)?.opciones?.[opcionId];
-  return typeof texto === 'string' && texto.trim() ? texto : null;
+/** Translated options are found by the original id, never by their shuffled position. */
+export function optionText(question, optionId, language = 'es') {
+  const text = translation(question, language)?.options?.[optionId];
+  return typeof text === 'string' && text.trim() ? text : null;
 }

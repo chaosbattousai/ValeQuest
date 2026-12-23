@@ -1,34 +1,34 @@
 ﻿import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { traduccion, permiteTraduccion, textoOpcion } from '../src/models/translations.mjs';
+import { translation, allowsTranslation, optionText } from '../src/models/translations.mjs';
 
 test('las traducciones son opcionales y no alteran la identidad ni la clave', () => {
-  const original = { id: 'p1', respuesta: { opcionId: 'o2' }, traducciones: { es: { enunciado: 'Pregunta', opciones: { o1: 'Primera', o2: 'Segunda' } } } };
-  const copia = structuredClone(original);
-  assert.equal(traduccion(original).enunciado, 'Pregunta');
-  assert.equal(textoOpcion(original, 'o2'), 'Segunda');
-  assert.equal(textoOpcion(original, 'o3'), null);
-  assert.deepEqual(original, copia);
-  assert.equal(traduccion({}), null);
+  const original = { id: 'p1', answer: { optionId: 'o2' }, translations: { es: { statement: 'Pregunta', options: { o1: 'Primera', o2: 'Segunda' } } } };
+  const copy = structuredClone(original);
+  assert.equal(translation(original).statement, 'Pregunta');
+  assert.equal(optionText(original, 'o2'), 'Segunda');
+  assert.equal(optionText(original, 'o3'), null);
+  assert.deepEqual(original, copy);
+  assert.equal(translation({}), null);
 });
 
 test('la asistencia es configurable por actividad y está desactivada por defecto', () => {
-  const capitulo = { asistenciaIdiomas: { es: { practica: true, jefe: false, simulacro: false, revision: true } } };
-  assert.equal(permiteTraduccion(capitulo, 'practica'), true);
-  assert.equal(permiteTraduccion(capitulo, 'revision'), true);
-  assert.equal(permiteTraduccion(capitulo, 'jefe'), false);
-  assert.equal(permiteTraduccion(capitulo, 'simulacro'), false);
-  assert.equal(permiteTraduccion(capitulo, 'leccion'), false);
-  assert.equal(permiteTraduccion({}, 'practica'), false);
+  const term = { languageSupport: { es: { practice: true, boss: false, exam: false, review: true } } };
+  assert.equal(allowsTranslation(term, 'practice'), true);
+  assert.equal(allowsTranslation(term, 'review'), true);
+  assert.equal(allowsTranslation(term, 'boss'), false);
+  assert.equal(allowsTranslation(term, 'exam'), false);
+  assert.equal(allowsTranslation(term, 'lesson'), false);
+  assert.equal(allowsTranslation({}, 'practice'), false);
 });
-import { controles, retroalimentacion } from '../src/views/question-view.mjs';
+import { controls, feedback } from '../src/views/question-view.mjs';
 test('la traducción se muestra debajo de la opción por ID y no cambia los controles', () => {
- const p={tipo:'opcion-multiple',opciones:[{id:'o1',texto:'Flower'},{id:'o2',texto:'Tree'}],respuesta:{opcionId:'o2'},explicacion:'A tree',pistas:['Look'],traducciones:{es:{opciones:{o1:'Flor',o2:'Árbol'},explicacion:'Un árbol',pistas:['Observa']}}};
- const ficha={orden:{opciones:['o2','o1']},borrador:'o1'};
- const ingles=controles(p,ficha), bilingue=controles(p,ficha,'',true);
- assert.doesNotMatch(ingles,/Árbol|Flor/);
- assert.match(bilingue,/Tree[\s\S]*Árbol[\s\S]*Flower[\s\S]*Flor/);
- assert.match(bilingue,/value="o1" checked/);
- assert.match(retroalimentacion(p,'correcta',true),/A tree[\s\S]*Un árbol/);
- assert.doesNotMatch(retroalimentacion(p,'correcta'),/Un árbol/);
+ const p={type:'single_choice',options:[{id:'o1',text:'Flower'},{id:'o2',text:'Tree'}],answer:{optionId:'o2'},explanation:'A tree',hints:['Look'],translations:{es:{options:{o1:'Flor',o2:'Árbol'},explanation:'Un árbol',hints:['Observa']}}};
+ const card={order:{options:['o2','o1']},draft:'o1'};
+ const english=controls(p,card), bilingual=controls(p,card,'',true);
+ assert.doesNotMatch(english,/Árbol|Flor/);
+ assert.match(bilingual,/Tree[\s\S]*Árbol[\s\S]*Flower[\s\S]*Flor/);
+ assert.match(bilingual,/value="o1" checked/);
+ assert.match(feedback(p,'correct',true),/A tree[\s\S]*Un árbol/);
+ assert.doesNotMatch(feedback(p,'correct'),/Un árbol/);
 });

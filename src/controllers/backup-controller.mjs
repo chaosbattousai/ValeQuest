@@ -1,9 +1,9 @@
 // Progress copy (download and restore) and the account dialog.
 import { accountDialog, backupDialog, restoreDialog } from "../views/backup-view.mjs";
-import { comprasValidas } from "../models/purchases.mjs";
+import { validPurchases } from "../models/purchases.mjs";
+import { earlierCopyKey } from "../data/player-storage.mjs";
 
 const $ = selector => document.querySelector(selector);
-export const earlierCopyKey = "valequest.perfil.antes-del-acceso";
 
 function download(content, name, holder) {
   const link = document.createElement("a");
@@ -22,13 +22,13 @@ export function createBackupController(app, { store, storage, profile }) {
 
   function open(origin, message = "") {
     chosen = null;
-    app.dialog.mostrar("Copia de progreso", backupDialog(message), origin);
+    app.dialog.show("Copia de progreso", backupDialog(message), origin);
   }
   dialogBox.addEventListener("change", async ({ target: field }) => {
-    if (field.id !== "archivo-progreso" || !field.files.length) return;
+    if (field.id !== "file-progress" || !field.files.length) return;
     const stillHere = () => field.isConnected && dialogBox.open;
     let copy;
-    try { copy = store.leerCopia(await field.files[0].text(), profile); }
+    try { copy = store.readCopy(await field.files[0].text(), profile); }
     catch (error) {
       const message = error.message === "La copia pertenece a otra cuenta de ValeQuest." ? error.message : "La copia es incompatible o está dañada.";
       if (stillHere()) open(field, `${message} Tu progreso actual sigue disponible.`);
@@ -36,35 +36,35 @@ export function createBackupController(app, { store, storage, profile }) {
     }
     if (!stillHere()) return;
     chosen = copy;
-    app.dialog.mostrar("Restaurar progreso", restoreDialog(), field);
+    app.dialog.show("Restaurar progreso", restoreDialog(), field);
   });
   function restore() {
     if (!chosen) return;
-    chosen.ajustesOro = app.game().ajustesOro;
-    if (!comprasValidas(chosen)) return open(null, "La copia contiene compras que el oro de este perfil no cubre. Tu partida actual sigue disponible.");
-    store.importar(chosen);
+    chosen.coinAdjustments = app.game().coinAdjustments;
+    if (!validPurchases(chosen)) return open(null, "La copia contiene compras que el oro de este perfil no cubre. Tu partida actual sigue disponible.");
+    store.importGame(chosen);
     chosen = null;
     app.prepareGame();
     dialogBox.addEventListener("close", () => {
       app.openLastTopic(true);
       app.bosses.showBattle();
     }, { once: true });
-    app.dialog.cerrar(false);
+    app.dialog.close(false);
   }
 
   return {
     actions: {
-      respaldo: origin => open(origin), importar: restore,
-      exportar: () => download(store.exportar(profile), "valequest-progreso.json", dialogBox),
-      "exportar-antes-acceso": () => {
+      backup: origin => open(origin), import: restore,
+      export: () => download(store.exportGame(profile), "valequest-progress.json", dialogBox),
+      "export-game-before-access": () => {
         const copy = storage.getItem(earlierCopyKey);
-        if (copy) download(copy, "valequest-progreso-anterior.json", dialogBox);
+        if (copy) download(copy, "valequest-progress-previous.json", dialogBox);
       },
-      "cuenta-nube": origin => app.dialog.mostrar("Cuenta y progreso", accountDialog({ status: $("#estado-nube").textContent,
+      "account-cloud": origin => app.dialog.show("Cuenta y progreso", accountDialog({ status: $("#status-cloud").textContent,
         version: $(".app-version")?.textContent.replace(/^v/, "") ?? "", hasEarlierCopy: Boolean(storage.getItem(earlierCopyKey)) }), origin),
-      "cerrar-sesion-nube": () => {
+      "close-session-cloud": () => {
         if (app.cloud.signOut()) location.reload();
-        else $("#aviso-cerrar-nube").textContent = "Se está enviando el progreso. Espera un momento y vuelve a intentar.";
+        else $("#notice-close-cloud").textContent = "Se está enviando el progreso. Espera un momento y vuelve a intentar.";
       }
     }
   };

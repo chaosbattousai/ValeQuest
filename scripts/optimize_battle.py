@@ -1,32 +1,33 @@
-"""Convierte las imágenes de combate a WebP reducido. Uso: python scripts/optimize_battle.py [--reemplazar]
+"""Turns the battle pictures into smaller WebP files. Usage: python scripts/optimize_battle.py [--replace]
 
-Sin --reemplazar deja el .webp junto al .png. Con --reemplazar borra el .png después de convertirlo
-(los originales quedan en la copia de descargas de quien los generó).
-Tamaños: jefes 768 px (se muestran a unos 300-400 px), equipo 512 px, grupo 1024 px de ancho, escenarios 1600 px de ancho.
+Without --replace the .webp stays next to the .png. With --replace the .png is deleted once converted
+(whoever made the originals keeps them).
+Sizes: bosses 768 px (shown at about 300-400 px), team 512 px, group 1024 px wide, backdrops 1600 px wide.
 """
 import sys, glob, os
 from PIL import Image
 
-REEMPLAZAR = "--reemplazar" in sys.argv
-GRUPOS = [  # (patrón, ancho máximo, calidad, ¿tiene transparencia?)
-    ("assets/jefes/golem/*.png", 768, 86, True),
-    ("assets/jefes/dragon/*.png", 768, 86, True),
+REPLACE = "--replace" in sys.argv
+GROUPS = [  # (pattern, largest width, quality, has transparency)
+    ("assets/bosses/golem/*.png", 768, 86, True),
+    ("assets/bosses/dragon/*.png", 768, 86, True),
     ("assets/vale/vale_*.png", 512, 86, True),
     ("assets/loki/loki_*.png", 512, 86, True),
     ("assets/haru/haru_*.png", 512, 86, True),
     ("assets/team/team_*.png", 1024, 86, True),
-    ("assets/jefes/escenarios/*.png", 1600, 80, False),
+    ("assets/bosses/scenes/*.png", 1600, 80, False),
 ]
-antes = despues = 0
-for patron, ancho, calidad, alfa in GRUPOS:
-    for ruta in sorted(glob.glob(patron)):
-        imagen = Image.open(ruta)
-        imagen = imagen.convert("RGBA" if alfa else "RGB")
-        if imagen.width > ancho:
-            imagen = imagen.resize((ancho, round(imagen.height * ancho / imagen.width)), Image.LANCZOS)
-        destino = os.path.splitext(ruta)[0] + ".webp"
-        imagen.save(destino, "WEBP", quality=calidad, method=6, alpha_quality=100 if alfa else 100)
-        antes += os.path.getsize(ruta); despues += os.path.getsize(destino)
-        print(f"{ruta:52s} {os.path.getsize(ruta)//1024:5d} KB -> {os.path.getsize(destino)//1024:4d} KB  {imagen.size}")
-        if REEMPLAZAR: os.remove(ruta)
-print(f"TOTAL {antes/1048576:.1f} MB -> {despues/1048576:.1f} MB")
+before = after = 0
+for pattern, width, quality, transparent in GROUPS:
+    for path in sorted(glob.glob(pattern)):
+        picture = Image.open(path).convert("RGBA" if transparent else "RGB")
+        if picture.width > width:
+            picture = picture.resize((width, round(picture.height * width / picture.width)), Image.LANCZOS)
+        target = os.path.splitext(path)[0] + ".webp"
+        picture.save(target, "WEBP", quality=quality, method=6, alpha_quality=100)
+        before += os.path.getsize(path)
+        after += os.path.getsize(target)
+        print(f"{path:52s} {os.path.getsize(path)//1024:5d} KB -> {os.path.getsize(target)//1024:4d} KB  {picture.size}")
+        if REPLACE:
+            os.remove(path)
+print(f"TOTAL {before/1048576:.1f} MB -> {after/1048576:.1f} MB")

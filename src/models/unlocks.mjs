@@ -1,29 +1,29 @@
-// Candados de los jefes: el Gólem completo pide las misiones del parcial y el Dragón pide el Gólem completo de cada parcial.
-// Las misiones y los parciales siguen en cualquier orden. Un intento sin `temasElegidos` es un Gólem completo (así son todos los antiguos).
-import { resultadoJefe } from "./boss-rules.mjs";
-export { oroPorTema } from "./rewards.mjs";
+// The locks of the bosses: the whole Golem asks for the missions of its term and the Dragon for the whole Golem of every term.
+// Missions and terms go in any order. An attempt without `chosenTopics` is a whole Golem (as all the old ones are).
+import { bossResult } from "./boss-rules.mjs";
+export { goldPerTopic } from "./rewards.mjs";
 
-export const golemCompletoVencido = (simulacros, capituloId) => (simulacros ?? []).some(intento =>
-  intento.combate && intento.seleccion?.includes(capituloId) && intento.temasElegidos === undefined && resultadoJefe(intento).victoria);
+export const fullGolemBeaten = (exams, termId) => (exams ?? []).some(attempt =>
+  attempt.fight && attempt.selection?.includes(termId) && attempt.chosenTopics === undefined && bossResult(attempt).victory);
 
-// Quien ya ganó un Dragón de la materia puede volver a desafiarlo, aunque le falten gólems: lo ya ganado se respeta.
-export const dragonVencido = (simulacros, materiaId, materiaDe = intento => intento.materiaId) => (simulacros ?? []).some(intento =>
-  intento.tipo === "dragon" && materiaDe(intento) === materiaId && resultadoJefe(intento).victoria);
+// Who already beat a Dragon of the subject can challenge it again, even with golems missing: what was won stays.
+export const finalBossBeaten = (exams, subjectId, subjectOf = attempt => attempt.subjectId) => (exams ?? []).some(attempt =>
+  attempt.type === "dragon" && subjectOf(attempt) === subjectId && bossResult(attempt).victory);
 
-export const misionesPendientes = (capitulo, superado) => capitulo.temas.filter(tema => !superado(tema.id)).map(({ id, nombre }) => ({ id, nombre }));
+export const pendingMissions = (term, passed) => term.topics.filter(topic => !passed(topic.id)).map(({ id, name }) => ({ id, name }));
 
-export function estadoGolem(capitulo, superado, simulacros) {
-  const pendientes = misionesPendientes(capitulo, superado);
-  const vencido = golemCompletoVencido(simulacros, capitulo.id);
-  return { puede: capitulo.temas.length > 0 && (pendientes.length === 0 || vencido), vencido, pendientes };
+export function golemStateOf(term, passed, exams) {
+  const pending = pendingMissions(term, passed);
+  const beaten = fullGolemBeaten(exams, term.id);
+  return { can: term.topics.length > 0 && (pending.length === 0 || beaten), beaten, pending };
 }
 
-// Temas que se pueden elegir para el Gólem de temas elegidos: misión superada y con preguntas aptas.
-export const temasElegibles = (capitulo, superado) => capitulo.temas.filter(tema =>
-  superado(tema.id) && tema.preguntas.some(pregunta => pregunta.aptaParaSimulacro !== false)).map(({ id, nombre }) => ({ id, nombre }));
+// Topics that can be chosen for the Golem of chosen topics: mission passed and with usable questions.
+export const eligibleTopics = (term, passed) => term.topics.filter(topic =>
+  passed(topic.id) && topic.questions.some(question => question.inExams !== false)).map(({ id, name }) => ({ id, name }));
 
-export function estadoDragon(materia, simulacros, materiaDe) {
-  const faltan = materia.capitulos.filter(({ id }) => !golemCompletoVencido(simulacros, id)).map(({ id }) => id);
-  const puede = (materia.capitulos.length > 0 && faltan.length === 0) || dragonVencido(simulacros, materia.id, materiaDe);
-  return { puede, faltan };
+export function finalBossState(subject, exams, subjectOf) {
+  const missing = subject.terms.filter(({ id }) => !fullGolemBeaten(exams, id)).map(({ id }) => id);
+  const can = (subject.terms.length > 0 && missing.length === 0) || finalBossBeaten(exams, subject.id, subjectOf);
+  return { can, missing };
 }

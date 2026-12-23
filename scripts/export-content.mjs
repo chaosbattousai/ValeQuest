@@ -6,7 +6,7 @@ import { formatContent } from "./content.mjs";
 import { chosenProject, eachInGroups, runSql } from "./content-server.mjs";
 
 const project = chosenProject();
-const answer = runSql(project, "select valequest_privado.content_rows() as content");
+const answer = runSql(project, "select private.content_rows() as content");
 const content = (answer.rows ?? answer)[0]?.content;
 if (!isContent(content)) throw new Error("The database has no content.");
 const files = [...new Set(content.tables.content_images.map(image => image.file))];

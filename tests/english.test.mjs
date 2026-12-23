@@ -1,22 +1,22 @@
 ﻿import { firstTerm } from "../scripts/content.mjs";
 import assert from 'node:assert/strict';
-import { crearMision, restaurarMision, resultadoMision } from '../src/models/missions.mjs';
-import { evaluar } from '../src/models/exercises.mjs';
+import { createMission, restoreMission, missionResult } from '../src/models/missions.mjs';
+import { evaluate } from '../src/models/exercises.mjs';
 const cap=firstTerm('ingles');
-assert.equal(cap.temas.length,18);
-for(const [id,r] of Object.entries(cap.recursosVisuales)){assert.ok(r.src,id);assert.ok(r.alt.length>20,id);assert.ok(['Ilustración de vocabulario','Ilustración con partes numeradas'].includes(r.titulo),id);}
-for(const p of cap.temas.flatMap(t=>t.preguntas).filter(p=>p.ilustraciones))assert.ok(p.ilustraciones.every(i=>cap.recursosVisuales[i]),p.id);
-assert.equal(cap.temas.reduce((n,t)=>n+t.preguntas.length,0),403);
-for(const tema of cap.temas){
- const mision=crearMision(tema);
- const tam=Math.min(tema.cantidadPreguntasMision??8,tema.preguntas.length);
- assert.equal(resultadoMision(mision).total,tam,tema.id);
- assert.equal(new Set([...mision.fases.practica,...mision.fases.reto]).size,tam,tema.id);
- assert.ok(restaurarMision(tema,JSON.parse(JSON.stringify(mision))),tema.id);
- for(const p of tema.preguntas){
-  const r=p.respuesta;const respuesta=r.aceptadas?r.aceptadas[0]:(r.opcionId??r.valor??r.asignaciones);
-  assert.equal(evaluar(p,respuesta).estado,'correcta',p.id);
-  if(p.tipo==='escrita') for(const variante of p.respuesta.aceptadas) assert.equal(evaluar(p,variante).estado,'correcta',p.id);
+assert.equal(cap.topics.length,18);
+for(const [id,r] of Object.entries(cap.pictureResources)){assert.ok(r.src,id);assert.ok(r.alt.length>20,id);assert.ok(['Ilustración de vocabulario','Ilustración con partes numeradas'].includes(r.title),id);}
+for(const p of cap.topics.flatMap(t=>t.questions).filter(p=>p.illustrations))assert.ok(p.illustrations.every(i=>cap.pictureResources[i]),p.id);
+assert.equal(cap.topics.reduce((n,t)=>n+t.questions.length,0),403);
+for(const topic of cap.topics){
+ const mission=createMission(topic);
+ const tam=Math.min(topic.missionSize??8,topic.questions.length);
+ assert.equal(missionResult(mission).total,tam,topic.id);
+ assert.equal(new Set([...mission.phases.practice,...mission.phases.challenge]).size,tam,topic.id);
+ assert.ok(restoreMission(topic,JSON.parse(JSON.stringify(mission))),topic.id);
+ for(const p of topic.questions){
+  const r=p.answer;const answer=r.accepted?r.accepted[0]:(r.optionId??r.value??r.matches);
+  assert.equal(evaluate(p,answer).status,'correct',p.id);
+  if(p.type==='written') for(const variant of p.answer.accepted) assert.equal(evaluate(p,variant).status,'correct',p.id);
  }
 }
 console.log('Inglés: 403 preguntas, misión del tamaño configurado, respuestas y restauración verificadas.');

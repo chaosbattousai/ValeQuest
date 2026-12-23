@@ -6,7 +6,7 @@ const icons = {
   flask: `<path d="M28 10h16M31 10v18L14 56c-2 4 0 7 5 7h34c5 0 7-3 5-7L41 28V10"/><path d="M22 46h28" fill="none"/><circle cx="33" cy="54" r="2.5"/><circle cx="42" cy="50" r="2"/>`
 };
 // Landscapes the page already carries.
-const scenes = { path: "--escenario", library: "--escenario-biblioteca", refuge: "--escenario-global", valley: "--mapa-sociales" };
+const scenes = { path: "--backdrop", library: "--backdrop-library", refuge: "--backdrop-global", valley: "--map-sociales" };
 
 export const subjectLook = ({ motto, icon, scene, x, y, zoom }) => ({
-  style: `--mundo-arte:var(${scenes[scene]});--mundo-pos:${x}% ${y}%;--mundo-tamano:${zoom ? `${zoom}%` : "cover"}`, motto: motto ?? "", drawing: icons[icon] });
+  style: `--world-art:var(${scenes[scene]});--world-pos:${x}% ${y}%;--world-size:${zoom ? `${zoom}%` : "cover"}`, motto: motto ?? "", drawing: icons[icon] });

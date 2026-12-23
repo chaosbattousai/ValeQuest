@@ -8,9 +8,9 @@ import assert from "node:assert/strict";
 import { firstTerm, readContent } from "../../scripts/content.mjs";
 import { buildContent } from "../../src/models/content-model.mjs";
 import { gameFrom, recordsOf } from "../../src/models/game-records.mjs";
-import { crearMision, registrarRevision } from "../../src/models/missions.mjs";
-import { evaluar, secuenciaDeOpciones } from "../../src/models/exercises.mjs";
-import { seleccionarJefe, vidasIniciales } from "../../src/models/boss-rules.mjs";
+import { createMission, recordCheck } from "../../src/models/missions.mjs";
+import { evaluate, optionSequence } from "../../src/models/exercises.mjs";
+import { selectBoss, initialLives } from "../../src/models/boss-rules.mjs";
 
 const traceFile = process.argv[2];
 export const root = new URL("../../", import.meta.url);
@@ -24,30 +24,30 @@ await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
 // A player who already passed every mission of Sociales and beat its golem: every challenge is open.
 export const term = firstTerm("sociales");
 const content = readContent(), contentVersion = content.version;
-const { capitulos: terms } = buildContent(content); // the steps look up the right answers here
-export const right = ({ tipo, respuesta }) => ({ "opcion-multiple": respuesta.opcionId, "seleccion-multiple": respuesta.opcionesIds, "verdadero-falso": respuesta.valor,
-  escrita: respuesta.aceptadas?.[0], ordenar: respuesta.orden })[tipo] ?? respuesta.asignaciones;
+const { terms } = buildContent(content); // the steps look up the right answers here
+export const right = ({ type, answer }) => ({ "single_choice": answer.optionId, "multiple_choice": answer.optionIds, "true_false": answer.value,
+  written: answer.accepted?.[0], order: answer.order })[type] ?? answer.matches;
 let seed = 1;
 const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 export function passedMission(topic) {
-  const mission = crearMision(topic, [], random);
+  const mission = createMission(topic, [], random);
   mission.id = `passed-${topic.id}`; // its own id is random
-  for (const [id, record] of Object.entries(mission.preguntas)) {
-    const question = topic.preguntas.find(item => item.id === id);
-    record.borrador = right(question);
-    registrarRevision(mission, question, record, evaluar(question, record.borrador), undefined, 1000);
+  for (const [id, record] of Object.entries(mission.questions)) {
+    const question = topic.questions.find(item => item.id === id);
+    record.draft = right(question);
+    recordCheck(mission, question, record, evaluate(question, record.draft), undefined, 1000);
   }
   return mission;
 }
-const chosen = seleccionarJefe(term, list => list, (question, topic) => {
-  const { opciones, elementos } = secuenciaDeOpciones(question, random);
-  return { id: question.id, capituloId: term.id, temaId: topic.id, opciones, elementos, borrador: null, respuesta: right(question), correcta: true };
+const chosen = selectBoss(term, list => list, (question, topic) => {
+  const { options, items } = optionSequence(question, random);
+  return { id: question.id, termId: term.id, topicId: topic.id, options, items, draft: null, answer: right(question), correct: true };
 });
-export const wonGolem = { id: "g1", materiaId: "sociales", tipo: "jefe", seleccion: [term.id], ...chosen, indice: chosen.preguntas.length, combate: true,
-  reglasEstrellas: 2, fecha: "2026-12-06T10:00:00.000Z", vidas: vidasIniciales(chosen.preguntas) };
-export const unanswered = attempt => ({ ...attempt, indice: 0, fecha: undefined, preguntas: attempt.preguntas.map(item => ({ ...item, respuesta: null, correcta: null })) });
-export const newGame = (extra = {}) => JSON.parse(JSON.stringify({ version: 2, temaActivo: null, misiones: {}, preferencias: {}, xpIds: [], simulacros: [wonGolem],
-  historial: Object.fromEntries(term.temas.map(topic => [topic.id, [passedMission(topic)]])), ...extra }));
+export const wonGolem = { id: "g1", subjectId: "sociales", type: "boss", selection: [term.id], ...chosen, index: chosen.questions.length, fight: true,
+  starRules: 2, date: "2026-12-06T10:00:00.000Z", lives: initialLives(chosen.questions) };
+export const unanswered = attempt => ({ ...attempt, index: 0, date: undefined, questions: attempt.questions.map(item => ({ ...item, answer: null, correct: null })) });
+export const newGame = (extra = {}) => JSON.parse(JSON.stringify({ version: 2, activeTopicId: null, missions: {}, preferences: {}, xpIds: [], exams: [wonGolem],
+  history: Object.fromEntries(term.topics.map(topic => [topic.id, [passedMission(topic)]])), ...extra }));
 
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 const cors = { "access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "*" };
@@ -60,7 +60,7 @@ async function play(scenario, game, steps, store) {
     const request = route.request(), url = new URL(request.url());
     const send = json => route.fulfill({ json, headers: cors });
     if (request.method() === "OPTIONS") return route.fulfill({ status: 204, headers: cors });
-    if (url.pathname.includes("acceso-vale")) return send({ access_token: "t", refresh_token: "r", user: { id: "player" } });
+    if (url.pathname.includes("player-sign-in")) return send({ access_token: "t", refresh_token: "r", user: { id: "player" } });
     if (url.pathname.endsWith("my_access")) return send({ user_id: "player", name: "Vale", role: "player", permissions: ["play", "view_progress"], profiles: [{ id: "p", name: "Vale" }] });
     if (url.pathname.endsWith("read_game")) return send({ profile_id: "p", revision, game: recordsOf(game) });
     if (url.pathname.endsWith("read_content_version")) return send(contentVersion);
@@ -78,15 +78,15 @@ async function play(scenario, game, steps, store) {
     crypto.getRandomValues = list => { for (let i = 0; i < list.length; i++) list[i] = Math.floor(Math.random() * 4294967296); return list; };
   });
   await page.addInitScript(value => { window.testTerms = value; }, terms);
-  const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem(Object.keys(localStorage).find(key => /valequest\.perfil(?!\.)/u.test(key)))));
+  const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem(Object.keys(localStorage).find(key => /valequest\.game(?!\.)/u.test(key)))));
   async function snap(step) {
     if (!traceFile) return;
     trace.push({ step: `${scenario}: ${step}`, ...await page.evaluate(() => {
       const visible = selector => { const node = document.querySelector(selector); return node && !node.hidden ? node.innerHTML.replace(/data:[^"')\s]+/gu, "data:") : null; };
       const active = document.activeElement;
-      return { view: document.querySelector("#pantalla-rpg").dataset.vista, screen: visible("#pantalla-rpg"), map: visible("#mapa-global"), home: visible("#inicio-global"),
-        study: visible("#aventura-global"), loki: visible("#loki"), scroll: Math.round(document.querySelector("#desplazamiento").scrollTop),
-        dialog: document.querySelector("#consulta").open ? visible("#consulta") : null, topbar: document.querySelector(".topbar").inert,
+      return { view: document.querySelector("#rpg-screen").dataset.view, screen: visible("#rpg-screen"), map: visible("#map-global"), home: visible("#home-global"),
+        study: visible("#adventure-global"), loki: visible("#loki"), scroll: Math.round(document.querySelector("#scroller").scrollTop),
+        dialog: document.querySelector("#lookup").open ? visible("#lookup") : null, topbar: document.querySelector(".topbar").inert,
         focus: `${active.tagName}#${active.id} ${active.dataset.action ?? ""} ${active.dataset.id ?? ""}` };
     }), game: await saved() });
   }
@@ -99,15 +99,15 @@ async function play(scenario, game, steps, store) {
   await page.getByLabel("Usuario o correo").fill("Vale");
   await page.getByLabel("Contraseña", { exact: true }).fill("Clave-ficticia");
   await page.getByRole("button", { name: "Entrar a la aventura" }).click();
-  await page.locator("#juego").waitFor();
-  await page.waitForFunction(() => !document.querySelector("#juego").inert);
-  await steps({ page, press, scenario, snap, saved, title: () => page.locator("#titulo-rpg").textContent(), text: selector => page.locator(selector).innerText() });
+  await page.locator("#game").waitFor().catch(async () => { throw new Error(`The game did not open: ${await page.locator("#notice-access").innerText()} ${errors.join(" ")}`); });
+  await page.waitForFunction(() => !document.querySelector("#game").inert);
+  await steps({ page, press, scenario, snap, saved, title: () => page.locator("#title-rpg").textContent(), text: selector => page.locator(selector).innerText() });
   assert.deepEqual(errors, [], scenario);
   await context.close();
   return trace;
 }
 
-export const openMap = async ({ page }) => { await page.getByRole("button", { name: /Estudios Sociales/u }).first().click(); await page.locator('[data-action="ir-golem"]').first().waitFor(); };
+export const openMap = async ({ page }) => { await page.getByRole("button", { name: /Estudios Sociales/u }).first().click(); await page.locator('[data-action="go-golem"]').first().waitFor(); };
 
 
 export async function runScenarios(label, scenarios, store = { schema: 1, slots: [], items: [], fits: [] }) {

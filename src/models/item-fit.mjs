@@ -13,12 +13,12 @@ const ground = [192, 324, 1, 0];
 // What the drawing uses while nobody adjusts it. The adjustments are rows of store_fits, with the same names.
 const place = (anchor, values) => ({ anchor, x: 0, y: 0, scale: 1, rotation: 0, flipped: false, follows_scale: false, follows_turn: false, pivot_x: 48, pivot_y: 48, ...values });
 const slotDefaults = {
-  head: place("cabeza", { pivot_y: 70, follows_scale: true, follows_turn: true, depth: DEPTH.head }),
-  neck: place("cuello", { pivot_y: 24, scale: 1.6, follows_scale: true, follows_turn: true, depth: DEPTH.neck }),
-  backpack: place("cuello", { x: -72, y: 48, rotation: -6, depth: DEPTH.bag }),
-  shield: place("cuello", { x: 28, y: 52, scale: .95, rotation: 6, depth: DEPTH.shield }),
-  wings: place("cuello", { x: -42, y: 6, scale: 2.3, depth: DEPTH.wings }),
-  medal: place("cuello", { x: 5, y: 37, scale: .37, follows_turn: true, depth: DEPTH.bag }),
+  head: place("head", { pivot_y: 70, follows_scale: true, follows_turn: true, depth: DEPTH.head }),
+  neck: place("neck", { pivot_y: 24, scale: 1.6, follows_scale: true, follows_turn: true, depth: DEPTH.neck }),
+  backpack: place("neck", { x: -72, y: 48, rotation: -6, depth: DEPTH.bag }),
+  shield: place("neck", { x: 28, y: 52, scale: .95, rotation: 6, depth: DEPTH.shield }),
+  wings: place("neck", { x: -42, y: 6, scale: 2.3, depth: DEPTH.wings }),
+  medal: place("neck", { x: 5, y: 37, scale: .37, follows_turn: true, depth: DEPTH.bag }),
   aura: place("ground", { pivot_y: 70, scale: 3.1, depth: DEPTH.backAura })
 };
 const kindDefaults = {
@@ -53,9 +53,9 @@ export const layerDepth = (fit, role) => fit.layers[role]?.depth ?? (role === "s
 
 // Places ----------------------------------------------------------------------------------------------------
 export const round = value => Math.round(value * 100) / 100;
-export const neckOf = (pet, pose) => pet.anclajes?.[poseOfFit(pose)]?.cuello ?? null;
+export const neckOf = (pet, pose) => pet.anchors?.[poseOfFit(pose)]?.neck ?? null;
 export function anchorOf(pet, pose, fit) {
-  if (fit.anchor !== "ground") return pet.anclajes?.[poseOfFit(pose)]?.[fit.anchor] ?? null;
+  if (fit.anchor !== "ground") return pet.anchors?.[poseOfFit(pose)]?.[fit.anchor] ?? null;
   return pose === "sleep" ? [ground[0], ground[1] - 18, ground[2], ground[3]] : ground;
 }
 // Puts the box of the item on the drawing: the SVG transform, and where a point of the box ends up.
@@ -63,12 +63,12 @@ export function placement(fit, [anchorX, anchorY, anchorScale, anchorTurn]) {
   const scale = (fit.follows_scale ? anchorScale : 1) * fit.scale, turn = (fit.follows_turn ? anchorTurn : 0) + fit.rotation;
   const x = anchorX + fit.x, y = anchorY + fit.y, { pivot_x: pivotX, pivot_y: pivotY } = fit;
   const scaleX = scale * (fit.width ?? 1) * (fit.flipped ? -1 : 1), scaleY = scale * (fit.height ?? 1);
-  const angle = turn * Math.PI / 180, cos = Math.cos(angle), sin = Math.sin(angle);
+  const angle = turn * Math.PI / 180, cos = Math.cos(angle), without = Math.sin(angle);
   return {
     transform: `translate(${round(x)} ${round(y)}) rotate(${round(turn)}) scale(${round(scaleX)} ${round(scaleY)}) translate(${-pivotX} ${-pivotY})`,
     pointAt(boxX, boxY) {
       const dx = (boxX - pivotX) * scaleX, dy = (boxY - pivotY) * scaleY;
-      return [x + dx * cos - dy * sin, y + dx * sin + dy * cos];
+      return [x + dx * cos - dy * without, y + dx * without + dy * cos];
     }
   };
 }

@@ -1,51 +1,51 @@
 // Pieces around the open mission: route, stages, feedback, selector, pause and saved attempts. They only draw what they receive.
-import { escapar as e } from "./dialogs.mjs";
-import { traduccion } from "../models/translations.mjs";
-import { pendientesDe, resultadoMision } from "../models/missions.mjs";
-import { boton, icono, retroalimentacion, titulosEtapa } from "./question-view.mjs";
-import { mostrarVisuales } from "./pictures-view.mjs";
+import { escape as e } from "./dialogs.mjs";
+import { translation } from "../models/translations.mjs";
+import { pendingOf, missionResult } from "../models/missions.mjs";
+import { button, icon, feedback as feedbackHtml, stageTitles } from "./question-view.mjs";
+import { picturesHtml } from "./pictures-view.mjs";
 
-export const translated = html => html ? `<div class="traduccion" lang="es">${html}</div>` : "";
+export const translated = html => html ? `<div class="translation" lang="es">${html}</div>` : "";
 
-export const subjectTitle = (subject, term) => `${e(subject.nombre)}<span aria-hidden="true">/</span><span class="sr-only">, </span>${e(term.nombre)}`;
+export const subjectTitle = (subject, term) => `${e(subject.name)}<span aria-hidden="true">/</span><span class="sr-only">, </span>${e(term.name)}`;
 export const topicTitle = (topic, translate) =>
-  `${e(topic.nombre)}${translate && traduccion(topic)?.nombre ? `<span class="traduccion traduccion-titulo" lang="es">${e(traduccion(topic).nombre)}</span>` : ""}`;
+  `${e(topic.name)}${translate && translation(topic)?.name ? `<span class="translation translation-title" lang="es">${e(translation(topic).name)}</span>` : ""}`;
 export const routeButton = ({ term, topic, next, passed }) =>
-  `${icono("compass")}<span><b>Parada ${term.temas.indexOf(topic) + 1} de ${term.temas.length}</b>
-    <small>${passed ? "Misión superada" : "Misión en curso"}${next ? ` · Siguiente: ${e(next.nombre)}` : ""}</small></span>
-    <span class="ruta-enlace">Mapa ${icono("arrow")}</span>`;
+  `${icon("compass")}<span><b>Parada ${term.topics.indexOf(topic) + 1} de ${term.topics.length}</b>
+    <small>${passed ? "Misión superada" : "Misión en curso"}${next ? ` · Siguiente: ${e(next.name)}` : ""}</small></span>
+    <span class="route-link">Mapa ${icon("arrow")}</span>`;
 
-const stageIcons = { leccion: "book", practica: "compass", reto: "flag", refuerzo: "spark" };
+const stageIcons = { lesson: "book", practice: "compass", challenge: "flag", reinforcement: "spark" };
 export const stageBar = (stages, shown) => stages.map(stage =>
-  `<button type="button" data-action="etapa-${stage}" ${stage === shown ? 'aria-current="step"' : ""}>
-      ${icono(stageIcons[stage])}${titulosEtapa[stage]}</button>`).join("");
+  `<button type="button" data-action="stage-${stage}" ${stage === shown ? 'aria-current="step"' : ""}>
+      ${icon(stageIcons[stage])}${stageTitles[stage]}</button>`).join("");
 export const translationButton = (action, on) =>
-  `<button type="button" class="secondary traduccion-control" data-action="${action}" aria-pressed="${on}">${on ? "Ocultar traducción" : "Traducir al español"}</button>`;
+  `<button type="button" class="secondary translation-control" data-action="${action}" aria-pressed="${on}">${on ? "Ocultar traducción" : "Traducir al español"}</button>`;
 
 export function feedback({ question, record, state, translate, visuals }) {
   if (!state) return "";
-  const checked = state === "correcta" || state === "incorrecta";
-  return retroalimentacion(question, state, translate, record.borrador) + (checked ? mostrarVisuales(question.visualesExplicacion, visuals, translate) : "");
+  const checked = state === "correct" || state === "incorrect";
+  return feedbackHtml(question, state, translate, record.draft) + (checked ? picturesHtml(question.explanationPictures, visuals, translate) : "");
 }
 
 function missionOption({ topic, mission, passed, current }, index) {
-  const result = mission && resultadoMision(mission);
-  const state = passed ? "Superada" : mission && mission.etapa !== "resumen" ? mission.pausada ? "En pausa" : "En curso" : "Disponible";
-  return `<button type="button" class="selector-mision ${current ? "selector-mision-actual" : ""}" data-action="cambiar-tema" data-id="${e(topic.id)}" ${current ? 'aria-current="true"' : ""}>
-        <span class="selector-mision-numero">${index + 1}</span><span class="selector-mision-texto"><b>${e(topic.nombre)}</b><small>${state}${mission ? ` · ${result.respondidas} de ${result.total} respondidas · ${result.aciertos} correctas` : " · Sin empezar"}</small></span>
-        <span class="selector-mision-progreso">${icono(passed ? "check" : "arrow")}</span>
-        ${mission ? `<progress max="${result.total || 1}" value="${Math.min(result.respondidas, result.total)}" aria-label="Respuestas de ${e(topic.nombre)}"></progress>` : ""}</button>`;
+  const result = mission && missionResult(mission);
+  const state = passed ? "Superada" : mission && mission.stage !== "summary" ? mission.paused ? "En pausa" : "En curso" : "Disponible";
+  return `<button type="button" class="selector-mission ${current ? "selector-mission-current" : ""}" data-action="change-topic" data-id="${e(topic.id)}" ${current ? 'aria-current="true"' : ""}>
+        <span class="selector-mission-number">${index + 1}</span><span class="selector-mission-text"><b>${e(topic.name)}</b><small>${state}${mission ? ` · ${result.answered} de ${result.total} respondidas · ${result.rightCount} correctas` : " · Sin empezar"}</small></span>
+        <span class="selector-mission-progress">${icon(passed ? "check" : "arrow")}</span>
+        ${mission ? `<progress max="${result.total || 1}" value="${Math.min(result.answered, result.total)}" aria-label="Respuestas de ${e(topic.name)}"></progress>` : ""}</button>`;
 }
 export const missionSelector = groups => `<p>Elige cualquier misión para estudiar y vuelve cuando quieras a las que tengas en curso.</p>${groups.map(({ subject, term, missions }) =>
-  `<section class="mission-group"><h3>${e(subject)} · ${e(term)}</h3><div class="mission-list selector-misiones">${missions.map(missionOption).join("")}</div></section>`).join("")}`;
+  `<section class="mission-group"><h3>${e(subject)} · ${e(term)}</h3><div class="mission-list selector-missions">${missions.map(missionOption).join("")}</div></section>`).join("")}`;
 
 export const pauseDialog = hasAttempts => `<p>Cuando vuelvas, podrás seguir desde aquí.</p><div class="backup-actions">
-    ${boton("reanudar", "Continuar misión", "primary", "arrow")}
-    ${boton("respaldo", "Copia de progreso")}
-    ${hasAttempts ? boton("intentos", "Intentos guardados") : ""}</div>`;
+    ${button("resume", "Continuar misión", "primary", "arrow")}
+    ${button("backup", "Copia de progreso")}
+    ${hasAttempts ? button("attempts", "Intentos guardados") : ""}</div>`;
 export const attemptsDialog = attempts => `<p>El intento actual también queda guardado al cambiar.</p>
     <div class="mission-list">${attempts.map((mission, i) => {
-    const total = mission.fases.practica.length + mission.fases.reto.length;
-    return `<button type="button" class="secondary" data-action="retomar-intento" data-id="${i}">
-      Intento ${i + 1} · ${total - pendientesDe(mission).length} de ${total} resueltas</button>`;
+    const total = mission.phases.practice.length + mission.phases.challenge.length;
+    return `<button type="button" class="secondary" data-action="resume-attempt" data-id="${i}">
+      Intento ${i + 1} · ${total - pendingOf(mission).length} de ${total} resueltas</button>`;
   }).join("")}</div>`;

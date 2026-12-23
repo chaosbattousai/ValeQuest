@@ -1,22 +1,22 @@
-// Medallas que Vale elige lucir (hasta 3). Solo reglas puras: guardar y pintar viven en otros módulos.
-export const MAX_LUCIDAS = 3;
+// The medals the player chooses to show (up to 3). Only pure rules: saving and drawing live in other modules.
+export const MAX_DISPLAYED = 3;
 
-// Clave estable de una medalla: `id`, `id#n` si se repite por parcial, o `id#mundo:n` si además depende de la materia (Gólem).
-export const claveMedalla = (id, numero, mundo) => numero ? (mundo ? `${id}#${mundo}:${numero}` : `${id}#${numero}`) : id;
+// Stable key of a medal: `id`, `id#n` when it is won once per term, or `id#subject:n` when it also depends on the subject (Golem).
+export const medalKey = (id, number, world) => number ? (world ? `${id}#${world}:${number}` : `${id}#${number}`) : id;
 
-// Deja solo las medallas que se poseen, sin repetir, en el orden elegido y hasta el máximo.
-export function normalizarLucidas(lista, poseidas) {
-  if (!Array.isArray(lista)) return [];
-  return [...new Set(lista)].filter(clave => typeof clave === "string" && poseidas.has(clave)).slice(0, MAX_LUCIDAS);
+// Leaves only the medals that are owned, once each, in the chosen order and up to the limit.
+export function normalizeDisplayed(list, owned) {
+  if (!Array.isArray(list)) return [];
+  return [...new Set(list)].filter(key => typeof key === "string" && owned.has(key)).slice(0, MAX_DISPLAYED);
 }
 
-// Elige o quita una medalla. `lleno` avisa que no cabe otra sin quitar una.
-export function alternarLucida(lista, clave, poseidas) {
-  const actual = normalizarLucidas(lista, poseidas);
-  if (actual.includes(clave)) return { lista: actual.filter(c => c !== clave), lleno: false };
-  if (!poseidas.has(clave)) return { lista: actual, lleno: false };
-  if (actual.length >= MAX_LUCIDAS) return { lista: actual, lleno: true };
-  return { lista: [...actual, clave], lleno: false };
+// Chooses or removes a medal. `full` says that no other fits without removing one.
+export function toggleDisplayedMedal(list, key, owned) {
+  const current = normalizeDisplayed(list, owned);
+  if (current.includes(key)) return { list: current.filter(c => c !== key), full: false };
+  if (!owned.has(key)) return { list: current, full: false };
+  if (current.length >= MAX_DISPLAYED) return { list: current, full: true };
+  return { list: [...current, key], full: false };
 }
 
 // What the medal case shows: bought medals and the ones that are won (already or not yet).
@@ -31,5 +31,5 @@ export function medalPieces(bought, awards = [], items = []) {
     return (award.won.length ? award.won : [{ number: 1 }]).map(({ number, text, subject }) => ({ medal, award, number, text, subject }));
   });
   return [...bought.filter(item => !won.some(({ medal }) => medal.id === item.id)).map(medal => ({ medal })), ...won]
-    .map(piece => ({ ...piece, key: claveMedalla(piece.medal.id, piece.number, piece.subject), owned: !piece.award || piece.award.times > 0 }));
+    .map(piece => ({ ...piece, key: medalKey(piece.medal.id, piece.number, piece.subject), owned: !piece.award || piece.award.times > 0 }));
 }

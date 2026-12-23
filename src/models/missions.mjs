@@ -1,244 +1,244 @@
 import { askable } from "./content-model.mjs";
-import { barajar, evaluar, secuenciaDeOpciones } from "./exercises.mjs";
+import { shuffle, evaluate, optionSequence } from "./exercises.mjs";
 import { currentRules, neededFor, originalRules, validPassPercent } from "./game-rules.mjs";
 
-const formatos = ["opcion-multiple", "seleccion-multiple", "verdadero-falso", "unir", "clasificar", "escrita", "ordenar"];
-const etapas = ["leccion", "practica", "reto", "resumen", "refuerzo"];
+const formats = ["single_choice", "multiple_choice", "true_false", "match", "classify", "written", "order"];
+const stages = ["lesson", "practice", "challenge", "summary", "reinforcement"];
 const hour = 60 * 60 * 1000;
-export const registro = valor => valor !== null && typeof valor === "object" && !Array.isArray(valor);
-export const idIntento = () => Array.from(globalThis.crypto.getRandomValues(new Uint32Array(4)),
-  numero => numero.toString(16).padStart(8, "0")).join("");
+export const record = value => value !== null && typeof value === "object" && !Array.isArray(value);
+export const newAttemptId = () => Array.from(globalThis.crypto.getRandomValues(new Uint32Array(4)),
+  number => number.toString(16).padStart(8, "0")).join("");
 
-function crearFicha(pregunta, azar) {
-  return { orden: secuenciaDeOpciones(pregunta, azar), borrador: null, revision: null,
-    acertada: false, pistasVistas: 0, ayudas: [], ayudaEn: 0, revisiones: [] };
+function createCard(question, random) {
+  return { order: optionSequence(question, random), draft: null, check: null,
+    solved: false, hintsSeen: 0, helps: [], helpedAt: 0, checks: [] };
 }
 
-function elegir(candidatas, cantidad, conceptosVistos = new Set()) {
-  const elegidas = [];
-  const usadas = new Set();
-  for (const pregunta of candidatas) {
-    if (elegidas.length >= cantidad) break;
-    if (conceptosVistos.has(pregunta.conceptoId)) continue;
-    conceptosVistos.add(pregunta.conceptoId);
-    elegidas.push(pregunta);
-    usadas.add(pregunta.id);
+function choose(candidates, count, seenConcepts = new Set()) {
+  const chosen = [];
+  const used = new Set();
+  for (const question of candidates) {
+    if (chosen.length >= count) break;
+    if (seenConcepts.has(question.conceptId)) continue;
+    seenConcepts.add(question.conceptId);
+    chosen.push(question);
+    used.add(question.id);
   }
-  elegidas.push(...candidatas.filter(pregunta => !usadas.has(pregunta.id)).slice(0, cantidad - elegidas.length));
-  return elegidas;
+  chosen.push(...candidates.filter(question => !used.has(question.id)).slice(0, count - chosen.length));
+  return chosen;
 }
 
-export function crearMision(tema, anteriores = [], azar = Math.random, prioridades = []) {
-  const candidatas = barajar(askable(tema), azar);
-  const usadas = new Set(anteriores);
-  const preferidas = candidatas.filter(pregunta => !usadas.has(pregunta.id));
-  const porFormato = formatos.map(tipo => preferidas.find(pregunta => pregunta.tipo === tipo)).filter(Boolean);
-  const cantidadPractica = Math.max(1, Math.min(tema.cantidadPreguntasMision ?? 8, candidatas.length) - 2);
-  const prioritarias = prioridades.map(concepto => preferidas.find(pregunta => pregunta.conceptoId === concepto)).filter(Boolean);
-  const practica = [...new Map([...prioritarias, ...porFormato].map(pregunta => [pregunta.id, pregunta])).values()].slice(0, cantidadPractica);
-  const idsPractica = new Set(practica.map(pregunta => pregunta.id));
-  const conceptos = new Set(practica.map(pregunta => pregunta.conceptoId));
-  function seleccionar(cantidad) {
-    const disponibles = candidatas.filter(pregunta => !idsPractica.has(pregunta.id));
-    const frescas = elegir(disponibles.filter(pregunta => !usadas.has(pregunta.id)), cantidad, conceptos);
-    const repetidas = elegir(disponibles.filter(pregunta => usadas.has(pregunta.id)), cantidad - frescas.length, conceptos);
-    return [...frescas, ...repetidas];
+export function createMission(topic, previous = [], random = Math.random, priorities = []) {
+  const candidates = shuffle(askable(topic), random);
+  const used = new Set(previous);
+  const preferred = candidates.filter(question => !used.has(question.id));
+  const byFormat = formats.map(type => preferred.find(question => question.type === type)).filter(Boolean);
+  const practiceCount = Math.max(1, Math.min(topic.missionSize ?? 8, candidates.length) - 2);
+  const priority = priorities.map(concept => preferred.find(question => question.conceptId === concept)).filter(Boolean);
+  const practice = [...new Map([...priority, ...byFormat].map(question => [question.id, question])).values()].slice(0, practiceCount);
+  const practiceIds = new Set(practice.map(question => question.id));
+  const concepts = new Set(practice.map(question => question.conceptId));
+  function select(count) {
+    const available = candidates.filter(question => !practiceIds.has(question.id));
+    const fresh = choose(available.filter(question => !used.has(question.id)), count, concepts);
+    const repeated = choose(available.filter(question => used.has(question.id)), count - fresh.length, concepts);
+    return [...fresh, ...repeated];
   }
-  practica.push(...seleccionar(cantidadPractica - practica.length));
-  for (const pregunta of practica) idsPractica.add(pregunta.id);
-  const reto = seleccionar(2);
-  const porDificultad = (a, b) => a.dificultad - b.dificultad || formatos.indexOf(a.tipo) - formatos.indexOf(b.tipo);
+  practice.push(...select(practiceCount - practice.length));
+  for (const question of practice) practiceIds.add(question.id);
+  const challenge = select(2);
+  const byDifficulty = (a, b) => a.difficulty - b.difficulty || formats.indexOf(a.type) - formats.indexOf(b.type);
 
   return {
-    id: idIntento(),
-    repaso: false,
+    id: newAttemptId(),
+    review: false,
     passPercent: currentRules().missionPassPercent, // the mission keeps the goal it started with
-    fases: { practica: practica.sort(porDificultad).map(p => p.id), reto: reto.sort(porDificultad).map(p => p.id) },
-    indices: { practica: 0, reto: 0 },
-    etapa: "leccion",
-    pausada: false,
-    preguntas: Object.fromEntries([...practica, ...reto].map(pregunta => [pregunta.id, crearFicha(pregunta, azar)])),
-    refuerzo: null,
-    refuerzosAnteriores: [],
-    ayudas: []
+    phases: { practice: practice.sort(byDifficulty).map(p => p.id), challenge: challenge.sort(byDifficulty).map(p => p.id) },
+    indexes: { practice: 0, challenge: 0 },
+    stage: "lesson",
+    paused: false,
+    questions: Object.fromEntries([...practice, ...challenge].map(question => [question.id, createCard(question, random)])),
+    reinforcement: null,
+    previousReinforcements: [],
+    helps: []
   };
 }
 
-export function anotarAyuda(destino, ayuda, ahora = Date.now()) {
-  if (!destino.ayudas.includes(ayuda)) destino.ayudas.push(ayuda);
-  if (Object.hasOwn(destino, "ayudaEn")) destino.ayudaEn = ahora;
+export function noteHelp(target, help, now = Date.now()) {
+  if (!target.helps.includes(help)) target.helps.push(help);
+  if (Object.hasOwn(target, "helpedAt")) target.helpedAt = now;
 }
 
-export function registrarRevision(mision, pregunta, ficha, acierto, baseId, ahora = Date.now()) {
-  const respuesta = ficha.borrador;
-  const ayudas = [...ficha.ayudas];
-  const anterior = ficha.revisiones.at(-1);
-  ficha.revision = { ...acierto, respuesta };
-  if (acierto.estado === "correcta") {
-    if (!baseId && !ficha.revisiones.some(r => r.estado === "incorrecta") && !ayudas.includes("solucion")) {
-      ficha.acertada = true;
-    } else if (baseId && !anterior && ayudas.length === 0) {
-      ficha.acertada = true;
-      mision.preguntas[baseId].acertada = true;
+export function recordCheck(mission, question, card, right, baseId, now = Date.now()) {
+  const answer = card.draft;
+  const helps = [...card.helps];
+  const previous = card.checks.at(-1);
+  card.check = { ...right, answer };
+  if (right.status === "correct") {
+    if (!baseId && !card.checks.some(r => r.status === "incorrect") && !helps.includes("solution")) {
+      card.solved = true;
+    } else if (baseId && !previous && helps.length === 0) {
+      card.solved = true;
+      mission.questions[baseId].solved = true;
     }
   }
-  if (anterior?.estado !== acierto.estado || JSON.stringify(anterior.respuesta) !== JSON.stringify(respuesta)
-    || JSON.stringify(anterior.ayudas) !== JSON.stringify(ayudas)) {
-    ficha.revisiones.push({ ...ficha.revision, ayudas, momento: ahora });
+  if (previous?.status !== right.status || JSON.stringify(previous.answer) !== JSON.stringify(answer)
+    || JSON.stringify(previous.helps) !== JSON.stringify(helps)) {
+    card.checks.push({ ...card.check, helps, moment: now });
   }
-  if (acierto.estado === "incorrecta" && pregunta.mostrarSolucionAlFallar) anotarAyuda(ficha, "solucion", ahora);
+  if (right.status === "incorrect" && question.showSolutionOnMiss) noteHelp(card, "solution", now);
 }
 
-export function pendientesDe(mision) {
-  return [...mision.fases.practica, ...mision.fases.reto].filter(id => !mision.preguntas[id].acertada);
+export function pendingOf(mission) {
+  return [...mission.phases.practice, ...mission.phases.challenge].filter(id => !mission.questions[id].solved);
 }
 
-export function contarRespondidas(mision, ids = [...mision.fases.practica, ...mision.fases.reto]) {
+export function countAnswered(mission, ids = [...mission.phases.practice, ...mission.phases.challenge]) {
   return ids.filter(id => {
-    const ficha = mision.preguntas[id];
-    return ficha.acertada || ficha.revisiones.length > 0;
+    const card = mission.questions[id];
+    return card.solved || card.checks.length > 0;
   }).length;
 }
 
-export function resultadoMision(mision) {
-  const total = mision.fases.practica.length + mision.fases.reto.length;
-  const aciertos = total - pendientesDe(mision).length;
-  const meta = neededFor(total, mision.passPercent ?? originalRules.missionPassPercent);
-  return { total, respondidas: contarRespondidas(mision), aciertos, meta, superada: total > 0 && aciertos >= meta };
+export function missionResult(mission) {
+  const total = mission.phases.practice.length + mission.phases.challenge.length;
+  const rightCount = total - pendingOf(mission).length;
+  const goal = neededFor(total, mission.passPercent ?? originalRules.missionPassPercent);
+  return { total, answered: countAnswered(mission), rightCount, goal, passed: total > 0 && rightCount >= goal };
 }
 
-// Un repaso breve no sustituye a la misión completa. Los guardados antes de marcarse
-// como repaso se reconocen por ser más cortos y de un solo concepto.
-export function cuentaParaCampana(mision, tema) {
-  if (typeof mision.repaso === "boolean") return !mision.repaso;
-  const ids = [...mision.fases.practica, ...mision.fases.reto];
-  const esperado = tema.cantidadPreguntasMisionLegada ?? Math.min(tema.cantidadPreguntasMision ?? 8, tema.preguntas.length);
-  return ids.length >= esperado
-    || new Set(ids.map(id => tema.preguntas.find(p => p.id === id)?.conceptoId)).size > 1;
+// A short review does not replace the whole mission. The ones saved before they were marked
+// as reviews are recognised because they are shorter and about a single concept.
+export function countsForCampaign(mission, topic) {
+  if (typeof mission.review === "boolean") return !mission.review;
+  const ids = [...mission.phases.practice, ...mission.phases.challenge];
+  const expected = topic.legacyMissionSize ?? Math.min(topic.missionSize ?? 8, topic.questions.length);
+  return ids.length >= expected
+    || new Set(ids.map(id => topic.questions.find(p => p.id === id)?.conceptId)).size > 1;
 }
 
-export const temaSuperado = (tema, intentos) =>
-  intentos.some(intento => cuentaParaCampana(intento, tema) && resultadoMision(intento).superada);
+export const topicBeaten = (topic, attempts) =>
+  attempts.some(attempt => countsForCampaign(attempt, topic) && missionResult(attempt).passed);
 
-export function prepararRefuerzo(mision, banco, ahora = Date.now(), azar = Math.random, soloIds = null) {
-  if (mision.refuerzo && !mision.refuerzo.finalizado) return mision.refuerzo;
-  const pendiente = soloIds ? -1 : mision.refuerzosAnteriores.findIndex(ronda => !ronda.finalizado);
-  if (pendiente >= 0) {
-    const [ronda] = mision.refuerzosAnteriores.splice(pendiente, 1);
-    if (mision.refuerzo) mision.refuerzosAnteriores.push(mision.refuerzo);
-    mision.refuerzo = ronda;
-    return ronda;
+export function prepareReinforcement(mission, bank, now = Date.now(), random = Math.random, onlyIds = null) {
+  if (mission.reinforcement && !mission.reinforcement.finished) return mission.reinforcement;
+  const pending = onlyIds ? -1 : mission.previousReinforcements.findIndex(round => !round.finished);
+  if (pending >= 0) {
+    const [round] = mission.previousReinforcements.splice(pending, 1);
+    if (mission.reinforcement) mission.previousReinforcements.push(mission.reinforcement);
+    mission.reinforcement = round;
+    return round;
   }
-  const vistos = new Map();
-  const seguir = (id, ficha) => {
-    const momento = Math.max(ficha.ayudaEn, ficha.revisiones.at(-1)?.momento ?? 0);
-    if (momento) vistos.set(id, Math.max(vistos.get(id) ?? 0, momento));
+  const seen = new Map();
+  const goOn = (id, card) => {
+    const moment = Math.max(card.helpedAt, card.checks.at(-1)?.moment ?? 0);
+    if (moment) seen.set(id, Math.max(seen.get(id) ?? 0, moment));
   };
-  for (const [id, ficha] of Object.entries(mision.preguntas)) seguir(id, ficha);
-  for (const ronda of [...mision.refuerzosAnteriores, mision.refuerzo].filter(Boolean)) {
-    for (const ejercicio of ronda.ejercicios) seguir(ejercicio.preguntaId, ejercicio.ficha);
+  for (const [id, card] of Object.entries(mission.questions)) goOn(id, card);
+  for (const round of [...mission.previousReinforcements, mission.reinforcement].filter(Boolean)) {
+    for (const exercise of round.exercises) goOn(exercise.questionId, exercise.card);
   }
 
-  const disponibles = askable({ preguntas: [...banco.values()] });
-  const usadas = new Set();
-  const ejercicios = [];
-  for (const baseId of pendientesDe(mision).filter(id => !soloIds || soloIds.includes(id))) {
-    const concepto = banco.get(baseId).conceptoId;
-    const opciones = barajar(disponibles.filter(p => p.conceptoId === concepto
-      && !usadas.has(p.id) && (!mision.preguntas[p.id]?.acertada)
-      && (!vistos.has(p.id) || ahora - vistos.get(p.id) >= currentRules().retryAfterHours * hour)), azar);
-    let pregunta = opciones.find(p => p.id !== baseId && !Object.hasOwn(mision.preguntas, p.id) && !vistos.has(p.id))
-      ?? opciones.find(p => p.id !== baseId && !vistos.has(p.id))
-      ?? opciones.find(p => p.id !== baseId)
-      ?? opciones.find(p => p.id === baseId);
-    // Si la misión ya abarca el banco entero, otra pregunta acertada sin ayuda
-    // puede servir como comprobación, pero nunca se repite inmediatamente la fallada.
-    if (!pregunta && disponibles.every(p => Object.hasOwn(mision.preguntas, p.id))) {
-      pregunta = barajar(disponibles.filter(p => {
-        const ficha = mision.preguntas[p.id];
-        return p.id !== baseId && p.conceptoId === concepto && !usadas.has(p.id)
-          && ficha?.acertada && ficha.ayudas.length === 0
-          && ficha.revisiones.length > 0 && ficha.revisiones.every(r => r.estado === "correcta" && r.ayudas.length === 0);
-      }), azar)[0];
+  const available = askable({ questions: [...bank.values()] });
+  const used = new Set();
+  const exercises = [];
+  for (const baseId of pendingOf(mission).filter(id => !onlyIds || onlyIds.includes(id))) {
+    const concept = bank.get(baseId).conceptId;
+    const options = shuffle(available.filter(p => p.conceptId === concept
+      && !used.has(p.id) && (!mission.questions[p.id]?.solved)
+      && (!seen.has(p.id) || now - seen.get(p.id) >= currentRules().retryAfterHours * hour)), random);
+    let question = options.find(p => p.id !== baseId && !Object.hasOwn(mission.questions, p.id) && !seen.has(p.id))
+      ?? options.find(p => p.id !== baseId && !seen.has(p.id))
+      ?? options.find(p => p.id !== baseId)
+      ?? options.find(p => p.id === baseId);
+    // If the mission already covers the whole bank, another question that was answered without help
+    // can be used to check, but the failed one is never repeated right away.
+    if (!question && available.every(p => Object.hasOwn(mission.questions, p.id))) {
+      question = shuffle(available.filter(p => {
+        const card = mission.questions[p.id];
+        return p.id !== baseId && p.conceptId === concept && !used.has(p.id)
+          && card?.solved && card.helps.length === 0
+          && card.checks.length > 0 && card.checks.every(r => r.status === "correct" && r.helps.length === 0);
+      }), random)[0];
     }
-    if (!pregunta) continue;
-    usadas.add(pregunta.id);
-    ejercicios.push({ baseId, preguntaId: pregunta.id, ficha: crearFicha(pregunta, azar) });
+    if (!question) continue;
+    used.add(question.id);
+    exercises.push({ baseId, questionId: question.id, card: createCard(question, random) });
   }
-  if (ejercicios.length === 0) return null;
-  if (mision.refuerzo) mision.refuerzosAnteriores.push(mision.refuerzo);
-  mision.refuerzo = { id: idIntento(), ejercicios, indice: 0, finalizado: false };
-  return mision.refuerzo;
+  if (exercises.length === 0) return null;
+  if (mission.reinforcement) mission.previousReinforcements.push(mission.reinforcement);
+  mission.reinforcement = { id: newAttemptId(), exercises, index: 0, finished: false };
+  return mission.reinforcement;
 }
 
-function validarIds(ids, esperados) {
-  return Array.isArray(ids) && ids.length === esperados.length &&
-    new Set(ids).size === ids.length && ids.every(id => esperados.includes(id));
+function validateIds(ids, expected) {
+  return Array.isArray(ids) && ids.length === expected.length &&
+    new Set(ids).size === ids.length && ids.every(id => expected.includes(id));
 }
 
-function validarBorrador(pregunta, valor) {
-  if (valor === null) return true;
-  const { tipo, opciones, elementos } = pregunta;
-  if (tipo === "escrita") return typeof valor === "string";
-  if (tipo === "verdadero-falso") return typeof valor === "boolean";
-  if (tipo === "opcion-multiple") return opciones.some(opcion => opcion.id === valor);
-  if (tipo === "seleccion-multiple") return Array.isArray(valor) && new Set(valor).size === valor.length && valor.every(id => opciones.some(opcion => opcion.id === id));
-  if (tipo === "ordenar") {
-    return Array.isArray(valor) && new Set(valor).size === valor.length
-      && valor.every(id => elementos.some(elemento => elemento.id === id));
+function validateDraft(question, value) {
+  if (value === null) return true;
+  const { type, options, items } = question;
+  if (type === "written") return typeof value === "string";
+  if (type === "true_false") return typeof value === "boolean";
+  if (type === "single_choice") return options.some(option => option.id === value);
+  if (type === "multiple_choice") return Array.isArray(value) && new Set(value).size === value.length && value.every(id => options.some(option => option.id === id));
+  if (type === "order") {
+    return Array.isArray(value) && new Set(value).size === value.length
+      && value.every(id => items.some(item => item.id === id));
   }
-  return typeof valor === "object" && !Array.isArray(valor) && Object.entries(valor).every(([id, opcion]) =>
-    elementos.some(elemento => elemento.id === id) && (opcion === "" || opciones.some(candidata => candidata.id === opcion)));
+  return typeof value === "object" && !Array.isArray(value) && Object.entries(value).every(([id, option]) =>
+    items.some(item => item.id === id) && (option === "" || options.some(candidate => candidate.id === option)));
 }
 
-const momentoValido = valor => Number.isSafeInteger(valor) && valor >= 0;
-const ayudasValidas = lista => Array.isArray(lista) && lista.every(ayuda => typeof ayuda === "string");
+const validMoment = value => Number.isSafeInteger(value) && value >= 0;
+const validHelps = list => Array.isArray(list) && list.every(help => typeof help === "string");
 
-function validarRevision(pregunta, revision) {
-  return registro(revision) && ["correcta", "incorrecta"].includes(revision.estado)
-    && validarBorrador(pregunta, revision.respuesta) && evaluar(pregunta, revision.respuesta).estado === revision.estado;
+function validateCheck(question, check) {
+  return record(check) && ["correct", "incorrect"].includes(check.status)
+    && validateDraft(question, check.answer) && evaluate(question, check.answer).status === check.status;
 }
 
-function validarFicha(pregunta, ficha) {
-  return ficha?.orden && validarIds(ficha.orden.opciones, (pregunta.opciones ?? []).map(p => p.id))
-    && validarIds(ficha.orden.elementos, (pregunta.elementos ?? []).map(p => p.id))
-    && Number.isInteger(ficha.pistasVistas) && ficha.pistasVistas >= 0 && ficha.pistasVistas <= pregunta.pistas.length
-    && typeof ficha.acertada === "boolean" && validarBorrador(pregunta, ficha.borrador)
-    && (ficha.editadoEn === undefined || momentoValido(ficha.editadoEn))
-    && (ficha.revision === null || validarRevision(pregunta, ficha.revision))
-    && ayudasValidas(ficha.ayudas) && momentoValido(ficha.ayudaEn)
-    && Array.isArray(ficha.revisiones) && ficha.revisiones.every(r => validarRevision(pregunta, r)
-      && ayudasValidas(r.ayudas) && momentoValido(r.momento));
+function validateCard(question, card) {
+  return card?.order && validateIds(card.order.options, (question.options ?? []).map(p => p.id))
+    && validateIds(card.order.items, (question.items ?? []).map(p => p.id))
+    && Number.isInteger(card.hintsSeen) && card.hintsSeen >= 0 && card.hintsSeen <= question.hints.length
+    && typeof card.solved === "boolean" && validateDraft(question, card.draft)
+    && (card.editedAt === undefined || validMoment(card.editedAt))
+    && (card.check === null || validateCheck(question, card.check))
+    && validHelps(card.helps) && validMoment(card.helpedAt)
+    && Array.isArray(card.checks) && card.checks.every(r => validateCheck(question, r)
+      && validHelps(r.helps) && validMoment(r.moment));
 }
 
-export function restaurarMision(tema, mision) {
-  const practica = mision?.fases?.practica;
-  const reto = mision?.fases?.reto;
-  if (!Array.isArray(practica) || !practica.length || !Array.isArray(reto)) return null;
-  const ids = [...practica, ...reto];
-  const banco = new Map(tema.preguntas.map(pregunta => [pregunta.id, pregunta]));
-  if (new Set(ids).size !== ids.length || ids.some(id => !banco.has(id))) return null;
-  if (!etapas.includes(mision.etapa) || (mision.etapa === "reto" && !reto.length)
-    || typeof mision.pausada !== "boolean" || !ayudasValidas(mision.ayudas)
-    || (mision.id !== undefined && typeof mision.id !== "string")
-    || !validPassPercent(mision.passPercent)
-    || (mision.repaso !== undefined && typeof mision.repaso !== "boolean")
-    || (mision.etapa === "refuerzo" && !mision.refuerzo)) return null;
-  if (!["practica", "reto"].every(etapa => {
-    const indice = mision.indices?.[etapa];
-    return Number.isInteger(indice) && indice >= 0 && indice < Math.max(1, mision.fases[etapa].length);
+export function restoreMission(topic, mission) {
+  const practice = mission?.phases?.practice;
+  const challenge = mission?.phases?.challenge;
+  if (!Array.isArray(practice) || !practice.length || !Array.isArray(challenge)) return null;
+  const ids = [...practice, ...challenge];
+  const bank = new Map(topic.questions.map(question => [question.id, question]));
+  if (new Set(ids).size !== ids.length || ids.some(id => !bank.has(id))) return null;
+  if (!stages.includes(mission.stage) || (mission.stage === "challenge" && !challenge.length)
+    || typeof mission.paused !== "boolean" || !validHelps(mission.helps)
+    || (mission.id !== undefined && typeof mission.id !== "string")
+    || !validPassPercent(mission.passPercent)
+    || (mission.review !== undefined && typeof mission.review !== "boolean")
+    || (mission.stage === "reinforcement" && !mission.reinforcement)) return null;
+  if (!["practice", "challenge"].every(stage => {
+    const index = mission.indexes?.[stage];
+    return Number.isInteger(index) && index >= 0 && index < Math.max(1, mission.phases[stage].length);
   })) return null;
-  if (!registro(mision.preguntas) || Object.keys(mision.preguntas).length !== ids.length
-    || !ids.every(id => validarFicha(banco.get(id), mision.preguntas[id]))) return null;
-  if (!Array.isArray(mision.refuerzosAnteriores)) return null;
-  const validarRonda = ronda => Array.isArray(ronda?.ejercicios) && Number.isInteger(ronda.indice)
-    && ronda.indice >= 0 && ronda.indice < ronda.ejercicios.length && typeof ronda.finalizado === "boolean"
-    && new Set(ronda.ejercicios.map(ej => ej?.baseId)).size === ronda.ejercicios.length
-    && ronda.ejercicios.every(ej => {
-      const pregunta = banco.get(ej?.preguntaId);
-      return ids.includes(ej?.baseId) && pregunta?.conceptoId === banco.get(ej.baseId).conceptoId
-        && validarFicha(pregunta, ej.ficha);
+  if (!record(mission.questions) || Object.keys(mission.questions).length !== ids.length
+    || !ids.every(id => validateCard(bank.get(id), mission.questions[id]))) return null;
+  if (!Array.isArray(mission.previousReinforcements)) return null;
+  const validateRound = round => Array.isArray(round?.exercises) && Number.isInteger(round.index)
+    && round.index >= 0 && round.index < round.exercises.length && typeof round.finished === "boolean"
+    && new Set(round.exercises.map(example => example?.baseId)).size === round.exercises.length
+    && round.exercises.every(example => {
+      const question = bank.get(example?.questionId);
+      return ids.includes(example?.baseId) && question?.conceptId === bank.get(example.baseId).conceptId
+        && validateCard(question, example.card);
     });
-  if (!mision.refuerzosAnteriores.every(validarRonda) || (mision.refuerzo !== null && !validarRonda(mision.refuerzo))) return null;
-  return mision;
+  if (!mission.previousReinforcements.every(validateRound) || (mission.reinforcement !== null && !validateRound(mission.reinforcement))) return null;
+  return mission;
 }

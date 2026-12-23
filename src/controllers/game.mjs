@@ -1,84 +1,84 @@
 // Starts the game: reads the content and the saved game, connects the controllers and sends each click to its action.
 // Rules live in the domain modules, HTML in the views, and each area in its own controller.
 import { createAchievements } from "./achievements-controller.mjs";
-import { crearDialogo, crearGlosario } from "../views/dialogs.mjs";
+import { createDialog, createGlossary } from "../views/dialogs.mjs";
 import { createBackupController } from "./backup-controller.mjs";
 import { createBossController } from "./boss-controller.mjs";
 import { createCloudSession } from "./cloud-session.mjs";
 import { currentContent } from "../models/content-store.mjs";
 import { createCompanion } from "./companion.mjs";
-import { espacioPartida } from "../data/player-storage.mjs";
+import { gameKey, gameSpace } from "../data/player-storage.mjs";
 import { createHelpController } from "./help-controller.mjs";
-import { permiteTraduccion } from "../models/translations.mjs";
+import { allowsTranslation } from "../models/translations.mjs";
 import { createMissionController } from "./mission-controller.mjs";
 import { restoreSubjectSessions, topicPassed, xpFromHistory } from "../models/mission-flow.mjs";
 import { createNavigation } from "./navigation-controller.mjs";
-import { abrirPerfil, clavePerfil } from "../data/game-storage.mjs";
+import { openGameStorage } from "../data/game-storage.mjs";
 import { createScreens } from "./screens.mjs";
 import { createSheetController } from "./sheet-controller.mjs";
 import { createStoreController } from "./store-controller.mjs";
 import { saveWarning } from "../views/backup-view.mjs";
 
 const $ = selector => document.querySelector(selector);
-const { sprites, avatar, dragon, golem, batalla: battle, haru, supabase } =
-  JSON.parse($("#datos-valequest").textContent);
-const { catalogo: catalog, capitulos: terms, achievements: achievementList } = currentContent();
-const topics = new Map(catalog.materias.flatMap(materia => materia.capitulos.flatMap(({ id }) =>
-  terms[id].temas.map(tema => [tema.id, { materia, capitulo: terms[id], tema }]))));
+const { sprites, avatar, dragon, golem, battle, haru, supabase } =
+  JSON.parse($("#valequest-data").textContent);
+const { catalogue: catalog, terms, achievements: achievementList } = currentContent();
+const topics = new Map(catalog.subjects.flatMap(subject => subject.terms.flatMap(({ id }) =>
+  terms[id].topics.map(topic => [topic.id, { subject, term: terms[id], topic }]))));
 
-const { perfilJuego: profile, nombreJugador, sinConexion } = document.body.dataset;
-const playerName = nombreJugador || "Vale";
-const offline = sinConexion === "true";
-const storage = espacioPartida(profile);
-const earlierCopy = storage.getItem(clavePerfil);
+const { gameProfile: profile, playerName: givenName, offline: startedOffline } = document.body.dataset;
+const playerName = givenName || "Vale";
+const offline = startedOffline === "true";
+const storage = gameSpace(profile);
+const earlierCopy = storage.getItem(gameKey);
 let saveNotice = "";
-const store = abrirPerfil({
-  almacenamiento: () => storage,
-  temas: new Map([...topics].map(([id, { tema }]) => [id, tema])),
-  informar(text) {
+const store = openGameStorage({
+  storage: () => storage,
+  topics: new Map([...topics].map(([id, { topic }]) => [id, topic])),
+  report(text) {
     saveNotice = text;
-    const inFight = $("#aviso-guardado-examen");
+    const inFight = $("#notice-save-exam");
     if (inFight) inFight.textContent = text;
-    const notice = $("#aviso-guardado");
+    const notice = $("#notice-save");
     notice.innerHTML = saveWarning(text);
     notice.hidden = false;
   }
 });
 
-const dialogBox = $("#consulta");
-const glossary = crearGlosario(() => app.help.recordHelp("glosario"));
+const dialogBox = $("#lookup");
+const glossary = createGlossary(() => app.help.recordHelp("glossary"));
 // What every controller can use. Each one adds itself, so they can call each other.
 const app = {
-  root: $("#juego"), screen: $("#pantalla-rpg"), mapView: $("#mapa-global"), scroll: $("#desplazamiento"),
-  dialogBox, glossary, dialog: crearDialogo({ dialogo: dialogBox, titulo: $("#titulo-consulta"), cuerpo: $("#cuerpo-consulta"), glosario: glossary }),
+  root: $("#game"), screen: $("#rpg-screen"), mapView: $("#map-global"), scroll: $("#scroller"),
+  dialogBox, glossary, dialog: createDialog({ dialog: dialogBox, title: $("#title-lookup"), body: $("#body-lookup"), glossary }),
   narrow: matchMedia("(max-width: 800px), (max-height: 655px)"),
   catalog, terms, topics, achievementList, avatar, playerName, pets: { haru, loki: sprites }, accessories: [],
   // Where the player is. `subject`, `term`, `topic` and `mission` are the open mission; the map can be showing another term.
   session: { atHome: false, onMap: false, subject: null, term: null, topic: null, mission: null, bank: null, glossary: null, mapSubject: null, mapTerm: null, mapChoice: null },
-  game: () => store.datos,
+  game: () => store.data,
   save() {
     app.achievements.claimRewards();
-    const saved = store.guardar();
+    const saved = store.save();
     if (saved) app.cloud?.saved();
     return saved;
   },
-  passed: id => topicPassed(store.datos, topics.get(id).tema),
+  passed: id => topicPassed(store.data, topics.get(id).topic),
   subjectOf: attempt => app.bosses.subjectOf(attempt),
-  translating: (term, activity) => permiteTraduccion(term, activity) && Boolean(store.datos.preferencias.idiomas?.[term.id]),
+  translating: (term, activity) => allowsTranslation(term, activity) && Boolean(store.data.preferences.languages?.[term.id]),
   toggleTranslation(term) {
-    const languages = store.datos.preferencias.idiomas ??= {};
+    const languages = store.data.preferences.languages ??= {};
     languages[term.id] = !languages[term.id];
     app.save();
   },
   // Completes a game just read: XP list of older versions.
   prepareGame() {
-    if (Array.isArray(store.datos.xpIds)) return;
-    store.datos.xpIds = xpFromHistory(store.datos, topics.keys());
+    if (Array.isArray(store.data.xpIds)) return;
+    store.data.xpIds = xpFromHistory(store.data, topics.keys());
     app.save();
   },
   openLastTopic(focus) {
     app.companion.restorePreference();
-    app.missions.open(topics.get(store.datos.temaActivo) ?? topics.values().next().value, focus);
+    app.missions.open(topics.get(store.data.activeTopicId) ?? topics.values().next().value, focus);
   }
 };
 app.achievements = createAchievements(app);
@@ -95,15 +95,15 @@ app.bosses = createBossController({
   game: app.game, save: app.save, saveNotice: () => saveNotice, passed: app.passed, withAchievements: app.achievements.during, show: app.screens.show, goHome: app.navigation.goHome,
   place: () => { const { atHome, onMap, subject, term, mapSubject, mapTerm } = app.session; return { atHome, onMap, subject: onMap ? mapSubject : subject, term: onMap ? mapTerm : term }; },
   study(entry) {
-    app.dialog.cerrar(false);
+    app.dialog.close(false);
     app.missions.open(entry, true);
-    app.companion.loki.cambiarContexto("tras-combate", "Repasemos juntos lo que falló y volvemos más fuertes.");
-    app.companion.loki.reaccionar("celebrate", "¡Muy buena decisión! Repasemos juntos lo que falló.");
+    app.companion.loki.changeContext("after-fight", "Repasemos juntos lo que falló y volvemos más fuertes.");
+    app.companion.loki.react("celebrate", "¡Muy buena decisión! Repasemos juntos lo que falló.");
   }
 });
 
 const actions = Object.assign({
-  "ampliar-visual": origin => {
+  "enlarge-picture": origin => {
     const large = origin.getAttribute("aria-pressed") !== "true";
     origin.setAttribute("aria-pressed", String(large));
     origin.setAttribute("aria-label", `${large ? "Reducir" : "Ampliar"} imagen: ${origin.closest("figure")?.querySelector("figcaption b")?.textContent ?? ""}`);
@@ -114,24 +114,24 @@ document.addEventListener("click", ({ target }) => {
   if (!target.closest?.(".nav-more")) $(".nav-more")?.removeAttribute("open");
   origin?.closest(".nav-more")?.removeAttribute("open");
   const action = origin?.dataset.action;
-  if (app.game().simulacroActivo && app.screen.dataset.vista === "encuentro" && action !== "exportar" && !app.bosses.allowedDuringBattle(action)) return;
+  if (app.game().activeExam && app.screen.dataset.view === "encounter" && action !== "export" && !app.bosses.allowedDuringBattle(action)) return;
   if (action && Object.hasOwn(actions, action)) actions[action](origin);
 });
 document.addEventListener("error", ({ target }) => {
-  if (target instanceof HTMLImageElement) target.closest(".recurso-visual")?.setAttribute("hidden", "");
+  if (target instanceof HTMLImageElement) target.closest(".resource-picture")?.setAttribute("hidden", "");
 }, true);
 
 app.prepareGame();
 app.achievements.syncStars();
 app.companion.start();
-const neverPlayed = !app.game().temaActivo;
-restoreSubjectSessions(app.game(), catalog.materias, topics);
+const neverPlayed = !app.game().activeTopicId;
+restoreSubjectSessions(app.game(), catalog.subjects, topics);
 app.openLastTopic(false);
 if (neverPlayed) { // opening the first mission is only to draw it: nothing has started yet
   const { topic, subject } = app.session, game = app.game();
-  delete game.misiones[topic.id];
-  delete game.preferencias.sesionesMateria[subject.id];
-  game.temaActivo = null;
+  delete game.missions[topic.id];
+  delete game.preferences.subjectSessions[subject.id];
+  game.activeTopicId = null;
 }
 app.navigation.goHome();
 app.bosses.showBattle();

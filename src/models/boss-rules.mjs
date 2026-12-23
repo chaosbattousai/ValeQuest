@@ -1,115 +1,115 @@
 import { currentRules, neededFor, reaches, rulesOf } from "./game-rules.mjs";
 
-// Cada tema aporta una pregunta antes de pasar a la siguiente ronda.
-export function repartirPreguntas(grupos, limite) {
-  const preguntas = [];
-  const rondas = Math.max(0, ...grupos.map(grupo => grupo.length));
-  for (let ronda = 0; ronda < rondas && preguntas.length < limite; ronda++) {
-    preguntas.push(...grupos.flatMap(grupo => grupo[ronda] ? [grupo[ronda]] : []).slice(0, limite - preguntas.length));
+// Every topic gives a question before the next round starts.
+export function dealQuestions(groups, limit) {
+  const questions = [];
+  const rounds = Math.max(0, ...groups.map(group => group.length));
+  for (let round = 0; round < rounds && questions.length < limit; round++) {
+    questions.push(...groups.flatMap(group => group[round] ? [group[round]] : []).slice(0, limit - questions.length));
   }
-  return preguntas;
+  return questions;
 }
 
-// Dragón: el tope de preguntas se mantiene (60), pero nunca deja un tema sin evaluar. Cada ronda toma una pregunta de cada tema,
-// así que con un tope menor que el número de temas se sube al número de temas.
-// `gruposPorCapitulo`: por parcial, una lista de temas y, por tema, sus fichas elegidas (cada ficha lleva `temaId`).
-export function repartirDragon(gruposPorCapitulo, rules = currentRules()) {
-  const grupos = repartirPreguntas(gruposPorCapitulo, Infinity).filter(grupo => grupo.length);
-  const limite = Math.max(rules.maxQuestions, grupos.length);
-  const preguntas = repartirPreguntas(grupos, limite);
-  return { preguntas, temas: grupos.length, cubiertos: new Set(preguntas.map(p => p.temaId)).size, limite,
-    reducida: preguntas.length < grupos.reduce((total, grupo) => total + grupo.length, 0) };
+// Dragon: the limit of questions stays (60), but no topic is left out. Each round takes one question of each topic,
+// so a limit below the number of topics grows to that number.
+// `groupsByTerm`: for each term a list of topics and, for each topic, its chosen cards (each one has its `topicId`).
+export function dealDragon(groupsByTerm, rules = currentRules()) {
+  const groups = dealQuestions(groupsByTerm, Infinity).filter(group => group.length);
+  const limit = Math.max(rules.maxQuestions, groups.length);
+  const questions = dealQuestions(groups, limit);
+  return { questions, topics: groups.length, covered: new Set(questions.map(p => p.topicId)).size, limit,
+    reduced: questions.length < groups.reduce((total, group) => total + group.length, 0) };
 }
 
-export function elegirPreguntasTema(banco, anteriores, tipoBuscado, minimo = currentRules().questionsPerTopic) {
-  return [...new Map(banco.filter(p => p.aptaParaSimulacro !== false).map(p => [p.id, p])).values()]
-    .sort((a, b) => Number(anteriores.has(a.id)) - Number(anteriores.has(b.id))
-      || Number(b.tipo === tipoBuscado) - Number(a.tipo === tipoBuscado)).slice(0, minimo);
+export function chooseTopicQuestions(bank, previous, wantedType, min = currentRules().questionsPerTopic) {
+  return [...new Map(bank.filter(p => p.inExams !== false).map(p => [p.id, p])).values()]
+    .sort((a, b) => Number(previous.has(a.id)) - Number(previous.has(b.id))
+      || Number(b.type === wantedType) - Number(a.type === wantedType)).slice(0, min);
 }
 
-export function seleccionarJefe(capitulo, barajar, preparar, rules = currentRules()) {
-  const grupos = [], insuficientes = [];
-  for (const tema of barajar([...capitulo.temas])) {
-    const banco = barajar(tema.preguntas.filter(p => p.aptaParaSimulacro !== false));
-    const unicas = [...new Map(banco.map(p => [p.id, p])).values()];
-    if (unicas.length < rules.questionsPerTopic) insuficientes.push({ temaId: tema.id, disponibles: unicas.length });
-    const seleccion = [], niveles = ["comprension", "aplicacion", "dominio"];
-    for (const nivel of niveles) {
-      const p = unicas.find(p => p.nivelPedagogico === nivel && !seleccion.includes(p));
-      if (p) seleccion.push(p);
+export function selectBoss(term, shuffle, prepare, rules = currentRules()) {
+  const groups = [], insufficient = [];
+  for (const topic of shuffle([...term.topics])) {
+    const bank = shuffle(topic.questions.filter(p => p.inExams !== false));
+    const unique = [...new Map(bank.map(p => [p.id, p])).values()];
+    if (unique.length < rules.questionsPerTopic) insufficient.push({ topicId: topic.id, available: unique.length });
+    const selection = [], levels = ["comprehension", "application", "mastery"];
+    for (const level of levels) {
+      const p = unique.find(p => p.teachingLevel === level && !selection.includes(p));
+      if (p) selection.push(p);
     }
-    for (const p of unicas) if (seleccion.length < rules.questionsPerTopic && !seleccion.includes(p)) seleccion.push(p);
-    grupos.push(seleccion.slice(0, rules.questionsPerTopic).map(p => preparar(p, tema)));
+    for (const p of unique) if (selection.length < rules.questionsPerTopic && !selection.includes(p)) selection.push(p);
+    groups.push(selection.slice(0, rules.questionsPerTopic).map(p => prepare(p, topic)));
   }
-  const limite = Math.max(rules.maxQuestions - rules.maxReinforcements, Math.min(grupos.length, rules.maxQuestions));
-  const preguntas = repartirPreguntas(grupos, limite);
-  const coberturaReducida = preguntas.length < grupos.reduce((total, grupo) => total + grupo.length, 0);
-  const mezcla = barajar(preguntas);
-  const nivel = new Map(capitulo.temas.flatMap(t => t.preguntas.map(p => [p.id, p.nivelPedagogico])));
-  const orden = { comprension: 0, aplicacion: 1, dominio: 2 };
-  mezcla.sort((a, b) => (orden[nivel.get(a.id)] ?? 1) - (orden[nivel.get(b.id)] ?? 1));
-  return { preguntas: mezcla, insuficientes, coberturaReducida };
+  const limit = Math.max(rules.maxQuestions - rules.maxReinforcements, Math.min(groups.length, rules.maxQuestions));
+  const questions = dealQuestions(groups, limit);
+  const reducedCoverage = questions.length < groups.reduce((total, group) => total + group.length, 0);
+  const mix = shuffle(questions);
+  const level = new Map(term.topics.flatMap(t => t.questions.map(p => [p.id, p.teachingLevel])));
+  const order = { comprehension: 0, application: 1, mastery: 2 };
+  mix.sort((a, b) => (order[level.get(a.id)] ?? 1) - (order[level.get(b.id)] ?? 1));
+  return { questions: mix, insufficient, reducedCoverage };
 }
 
-export function programarRefuerzo(intento, tema, preparar, barajar, rules = rulesOf(intento)) {
-  if (intento.preguntas.length >= rules.maxQuestions
-    || intento.preguntas.filter(p => p.refuerzo).length >= rules.maxReinforcements) return false;
-  const usados = new Set(intento.preguntas.map(p => p.id));
-  const candidata = barajar(tema.preguntas.filter(p => p.aptaParaSimulacro !== false && !usados.has(p.id)))[0];
-  if (!candidata) return false;
-  const ficha = preparar(candidata, tema);
-  ficha.refuerzo = true;
-  intento.preguntas.push(ficha);
+export function scheduleReinforcement(attempt, topic, prepare, shuffle, rules = rulesOf(attempt)) {
+  if (attempt.questions.length >= rules.maxQuestions
+    || attempt.questions.filter(p => p.reinforcement).length >= rules.maxReinforcements) return false;
+  const used = new Set(attempt.questions.map(p => p.id));
+  const candidate = shuffle(topic.questions.filter(p => p.inExams !== false && !used.has(p.id)))[0];
+  if (!candidate) return false;
+  const card = prepare(candidate, topic);
+  card.reinforcement = true;
+  attempt.questions.push(card);
   return true;
 }
 
-// La protección llega a cero justo cuando los aciertos iniciales bastan para vencer.
-export function proteccionJefe(intento, { winPercent } = rulesOf(intento)) {
-  const originales = intento.preguntas.filter(p => !p.refuerzo);
-  const total = Math.max(1, neededFor(intento.previstas ?? originales.length, winPercent));
-  return { total, restante: Math.max(0, total - originales.filter(p => p.correcta).length) };
+// The shield reaches zero exactly when the first right answers are enough to win.
+export function bossShield(attempt, { winPercent } = rulesOf(attempt)) {
+  const original = attempt.questions.filter(p => !p.reinforcement);
+  const total = Math.max(1, neededFor(attempt.planned ?? original.length, winPercent));
+  return { total, remaining: Math.max(0, total - original.filter(p => p.correct).length) };
 }
 
-// Corazones: los errores que aún permiten ganar, más uno. Se cae justo cuando la victoria ya es imposible.
+// Hearts: the mistakes that still allow to win, plus one. The player falls exactly when winning is no longer possible.
 // Las preguntas de refuerzo no cuestan corazones: equivocarse al reforzar es parte de aprender.
-export function vidasIniciales(preguntas, { winPercent } = currentRules()) {
-  const total = preguntas.filter(p => !p.refuerzo).length;
+export function initialLives(questions, { winPercent } = currentRules()) {
+  const total = questions.filter(p => !p.reinforcement).length;
   return total - neededFor(total, winPercent) + 1;
 }
 
-export const vidasRestantes = intento => Math.max(0,
-  intento.vidas - intento.preguntas.filter(p => !p.refuerzo && p.correcta === false).length);
+export const remainingLives = attempt => Math.max(0,
+  attempt.lives - attempt.questions.filter(p => !p.reinforcement && p.correct === false).length);
 
-// Al caer se conservan solo las preguntas respondidas, como exige el guardado, y cuántas había previstas.
-export function cerrarPorCaida(intento) {
-  intento.caido = true;
-  intento.previstas = intento.preguntas.filter(p => !p.refuerzo).length;
-  intento.preguntas = intento.preguntas.slice(0, intento.indice);
+// After a fall only the answered questions stay, as the saved game requires, and how many were planned.
+export function closeByDefeat(attempt) {
+  attempt.fallen = true;
+  attempt.planned = attempt.questions.filter(p => !p.reinforcement).length;
+  attempt.questions = attempt.questions.slice(0, attempt.index);
 }
 
-// Con la vida del jefe en 0 ya hay aciertos suficientes: los corazones alcanzan, así que la victoria no se puede perder.
-export const victoriaAsegurada = intento => intento.vidas > 0 && !intento.caido && proteccionJefe(intento).restante === 0;
+// With the boss at 0 there are already enough right answers: the hearts are enough, so the victory cannot be lost.
+export const victorySecured = attempt => attempt.lives > 0 && !attempt.fallen && bossShield(attempt).remaining === 0;
 
-// Terminar el combate al asegurar la victoria: igual que al caer, se conservan solo las respondidas y cuántas había previstas.
-export function cerrarPorVictoria(intento) {
-  intento.anticipado = true;
-  intento.previstas = intento.preguntas.filter(p => !p.refuerzo).length;
-  intento.preguntas = intento.preguntas.slice(0, intento.indice);
+// Ending the fight once the victory is certain: as after a fall, only the answered ones stay and how many were planned.
+export function closeByVictory(attempt) {
+  attempt.early = true;
+  attempt.planned = attempt.questions.filter(p => !p.reinforcement).length;
+  attempt.questions = attempt.questions.slice(0, attempt.index);
 }
 
-export function resultadoJefe(intento, rules = rulesOf(intento)) {
-  const originales = intento.preguntas.filter(p => !p.refuerzo);
-  const correctas = originales.filter(p => p.correcta).length;
-  const total = intento.previstas ?? originales.length;
-  const proporcion = total ? correctas / total : 0;
-  const porTema = [...new Set(originales.map(p => p.temaId))].map(id => {
-    const fichas = originales.filter(p => p.temaId === id);
-    return { id, total: fichas.length, correctas: fichas.filter(p => p.correcta).length };
+export function bossResult(attempt, rules = rulesOf(attempt)) {
+  const original = attempt.questions.filter(p => !p.reinforcement);
+  const correctCount = original.filter(p => p.correct).length;
+  const total = attempt.planned ?? original.length;
+  const ratio = total ? correctCount / total : 0;
+  const byTopic = [...new Set(original.map(p => p.topicId))].map(id => {
+    const cards = original.filter(p => p.topicId === id);
+    return { id, total: cards.length, correctCount: cards.filter(p => p.correct).length };
   });
-  const victoria = !intento.caido && total > 0 && reaches(correctas, total, rules.winPercent) && intento.indice === intento.preguntas.length;
-  const completo = !(intento.insuficientes?.length || intento.coberturaReducida);
-  const estrellas = !victoria ? 0 : !reaches(correctas, total, rules.twoStarPercent) ? 1
-    : reaches(correctas, total, rules.threeStarPercent) && completo && porTema.every(t => reaches(t.correctas, t.total, rules.topicPercent)) ? 3 : 2;
-  return { correctas, total, proporcion, porTema, victoria, estrellas,
-    refuerzosCorrectos: intento.preguntas.filter(p => p.refuerzo && p.correcta).length };
+  const victory = !attempt.fallen && total > 0 && reaches(correctCount, total, rules.winPercent) && attempt.index === attempt.questions.length;
+  const complete = !(attempt.insufficient?.length || attempt.reducedCoverage);
+  const stars = !victory ? 0 : !reaches(correctCount, total, rules.twoStarPercent) ? 1
+    : reaches(correctCount, total, rules.threeStarPercent) && complete && byTopic.every(t => reaches(t.correctCount, t.total, rules.topicPercent)) ? 3 : 2;
+  return { correctCount, total, ratio, byTopic, victory, stars,
+    correctReinforcements: attempt.questions.filter(p => p.reinforcement && p.correct).length };
 }

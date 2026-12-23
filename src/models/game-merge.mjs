@@ -1,165 +1,165 @@
-import { fusionarCompras, fusionarEquipo } from "./purchases.mjs";
-import { migrarEconomia } from "./rewards.mjs";
+import { mergePurchases, mergeEquipment } from "./purchases.mjs";
+import { migrateEconomy } from "./rewards.mjs";
 
-// Combina la partida de este dispositivo con la de la nube cuando ambas avanzaron.
-// Lo ganado y los historiales se unen; en lo que no se puede sumar gana la actividad más reciente.
-const estable = valor => JSON.stringify(valor, (_, v) => v && typeof v === "object" && !Array.isArray(v)
+// Merges the game of this device with the one in the cloud when both moved on.
+// What was earned and the histories are joined; where nothing can be added, the latest activity wins.
+const stable = value => JSON.stringify(value, (_, v) => v && typeof v === "object" && !Array.isArray(v)
   ? Object.fromEntries(Object.keys(v).sort().map(k => [k, v[k]])) : v);
 
-function unir(clave, ...listas) {
-  const mapa = new Map();
-  for (const elemento of listas.flatMap(lista => lista ?? [])) {
-    const id = clave(elemento);
-    if (!mapa.has(id)) mapa.set(id, elemento);
+function join(key, ...lists) {
+  const map = new Map();
+  for (const item of lists.flatMap(list => list ?? [])) {
+    const id = key(item);
+    if (!map.has(id)) map.set(id, item);
   }
-  return [...mapa.values()];
+  return [...map.values()];
 }
 
-const fichasDe = mision => [...Object.values(mision.preguntas),
-  ...[...(mision.refuerzosAnteriores ?? []), mision.refuerzo].filter(Boolean).flatMap(r => r.ejercicios.map(ej => ej.ficha))];
-const actividadFicha = f => Math.max(f.editadoEn ?? 0, f.ayudaEn ?? 0, ...(f.revisiones ?? []).map(r => r.momento));
-const actividad = mision => Math.max(0, ...fichasDe(mision).map(actividadFicha));
-const identidad = mision => mision.id ?? estable([mision.fases, Object.entries(mision.preguntas).sort(([a], [b]) => a.localeCompare(b)).map(([id, f]) => [id, f.orden])]);
-const identidadRonda = ronda => ronda.id ?? estable(ronda.ejercicios.map(ej => [ej.baseId, ej.preguntaId, ej.ficha.orden]));
-const actividadRonda = ronda => Math.max(0, ...ronda.ejercicios.map(ej => actividadFicha(ej.ficha)));
+const cardsOf = mission => [...Object.values(mission.questions),
+  ...[...(mission.previousReinforcements ?? []), mission.reinforcement].filter(Boolean).flatMap(r => r.exercises.map(example => example.card))];
+const cardActivity = f => Math.max(f.editedAt ?? 0, f.helpedAt ?? 0, ...(f.checks ?? []).map(r => r.moment));
+const activity = mission => Math.max(0, ...cardsOf(mission).map(cardActivity));
+const identity = mission => mission.id ?? stable([mission.phases, Object.entries(mission.questions).sort(([a], [b]) => a.localeCompare(b)).map(([id, f]) => [id, f.order])]);
+const roundIdentity = round => round.id ?? stable(round.exercises.map(example => [example.baseId, example.questionId, example.card.order]));
+const roundActivity = round => Math.max(0, ...round.exercises.map(example => cardActivity(example.card)));
 
-function combinarPorId(lista, clave, combinar) {
-  const mapa = new Map();
-  for (const elemento of lista) {
-    const id = clave(elemento);
-    mapa.set(id, mapa.has(id) ? combinar(elemento, mapa.get(id)) : elemento);
+function mergeById(list, key, merge) {
+  const map = new Map();
+  for (const item of list) {
+    const id = key(item);
+    map.set(id, map.has(id) ? merge(item, map.get(id)) : item);
   }
-  return [...mapa.values()];
+  return [...map.values()];
 }
 
-function combinarFicha(local, remota) {
-  if (estable(local) === estable(remota)) return local;
-  const revisiones = unir(estable, remota.revisiones, local.revisiones).sort((a, b) => a.momento - b.momento);
-  const momentoBorrador = f => f.editadoEn ?? f.revisiones?.at(-1)?.momento ?? 0;
-  const usarRemota = momentoBorrador(remota) > momentoBorrador(local)
-    || (momentoBorrador(remota) === momentoBorrador(local) && local.borrador == null);
-  const ficha = usarRemota ? remota : local;
-  const ultima = revisiones.at(-1);
-  const revision = ultima ? { ...ultima } : null;
-  if (revision) {
-    delete revision.momento;
-    delete revision.ayudas;
+function mergeCard(local, remote) {
+  if (stable(local) === stable(remote)) return local;
+  const checks = join(stable, remote.checks, local.checks).sort((a, b) => a.moment - b.moment);
+  const draftMoment = f => f.editedAt ?? f.checks?.at(-1)?.moment ?? 0;
+  const useRemote = draftMoment(remote) > draftMoment(local)
+    || (draftMoment(remote) === draftMoment(local) && local.draft == null);
+  const card = useRemote ? remote : local;
+  const last = checks.at(-1);
+  const check = last ? { ...last } : null;
+  if (check) {
+    delete check.moment;
+    delete check.helps;
   }
-  return { ...ficha, revision, revisiones, acertada: local.acertada || remota.acertada,
-    pistasVistas: Math.max(local.pistasVistas, remota.pistasVistas),
-    ayudas: [...new Set([...(local.ayudas ?? []), ...(remota.ayudas ?? [])])],
-    ayudaEn: Math.max(local.ayudaEn ?? 0, remota.ayudaEn ?? 0) };
+  return { ...card, check, checks, solved: local.solved || remote.solved,
+    hintsSeen: Math.max(local.hintsSeen, remote.hintsSeen),
+    helps: [...new Set([...(local.helps ?? []), ...(remote.helps ?? [])])],
+    helpedAt: Math.max(local.helpedAt ?? 0, remote.helpedAt ?? 0) };
 }
 
-function combinarRonda(local, remota) {
-  const preferida = Number(remota.finalizado) > Number(local.finalizado) || remota.indice > local.indice ? remota : local;
-  const ajena = preferida === local ? remota : local;
-  return { ...preferida, finalizado: local.finalizado || remota.finalizado,
-    ejercicios: preferida.ejercicios.map((ej, i) => ({ ...ej, ficha: combinarFicha(ej.ficha, ajena.ejercicios[i].ficha) })) };
+function mergeRound(local, remote) {
+  const preferred = Number(remote.finished) > Number(local.finished) || remote.index > local.index ? remote : local;
+  const foreign = preferred === local ? remote : local;
+  return { ...preferred, finished: local.finished || remote.finished,
+    exercises: preferred.exercises.map((example, i) => ({ ...example, card: mergeCard(example.card, foreign.exercises[i].card) })) };
 }
 
-function combinarMision(local, remota) {
-  if (estable(local) === estable(remota)) return local;
-  const preferida = actividad(remota) > actividad(local) ? remota : local;
-  const preguntas = Object.fromEntries(Object.keys(preferida.preguntas)
-    .map(id => [id, combinarFicha(local.preguntas[id], remota.preguntas[id])]));
-  const rondas = combinarPorId([...(remota.refuerzosAnteriores ?? []), remota.refuerzo, ...(local.refuerzosAnteriores ?? []), local.refuerzo]
-    .filter(Boolean), identidadRonda, combinarRonda).sort((a, b) => actividadRonda(a) - actividadRonda(b));
-  const activa = preferida.refuerzo ? rondas.find(r => identidadRonda(r) === identidadRonda(preferida.refuerzo)) : rondas.at(-1);
-  return { ...preferida, preguntas, ayudas: [...new Set([...(local.ayudas ?? []), ...(remota.ayudas ?? [])])],
-    refuerzo: activa ?? null, refuerzosAnteriores: rondas.filter(r => r !== activa) };
+function mergeMission(local, remote) {
+  if (stable(local) === stable(remote)) return local;
+  const preferred = activity(remote) > activity(local) ? remote : local;
+  const questions = Object.fromEntries(Object.keys(preferred.questions)
+    .map(id => [id, mergeCard(local.questions[id], remote.questions[id])]));
+  const rounds = mergeById([...(remote.previousReinforcements ?? []), remote.reinforcement, ...(local.previousReinforcements ?? []), local.reinforcement]
+    .filter(Boolean), roundIdentity, mergeRound).sort((a, b) => roundActivity(a) - roundActivity(b));
+  const active = preferred.reinforcement ? rounds.find(r => roundIdentity(r) === roundIdentity(preferred.reinforcement)) : rounds.at(-1);
+  return { ...preferred, questions, helps: [...new Set([...(local.helps ?? []), ...(remote.helps ?? [])])],
+    reinforcement: active ?? null, previousReinforcements: rounds.filter(r => r !== active) };
 }
 
-const claveLegada = intento => `${intento.tipo}|${estable(intento.preguntas.filter(p => !p.refuerzo).map(p => [p.id, p.opciones]))}`;
-const claveIntento = intento => intento.id ?? claveLegada(intento);
-function combinarSimulacro(local, remota) {
-  const preferido = remota.indice > local.indice ? remota : local;
-  if (remota.indice !== local.indice || !preferido.preguntas[preferido.indice]) return preferido;
-  const a = local.preguntas[local.indice], b = remota.preguntas[remota.indice];
-  if (a.id !== b.id || (b.editadoEn ?? 0) <= (a.editadoEn ?? 0)) return local;
-  return { ...local, preguntas: local.preguntas.map((ficha, i) => i === local.indice ? b : ficha) };
+const legacyKey = attempt => `${attempt.type}|${stable(attempt.questions.filter(p => !p.reinforcement).map(p => [p.id, p.options]))}`;
+const attemptKey = attempt => attempt.id ?? legacyKey(attempt);
+function mergeExam(local, remote) {
+  const preferred = remote.index > local.index ? remote : local;
+  if (remote.index !== local.index || !preferred.questions[preferred.index]) return preferred;
+  const a = local.questions[local.index], b = remote.questions[remote.index];
+  if (a.id !== b.id || (b.editedAt ?? 0) <= (a.editedAt ?? 0)) return local;
+  return { ...local, questions: local.questions.map((card, i) => i === local.index ? b : card) };
 }
 
-// Las estrellas por tema nunca bajan: al unir dos dispositivos gana el máximo de cada tema (solo enteros de 0 a 3).
-function unirEstrellas(...lados) {
-  const unidas = {};
-  for (const lado of lados) {
-    if (lado === null || typeof lado !== "object" || Array.isArray(lado)) continue;
-    for (const [id, valor] of Object.entries(lado)) {
-      if (Number.isInteger(valor) && valor >= 0 && valor <= 3) unidas[id] = Math.max(unidas[id] ?? 0, valor);
+// The stars of a topic never go down: each topic keeps the best of both devices (only whole numbers from 0 to 3).
+function mergeStars(...sides) {
+  const joined = {};
+  for (const side of sides) {
+    if (side === null || typeof side !== "object" || Array.isArray(side)) continue;
+    for (const [id, value] of Object.entries(side)) {
+      if (Number.isInteger(value) && value >= 0 && value <= 3) joined[id] = Math.max(joined[id] ?? 0, value);
     }
   }
-  return unidas;
+  return joined;
 }
 
-export function fusionarPartidas(local, remota, materiaDe = intento => intento.materiaId ?? intento.seleccion?.[0]) {
-  local = migrarEconomia(local); remota = migrarEconomia(remota); // un lado sin migrar valdría distinto
-  const unida = { ...remota, ...local, misiones: {}, historial: {} };
-  unida.xpIds = [...new Set([...(remota.xpIds ?? []), ...(local.xpIds ?? [])])];
-  if (local.estrellasTema !== undefined || remota.estrellasTema !== undefined) unida.estrellasTema = unirEstrellas(remota.estrellasTema, local.estrellasTema);
-  unida.premios = unir(p => p.id, remota.premios, local.premios);
-  if (local.ajustesOro || remota.ajustesOro) unida.ajustesOro = remota.ajustesOro ?? [];
-  if (local.compras || remota.compras) unida.compras = fusionarCompras(unida, local.compras, remota.compras);
-  if (local.hitosLogros || remota.hitosLogros) unida.hitosLogros = [...new Set([...(remota.hitosLogros ?? []), ...(local.hitosLogros ?? [])])];
-  if (remota.notasReales !== undefined) unida.notasReales = remota.notasReales;
-  unida.simulacros = unir(i => i.id ?? `${i.fecha}|${claveLegada(i)}`, remota.simulacros, local.simulacros)
-    .sort((a, b) => a.fecha.localeCompare(b.fecha));
+export function mergeGames(local, remote, subjectOf = attempt => attempt.subjectId ?? attempt.selection?.[0]) {
+  local = migrateEconomy(local); remote = migrateEconomy(remote); // a side that was not converted would be worth something else
+  const joined = { ...remote, ...local, missions: {}, history: {} };
+  joined.xpIds = [...new Set([...(remote.xpIds ?? []), ...(local.xpIds ?? [])])];
+  if (local.topicStars !== undefined || remote.topicStars !== undefined) joined.topicStars = mergeStars(remote.topicStars, local.topicStars);
+  joined.rewards = join(p => p.id, remote.rewards, local.rewards);
+  if (local.coinAdjustments || remote.coinAdjustments) joined.coinAdjustments = remote.coinAdjustments ?? [];
+  if (local.purchases || remote.purchases) joined.purchases = mergePurchases(joined, local.purchases, remote.purchases);
+  if (local.achievementMilestones || remote.achievementMilestones) joined.achievementMilestones = [...new Set([...(remote.achievementMilestones ?? []), ...(local.achievementMilestones ?? [])])];
+  if (remote.schoolGrades !== undefined) joined.schoolGrades = remote.schoolGrades;
+  joined.exams = join(i => i.id ?? `${i.date}|${legacyKey(i)}`, remote.exams, local.exams)
+    .sort((a, b) => a.date.localeCompare(b.date));
 
-  for (const id of new Set([...Object.keys(remota.misiones), ...Object.keys(local.misiones),
-    ...Object.keys(remota.historial), ...Object.keys(local.historial)])) {
-    const propia = local.misiones[id], ajena = remota.misiones[id];
-    const contiene = (partida, mision) => (partida.historial[id] ?? []).some(m => identidad(m) === identidad(mision));
-    let nueva = propia ?? ajena;
-    if (propia && ajena && identidad(propia) !== identidad(ajena)) {
-      // Quien ya archivó el intento del otro empezó uno posterior, aunque aún no tenga respuestas.
-      if (contiene(local, ajena)) nueva = propia;
-      else if (contiene(remota, propia)) nueva = ajena;
-      else nueva = actividad(ajena) > actividad(propia) ? ajena : propia;
+  for (const id of new Set([...Object.keys(remote.missions), ...Object.keys(local.missions),
+    ...Object.keys(remote.history), ...Object.keys(local.history)])) {
+    const own = local.missions[id], foreign = remote.missions[id];
+    const contains = (game, mission) => (game.history[id] ?? []).some(m => identity(m) === identity(mission));
+    let added = own ?? foreign;
+    if (own && foreign && identity(own) !== identity(foreign)) {
+      // Whoever already archived the attempt of the other started a later one, even without answers yet.
+      if (contains(local, foreign)) added = own;
+      else if (contains(remote, own)) added = foreign;
+      else added = activity(foreign) > activity(own) ? foreign : own;
     }
-    const otras = [ajena, propia].filter(m => m && (identidad(m) === identidad(nueva) || m.id || actividad(m)));
-    const intentos = combinarPorId([...(remota.historial[id] ?? []), ...(local.historial[id] ?? []), ...otras], identidad, combinarMision);
-    const vigente = nueva && intentos.find(m => identidad(m) === identidad(nueva));
-    if (vigente) unida.misiones[id] = vigente;
-    const historial = intentos.filter(m => m !== vigente);
-    if (historial.length) unida.historial[id] = historial;
+    const others = [foreign, own].filter(m => m && (identity(m) === identity(added) || m.id || activity(m)));
+    const attempts = mergeById([...(remote.history[id] ?? []), ...(local.history[id] ?? []), ...others], identity, mergeMission);
+    const isCurrent = added && attempts.find(m => identity(m) === identity(added));
+    if (isCurrent) joined.missions[id] = isCurrent;
+    const history = attempts.filter(m => m !== isCurrent);
+    if (history.length) joined.history[id] = history;
   }
 
-  const terminados = new Set(unida.simulacros.map(claveIntento));
-  unida.simulacrosAbandonados = [...new Set([...(remota.simulacrosAbandonados ?? []), ...(local.simulacrosAbandonados ?? [])])];
-  const abandonados = new Set(unida.simulacrosAbandonados);
-  const pendiente = intento => intento && !terminados.has(claveIntento(intento)) && !abandonados.has(intento.id) ? intento : null;
-  const activos = [local.simulacroActivo, remota.simulacroActivo].filter(pendiente);
-  const pausados = [...Object.entries(local.simulacrosMateria ?? {}), ...Object.entries(remota.simulacrosMateria ?? {})];
-  const enCurso = combinarPorId([
-    ...(remota.simulacrosAlternativos ?? []), ...(local.simulacrosAlternativos ?? []),
-    ...pausados.map(([, intento]) => intento).reverse(), ...[...activos].reverse()
-  ].filter(pendiente), claveIntento, combinarSimulacro);
-  unida.simulacroActivo = enCurso.find(i => activos[0] && claveIntento(i) === claveIntento(activos[0])) ?? null;
-  unida.simulacrosMateria = {};
-  unida.simulacrosAlternativos = [];
-  for (const intento of enCurso) {
-    if (intento === unida.simulacroActivo) continue;
-    const materia = pausados.find(([, i]) => claveIntento(i) === claveIntento(intento))?.[0] ?? materiaDe(intento);
-    if (materia && !unida.simulacrosMateria[materia]) unida.simulacrosMateria[materia] = intento;
-    else unida.simulacrosAlternativos.push(intento);
+  const finished = new Set(joined.exams.map(attemptKey));
+  joined.abandonedExams = [...new Set([...(remote.abandonedExams ?? []), ...(local.abandonedExams ?? [])])];
+  const abandoned = new Set(joined.abandonedExams);
+  const pending = attempt => attempt && !finished.has(attemptKey(attempt)) && !abandoned.has(attempt.id) ? attempt : null;
+  const active = [local.activeExam, remote.activeExam].filter(pending);
+  const paused = [...Object.entries(local.examsBySubject ?? {}), ...Object.entries(remote.examsBySubject ?? {})];
+  const inProgress = mergeById([
+    ...(remote.otherExams ?? []), ...(local.otherExams ?? []),
+    ...paused.map(([, attempt]) => attempt).reverse(), ...[...active].reverse()
+  ].filter(pending), attemptKey, mergeExam);
+  joined.activeExam = inProgress.find(i => active[0] && attemptKey(i) === attemptKey(active[0])) ?? null;
+  joined.examsBySubject = {};
+  joined.otherExams = [];
+  for (const attempt of inProgress) {
+    if (attempt === joined.activeExam) continue;
+    const subject = paused.find(([, i]) => attemptKey(i) === attemptKey(attempt))?.[0] ?? subjectOf(attempt);
+    if (subject && !joined.examsBySubject[subject]) joined.examsBySubject[subject] = attempt;
+    else joined.otherExams.push(attempt);
   }
 
-  const a = remota.preferencias ?? {}, b = local.preferencias ?? {};
-  const sesiones = { ...a.sesionesMateria };
-  for (const [id, sesion] of Object.entries(b.sesionesMateria ?? {})) {
-    if ((sesion.actualizado ?? 0) >= (sesiones[id]?.actualizado ?? 0)) sesiones[id] = sesion;
+  const a = remote.preferences ?? {}, b = local.preferences ?? {};
+  const sessions = { ...a.subjectSessions };
+  for (const [id, session] of Object.entries(b.subjectSessions ?? {})) {
+    if ((session.updated ?? 0) >= (sessions[id]?.updated ?? 0)) sessions[id] = session;
   }
-  const repasos = { ...a.repasos };
-  for (const [id, momento] of Object.entries(b.repasos ?? {})) repasos[id] = Math.max(momento, repasos[id] ?? 0);
-  unida.preferencias = { ...a, ...b, sesionesMateria: sesiones, repasos };
-  if (a.equipoTienda || b.equipoTienda) unida.preferencias.equipoTienda = fusionarEquipo(unida, b.equipoTienda, a.equipoTienda);
-  unida.temaActivo = [local.temaActivo, remota.temaActivo].find(id => id && unida.misiones[id]) ?? null;
-  return unida;
+  const reviews = { ...a.reviews };
+  for (const [id, moment] of Object.entries(b.reviews ?? {})) reviews[id] = Math.max(moment, reviews[id] ?? 0);
+  joined.preferences = { ...a, ...b, subjectSessions: sessions, reviews };
+  if (a.storeEquipment || b.storeEquipment) joined.preferences.storeEquipment = mergeEquipment(joined, b.storeEquipment, a.storeEquipment);
+  joined.activeTopicId = [local.activeTopicId, remote.activeTopicId].find(id => id && joined.missions[id]) ?? null;
+  return joined;
 }
 
 // Grades written here that still have to reach the server.
 export function pendingGrades(local, remote, currentProfile, profile) {
-  const known = new Set((remote.notasReales ?? []).map(grade => grade.id));
-  const earlier = currentProfile ? [] : local.notasReales ?? [];
-  return [...local.notasLocales ?? [], ...earlier.filter(grade => !known.has(grade.id)).map(nota => ({ perfil: profile, nota }))];
+  const known = new Set((remote.schoolGrades ?? []).map(grade => grade.id));
+  const earlier = currentProfile ? [] : local.schoolGrades ?? [];
+  return [...local.localGrades ?? [], ...earlier.filter(grade => !known.has(grade.id)).map(grade => ({ profile, grade }))];
 }

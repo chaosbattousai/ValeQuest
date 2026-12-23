@@ -55,7 +55,7 @@ try {
   const errors = []; page.on("pageerror", error => errors.push(error.message));
   page.on("dialog", dialog => dialog.accept());
   const button = name => page.getByRole("button", { name, exact: true });
-  const status = text => page.locator(".panel-estado", { hasText: text }).waitFor();
+  const status = text => page.locator(".panel-status", { hasText: text }).waitFor();
   const shot = async name => { if (screenshots) await page.screenshot({ path: `${screenshots}/${name}.png`, fullPage: true }); };
   await page.goto(`http://127.0.0.1:${server.address().port}/`);
   await page.getByLabel("Usuario o correo").fill("adult@example.invalid");
@@ -63,7 +63,7 @@ try {
   await button("Entrar a la aventura").click();
   await page.getByRole("heading", { name: "Seguimiento de Vale" }).waitFor();
 
-  await page.click("#pestana-notas");
+  await page.click("#tab-grades");
   await page.getByText("Registrar o editar una nota").click();
   await page.getByLabel("Fecha", { exact: true }).fill("2026-12-01");
   await page.getByLabel("Tipo de evaluación").fill("Examen");
@@ -82,10 +82,10 @@ try {
   await button("Eliminar nota").click(); await status("Eliminado.");
   await page.getByText("Aún no hay notas reales registradas.").waitFor();
 
-  await page.click("#pestana-juego");
-  assert.equal(await page.locator("#panel-tienda, #panel-editor-equipo, #pestana-cuentas").count(), 0, "what is not permitted is not shown");
+  await page.click("#tab-game");
+  assert.equal(await page.locator("#panel-store, #panel-editor-equipment, #tab-accounts").count(), 0, "what is not permitted is not shown");
   await page.getByLabel("Cantidad", { exact: true }).fill("3");
-  await page.locator("#panel-oro [name=unidad]").selectOption("10");
+  await page.locator("#panel-gold [name=unit]").selectOption("10");
   await page.getByLabel("Motivo del ajuste").fill("Prueba");
   await button("Guardar monedas").click(); await status("Cambios guardados.");
   const list = page.locator(".panel-adjustments");

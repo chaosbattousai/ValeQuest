@@ -23,7 +23,7 @@ export const reaches = (right, total, percent) => right * 100 >= total * percent
 const attemptFields = ["winPercent", "twoStarPercent", "threeStarPercent", "topicPercent", "maxQuestions", "maxReinforcements"];
 export const rulesForAttempt = (rules = currentRules()) => Object.fromEntries(attemptFields.map(name => [name, rules[name]]));
 // Before the second star rule existed, winning was enough for two stars.
-export const rulesOf = attempt => attempt.rules ?? (attempt.reglasEstrellas === 2 ? originalRules : { ...originalRules, twoStarPercent: originalRules.winPercent });
+export const rulesOf = attempt => attempt.rules ?? (attempt.starRules === 2 ? originalRules : { ...originalRules, twoStarPercent: originalRules.winPercent });
 export const validAttemptRules = rules => rules === undefined || (rules !== null && typeof rules === "object" && !Array.isArray(rules)
   && attemptFields.every(name => Number.isInteger(rules[name]) && rules[name] >= 0));
 

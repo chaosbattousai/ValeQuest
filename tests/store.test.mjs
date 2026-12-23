@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { changesToSave, fitsFile, levelFor, readFitsFile, valueOf, withDraft, withValue } from "../src/models/equipment-draft.mjs";
-import { equipoValido, outfitOf } from "../src/models/purchases.mjs";
+import { validEquipment, outfitOf } from "../src/models/purchases.mjs";
 import { fitOf, guidePoints, levelKey } from "../src/models/item-fit.mjs";
 import { itemThumbnail } from "../src/views/medal-case-view.mjs";
 import { itemLayers, outfitLayers } from "../src/views/pet-view.mjs";
@@ -21,7 +21,7 @@ const rows = {
     { id: "3", item_id: "hat", y: 3, scale: 2, revision: 4, layers: [] }, { id: "4", item_id: "hat", pet: "loki", pose: "idle", scale: 3, revision: 1, layers: [] },
     { id: "5", item_id: "cape", revision: 1, layers: [{ role: "back", visible: false }] }]
 };
-const pet = { character: "loki", width: 384, height: 384, states: { idle: { src: "i" }, sleep: { src: "s" }, blink: { src: "b" } }, anclajes: { idle: { cabeza: [190, 80, 1, 0], cuello: [190, 150, 1, 0] }, sleep: { cabeza: [90, 250, 1, 0], cuello: [100, 280, 1, 0] } } };
+const pet = { character: "loki", width: 384, height: 384, states: { idle: { src: "i" }, sleep: { src: "s" }, blink: { src: "b" } }, anchors: { idle: { head: [190, 80, 1, 0], neck: [190, 150, 1, 0] }, sleep: { head: [90, 250, 1, 0], neck: [100, 280, 1, 0] } } };
 const store = buildStore(rows), find = id => store.items.find(entry => entry.id === id);
 
 test("a broken copy of the store is refused", () => {
@@ -41,7 +41,7 @@ test("the particular fit wins over the general one, and what is empty is inherit
 
 test("bags hide while sleeping and draw a strap; layers can be hidden one by one", () => {
   assert.deepEqual(itemLayers(find("bag"), pet, "sleep"), []);
-  assert.match(itemLayers(find("bag"), pet, "idle").map(({ svg }) => svg).join(""), /data-correa="bag".*body\.png/su);
+  assert.match(itemLayers(find("bag"), pet, "idle").map(({ svg }) => svg).join(""), /data-strap="bag".*body\.png/su);
   assert.deepEqual(guidePoints(find("bag"), pet, "idle").map(({ id }) => id), ["anchor", "pivot", "shoulder", "connection"]);
   const drawn = outfitLayers(pet, "idle", { head: "cape", medal: "medal" }, store.items);
   assert.equal(drawn.behind, "");
@@ -49,12 +49,12 @@ test("bags hide while sleeping and draw a strap; layers can be hidden one by one
   assert.doesNotMatch(drawn.front, /medal\.png/u, "medals are not worn");
 });
 
-test("the saved outfit keeps its old names and only what is owned is worn", () => {
-  const game = { compras: [{ accesorio: "hat" }], preferencias: { equipoTienda: { "loki-cabeza": { id: "hat", momento: 1 }, "loki-mochila": { id: "bag", momento: 1 } } } };
+test("only what is owned is worn", () => {
+  const game = { purchases: [{ accessory: "hat" }], preferences: { storeEquipment: { "loki-head": { id: "hat", moment: 1 }, "loki-backpack": { id: "bag", moment: 1 } } } };
   assert.equal(outfitOf(game, "loki").head, "hat");
   assert.equal(outfitOf(game, "loki").backpack, null);
-  assert.equal(equipoValido(game), false, "wearing what was never bought is not a valid game");
-  assert.equal(equipoValido({ ...game, preferencias: { equipoTienda: { "loki-head": { id: "hat", momento: 1 } } } }), false);
+  assert.equal(validEquipment(game), false, "wearing what was never bought is not a valid game");
+  assert.equal(validEquipment({ ...game, preferences: { storeEquipment: { "loki-head": { id: "hat", moment: 1 } } } }), true);
 });
 
 test("prices are whole numbers of copper", () => {
@@ -98,15 +98,15 @@ test("changes to a fit stay in a draft and are sent with the revision that was r
   const file = JSON.parse(JSON.stringify(fitsFile(fits)));
   assert.deepEqual([...readFitsFile(file, store.items, store.slots).keys()].sort(), [...fits.keys()].sort());
   assert.equal(readFitsFile({ ...file, fits: [{ item_id: "gone", layers: [] }] }, store.items, store.slots), null);
-  assert.equal(readFitsFile({ formato: "valequest-equipo" }, store.items, store.slots), null);
+  assert.equal(readFitsFile({ format: "valequest-equipment" }, store.items, store.slots), null);
 });
 
 test("the store shows what is for sale, by category, and escapes names", () => {
-  const state = { slots: store.slots, items: [...store.items, { ...find("hat"), id: "x", name: "<b>X</b>" }], game: { xpIds: Array.from({ length: 60 }, (_, i) => `q${i}`), premios: [], compras: [{ id: "c", accesorio: "bag", precio: 5 }] },
+  const state = { slots: store.slots, items: [...store.items, { ...find("hat"), id: "x", name: "<b>X</b>" }], game: { xpIds: Array.from({ length: 60 }, (_, i) => `q${i}`), rewards: [], purchases: [{ id: "c", accessory: "bag", price: 5 }] },
     isPending: () => false, category: "", status: "ready" };
   const html = storeShelves(state);
   assert.match(html, /&lt;b&gt;X/u);
-  assert.doesNotMatch(html, /data-accesorio="medal"/u);
+  assert.doesNotMatch(html, /data-accessory="medal"/u);
   assert.match(html, /En tu mochila/u);
   assert.match(storeShelves({ ...state, category: "medal" }), /No hay accesorios a la venta en esta categoría/u);
   assert.match(storeShelves({ ...state, items: [], status: "offline" }), /Conéctate/u);
@@ -116,7 +116,7 @@ test("the store shows what is for sale, by category, and escapes names", () => {
 
 test("trying a medal shows it in the case; a hidden item says so; the number goes on the medal", () => {
   const pets = { loki: pet, haru: { ...pet, character: "haru" } }, outfits = { loki: {}, haru: {} };
-  assert.match(fittingPreview(find("medal"), { pet: "loki", pose: "idle" }, pets, outfits, store.items).medals, /vitrina-destacada/u);
+  assert.match(fittingPreview(find("medal"), { pet: "loki", pose: "idle" }, pets, outfits, store.items).medals, /showcase-featured/u);
   assert.match(fittingPreview(find("bag"), { pet: "loki", pose: "sleep" }, pets, outfits, store.items).note, /se oculta/u);
   assert.equal(fittingPreview(find("bag"), { pet: "loki", pose: "idle" }, pets, outfits, store.items).note, "");
   assert.match(itemThumbnail(find("medal"), 2), /x="48\.0" y="48\.0"[\s\S]*>2</u);
@@ -125,7 +125,7 @@ test("trying a medal shows it in the case; a hidden item says so; the number goe
 
 test("the last store that was read works without connection and goes away without permission", async () => {
   globalThis.MutationObserver ??= class { observe() {} };
-  const saved = new Map([["valequest.tienda:t", "old"]]);
+  const saved = new Map([["valequest.tienda:t", "old"], ["valequest.precios:t", "old"]]);
   const storage = { getItem: key => saved.get(key) ?? null, setItem: (key, value) => saved.set(key, value), removeItem: key => saved.delete(key) };
   const open = read => createStoreCatalogue({ data: { read, image: async () => null }, storage, space: "t", url: "https://x.invalid", root: { querySelectorAll: () => [] }, onChange() {} });
   const online = open(async () => rows);

@@ -1,7 +1,7 @@
-import { normalizarSprites } from "./loki-sprites.mjs";
+import { normalizeSprites } from "./loki-sprites.mjs";
 
-const transitorias = { happy: 2300, encourage: 2800, celebrate: 3800 };
-const frases = {
+const transient = { happy: 2300, encourage: 2800, celebrate: 3800 };
+const phrases = {
   idle: "Estoy contigo en esta misión.",
   thinking: "Vamos a buscar una pista.",
   explaining: "Veamos cómo se resuelve.",
@@ -11,114 +11,114 @@ const frases = {
   sleep: "Aquí estaré cuando regreses."
 };
 
-export function crearLoki({ raiz, imagen, frase, recursos, movimientoReducido, alCambiarPose }) {
-  recursos = normalizarSprites(recursos);
-  for (const { src } of Object.values(recursos.states)) {
-    const precarga = new Image();
-    precarga.src = src;
+export function createLoki({ root, image, phrase, resources, reducedMotion, onPoseChange }) {
+  resources = normalizeSprites(resources);
+  for (const { src } of Object.values(resources.states)) {
+    const preload = new Image();
+    preload.src = src;
   }
-  imagen.width = recursos.width;
-  imagen.height = recursos.height;
+  image.width = resources.width;
+  image.height = resources.height;
 
   let pose;
-  let contexto;
-  let reposo = frases.idle;
-  let ayudaAbierta = false;
-  let pausada = false;
-  let parpadeo;
-  let inactividad;
-  let transicion;
-  let fraseTransitoria = null; // texto propio de una reacción puntual
+  let context;
+  let rest = phrases.idle;
+  let helpIsOpen = false;
+  let paused = false;
+  let blink;
+  let inactivity;
+  let transition;
+  let transientPhrase = null; // text of a single reaction
 
-  function cancelar() {
-    clearTimeout(parpadeo);
-    clearTimeout(inactividad);
-    clearTimeout(transicion);
+  function cancel() {
+    clearTimeout(blink);
+    clearTimeout(inactivity);
+    clearTimeout(transition);
   }
 
-  function mostrar(estado) {
-    if (pose !== estado) {
-      pose = estado;
-      raiz.dataset.pose = estado;
-      imagen.src = recursos.states[estado].src;
-      alCambiarPose?.(estado);
+  function show(status) {
+    if (pose !== status) {
+      pose = status;
+      root.dataset.pose = status;
+      image.src = resources.states[status].src;
+      onPoseChange?.(status);
     }
-    const texto = estado === "idle" || estado === "blink" ? reposo : fraseTransitoria ?? frases[estado];
-    if (frase.textContent !== texto) frase.textContent = texto;
+    const text = status === "idle" || status === "blink" ? rest : transientPhrase ?? phrases[status];
+    if (phrase.textContent !== text) phrase.textContent = text;
   }
 
-  function planearReposo() {
-    clearTimeout(parpadeo);
-    clearTimeout(inactividad);
-    if (ayudaAbierta || pausada) return;
-    inactividad = setTimeout(() => {
-      cancelar();
-      mostrar("sleep");
+  function planRest() {
+    clearTimeout(blink);
+    clearTimeout(inactivity);
+    if (helpIsOpen || paused) return;
+    inactivity = setTimeout(() => {
+      cancel();
+      show("sleep");
     }, 45000);
-    programarParpadeo();
+    scheduleBlink();
   }
 
-  function programarParpadeo() {
-    if (movimientoReducido.matches) return;
-    parpadeo = setTimeout(() => {
+  function scheduleBlink() {
+    if (reducedMotion.matches) return;
+    blink = setTimeout(() => {
       if (pose !== "idle") return;
-      mostrar("blink");
-      parpadeo = setTimeout(() => {
-        mostrar("idle");
-        programarParpadeo();
+      show("blink");
+      blink = setTimeout(() => {
+        show("idle");
+        scheduleBlink();
       }, 170);
     }, 6200 + Math.random() * 3200);
   }
 
-  function volver() {
-    cancelar();
-    fraseTransitoria = null;
-    if (pausada) {
-      mostrar("sleep");
+  function goBack() {
+    cancel();
+    transientPhrase = null;
+    if (paused) {
+      show("sleep");
     } else {
-      mostrar("idle");
-      planearReposo();
+      show("idle");
+      planRest();
     }
   }
 
-  movimientoReducido.addEventListener("change", () => {
-    if (pose === "idle" || pose === "blink") volver();
+  reducedMotion.addEventListener("change", () => {
+    if (pose === "idle" || pose === "blink") goBack();
   });
 
-  volver();
+  goBack();
   return {
-    cambiarContexto(id, mensaje) {
-      if (contexto === id) return;
-      contexto = id;
-      reposo = mensaje;
-      ayudaAbierta = false;
-      volver();
+    changeContext(id, message) {
+      if (context === id) return;
+      context = id;
+      rest = message;
+      helpIsOpen = false;
+      goBack();
     },
-    activar() {
-      if (pausada || ayudaAbierta || Object.hasOwn(transitorias, pose)) return;
-      if (pose === "sleep" || pose === "blink") mostrar("idle");
-      planearReposo();
+    activate() {
+      if (paused || helpIsOpen || Object.hasOwn(transient, pose)) return;
+      if (pose === "sleep" || pose === "blink") show("idle");
+      planRest();
     },
-    abrirAyuda(esPista = false) {
-      cancelar();
-      ayudaAbierta = true;
-      mostrar(esPista ? "thinking" : "explaining");
+    openHelp(isHint = false) {
+      cancel();
+      helpIsOpen = true;
+      show(isHint ? "thinking" : "explaining");
     },
-    cerrarAyuda() {
-      if (!ayudaAbierta) return;
-      ayudaAbierta = false;
-      volver();
+    closeHelp() {
+      if (!helpIsOpen) return;
+      helpIsOpen = false;
+      goBack();
     },
-    reaccionar(estado, texto = null) {
-      if (!Object.hasOwn(transitorias, estado) || ayudaAbierta || pausada) return;
-      cancelar();
-      fraseTransitoria = texto;
-      mostrar(estado);
-      transicion = setTimeout(volver, transitorias[estado]);
+    react(status, text = null) {
+      if (!Object.hasOwn(transient, status) || helpIsOpen || paused) return;
+      cancel();
+      transientPhrase = text;
+      show(status);
+      transition = setTimeout(goBack, transient[status]);
     },
-    pausar(nuevoEstado) {
-      pausada = nuevoEstado;
-      volver();
+    pause(newStatus) {
+      paused = newStatus;
+      goBack();
     }
   };
 }

@@ -1,21 +1,21 @@
 // Home and maps: where the player is and how to move between worlds, terms and missions.
 import { startedAdventures, subjectMap, termMap, worldProgress } from "../models/adventure-summary.mjs";
 import { homeScreen, suggestion } from "../views/home-view.mjs";
-import { puntosMateria } from "../views/map-drawing.mjs";
+import { subjectPoints } from "../views/map-drawing.mjs";
 import { currentRules } from "../models/game-rules.mjs";
 import { golemText, landmark, lockIcon, termMapScreen } from "../views/term-map-view.mjs";
-import { htmlMapaMateria, travellers } from "../views/subject-map-view.mjs";
+import { subjectMapHtml, travellers } from "../views/subject-map-view.mjs";
 
 export function createNavigation(app) {
   const { session, catalog, terms, topics, scroll, mapView, avatar } = app;
-  const homeArea = document.querySelector("#inicio-global");
+  const homeArea = document.querySelector("#home-global");
   const inMap = selector => mapView.querySelector(selector);
   const focusOption = (action, id) => inMap(`[data-action="${action}"][data-id="${CSS.escape(id)}"]`)?.focus({ preventScroll: true });
-  const lastTopicId = subjectId => app.game().preferencias.sesionesMateria?.[subjectId]?.temaId;
+  const lastTopicId = subjectId => app.game().preferences.subjectSessions?.[subjectId]?.topicId;
   // The last mission of a subject, or its first one.
   function lastEntry(subject) {
-    const entry = topics.get(lastTopicId(subject?.id)) ?? topics.get(terms[subject?.capitulos[0]?.id]?.temas[0]?.id);
-    return entry?.materia === subject ? entry : null;
+    const entry = topics.get(lastTopicId(subject?.id)) ?? topics.get(terms[subject?.terms[0]?.id]?.topics[0]?.id);
+    return entry?.subject === subject ? entry : null;
   }
 
   function goHome() {
@@ -25,10 +25,10 @@ export function createNavigation(app) {
     app.screens.markMap(false);
     app.screens.subjectNavigation(false);
     app.screens.showArea("home");
-    const game = app.game(), adventures = startedAdventures(game, catalog.materias, topics), message = suggestion(adventures, catalog.materias);
+    const game = app.game(), adventures = startedAdventures(game, catalog.subjects, topics), message = suggestion(adventures, catalog.subjects);
     homeArea.innerHTML = homeScreen({ playerName: app.playerName, avatar, xp: (game.xpIds ?? []).length * 10, adventures, message,
-      worlds: catalog.materias.map(subject => worldProgress(subject, terms, app.passed)), shelf: app.sheet.shelf(), lokiPortrait: app.companion.portrait });
-    app.companion.loki.cambiarContexto("inicio", message);
+      worlds: catalog.subjects.map(subject => worldProgress(subject, terms, app.passed)), shelf: app.sheet.shelf(), lokiPortrait: app.companion.portrait });
+    app.companion.loki.changeContext("home", message);
     scroll.scrollTop = 0;
   }
 
@@ -38,14 +38,14 @@ export function createNavigation(app) {
     app.achievements.syncStars();
     const map = subjectMap({ game: app.game(), subject, terms, passed: app.passed, subjectOf: app.subjectOf, chosen: chosen ?? session.mapChoice });
     session.mapChoice = map.chosen;
-    mapView.innerHTML = htmlMapaMateria({ materia: subject, parciales: map.parts.map(part => ({ ...part, golemTexto: golemText(part.term, part.golem) })),
-      dragon: { ...map.dragon, nombres: map.dragon.faltan.map(id => terms[id].nombre) }, seleccionado: map.chosen, puntos: puntosMateria(map.parts.length),
-      dibujo: landmark, candado: lockIcon, companeros: travellers(avatar, app.companion.portrait("idle")) });
+    mapView.innerHTML = subjectMapHtml({ subject, terms: map.parts.map(part => ({ ...part, golemText: golemText(part.term, part.golem) })),
+      dragon: { ...map.dragon, names: map.dragon.missing.map(id => terms[id].name) }, selected: map.chosen, points: subjectPoints(map.parts.length),
+      drawing: landmark, padlock: lockIcon, companions: travellers(avatar, app.companion.portrait("idle")) });
     Object.assign(session, { mapSubject: subject, onMap: true });
     app.screens.showArea("map");
     if (!moveToTop) return;
     scroll.scrollTop = 0;
-    inMap("#mapa-titulo")?.focus({ preventScroll: true });
+    inMap("#map-title")?.focus({ preventScroll: true });
   }
   function showTermMap(chosenId = session.topic.id) {
     const { mapSubject: subject, mapTerm: term } = session;
@@ -61,20 +61,20 @@ export function createNavigation(app) {
   function openTermMap(term) {
     session.mapTerm = term;
     const last = lastTopicId(session.mapSubject.id);
-    showTermMap(term.temas.some(topic => topic.id === last) ? last : term.temas[0]?.id);
+    showTermMap(term.topics.some(topic => topic.id === last) ? last : term.topics[0]?.id);
   }
 
   function enterSubject(id) {
-    const entry = lastEntry(catalog.materias.find(subject => subject.id === id));
+    const entry = lastEntry(catalog.subjects.find(subject => subject.id === id));
     if (!entry) return;
     app.screens.close();
-    Object.assign(session, { atHome: false, onMap: true, subject: entry.materia, term: entry.capitulo, topic: entry.tema,
-      mapSubject: entry.materia, mapTerm: entry.capitulo, mapChoice: null });
+    Object.assign(session, { atHome: false, onMap: true, subject: entry.subject, term: entry.term, topic: entry.topic,
+      mapSubject: entry.subject, mapTerm: entry.term, mapChoice: null });
     app.screens.subjectNavigation(true);
-    showSubjectMap(entry.materia);
+    showSubjectMap(entry.subject);
   }
   function continueSubject(id) {
-    const entry = lastEntry(catalog.materias.find(subject => subject.id === id));
+    const entry = lastEntry(catalog.subjects.find(subject => subject.id === id));
     if (!entry) return;
     app.missions.open(entry, true);
     app.bosses.continuePaused(id);
@@ -108,42 +108,42 @@ export function createNavigation(app) {
 
   // Opens a mission from the map: a finished one starts as training.
   function openStop(entry) {
-    app.dialog.cerrar(false);
-    const { id } = entry.tema, mission = app.game().misiones[id];
-    if (mission?.etapa === "resumen" || (!mission && app.passed(id))) app.missions.train(id);
+    app.dialog.close(false);
+    const { id } = entry.topic, mission = app.game().missions[id];
+    if (mission?.stage === "summary" || (!mission && app.passed(id))) app.missions.train(id);
     else app.missions.open(entry, true);
   }
   function filterTraining(termId) {
-    const rows = [...mapView.querySelectorAll(".tablon-lista-completa [data-parcial-entrenamiento]")];
-    for (const row of rows) row.hidden = Boolean(termId && row.dataset.parcialEntrenamiento !== termId);
-    const empty = inMap(".tablon-sin-filtro");
+    const rows = [...mapView.querySelectorAll(".board-list-complete [data-training-term]")];
+    for (const row of rows) row.hidden = Boolean(termId && row.dataset.trainingTerm !== termId);
+    const empty = inMap(".board-no-filter");
     if (empty) empty.hidden = rows.some(row => !row.hidden);
   }
   mapView.addEventListener("change", ({ target }) => {
-    if (target.id === "filtro-entrenamientos") filterTraining(target.value);
-    else if (target.id === "selector-capitulo-mapa" && session.onMap && terms[target.value]) openTermMap(terms[target.value]);
+    if (target.id === "filter-trainings") filterTraining(target.value);
+    else if (target.id === "selector-term-map" && session.onMap && terms[target.value]) openTermMap(terms[target.value]);
   });
 
   return {
     goHome,
     actions: {
-      inicio: goHome, mapa: openMap, "mapa-desafio": mapFromChallenge, "volver-aventura": backToMission,
-      "abrir-mundo": origin => enterSubject(origin.dataset.id),
-      "continuar-materia": origin => continueSubject(origin.dataset.id),
-      "mapa-materia": () => showSubjectMap(session.mapSubject, session.mapTerm?.id),
-      "seleccionar-parcial": ({ dataset: { id } }) => { showSubjectMap(session.mapSubject, id, false); focusOption("seleccionar-parcial", id); },
-      "entrar-parcial": origin => { if (terms[origin.dataset.id] && session.mapSubject) openTermMap(terms[origin.dataset.id]); },
-      "ir-golem": origin => { session.mapTerm = terms[origin.dataset.id]; app.bosses.openRoom(origin, "golem"); },
-      "seleccionar-parada": ({ dataset: { id } }) => { showTermMap(id); focusOption("seleccionar-parada", id); },
-      "ir-tablon": () => {
-        const board = inMap("#tablon-entrenamiento");
+      home: goHome, map: openMap, "map-challenge": mapFromChallenge, "back-to-adventure": backToMission,
+      "open-world": origin => enterSubject(origin.dataset.id),
+      "continue-subject": origin => continueSubject(origin.dataset.id),
+      "map-subject": () => showSubjectMap(session.mapSubject, session.mapTerm?.id),
+      "select-term": ({ dataset: { id } }) => { showSubjectMap(session.mapSubject, id, false); focusOption("select-term", id); },
+      "enter-term": origin => { if (terms[origin.dataset.id] && session.mapSubject) openTermMap(terms[origin.dataset.id]); },
+      "go-golem": origin => { session.mapTerm = terms[origin.dataset.id]; app.bosses.openRoom(origin, "golem"); },
+      "select-stop": ({ dataset: { id } }) => { showTermMap(id); focusOption("select-stop", id); },
+      "go-board": () => {
+        const board = inMap("#board-training");
         board?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
         board?.focus({ preventScroll: true });
       },
-      "abrir-mision-tablon": origin => { const entry = topics.get(origin.dataset.id); if (entry) openStop(entry); },
-      "ir-parada": origin => {
+      "open-mission-board": origin => { const entry = topics.get(origin.dataset.id); if (entry) openStop(entry); },
+      "go-stop": origin => {
         const entry = topics.get(origin.dataset.id);
-        if (entry?.capitulo === (session.onMap ? session.mapTerm : session.term)) openStop(entry);
+        if (entry?.term === (session.onMap ? session.mapTerm : session.term)) openStop(entry);
       }
     }
   };

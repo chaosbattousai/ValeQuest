@@ -25,16 +25,16 @@ try {
     return page;
   }
   const page = await enter("adult@example.invalid", "Prueba-fixtura1!");
-  const tab = page.locator("#vista-contenido"), form = page.locator("#content-form"), place = page.locator(".ce-place"), list = page.locator(".ce-list");
+  const tab = page.locator("#view-content"), form = page.locator("#content-form"), place = page.locator(".ce-place"), list = page.locator(".ce-list");
   const button = (name, within = tab) => within.getByRole("button", { name, exact: true });
   const field = name => form.getByRole("textbox", { name, exact: true }).or(form.getByLabel(name, { exact: true }));
   const choice = name => form.getByRole("combobox", { name, exact: true });
-  const saved = async (text = "Cambios guardados.") => { await page.locator(".panel-estado", { hasText: text }).waitFor(); };
-  const save = async (name = "Guardar", text) => { await button(name, form).click(); await saved(text); await page.locator(".panel-estado").evaluate(node => { node.textContent = ""; }); };
+  const saved = async (text = "Cambios guardados.") => { await page.locator(".panel-status", { hasText: text }).waitFor(); };
+  const save = async (name = "Guardar", text) => { await button(name, form).click(); await saved(text); await page.locator(".panel-status").evaluate(node => { node.textContent = ""; }); };
   const shot = async name => { if (screenshots) await page.screenshot({ path: `${screenshots}/${name}.png`, fullPage: true }); };
   const query = async sql => { await signOut(db); return (await db.query(sql)).rows; };
 
-  await page.click("#pestana-contenido");
+  await page.click("#tab-content");
   await list.getByRole("button", { name: /^Editar /u }).first().waitFor();
   await shot("content-questions");
 
@@ -89,12 +89,12 @@ try {
   await publish("Ordenar", "Ordena", async () => { await cell("Elemento", 0).fill("do"); await cell("Elemento", 1).fill("re"); });
 
   // Editing: the wording stays in place, a new answer key makes a new question, and published ones are retired.
-  const cierto = "select id, status, statement from public.questions where statement like 'Cierto%' order by status";
-  const [{ id }] = await query(cierto);
+  const isTrue = "select id, status, statement from public.questions where statement like 'Cierto%' order by status";
+  const [{ id }] = await query(isTrue);
   await button("Editar Cierto").click(); await field("Enunciado").fill("Cierto o no"); await save();
-  assert.deepEqual(await query(cierto), [{ id, status: "active", statement: "Cierto o no" }]);
+  assert.deepEqual(await query(isTrue), [{ id, status: "active", statement: "Cierto o no" }]);
   await button("Editar Cierto o no").click(); await choice("Respuesta").selectOption({ label: "Verdadero" }); await save("Guardar", "Guardada como pregunta nueva.");
-  assert.deepEqual((await query(cierto)).map(row => [row.status, row.id === id]), [["active", false], ["retired", true]]);
+  assert.deepEqual((await query(isTrue)).map(row => [row.status, row.id === id]), [["active", false], ["retired", true]]);
   await list.getByText("Retirada").waitFor();
   await button("Retirar Une").click(); await saved("Pregunta retirada.");
   assert.match(dialogs.at(-1), /Dejará de salir/u);
@@ -142,7 +142,7 @@ try {
   await game.getByText("Canto").first().waitFor();
   await game.getByText("Sonidos y pausas").first().waitFor();
   if (screenshots) await game.screenshot({ path: `${screenshots}/content-player.png` });
-  assert.equal(await game.locator("#pestana-contenido").count(), 0);
+  assert.equal(await game.locator("#tab-content").count(), 0);
   assert.deepEqual(errors, []);
   console.log("Content: every kind of record and question created, edited, retired and deleted in Chrome, and played afterwards.");
 } catch (error) {

@@ -1,14 +1,14 @@
 // The store in this device: the last copy that was read, so it works without connection, and its pictures.
 import { buildStore, emptyStore, isImagePath, isStore } from "../models/store-model.mjs";
 
-const picturesToPaint = "[data-imagen-tienda]:not([href])";
+const picturesToPaint = "[data-store-image]:not([href])";
 
 // Private pictures: downloaded once with the session, kept in the browser and put wherever one appears.
 function createPictures({ root, space, url, download }) {
   const requested = new Map(), ready = new Map();
-  const cache = Promise.resolve().then(() => globalThis.caches?.open(`valequest.tienda:${space}`)).catch(() => null);
+  const cache = Promise.resolve().then(() => globalThis.caches?.open(`valequest.store:${space}`)).catch(() => null);
   async function load(path) {
-    const store = await cache, address = `${url}/storage/v1/object/authenticated/valequest-tienda/${path}`;
+    const store = await cache, address = `${url}/storage/v1/object/authenticated/store-images/${path}`;
     const saved = await store?.match(address).catch(() => null);
     if (saved) return URL.createObjectURL(await saved.blob());
     const picture = await download(path);
@@ -17,7 +17,7 @@ function createPictures({ root, space, url, download }) {
     return URL.createObjectURL(picture);
   }
   async function paint(element) {
-    const path = element.dataset.imagenTienda;
+    const path = element.dataset.storeImage;
     if (!isImagePath(path)) return;
     if (!requested.has(path)) requested.set(path, load(path).catch(() => { requested.delete(path); return null; }));
     const source = await requested.get(path);
@@ -34,7 +34,7 @@ function createPictures({ root, space, url, download }) {
   }).observe(root, { childList: true, subtree: true });
   // Already downloaded ones go in at once, so redrawing does not flicker.
   function paintReady(area) {
-    for (const element of area.querySelectorAll(picturesToPaint)) if (ready.has(element.dataset.imagenTienda)) element.setAttribute("href", ready.get(element.dataset.imagenTienda));
+    for (const element of area.querySelectorAll(picturesToPaint)) if (ready.has(element.dataset.storeImage)) element.setAttribute("href", ready.get(element.dataset.storeImage));
   }
   return { paintAll: () => root.querySelectorAll(picturesToPaint).forEach(paint), paintReady };
 }
@@ -51,6 +51,7 @@ export function createStoreCatalogue({ data, storage, space, url, root, onChange
     if (isStore(saved)) { use(saved); status = "ready"; }
     // Copies of the versions before 1.6.0.
     for (const name of ["tienda", "render", "precios"]) storage.removeItem(`valequest.${name}:${space}`);
+    void globalThis.caches?.delete(`valequest.tienda:${space}`).catch(() => {});
   } catch { /* without a copy it is loaded */ }
 
   async function load() {

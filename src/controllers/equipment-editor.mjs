@@ -13,7 +13,7 @@ export function mountEquipmentEditor(root, { pets, catalogue, data }) {
   let saving = false, drag = null, frame = 0;
   const $ = selector => root.querySelector(selector);
   root.innerHTML = equipmentShell(view);
-  const scene = $(".eq-escena"), canvas = $(".eq-lienzo"), controls = $(".eq-controles");
+  const scene = $(".eq-scene"), canvas = $(".eq-canvas"), controls = $(".eq-controls");
 
   const worn = () => catalogue.items().filter(isWorn);
   const slots = () => catalogue.slots().filter(({ id }) => id !== "medal");
@@ -23,12 +23,12 @@ export function mountEquipmentEditor(root, { pets, catalogue, data }) {
   const level = (scope = view.scope, target = item(), pet = view.pet, pose = view.pose) => levelFor(scope, target, pet, pose);
   const effective = () => fitOf(item(), view.pet, view.pose, fits());
   const otherPet = () => Object.keys(petNames).find(id => id !== view.pet);
-  const say = text => { $(".eq-estado").textContent = text; };
+  const say = text => { $(".eq-status").textContent = text; };
 
   function paintPending() {
     const button = $('[data-eq="save"]');
     button.textContent = draft.size ? `Guardar (${draft.size})` : "Guardar";
-    button.classList.toggle("eq-sucio", draft.size > 0);
+    button.classList.toggle("eq-dirty", draft.size > 0);
   }
   function paintPickers() {
     const list = worn().filter(({ slot }) => slot === view.slot), poses = posesOf(pets[view.pet]), names = pose => [pose, poseName(pose)];
@@ -42,7 +42,7 @@ export function mountEquipmentEditor(root, { pets, catalogue, data }) {
     fill("from-pose", poses.filter(pose => pose !== view.pose).map(names));
     $('[data-eq="copy-pet"]').textContent = `Traer de ${petNames[otherPet()]}`;
     $('[data-eq="copy-pet-poses"]').textContent = `Traer de ${petNames[otherPet()]} (todas las poses)`;
-    $(".eq-categorias").innerHTML = visibleSlots(slots(), view.off);
+    $(".eq-categories").innerHTML = visibleSlots(slots(), view.off);
   }
   function paintControls() {
     controls.innerHTML = item() ? fitControls(item(), view.ratio) : emptyControls(catalogue.status());
@@ -72,7 +72,7 @@ export function mountEquipmentEditor(root, { pets, catalogue, data }) {
     scene.querySelector("svg").insertAdjacentHTML("beforeend", previewMarks({ grid: view.grid, dark: view.dark, points: view.guides && target ? guidePoints(target, pet, view.pose, all) : [] }));
   }
   function paintBar() {
-    canvas.classList.toggle("eq-oscuro", view.dark);
+    canvas.classList.toggle("eq-dark", view.dark);
     scene.style.width = `${Math.round(view.zoom * 100)}%`;
     $(".eq-zoom output").textContent = `${Math.round(view.zoom * 100)} %`;
     for (const name of ["dark", "grid", "guides", "alone"]) $(`[data-eq="${name}"]`).setAttribute("aria-pressed", String(view[name]));
@@ -121,7 +121,7 @@ export function mountEquipmentEditor(root, { pets, catalogue, data }) {
   function download() {
     const link = document.createElement("a");
     link.href = URL.createObjectURL(new Blob([JSON.stringify(fitsFile(fits()), null, 2)], { type: "application/json" }));
-    link.download = "valequest-equipo.json";
+    link.download = "valequest-equipment.json";
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   }
@@ -178,7 +178,7 @@ export function mountEquipmentEditor(root, { pets, catalogue, data }) {
     const { x, y } = effective();
     drag = { pointer: event.pointerId, fromX: event.clientX, fromY: event.clientY, x, y, unit: CANVAS / scene.querySelector("svg").getBoundingClientRect().width };
     canvas.focus({ preventScroll: true });
-    canvas.classList.add("eq-arrastrando");
+    canvas.classList.add("eq-dragging");
     event.preventDefault();
   });
   function moveDragged() {
@@ -191,7 +191,7 @@ export function mountEquipmentEditor(root, { pets, catalogue, data }) {
     drag.toX = event.clientX; drag.toY = event.clientY;
     frame ||= requestAnimationFrame(moveDragged);
   });
-  const drop = () => { if (frame) moveDragged(); drag = null; canvas.classList.remove("eq-arrastrando"); };
+  const drop = () => { if (frame) moveDragged(); drag = null; canvas.classList.remove("eq-dragging"); };
   window.addEventListener("pointerup", drop);
   window.addEventListener("pointercancel", drop);
   canvas.addEventListener("keydown", event => {

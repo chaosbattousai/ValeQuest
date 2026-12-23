@@ -1,135 +1,135 @@
 // Achievements: what the game counts and which ones are earned. The list itself (names, goals) comes from the database.
-import { resultadoJefe } from "./boss-rules.mjs";
+import { bossResult } from "./boss-rules.mjs";
 
 // Milestones are saved because the content can grow: what was earned stays earned.
-export function registrarHito(datos, id) {
-  const hitos = datos.hitosLogros ??= [];
-  if (hitos.includes(id)) return false;
-  hitos.push(id);
+export function recordMilestone(data, id) {
+  const milestones = data.achievementMilestones ??= [];
+  if (milestones.includes(id)) return false;
+  milestones.push(id);
   return true;
 }
-export function registrarEncuentro(datos, intento, materiaId) {
-  if (intento.tipo === "jefe" && intento.seleccion[0]) registrarHito(datos, `enfrentar-jefe:${intento.seleccion[0]}`);
-  else if (intento.tipo === "dragon" && materiaId) registrarHito(datos, `enfrentar-dragon:${materiaId}`);
+export function recordEncounter(data, attempt, subjectId) {
+  if (attempt.type === "boss" && attempt.selection[0]) recordMilestone(data, `face-boss:${attempt.selection[0]}`);
+  else if (attempt.type === "dragon" && subjectId) recordMilestone(data, `face-dragon:${subjectId}`);
 }
-const timesMilestone = (goal, subjectId) => `enfrentar-dragon:veces${goal}-${subjectId}`;
-const bankMilestone = subjectId => `enfrentar-dragon:banco-${subjectId}`;
+const timesMilestone = (goal, subjectId) => `face-dragon:times${goal}-${subjectId}`;
+const bankMilestone = subjectId => `face-dragon:bank-${subjectId}`;
 
-export function progresoDragon(materia, capitulos, simulacros, materiaDeIntento) {
-  const dragones = (simulacros ?? []).filter(intento => intento.tipo === "dragon" && materiaDeIntento(intento) === materia.id);
-  const banco = new Set(materia.capitulos.flatMap(({ id }) => (capitulos[id]?.temas ?? []).flatMap(tema =>
-    (tema.preguntas ?? []).filter(pregunta => pregunta.aptaParaSimulacro !== false).map(pregunta => pregunta.id))));
-  const vistas = new Set(dragones.flatMap(intento => intento.preguntas.map(pregunta => pregunta.id)).filter(id => banco.has(id)));
-  return { veces: dragones.length, bancoTotal: banco.size, bancoVisto: vistas.size };
+export function finalBossProgress(owner, terms, exams, attemptSubject) {
+  const dragons = (exams ?? []).filter(attempt => attempt.type === "dragon" && attemptSubject(attempt) === owner.id);
+  const bank = new Set(owner.terms.flatMap(({ id }) => (terms[id]?.topics ?? []).flatMap(topic =>
+    (topic.questions ?? []).filter(question => question.inExams !== false).map(question => question.id))));
+  const seen = new Set(dragons.flatMap(attempt => attempt.questions.map(question => question.id)).filter(id => bank.has(id)));
+  return { times: dragons.length, totalBank: bank.size, seenBank: seen.size };
 }
 
-export function registrarLogrosDragon(datos, materia, capitulos, materiaDeIntento, achievements) {
-  const { veces, bancoTotal, bancoVisto } = progresoDragon(materia, capitulos, datos.simulacros, materiaDeIntento);
-  let cambio = false;
+export function recordFinalBossAchievements(data, owner, terms, attemptSubject, achievements) {
+  const { times, totalBank, seenBank } = finalBossProgress(owner, terms, data.exams, attemptSubject);
+  let change = false;
   for (const { goal } of achievements.filter(({ metric, goal }) => metric === "final_boss_faced" && goal > 1)) {
-    if (veces >= goal && registrarHito(datos, timesMilestone(goal, materia.id))) cambio = true;
+    if (times >= goal && recordMilestone(data, timesMilestone(goal, owner.id))) change = true;
   }
-  if (bancoTotal > 0 && bancoVisto >= bancoTotal && registrarHito(datos, bankMilestone(materia.id))) cambio = true;
-  return cambio;
+  if (totalBank > 0 && seenBank >= totalBank && recordMilestone(data, bankMilestone(owner.id))) change = true;
+  return change;
 }
 
-function avanceCapitulo(capitulo, superado) {
-  const total = capitulo.temas.length;
-  const completadas = capitulo.temas.filter(tema => superado(tema.id)).length;
-  return { completadas, total, superado: total > 0 && completadas === total };
+function termProgress(term, isPassed) {
+  const total = term.topics.length;
+  const completed = term.topics.filter(topic => isPassed(topic.id)).length;
+  return { completed, total, passed: total > 0 && completed === total };
 }
-export function mundoSuperado(materia, capitulos, superado) {
-  return materia.capitulos.length > 0 && materia.capitulos.every(({ id }) => avanceCapitulo(capitulos[id], superado).superado);
+export function worldPassed(owner, terms, isPassed) {
+  return owner.terms.length > 0 && owner.terms.every(({ id }) => termProgress(terms[id], isPassed).passed);
 }
-export function registrarAvanceLogros(datos, materia, capitulos, superado) {
-  let cambio = false;
-  for (const { id } of materia.capitulos) {
-    if (avanceCapitulo(capitulos[id], superado).superado && registrarHito(datos, `parcial:${id}`)) cambio = true;
+export function recordAchievementProgress(data, owner, terms, isPassed) {
+  let change = false;
+  for (const { id } of owner.terms) {
+    if (termProgress(terms[id], isPassed).passed && recordMilestone(data, `term:${id}`)) change = true;
   }
-  if (mundoSuperado(materia, capitulos, superado) && registrarHito(datos, `mundo:${materia.id}`)) cambio = true;
-  return cambio;
+  if (worldPassed(owner, terms, isPassed) && recordMilestone(data, `subject:${owner.id}`)) change = true;
+  return change;
 }
 
 // How to measure each metric, by what it belongs to. `count` and `of` appear when there is progress to show.
-function measures({ capitulos, datos, superado, materiaDeIntento }) {
-  const finished = datos.simulacros ?? [];
-  const attempts = [...finished, datos.simulacroActivo, ...Object.values(datos.simulacrosMateria ?? {}), ...(datos.simulacrosAlternativos ?? [])].filter(Boolean);
-  const milestones = new Set(datos.hitosLogros);
-  const bossFights = id => attempts.filter(i => i.tipo === "jefe" && i.seleccion.includes(id));
-  const finalFights = id => attempts.filter(i => i.tipo === "dragon" && materiaDeIntento(i) === id);
+function measures({ terms, data, passed: isPassed, attemptSubject }) {
+  const finished = data.exams ?? [];
+  const attempts = [...finished, data.activeExam, ...Object.values(data.examsBySubject ?? {}), ...(data.otherExams ?? [])].filter(Boolean);
+  const milestones = new Set(data.achievementMilestones);
+  const bossFights = id => attempts.filter(i => i.type === "boss" && i.selection.includes(id));
+  const finalFights = id => attempts.filter(i => i.type === "dragon" && attemptSubject(i) === id);
   return {
     general: {
-      correct_answers: goal => ({ earned: (datos.xpIds?.length ?? 0) >= goal }),
+      correct_answers: goal => ({ earned: (data.xpIds?.length ?? 0) >= goal }),
       exams_finished: goal => ({ earned: finished.length >= goal }),
-      reviews_passed: goal => ({ earned: (datos.premios ?? []).filter(p => p.id.startsWith("repaso:")).length >= goal }),
-      items_bought: goal => ({ earned: (datos.compras?.length ?? 0) >= goal })
+      reviews_passed: goal => ({ earned: (data.rewards ?? []).filter(p => p.id.startsWith("review:")).length >= goal }),
+      items_bought: goal => ({ earned: (data.purchases?.length ?? 0) >= goal })
     },
-    subject(materia) {
-      const { veces, bancoTotal, bancoVisto } = progresoDragon(materia, capitulos, finished, materiaDeIntento);
+    subject(owner) {
+      const { times, totalBank, seenBank } = finalBossProgress(owner, terms, finished, attemptSubject);
       return {
-        subject_passed: () => ({ earned: milestones.has(`mundo:${materia.id}`) || mundoSuperado(materia, capitulos, superado) }),
-        final_boss_faced: goal => goal === 1 ? { earned: milestones.has(`enfrentar-dragon:${materia.id}`) || finalFights(materia.id).length > 0 }
-          : { earned: milestones.has(timesMilestone(goal, materia.id)) || veces >= goal, count: Math.min(veces, goal), of: goal },
-        final_boss_beaten: () => ({ earned: finalFights(materia.id).some(i => i.preguntas.length > 0 && resultadoJefe(i).victoria) }),
-        final_boss_bank_seen: () => ({ earned: milestones.has(bankMilestone(materia.id)) || (bancoTotal > 0 && bancoVisto >= bancoTotal), count: bancoVisto, of: bancoTotal })
+        subject_passed: () => ({ earned: milestones.has(`subject:${owner.id}`) || worldPassed(owner, terms, isPassed) }),
+        final_boss_faced: goal => goal === 1 ? { earned: milestones.has(`face-dragon:${owner.id}`) || finalFights(owner.id).length > 0 }
+          : { earned: milestones.has(timesMilestone(goal, owner.id)) || times >= goal, count: Math.min(times, goal), of: goal },
+        final_boss_beaten: () => ({ earned: finalFights(owner.id).some(i => i.questions.length > 0 && bossResult(i).victory) }),
+        final_boss_bank_seen: () => ({ earned: milestones.has(bankMilestone(owner.id)) || (totalBank > 0 && seenBank >= totalBank), count: seenBank, of: totalBank })
       };
     },
     term(id) {
-      const { completadas, total, superado: passed } = avanceCapitulo(capitulos[id], superado);
+      const { completed, total, passed } = termProgress(terms[id], isPassed);
       return {
-        term_passed: () => ({ earned: milestones.has(`parcial:${id}`) || passed, count: completadas, of: total }),
-        boss_faced: () => ({ earned: milestones.has(`enfrentar-jefe:${id}`) || bossFights(id).length > 0 }),
-        boss_beaten: () => ({ earned: bossFights(id).some(i => i.combate && !i.temasElegidos && resultadoJefe(i).victoria) })
+        term_passed: () => ({ earned: milestones.has(`term:${id}`) || passed, count: completed, of: total }),
+        boss_faced: () => ({ earned: milestones.has(`face-boss:${id}`) || bossFights(id).length > 0 }),
+        boss_beaten: () => ({ earned: bossFights(id).some(i => i.fight && !i.chosenTopics && bossResult(i).victory) })
       };
     }
   };
 }
 
-export function galeriaDeLogros({ catalogo, capitulos, datos, superado, materiaDeIntento, achievements }) {
-  const { general, subject, term } = measures({ capitulos, datos, superado, materiaDeIntento });
+export function achievementGallery({ catalogue, terms, data, passed: isPassed, attemptSubject, achievements }) {
+  const { general, subject, term } = measures({ terms, data, passed: isPassed, attemptSubject });
   // The achievements a group can measure, in their order.
   const inGroup = (group, owner) => achievements.filter(({ metric }) => Object.hasOwn(group, metric)).map(({ id, metric, goal, icon, name, requirement }) => {
     const { earned, count, of } = group[metric](goal);
-    return { id: owner ? `${id}:${owner}` : id, icono: icon, nombre: name, requisito: count === undefined ? requirement : `${requirement} Llevas ${count} de ${of}.`, obtenido: earned };
+    return { id: owner ? `${id}:${owner}` : id, icon, name, requirement: count === undefined ? requirement : `${requirement} Llevas ${count} de ${of}.`, earned };
   });
   const missions = achievements.filter(({ metric }) => metric === "topic_passed");
   return {
-    generales: inGroup(general),
-    mundos: catalogo.materias.map(materia => ({ id: materia.id, nombre: materia.nombre, principales: inGroup(subject(materia), materia.id),
-      parciales: materia.capitulos.map(({ id }) => ({ id, nombre: capitulos[id].nombre, logros: inGroup(term(id), id),
-        misiones: missions.flatMap(({ id: key, icon, requirement }) => capitulos[id].temas.map(tema =>
-          ({ id: `${key}:${tema.id}`, icono: icon, nombre: tema.nombre, requisito: requirement, obtenido: superado(tema.id) }))) })) }))
+    general: inGroup(general),
+    worlds: catalogue.subjects.map(owner => ({ id: owner.id, name: owner.name, main: inGroup(subject(owner), owner.id),
+      terms: owner.terms.map(({ id }) => ({ id, name: terms[id].name, achievements: inGroup(term(id), id),
+        missions: missions.flatMap(({ id: key, icon, requirement }) => terms[id].topics.map(topic =>
+          ({ id: `${key}:${topic.id}`, icon, name: topic.name, requirement, earned: isPassed(topic.id) }))) })) }))
   };
 }
 
 // Medals that are won, not bought. Nothing new is saved: they come from the game. `items` says which medal each thing gives.
-export function medalAwards({ catalogo: { materias }, capitulos, datos, superado, materiaDeIntento, items }) {
-  const { subject, term } = measures({ capitulos, datos, superado, materiaDeIntento });
+export function medalAwards({ catalogue: { subjects }, terms, data, passed: isPassed, attemptSubject, items }) {
+  const { subject, term } = measures({ terms, data, passed: isPassed, attemptSubject });
   // The medals of a term carry its number.
-  const wonTerms = (materia, metric) => materia.capitulos.flatMap(({ id }, index) =>
+  const wonTerms = (owner, metric) => owner.terms.flatMap(({ id }, index) =>
     term(id)[metric]().earned ? [Number(/parcial(\d+)$/u.exec(id)?.[1] ?? index + 1)] : []);
   const medal = (metric, subjectId = null) => items.find(item => item.earnedBy === metric && item.subject === subjectId);
   const perTerm = (item, won, requirement) => item ? [{ id: item.id, times: won.length, won, requirement, unit: ["parcial", "parciales"] }] : [];
   const final = medal("final_boss_beaten");
   return [
-    ...materias.flatMap(materia => perTerm(medal("term_passed", materia.id),
-      wonTerms(materia, "term_passed").map(number => ({ number, text: `parcial ${number}` })), `Completa el parcial 1 de ${materia.nombre}.`)),
-    ...perTerm(medal("boss_beaten"), materias.flatMap(materia =>
-      wonTerms(materia, "boss_beaten").map(number => ({ number, subject: materia.id, text: `${materia.nombre}, parcial ${number}` }))), "Vence al jefe de un parcial."),
+    ...subjects.flatMap(owner => perTerm(medal("term_passed", owner.id),
+      wonTerms(owner, "term_passed").map(number => ({ number, text: `parcial ${number}` })), `Completa el parcial 1 de ${owner.name}.`)),
+    ...perTerm(medal("boss_beaten"), subjects.flatMap(owner =>
+      wonTerms(owner, "boss_beaten").map(number => ({ number, subject: owner.id, text: `${owner.name}, parcial ${number}` }))), "Vence al jefe de un parcial."),
     // The final boss closes the whole year: a single medal.
-    ...(final ? [{ id: final.id, times: materias.filter(materia => subject(materia).final_boss_beaten().earned).length,
+    ...(final ? [{ id: final.id, times: subjects.filter(owner => subject(owner).final_boss_beaten().earned).length,
       requirement: "Vence a un Dragón.", unit: ["Dragón", "Dragones"] }] : [])
   ];
 }
 
-export function logrosObtenidos({ generales, mundos }) {
-  const obtenidos = generales.filter(logro => logro.obtenido);
-  for (const mundo of mundos) {
-    for (const parcial of mundo.parciales) {
-      const contexto = `${mundo.nombre} · ${parcial.nombre}`;
-      for (const logro of [...parcial.misiones, ...parcial.logros]) if (logro.obtenido) obtenidos.push({ ...logro, contexto });
+export function earnedAchievements({ general, worlds }) {
+  const earned = general.filter(achievement => achievement.earned);
+  for (const world of worlds) {
+    for (const term of world.terms) {
+      const context = `${world.name} · ${term.name}`;
+      for (const achievement of [...term.missions, ...term.achievements]) if (achievement.earned) earned.push({ ...achievement, context });
     }
-    for (const logro of mundo.principales) if (logro.obtenido) obtenidos.push({ ...logro, contexto: mundo.nombre });
+    for (const achievement of world.main) if (achievement.earned) earned.push({ ...achievement, context: world.name });
   }
-  return obtenidos;
+  return earned;
 }

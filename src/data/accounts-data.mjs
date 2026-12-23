@@ -11,7 +11,7 @@ export function createAccountsData(request) {
       p_name: name, p_role: role, p_profiles: role === "player" ? null : profiles, p_username: role === "player" ? username : null }),
     changeLogin: ({ userId, email, password }) => server({ action: "change_login", user_id: userId, email, password }),
     deleteAccount: ({ userId, revision, confirmation = null }) => rpc("delete_account", { p_user: userId, p_revision: revision, p_confirmation: confirmation }),
-    setPlayerPassword: (profileId, password) => rpc("valequest_establecer_clave", { p_perfil: profileId, p_clave: password }),
+    setPlayerPassword: (profileId, password) => rpc("set_player_password", { p_profile: profileId, p_password: password }),
     saveRole: ({ id = null, revision = null, name, permissions }) => rpc("save_role", { p_role: id, p_revision: revision, p_name: name, p_permissions: permissions }),
     deleteRole: ({ id, revision }) => rpc("delete_role", { p_role: id, p_revision: revision })
   };

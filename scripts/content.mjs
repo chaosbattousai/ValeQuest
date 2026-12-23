@@ -11,7 +11,7 @@ export const imageSource = file => `data:${imageType(file)};base64,${readImage(f
 let built;
 export const gameContent = () => built ??= buildContent(readContent(), imageSource);
 // A fresh copy of the only term of a subject, for tests that change it.
-export const firstTerm = subject => structuredClone(gameContent().capitulos[gameContent().catalogo.materias.find(({ id }) => id === subject).capitulos[0].id]);
+export const firstTerm = subject => structuredClone(gameContent().terms[gameContent().catalogue.subjects.find(({ id }) => id === subject).terms[0].id]);
 
 // Each table after the ones it points to. The database answers them in another order.
 const tableOrder = ["game_rules", "creatures", "creature_phases", "achievements", "subjects", "terms", "content_sources", "content_images", "concepts", "glossary_entries", "help_sheets", "topics", "topic_objectives",
@@ -41,7 +41,9 @@ ${inOrder(tables).filter(([, rows]) => rows.length).map(([name, rows]) => {
     const complete = defaults[name] ? rows.map(row => ({ ...defaults[name], ...row })) : rows;
     return `insert into public.${name} (${columns}) select ${columns} from jsonb_populate_recordset(null::public.${name}, ${text(JSON.stringify(complete))});`;
   }).join("\n")}
-do $$ declare item text; begin for item in select id from public.questions loop perform valequest_privado.check_question(item); end loop; end $$;
+-- The private schema had another name before the migration 20261226090000, and the content is loaded before it.
+do $$ declare item text; owner text := (select nspname from pg_namespace where nspname in ('private', 'valequest_privado'));
+begin for item in select id from public.questions loop execute format('select %I.check_question($1)', owner) using item; end loop; end $$;
 -- Same content, same version: devices with this copy download nothing.
 update public.content_version set version = '${version}';
 commit;

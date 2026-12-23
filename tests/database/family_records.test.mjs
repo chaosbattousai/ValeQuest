@@ -65,7 +65,7 @@ test("coins already spent cannot be taken back, and purchases need funds", async
   const { id } = (await db.query(newAdjustment(50))).rows[0];
   await signOut(db);
   await db.exec("insert into public.store_items (id, slot_id, name, price, for_sale, kind, icon) values ('a', 'head', 'Gorra', 5, true, 'simple', 'a.png')");
-  const game = precio => ({ version: 2, compras: [{ id: "c", accesorio: "a", precio, momento: 1 }], ajustesOro: [{ cantidad: 999 }] });
+  const game = price => ({ version: 2, purchases: [{ id: "c", accessory: "a", price, moment: 1 }], coinAdjustments: [{ count: 999 }] });
   await signIn(db, ids.player);
   await assert.rejects(saveGame(db, 1, game(51)), { code: "VQ001" });
   assert.equal(Number((await saveGame(db, 1, game(30))).rows[0].revision), 2);
@@ -74,7 +74,7 @@ test("coins already spent cannot be taken back, and purchases need funds", async
   await assert.rejects(db.query("update public.coin_adjustments set amount = 29 where id = $1", [id]), { code: "VQ001" });
   await db.query("update public.coin_adjustments set amount = 30 where id = $1", [id]);
   await signOut(db);
-  await db.exec(`delete from public.valequest_perfiles where id = '${ids.profile}'`);
+  await db.exec(`delete from public.profiles where id = '${ids.profile}'`);
   await db.close();
 });
 
@@ -97,8 +97,8 @@ test("migration moves the existing records out of the saved game without touchin
 
 test("the adult sets the player's password and only the access function verifies it", async () => {
   const db = await createTestDatabase(); await seedAccounts(db);
-  const setPassword = `select public.valequest_establecer_clave('${ids.profile}', 'Prueba-fixtura3!')`;
-  const verify = password => db.query("select public.valequest_verificar_alias('Vale', $1) as email", [password]);
+  const setPassword = `select public.set_player_password('${ids.profile}', 'Prueba-fixtura3!')`;
+  const verify = password => db.query("select public.verify_player_password('Vale', $1) as email", [password]);
   for (const user of [ids.player, ids.stranger]) {
     await signIn(db, user);
     await assert.rejects(db.exec(setPassword), { code: "42501" });

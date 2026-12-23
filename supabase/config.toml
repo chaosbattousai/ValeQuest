@@ -1,7 +1,7 @@
-[functions.acceso-vale]
-# Este endpoint autentica el alias antes de emitir una sesión de Supabase.
+[functions.player-sign-in]
+# It checks the password of the player before it opens a session.
 verify_jwt = false
 
 [functions.accounts]
-# La función comprueba la sesión con Supabase Auth y la base decide los permisos.
+# The function checks the session with Supabase Auth and the database decides the permissions.
 verify_jwt = false

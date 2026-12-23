@@ -1,16 +1,16 @@
 // HTML of the store in the family panel.
-import { escapar as e } from "./dialogs.mjs";
+import { escape as e } from "./dialogs.mjs";
 import { itemThumbnail } from "./medal-case-view.mjs";
-import { COBRE_POR_ORO, COBRE_POR_PLATA, textoMonedas } from "../models/coins.mjs";
+import { COPPER_PER_GOLD, COPPER_PER_SILVER, coinsText } from "../models/coins.mjs";
 import { awards, imagesOf, kindLayers } from "../models/store-records.mjs";
 import { MAX_PRICE } from "../models/store-model.mjs";
 
 const option = (value, label, selected) => `<option value="${e(value)}"${value === (selected ?? "") ? " selected" : ""}>${e(label)}</option>`;
-const units = [[1, "de cobre"], [COBRE_POR_PLATA, "de plata"], [COBRE_POR_ORO, "de oro"]];
+const units = [[1, "de cobre"], [COPPER_PER_SILVER, "de plata"], [COPPER_PER_GOLD, "de oro"]];
 const kindNames = { simple: "Una imagen", layered: "Delante y detrás", bag: "Bolso", wings: "Alas", aura: "Aura" };
 const roleNames = { icon: "Icono", front: "Delante", back: "Detrás", body: "Bolso", left: "Ala izquierda", right: "Ala derecha", base: "Base", particle: "Partículas" };
 const awardNames = { term_passed: "Completar un parcial", boss_beaten: "Vencer a un jefe", final_boss_beaten: "Vencer al jefe final" };
-export const priceText = copper => `= ${textoMonedas(copper)}`;
+export const priceText = copper => `= ${coinsText(copper)}`;
 
 export function storeShell({ slots, slot }) {
   const { name, position } = slots.find(({ id }) => id === slot);
@@ -31,7 +31,7 @@ export function storeShell({ slots, slot }) {
 
 export function storeRows(rows, drafts) {
   if (!rows.length) return "<p>Nada por aquí.</p>";
-  return `<ul class="pv-lista ce-rows">${rows.map(row => {
+  return `<ul class="pv-list ce-rows">${rows.map(row => {
     const price = drafts.get(row.id) ?? row.price, name = e(row.name), status = row.earned_by ? "Se gana" : row.for_sale ? "" : "Sin vender";
     return `<li><span class="se-icon">${itemThumbnail(row)}</span><span>${name}${status ? ` <b class="ce-status">${status}</b>` : ""}</span>
       ${row.earned_by ? "" : `<span class="se-price"><input type="number" min="1" max="${MAX_PRICE}" step="1" inputmode="numeric" data-store-price="${e(row.id)}" aria-label="Precio de ${name} en cobre" value="${price}">
@@ -41,7 +41,7 @@ export function storeRows(rows, drafts) {
   }).join("")}</ul>`;
 }
 
-const savedImage = path => `<svg class="se-image" viewBox="0 0 96 96" aria-hidden="true"><image data-imagen-tienda="${e(path)}" width="96" height="96"/></svg>`;
+const savedImage = path => `<svg class="se-image" viewBox="0 0 96 96" aria-hidden="true"><image data-store-image="${e(path)}" width="96" height="96"/></svg>`;
 const imageField = (role, paths, { several, optional } = {}) => `<div class="se-file"><label>${roleNames[role]}${optional ? " (opcional)" : ""} <input type="file" name="image-${role}" accept="image/png"${several ? " multiple" : ""}></label>${paths.map(savedImage).join("")}</div>`;
 export const layerFields = (kind, item) => kindLayers[kind].map(layer => imageField(layer.role, imagesOf(item, layer.role), layer)).join("");
 
@@ -62,4 +62,4 @@ export function itemForm({ item, slots, subjects }) {
     </div><button type="submit" class="primary">Guardar</button> <button type="button" data-store="cancel">Cancelar</button></form>`;
 }
 
-export const unavailable = status => `<p class="pa-nota">${status === "loading" ? "Cargando…" : "Sin conexión."}</p>`;
+export const unavailable = status => `<p class="pa-grade">${status === "loading" ? "Cargando…" : "Sin conexión."}</p>`;

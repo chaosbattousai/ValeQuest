@@ -17,7 +17,7 @@ export function createTableRequests(request) {
   async function send(path, options) {
     try { return await request(path, options); }
     catch (error) {
-      if (messages[error.codigo]) error.message = messages[error.codigo];
+      if (messages[error.code]) error.message = messages[error.code];
       throw error;
     }
   }
@@ -35,7 +35,7 @@ export function createTableRequests(request) {
     async upload(path, file) {
       try { await request(path, { method: "POST", headers: { "Content-Type": file.type }, body: file }); }
       // Already there: it is the same picture.
-      catch (error) { if (error.status !== 409 && error.codigo !== "409" && !/exists/iu.test(error.message)) throw error; }
+      catch (error) { if (error.status !== 409 && error.code !== "409" && !/exists/iu.test(error.message)) throw error; }
     }
   };
 }

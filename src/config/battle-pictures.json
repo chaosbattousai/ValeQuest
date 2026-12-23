@@ -1,23 +1,23 @@
 {
-  "equipo": {
-    "vale": { "nombre": "Vale", "carpeta": "assets/vale", "prefijo": "vale" },
-    "loki": { "nombre": "Loki", "carpeta": "assets/loki", "prefijo": "loki" },
-    "haru": { "nombre": "Haru", "carpeta": "assets/haru", "prefijo": "haru" }
+  "team": {
+    "vale": { "name": "Vale", "folder": "assets/vale", "prefix": "vale" },
+    "loki": { "name": "Loki", "folder": "assets/loki", "prefix": "loki" },
+    "haru": { "name": "Haru", "folder": "assets/haru", "prefix": "haru" }
   },
-  "posesEquipo": ["idle", "attack", "miss", "hurt", "defeat", "victory"],
-  "criaturas": {
+  "teamPoses": ["idle", "attack", "miss", "hurt", "defeat", "victory"],
+  "creatures": {
     "golem": {
-      "carpeta": "assets/jefes/golem",
+      "folder": "assets/bosses/golem",
       "poses": { "idle": "golem_idle", "hit": "golem_hit", "attack": "golem_attack", "weak": "golem_cracked", "defeated": "golem_defeated" },
-      "escenario": "assets/jefes/escenarios/golem_santuario_del_saber.webp"
+      "backdrop": "assets/bosses/scenes/golem.webp"
     },
     "dragon": {
-      "carpeta": "assets/jefes/dragon",
+      "folder": "assets/bosses/dragon",
       "poses": { "idle": "dragon_idle", "hit": "dragon_hit", "attack": "dragon_attack", "weak": "dragon_wounded", "defeated": "dragon_defeated" },
-      "escenario": "assets/jefes/escenarios/dragon_archivo_del_infinito.webp"
+      "backdrop": "assets/bosses/scenes/dragon.webp"
     }
   },
-  "grupo": {
+  "group": {
     "continue": "assets/team/team_continue.webp",
     "retreat": "assets/team/team_retreat.webp",
     "defeat": "assets/team/team_defeat.webp",

@@ -11,6 +11,6 @@ export const canSeeAccounts = access => ["manage_accounts", "manage_roles", "res
 export const canEditContent = access => can(access, "edit_content");
 
 // The device keeps this so a player can open the game without connection.
-export const offlineCopy = access => ({ perfil: access.profiles[0].id, usuario: access.userId, nombre: access.name });
-export const accessFromCopy = copy => ({ userId: copy.usuario, name: copy.nombre ?? "Vale", role: "player",
-  permissions: ["play", "view_progress"], profiles: [{ id: copy.perfil, name: copy.nombre ?? "Vale" }] });
+export const offlineCopy = access => ({ profile: access.profiles[0].id, username: access.userId, name: access.name });
+export const accessFromCopy = copy => ({ userId: copy.username, name: copy.name ?? "Vale", role: "player",
+  permissions: ["play", "view_progress"], profiles: [{ id: copy.profile, name: copy.name ?? "Vale" }] });

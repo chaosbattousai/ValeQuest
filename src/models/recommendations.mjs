@@ -1,37 +1,37 @@
-import { dominio } from "./mastery.mjs";
+import { mastery } from "./mastery.mjs";
 import { currentRules } from "./game-rules.mjs";
 
-// El mismo cálculo se usa para el mapa y las sugerencias de la ficha.
-export function evaluarTema(muestras, pendientes = 0, ahora = Date.now(), { masteryPercent, reviewAfterDays } = currentRules()) {
-  const ordenadas = [...muestras].sort((a, b) => a.momento - b.momento);
-  const conocimiento = dominio(ordenadas);
-  const ultimoConcepto = new Map();
-  for (const muestra of ordenadas) ultimoConcepto.set(muestra.conceptoId, muestra);
-  const conceptos = [...ultimoConcepto.values()].filter(m => m.estado === "incorrecta").map(m => m.conceptoId);
-  const valor = Number.parseInt(conocimiento, 10);
-  const dificultad = pendientes > 0 || conceptos.length > 0 || Number.isFinite(valor) && valor < masteryPercent;
-  const ultima = ordenadas.at(-1)?.momento;
-  const repaso = !dificultad && Number.isFinite(valor) && valor >= masteryPercent && ahora - ultima >= reviewAfterDays * 86400000;
-  const motivo = pendientes ? "Hay respuestas pendientes de una misión."
-    : conceptos.length ? "Algunas respuestas recientes necesitan práctica."
-      : dificultad ? "Practica un poco más para fortalecer este tema."
-        : repaso ? "Hace tiempo que no practicas este tema." : "";
-  return { conocimiento, conceptos, dificultad, repaso, motivo, dominado: Number.isFinite(valor) && valor >= masteryPercent && !dificultad };
+// The map and the suggestions of the sheet use the same calculation.
+export function evaluateTopic(samples, pending = 0, now = Date.now(), { masteryPercent, reviewAfterDays } = currentRules()) {
+  const ordered = [...samples].sort((a, b) => a.moment - b.moment);
+  const knowledge = mastery(ordered);
+  const lastConcept = new Map();
+  for (const sample of ordered) lastConcept.set(sample.conceptId, sample);
+  const concepts = [...lastConcept.values()].filter(m => m.status === "incorrect").map(m => m.conceptId);
+  const value = Number.parseInt(knowledge, 10);
+  const difficulty = pending > 0 || concepts.length > 0 || Number.isFinite(value) && value < masteryPercent;
+  const last = ordered.at(-1)?.moment;
+  const review = !difficulty && Number.isFinite(value) && value >= masteryPercent && now - last >= reviewAfterDays * 86400000;
+  const reason = pending ? "Hay respuestas pendientes de una misión."
+    : concepts.length ? "Algunas respuestas recientes necesitan práctica."
+      : difficulty ? "Practica un poco más para fortalecer este tema."
+        : review ? "Hace tiempo que no practicas este tema." : "";
+  return { knowledge, concepts, difficulty, review, reason, mastered: Number.isFinite(value) && value >= masteryPercent && !difficulty };
 }
 
-// Orden de presentación; no modifica el cálculo pedagógico del dominio.
-export function prioridadEntrenamiento(info, muestras = [], pendientes = 0, { priorityPercent } = currentRules()) {
-  const valor = Number.parseInt(info.conocimiento, 10);
-  const errores = muestras.filter(m => m.estado === "incorrecta").length;
-  const prioritario = info.dificultad && (pendientes >= 2 || errores >= 2 || Number.isFinite(valor) && valor < priorityPercent);
-  const categoria = prioritario ? "Entrenamiento prioritario" : info.dificultad ? "Reforzar habilidad"
-    : info.repaso ? "Ampliar conocimientos" : info.dominado ? "Habilidad dominada" : "Ampliar conocimientos";
-  const grupo = prioritario ? 0 : info.dificultad ? 1 : info.repaso ? 2 : 3;
-  return { categoria, grupo, errores, dominio: Number.isFinite(valor) ? valor : null };
+// Order of presentation; it does not change how mastery is worked out.
+export function trainingPriority(info, samples = [], pending = 0, { priorityPercent } = currentRules()) {
+  const value = Number.parseInt(info.knowledge, 10);
+  const errors = samples.filter(m => m.status === "incorrect").length;
+  const priority = info.difficulty && (pending >= 2 || errors >= 2 || Number.isFinite(value) && value < priorityPercent);
+  const category = priority ? "Entrenamiento prioritario" : info.difficulty ? "Reforzar habilidad"
+    : info.review ? "Ampliar conocimientos" : info.mastered ? "Habilidad dominada" : "Ampliar conocimientos";
+  const group = priority ? 0 : info.difficulty ? 1 : info.review ? 2 : 3;
+  return { category, group, errors, mastery: Number.isFinite(value) ? value : null };
 }
 
-export function compararEntrenamientos(a, b) {
-  return a.prioridad.grupo - b.prioridad.grupo || b.prioridad.errores - a.prioridad.errores
-    || (a.prioridad.dominio ?? 101) - (b.prioridad.dominio ?? 101)
-    || a.tema.nombre.localeCompare(b.tema.nombre, "es");
+export function compareTrainings(a, b) {
+  return a.priority.group - b.priority.group || b.priority.errors - a.priority.errors
+    || (a.priority.mastery ?? 101) - (b.priority.mastery ?? 101)
+    || a.topic.name.localeCompare(b.topic.name, "es");
 }

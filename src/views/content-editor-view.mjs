@@ -1,5 +1,5 @@
 // HTML of the content editor.
-import { escapar as e } from "./dialogs.mjs";
+import { escape as e } from "./dialogs.mjs";
 import { choiceName, fieldLabel, labels, statusNames } from "./content-labels.mjs";
 import { records } from "../models/content-records.mjs";
 
@@ -8,7 +8,7 @@ const picker = (label, name, rows, selected, table) => `<label>${label} <select 
 
 export function editorShell({ table, subjects, terms, topics, place, search }) {
   const { parent } = records[table];
-  return `<section class="pa-tarjeta"><nav class="ce-sections" aria-label="Contenido">${Object.entries(labels).map(([id, { name }]) =>
+  return `<section class="pa-card"><nav class="ce-sections" aria-label="Contenido">${Object.entries(labels).map(([id, { name }]) =>
     `<button type="button" data-content-table="${id}"${id === table ? ' aria-current="true"' : ""}>${name}</button>`).join("")}</nav>
     <div class="ce-place adult-form">${parent ? picker("Materia", "subject", subjects, place.subject, "subjects") : ""}
       ${parent && table !== "terms" ? picker("Parcial", "term", terms, place.term, "terms") : ""}
@@ -22,7 +22,7 @@ export function recordList({ table, rows, canCreate, images }) {
   const { title, single } = records[table], { one, newLabel } = labels[table];
   const nameOf = row => single ? one : row[title];
   return `${canCreate ? `<button type="button" class="primary" data-content="new">${newLabel} ${one.toLowerCase()}</button>` : ""}
-    ${rows.length ? `<ul class="pv-lista ce-rows">${rows.map(row => `<li${row.status === "retired" ? ' class="ce-retired"' : ""}>
+    ${rows.length ? `<ul class="pv-list ce-rows">${rows.map(row => `<li${row.status === "retired" ? ' class="ce-retired"' : ""}>
       ${table === "content_images" && images[row.file] ? `<img src="${e(images[row.file])}" alt="" loading="lazy">` : ""}
       <span>${e(plainText(nameOf(row)))}${row.status && row.status !== "active" ? ` <b class="ce-status">${statusNames[row.status]}</b>` : ""}</span>
       <span class="ce-actions"><button type="button" data-content-edit="${e(row.id)}" aria-label="Editar ${e(nameOf(row))}">Editar</button>

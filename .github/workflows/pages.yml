@@ -1,4 +1,4 @@
-name: Publicar ValeQuest
+name: Publish ValeQuest
 
 on:
   push:
@@ -15,26 +15,26 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  compilar:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Verificar el juego
+      - name: Test the game
         run: |
           npm ci
-          node --test scripts/probar-*.mjs "tests/**/*.test.mjs"
-          node scripts/validar-contenido.mjs
-      - name: Preparar sitio
+          node --test "tests/**/*.test.mjs"
+          node scripts/check-content.mjs
+      - name: Prepare the site
         env:
-          ENTORNO: ${{ vars.ENTORNO || 'prod' }}
-        run: node scripts/compilar-juego.mjs --pages --entorno=$ENTORNO
-      - name: Comprobar contenido preparado
-        run: node scripts/verificar-pages.mjs
-      - name: Compilar el HTML autónomo
-        run: node scripts/compilar-juego.mjs
+          ENVIRONMENT: ${{ vars.ENVIRONMENT || 'prod' }}
+        run: node scripts/build.mjs --pages --environment=$ENVIRONMENT
+      - name: Check the prepared site
+        run: node scripts/check-site.mjs
+      - name: Build the single HTML file
+        run: node scripts/build.mjs
       - uses: actions/configure-pages@v5
         if: github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@v4
@@ -42,16 +42,16 @@ jobs:
         with:
           path: .valequest-pages
 
-  publicar:
+  publish:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: compilar
+    needs: build
     runs-on: ubuntu-latest
     permissions:
       pages: write
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.despliegue.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - id: despliegue
+      - id: deployment
         uses: actions/deploy-pages@v4

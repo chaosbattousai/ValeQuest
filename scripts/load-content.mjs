@@ -1,6 +1,6 @@
 // Fills the empty content tables of a project with content/ and uploads the pictures. Refuses when there is content.
 // Usage: SUPABASE_SECRET_KEY=<service_role JWT> node scripts/load-content.mjs --environment=dev|prod
-import { imageType } from "../juego/content-model.mjs";
+import { imageType } from "../src/models/content-model.mjs";
 import { contentSql, readContent, readImage } from "./content.mjs";
 import { chosenProject, eachInGroups, runSql } from "./content-server.mjs";
 

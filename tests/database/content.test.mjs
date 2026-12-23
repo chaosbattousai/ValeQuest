@@ -192,7 +192,7 @@ test("any change renews the version, and reading does not", async () => {
 test("what the database exports can be loaded into an empty one, with the same version", async () => {
   const [source, target] = await Promise.all([open(), open()]);
   await source.exec(contentSql(readContent()));
-  const read = async db => (await db.query("select valequest_privado.content_rows() as content")).rows[0].content;
+  const read = async db => (await db.query("select private.content_rows() as content")).rows[0].content;
   const exported = await read(source);
   assert.notDeepEqual(Object.keys(exported.tables), Object.keys(readContent().tables), "the database gives the tables in another order");
   await target.exec(contentSql(JSON.parse(formatContent(exported))));

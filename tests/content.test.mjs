@@ -1,16 +1,16 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { askable, buildContent } from "../juego/content-model.mjs";
-import { loadContent } from "../juego/content-loader.mjs";
-import { answerParts, fieldValues, matches, missingField, newRecord, openRecord, records } from "../juego/content-records.mjs";
-import { choiceName, fieldLabel, labels, missingText } from "../juego/content-labels.mjs";
+import { askable, buildContent } from "../src/models/content-model.mjs";
+import { loadContent } from "../src/data/content-loader.mjs";
+import { answerParts, fieldValues, matches, missingField, newRecord, openRecord, records } from "../src/models/content-records.mjs";
+import { choiceName, fieldLabel, labels, missingText } from "../src/views/content-labels.mjs";
 import { gameContent, readContent } from "../scripts/content.mjs";
-import { seleccionarJefe } from "../juego/jefes.mjs";
-import { crearMision, restaurarMision } from "../juego/misiones.mjs";
+import { selectBoss } from "../src/models/boss-rules.mjs";
+import { createMission, restoreMission } from "../src/models/missions.mjs";
 
 const image = `${"a".repeat(32)}.png`;
 const question = (id, extra = {}) => ({ id, topic_id: "t", concept_id: "c", source_id: "s", status: "active", type: "true_false", true_false_answer: true, difficulty: 1,
-  statement: id, first_hint: "1", second_hint: "2", explanation: "e", show_solution: false, in_exams: true, position: 0, revision: 1, ...extra });
+  statement: id, first_hint: "1", second_hint: "2", explanation: "e", show_solution: false, in_exams: true, position: 0, check: 1, ...extra });
 const sample = (questions, { term = {}, ...tables } = {}) => ({ schema: 2, version: "v1", tables: {
   game_rules: [{ id: "rules", win_percent: 75 }], achievements: [], creature_phases: [{ creature_id: "g", position: 1, text: "Fase" }],
   creatures: [{ id: "g", kind: "golem", name: "Gólem", short_name: "G" }, { id: "d", kind: "dragon", name: "Dragón", short_name: "D" }],
@@ -21,21 +21,21 @@ const sample = (questions, { term = {}, ...tables } = {}) => ({ schema: 2, versi
   content_images: [{ id: "i", term_id: "p", file: image, title: "I", description: "d", alt: "a" }], questions, ...tables } });
 
 test("the game sees published questions, keeps the retired ones and never asks them", () => {
-  const { catalogo, capitulos } = buildContent(sample([question("a"), question("b", { status: "draft" }), question("c", { status: "retired" })]));
-  assert.deepEqual(catalogo.materias.map(({ id }) => id), ["m"], "a subject without questions is not shown yet");
-  const [topic] = capitulos.p.temas;
-  assert.deepEqual(topic.preguntas.map(({ id }) => id), ["a", "c"]);
+  const { catalogue, terms } = buildContent(sample([question("a"), question("b", { status: "draft" }), question("c", { status: "retired" })]));
+  assert.deepEqual(catalogue.subjects.map(({ id }) => id), ["m"], "a subject without questions is not shown yet");
+  const [topic] = terms.p.topics;
+  assert.deepEqual(topic.questions.map(({ id }) => id), ["a", "c"]);
   assert.deepEqual(askable(topic).map(({ id }) => id), ["a"]);
-  assert.equal(topic.preguntas[1].aptaParaSimulacro, false);
-  assert.deepEqual(buildContent(sample([question("a", { status: "draft" })])).catalogo.materias, []);
+  assert.equal(topic.questions[1].inExams, false);
+  assert.deepEqual(buildContent(sample([question("a", { status: "draft" })])).catalogue.subjects, []);
 });
 
 test("the translation appears only when the term offers it", () => {
   const translated = question("a", { translated_statement: "hola" });
-  assert.equal(buildContent(sample([translated])).capitulos.p.temas[0].traducciones, undefined);
-  const { temas: [topic] } = buildContent(sample([translated], { term: { translation_language: "es" } })).capitulos.p;
-  assert.equal(topic.traducciones.es.nombre, "Topic");
-  assert.equal(topic.preguntas[0].traducciones.es.enunciado, "hola");
+  assert.equal(buildContent(sample([translated])).terms.p.topics[0].translations, undefined);
+  const { topics: [topic] } = buildContent(sample([translated], { term: { translation_language: "es" } })).terms.p;
+  assert.equal(topic.translations.es.name, "Topic");
+  assert.equal(topic.questions[0].translations.es.statement, "hola");
 });
 
 function device({ saved = null, serverVersion = "v2", server = { ...sample([question("a"), question("new")]), version: "v2" }, failing = false } = {}) {
@@ -43,7 +43,7 @@ function device({ saved = null, serverVersion = "v2", server = { ...sample([ques
   return { calls, bundled: sample([question("a")]), bundledImages: {}, remote: { version: answer("version", serverVersion), content: answer("content", server), image: answer("image", "data:new") },
     cache: { stored: saved, read: async () => saved, async write(content) { this.stored = content; }, images: {}, async readImage(file) { return this.images[file]; }, async writeImage(file, source) { this.images[file] = source; } } };
 }
-const played = content => content.capitulos.p.temas[0].preguntas.map(({ id }) => id);
+const played = content => content.terms.p.topics[0].questions.map(({ id }) => id);
 
 test("new content is downloaded once and saved in the device", async () => {
   const options = device();
@@ -80,8 +80,8 @@ test("the form builds the answer key of every type and keeps the ids that saved 
   assert.deepEqual(answerParts("true_false", { trueFalse: "false" }), { true_false_answer: false });
   assert.deepEqual(answerParts("written", { answers: [{ text: " sí ", note: "" }, { text: "" }], ignoreAccents: true }), { ignore_accents: true, answers: [{ text: "sí" }] });
   assert.deepEqual(answerParts("order", { items: [{ id: "e9", text: "a" }, { text: "b" }] }).items, [{ id: "e9", text: "a", correct_position: 1 }, { id: "e1", text: "b", correct_position: 2 }]);
-  assert.deepEqual(answerParts("match", { pairs: [{ id: "x", text: "uno", optionId: "y", pair: "one" }, { text: "dos", optionId: "", pair: "two", translated_text: "t" }] }),
-    { options: [{ id: "y", text: "one" }, { id: "o1", text: "two", translated_text: "t" }], items: [{ id: "x", text: "uno", option_id: "y" }, { id: "e1", text: "dos", option_id: "o1" }] });
+  assert.deepEqual(answerParts("match", { pairs: [{ id: "x", text: "one", optionId: "y", pair: "one" }, { text: "two", optionId: "", pair: "two", translated_text: "t" }] }),
+    { options: [{ id: "y", text: "one" }, { id: "o1", text: "two", translated_text: "t" }], items: [{ id: "x", text: "one", option_id: "y" }, { id: "e1", text: "two", option_id: "o1" }] });
   assert.deepEqual(answerParts("classify", { options: [{ id: "k", text: "A" }, { text: "B" }], items: [{ text: "x", category: "1" }] }),
     { options: [{ id: "k", text: "A" }, { id: "o1", text: "B" }], items: [{ id: "e1", text: "x", option_id: "o1" }] });
 });
@@ -116,27 +116,27 @@ test("typed fields become columns", () => {
 });
 
 test("a boss never picks a retired question", () => {
-  const term = structuredClone(Object.values(gameContent().capitulos)[0]);
+  const term = structuredClone(Object.values(gameContent().terms)[0]);
   const retired = new Set();
-  for (const topic of term.temas) for (const q of topic.preguntas.slice(0, -4)) { Object.assign(q, { retirada: true, aptaParaSimulacro: false }); retired.add(q.id); }
-  const { preguntas } = seleccionarJefe(term, list => [...list], q => ({ id: q.id }));
-  assert.ok(preguntas.length > 0);
-  assert.ok(preguntas.every(({ id }) => !retired.has(id)));
+  for (const topic of term.topics) for (const q of topic.questions.slice(0, -4)) { Object.assign(q, { retired: true, inExams: false }); retired.add(q.id); }
+  const { questions } = selectBoss(term, list => [...list], q => ({ id: q.id }));
+  assert.ok(questions.length > 0);
+  assert.ok(questions.every(({ id }) => !retired.has(id)));
 });
 
 test("a mission saved with a question that was retired later still opens, and new ones avoid it", () => {
-  const topic = structuredClone(Object.values(gameContent().capitulos)[0].temas[0]);
-  const mission = crearMision(topic);
-  const [id] = mission.fases.practica;
-  topic.preguntas.find(q => q.id === id).retirada = true;
-  assert.ok(restaurarMision(topic, JSON.parse(JSON.stringify(mission))));
-  for (let i = 0; i < 20; i++) assert.ok(!Object.hasOwn(crearMision(topic).preguntas, id));
+  const topic = structuredClone(Object.values(gameContent().terms)[0].topics[0]);
+  const mission = createMission(topic);
+  const [id] = mission.phases.practice;
+  topic.questions.find(q => q.id === id).retired = true;
+  assert.ok(restoreMission(topic, JSON.parse(JSON.stringify(mission))));
+  for (let i = 0; i < 20; i++) assert.ok(!Object.hasOwn(createMission(topic).questions, id));
 });
 
 test("the content brings the creatures, how each subject looks and the rules", () => {
-  const { catalogo: { materias: [subject] }, capitulos, rules } = buildContent(sample([question("a")]));
+  const { catalogue: { subjects: [subject] }, terms, rules } = buildContent(sample([question("a")]));
   assert.deepEqual(subject.look, { motto: undefined, icon: "book", scene: "path", x: 1, y: 2, zoom: undefined });
-  assert.deepEqual([subject.finalBoss.name, capitulos.p.boss], ["Dragón", { name: "Gólem", shortName: "G", phases: ["Fase"] }]);
+  assert.deepEqual([subject.finalBoss.name, terms.p.boss], ["Dragón", { name: "Gólem", shortName: "G", phases: ["Fase"] }]);
   assert.equal(rules.winPercent, 75);
 });
 

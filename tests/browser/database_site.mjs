@@ -1,5 +1,5 @@
 // The built site and a backend for Chrome tests: the real migrations in an in-memory database and the real edge function handler.
-// Build first: node scripts/compilar-juego.mjs --pages
+// Build first: node scripts/build.mjs --pages
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
 import { createTestDatabase, seedAccounts, signIn, signInAsServer, signOut } from "../database/test_database.mjs";
@@ -77,8 +77,8 @@ export async function startSite(prepare = async () => {}) {
     const token = request.headers().authorization?.slice(7), data = url.pathname.includes("/storage/") ? null : request.postDataJSON();
     const session = async email => { const [user] = (await alone(() => db.query("select id from auth.users where email = $1", [email]))).rows; return [200, { access_token: user.id, refresh_token: "r", user }]; };
     if (name === "token") return send(passwords.get(data.email) === data.password ? await session(data.email) : [400, { msg: "Invalid login credentials" }]);
-    if (name === "acceso-vale") {
-      const [, email] = await rpc("server", "valequest_verificar_alias", { p_alias: data.alias, p_clave: data.password });
+    if (name === "player-sign-in") {
+      const [, email] = await rpc("server", "verify_player_password", { p_username: data.username, p_password: data.password });
       return send(email ? await session(email) : [401, { message: "Revisa el usuario y la contraseña." }]);
     }
     if (name === "accounts") {
@@ -86,7 +86,7 @@ export async function startSite(prepare = async () => {}) {
       return send([answer.status, await answer.json()]);
     }
     if (url.pathname.includes("/rpc/")) return send(await rpc(token, name, data));
-    if (/\/(lesson-images|valequest-tienda)\//u.test(url.pathname)) return storage(request, name, token, route, send);
+    if (/\/(lesson-images|store-images)\//u.test(url.pathname)) return storage(request, name, token, route, send);
     if (contentTables.has(name)) return send(await writeRow(token, name, request.method(), url.searchParams, data));
     return send([200, []]);
   }

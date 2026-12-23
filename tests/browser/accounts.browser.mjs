@@ -1,5 +1,5 @@
 // Real Chrome, the built site, the real migrations in an in-memory database and the real edge function handler.
-// Build first: node scripts/compilar-juego.mjs --pages     Usage: node tests/browser/accounts.browser.mjs [screenshot folder]
+// Build first: node scripts/build.mjs --pages     Usage: node tests/browser/accounts.browser.mjs [screenshot folder]
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
 import { signOut } from "../database/test_database.mjs";
@@ -27,11 +27,11 @@ try {
   }
   const page = await enter("adult@example.invalid", "Prueba-fixtura1!");
   const button = name => page.getByRole("button", { name, exact: true });
-  const status = text => page.locator(".panel-estado", { hasText: text }).waitFor();
+  const status = text => page.locator(".panel-status", { hasText: text }).waitFor();
   const shot = async name => { if (screenshots) await page.screenshot({ path: `${screenshots}/${name}.png`, fullPage: true }); };
   const accounts = page.locator(".ac-accounts"), form = page.locator("#account-form"), roleForm = page.locator("#role-form");
   await page.getByRole("heading", { name: "Seguimiento de Vale" }).waitFor();
-  await page.click("#pestana-cuentas");
+  await page.click("#tab-accounts");
   await accounts.getByRole("row", { name: /Vale vale Jugador/u }).waitFor();
   await shot("accounts");
 
@@ -45,7 +45,7 @@ try {
   await accounts.getByRole("row", { name: /Sol sol Jugador/u }).waitFor();
   const game = await enter("Sol", "Prueba-fixtura3!");
   await game.getByRole("heading", { name: "¡Hola, Sol!" }).waitFor();
-  assert.equal(await game.locator("#panel-adulto").isVisible(), false);
+  assert.equal(await game.locator("#panel-adult").isVisible(), false);
 
   // The panel follows either player.
   await page.getByLabel("Jugador", { exact: true }).first().selectOption({ label: "Sol" });
@@ -69,7 +69,7 @@ try {
   await button("Eliminar rol Profesora").click(); await status("Hay cuentas con este rol.");
   const teacher = await enter("luz@example.invalid", "Prueba-fixtura4!");
   await teacher.getByRole("heading", { name: "Seguimiento de Vale" }).waitFor();
-  assert.deepEqual([await teacher.locator("#panel-nota").count(), await teacher.locator("#panel-oro").count(), await teacher.locator("#pestana-cuentas").count()], [1, 0, 0]);
+  assert.deepEqual([await teacher.locator("#panel-grade").count(), await teacher.locator("#panel-gold").count(), await teacher.locator("#tab-accounts").count()], [1, 0, 0]);
 
   // Edit an adult, including the sign-in e-mail and password.
   await button("Editar Tía Luz").click();
@@ -98,7 +98,7 @@ try {
   await page.setViewportSize({ width: 1366, height: 900 });
 
   // Delete: a player needs the username, and the panel falls back to the remaining player.
-  answerPrompt = "otra"; await button("Eliminar Sol").click(); await status("El usuario escrito no coincide.");
+  answerPrompt = "other"; await button("Eliminar Sol").click(); await status("El usuario escrito no coincide.");
   answerPrompt = "sol"; await button("Eliminar Sol").click(); await status("Eliminado.");
   await page.getByRole("heading", { name: "Seguimiento de Vale" }).waitFor();
   await button("Eliminar Tía Luz").click(); await accounts.getByText("Tía Luz").waitFor({ state: "detached" });

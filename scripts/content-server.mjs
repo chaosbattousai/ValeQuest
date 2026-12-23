@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const environments = JSON.parse(readFileSync(new URL("../juego/entornos.json", import.meta.url), "utf8"));
+const environments = JSON.parse(readFileSync(new URL("../src/config/environments.json", import.meta.url), "utf8"));
 
 export function chosenProject() {
   const environment = process.argv.find(value => value.startsWith("--environment="))?.split("=")[1];

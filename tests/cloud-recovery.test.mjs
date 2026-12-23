@@ -1,0 +1,50 @@
+import assert from "node:assert/strict";
+import { createCloud } from "../src/data/cloud.mjs";
+import { gameFrom, recordsOf } from "../src/models/game-records.mjs";
+const kept = new Map();
+const storage = { getItem: k => kept.get(k) ?? null, setItem: (k,v) => kept.set(k,v), removeItem: k => kept.delete(k) };
+let remote = { economy: 1 }, revision = 1, loseAnswer = false, readFailure = false, resolveReading;
+const request = async (url, options) => {
+  if (url.includes("/auth/")) return Response.json({ access_token: "a", refresh_token: "r" });
+  if (url.includes("/read_game")) {
+    if (readFailure) throw new TypeError("sin red");
+    if (resolveReading) await new Promise(resolve => { resolveReading(resolve); });
+    return Response.json({ profile_id: "p", revision, game: recordsOf(remote) });
+  }
+  if (/\/(school_grades|coin_adjustments)\?/u.test(url)) return Response.json([]);
+  const load = JSON.parse(options.body);
+  if (load.p_revision !== revision) return Response.json({ code: "40001" }, { status: 409 });
+  remote = gameFrom(load.p_game); revision++;
+  if (loseAnswer) { loseAnswer = false; throw new TypeError("respuesta perdida"); }
+  return Response.json(revision);
+};
+let local, status;
+const args = { environment: { url: "https://test.invalid", key: "k" }, storage, request, status: s => { status = s; } };
+const cloud = createCloud(args);
+await cloud.connect("a", "b", d => { local = d; }, () => local);
+local.economy = 2; loseAnswer = true; cloud.mark(() => local);
+await new Promise(r => setTimeout(r, 0));
+assert.match(status, /Sin sincronizar/);
+local.economy = 3;
+cloud.retry(() => local);
+await new Promise(r => setTimeout(r, 20));
+assert.equal(remote.economy, 3, "Recupera una respuesta perdida y envía los cambios posteriores");
+assert.equal(revision, 3);
+cloud.signOut();
+await cloud.connect("a", "b", d => { local = d; }, () => local);
+readFailure = true;
+await cloud.resume(d => { local = d; }, () => local);
+assert.match(status, /Sin conexión/);
+readFailure = false;
+let release;
+resolveReading = resolve => { release = resolve; };
+const resumption = cloud.resume(d => { local = d; }, () => local);
+await new Promise(r => setTimeout(r, 0));
+local.economy = 4; cloud.mark(() => local);
+resolveReading = null; release();
+await resumption;
+await new Promise(r => setTimeout(r, 20));
+assert.equal(remote.economy, 4, "Una lectura tardía no sobrescribe cambios locales");
+assert.equal(local.economy, 4);
+cloud.signOut();
+console.log("Recuperación de respuesta perdida y lectura concurrente verificadas.");

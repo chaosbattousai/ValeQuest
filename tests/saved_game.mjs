@@ -1,56 +1,56 @@
 // A made-up game that uses everything a saved game can hold, over the real study content.
-import { firstTerm, gameContent } from "../scripts/content.mjs";
+import { firstTerm } from "../scripts/content.mjs";
 
-const term = firstTerm("sociales"), [topic, otherTopic] = term.temas;
+const term = firstTerm("sociales"), [topic, otherTopic] = term.topics;
 const finalBossSubject = "sociales", moment = Date.parse("2026-12-05T15:30:00.250Z"), date = "2026-12-05T15:40:00.125Z";
-const ofType = type => term.temas.flatMap(({ preguntas }) => preguntas).find(({ tipo }) => tipo === type);
-const [choice, statement, written, match, order] = ["opcion-multiple", "verdadero-falso", "escrita", "unir", "ordenar"].map(ofType);
+const ofType = type => term.topics.flatMap(({ questions }) => questions).find(({ type: kind }) => kind === type);
+const [choice, statement, written, match, order] = ["single_choice", "true_false", "written", "match", "order"].map(ofType);
 const ids = list => (list ?? []).map(({ id }) => id).reverse();
-const shown = question => ({ opciones: ids(question.opciones), elementos: ids(question.elementos) });
-const pairs = Object.fromEntries(match.elementos.map(({ id }, i) => [id, i ? match.opciones[0].id : ""]));
+const shown = question => ({ options: ids(question.options), items: ids(question.items) });
+const pairs = Object.fromEntries(match.items.map(({ id }, i) => [id, i ? match.options[0].id : ""]));
 
-const check = (respuesta, estado = "correcta", extra = {}) => ({ estado, respuesta, ayudas: [], momento: moment, ...extra });
-const card = (question, revisiones = [], extra = {}) => {
-  const { ayudas, momento, ...last } = revisiones.at(-1) ?? {};
-  return { orden: shown(question), borrador: null, revision: revisiones.length ? last : null, acertada: last.estado === "correcta", pistasVistas: 0,
-    ayudas: [], ayudaEn: 0, revisiones, ...extra };
+const check = (answer, status = "correct", extra = {}) => ({ status, answer, helps: [], moment, ...extra });
+const card = (question, checks = [], extra = {}) => {
+  const { helps, moment, ...last } = checks.at(-1) ?? {};
+  return { order: shown(question), draft: null, check: checks.length ? last : null, solved: last.status === "correct", hintsSeen: 0,
+    helps: [], helpedAt: 0, checks, ...extra };
 };
-const round = (id, finalizado) => ({ id, indice: 0, finalizado, ejercicios: [{ baseId: choice.id, preguntaId: written.id, ficha: card(written, [check("marzo")]) }] });
-export const mission = (id, extra = {}) => ({ id, repaso: false, passPercent: 80, oroRepaso: 2, fases: { practica: [choice.id, statement.id, order.id], reto: [match.id, written.id] },
-  indices: { practica: 2, reto: 1 }, etapa: "reto", pausada: true,
-  preguntas: {
-    [choice.id]: card(choice, [check("opcion-2", "incorrecta", { ayudas: ["linea"] }), check("opcion-1")], { pistasVistas: 1, ayudas: ["linea", "pista"], ayudaEn: moment }),
-    [statement.id]: card(statement, [check(false, "incorrecta")], { editadoEn: moment }),
-    [order.id]: card(order, [], { borrador: ids(order.elementos) }),
-    [match.id]: card(match, [check(pairs, "incorrecta", { filas: Object.fromEntries(Object.keys(pairs).map((key, i) => [key, i === 1])) })], { borrador: pairs }),
-    [written.id]: card(written, [], { borrador: "mar" })
-  }, refuerzo: null, refuerzosAnteriores: [], ayudas: ["linea"], ...extra });
+const round = (id, finished) => ({ id, index: 0, finished, exercises: [{ baseId: choice.id, questionId: written.id, card: card(written, [check("marzo")]) }] });
+export const mission = (id, extra = {}) => ({ id, review: false, passPercent: 80, reviewGold: 2, phases: { practice: [choice.id, statement.id, order.id], challenge: [match.id, written.id] },
+  indexes: { practice: 2, challenge: 1 }, stage: "challenge", paused: true,
+  questions: {
+    [choice.id]: card(choice, [check("opcion-2", "incorrect", { helps: ["concept"] }), check("opcion-1")], { hintsSeen: 1, helps: ["concept", "hint-1"], helpedAt: moment }),
+    [statement.id]: card(statement, [check(false, "incorrect")], { editedAt: moment }),
+    [order.id]: card(order, [], { draft: ids(order.items) }),
+    [match.id]: card(match, [check(pairs, "incorrect", { rows: Object.fromEntries(Object.keys(pairs).map((key, i) => [key, i === 1])) })], { draft: pairs }),
+    [written.id]: card(written, [], { draft: "mar" })
+  }, reinforcement: null, previousReinforcements: [], helps: ["concept"], ...extra });
 
-const fightQuestion = (question, respuesta, correcta, extra = {}) => ({ id: question.id, capituloId: term.id, temaId: term.temas.find(({ preguntas }) => preguntas.includes(question)).id,
-  opciones: shown(question).opciones, elementos: shown(question).elementos, borrador: null, respuesta, correcta, ...extra });
+const fightQuestion = (question, answer, correct, extra = {}) => ({ id: question.id, termId: term.id, topicId: term.topics.find(({ questions }) => questions.includes(question)).id,
+  options: shown(question).options, items: shown(question).items, draft: null, answer, correct, ...extra });
 const rules = { winPercent: 80, twoStarPercent: 90, threeStarPercent: 100, topicPercent: 50, maxQuestions: 30, maxReinforcements: 5 };
-const fight = (id, extra = {}) => ({ id, tipo: "jefe", materiaId: finalBossSubject, seleccion: [term.id], indice: 1, vidas: 3, combate: true, insuficientes: [], rules,
-  preguntas: [fightQuestion(choice, "opcion-1", true, { fase: "Defensa", editadoEn: moment, fecha: date }), fightQuestion(statement, null, null, { borrador: true, refuerzo: true })], ...extra });
+const fight = (id, extra = {}) => ({ id, type: "boss", subjectId: finalBossSubject, selection: [term.id], index: 1, lives: 3, fight: true, insufficient: [], rules,
+  questions: [fightQuestion(choice, "opcion-1", true, { phase: "Defensa", editedAt: moment, date }), fightQuestion(statement, null, null, { draft: true, reinforcement: true })], ...extra });
 
 export const boughtItem = "test-cap", wonMedal = "test-medal";
 export const fullGame = {
-  version: 2, economia: 2, temaActivo: topic.id,
+  version: 2, economy: 2, activeTopicId: topic.id,
   // The current round without an earlier one, and the other way round.
-  misiones: { [topic.id]: mission("m2", { refuerzo: round("r1", false), etapa: "refuerzo" }), [otherTopic.id]: mission("m3", { entrenamientoLibre: true, etapa: "leccion", pausada: false }) },
-  historial: { [topic.id]: [mission("m0", { refuerzosAnteriores: [round("r2", true), round("r3", true)], etapa: "resumen" }), mission("m1", { etapa: "practica" })] },
-  preferencias: { lokiMovil: false, lokiEscritorio: true, equipoTienda: { "haru-cabeza": { id: boughtItem, momento: moment }, "loki-cuello": { id: null, momento: moment } },
-    medallasLucidas: [`${wonMedal}#${finalBossSubject}:2`, `${wonMedal}#3`, wonMedal], idiomas: { [term.id]: true }, repasos: { [choice.conceptoId]: moment },
-    sesionesMateria: { [finalBossSubject]: { temaId: topic.id, actualizado: moment } } },
-  xpIds: [written, choice, match].map(({ id }) => id), estrellasTema: { [topic.id]: 3 },
-  premios: [[`mision:${topic.id}`, 10], [`golem-tema:${term.id}:${topic.id}`, 5], [`golem:${term.id}`, 50], [`dragon:${finalBossSubject}:2026-12-05`, 100], ["repaso:2026-12-05", 2], [`combate:${date}`, 3]]
-    .map(([id, cantidad]) => ({ id, cantidad, momento: moment })),
-  compras: [{ id: "purchase-1", accesorio: boughtItem, precio: 20, momento: moment }],
-  hitosLogros: [`mundo:${finalBossSubject}`, `parcial:${term.id}`, `enfrentar-jefe:${term.id}`, `enfrentar-dragon:veces3-${finalBossSubject}`, `enfrentar-dragon:banco-${finalBossSubject}`, `enfrentar-dragon:${finalBossSubject}`],
-  simulacros: [
-    fight("b1", { fecha: date, cobertura: { temas: 2, cubiertos: 1 }, coberturaReducida: true, insuficientes: [{ temaId: topic.id, disponibles: 1 }], temasElegidos: [otherTopic.id, topic.id], previstas: 2, xpGanada: 1, cobreRepetido: 1, oroBono: 50, reglasEstrellas: 2, caido: true, anticipado: true, siguiendo: true }),
+  missions: { [topic.id]: mission("m2", { reinforcement: round("r1", false), stage: "reinforcement" }), [otherTopic.id]: mission("m3", { freeTraining: true, stage: "lesson", paused: false }) },
+  history: { [topic.id]: [mission("m0", { previousReinforcements: [round("r2", true), round("r3", true)], stage: "summary" }), mission("m1", { stage: "practice" })] },
+  preferences: { lokiPhone: false, lokiDesktop: true, storeEquipment: { "haru-head": { id: boughtItem, moment }, "loki-neck": { id: null, moment } },
+    displayedMedals: [`${wonMedal}#${finalBossSubject}:2`, `${wonMedal}#3`, wonMedal], languages: { [term.id]: true }, reviews: { [choice.conceptId]: moment },
+    subjectSessions: { [finalBossSubject]: { topicId: topic.id, updated: moment } } },
+  xpIds: [written, choice, match].map(({ id }) => id), topicStars: { [topic.id]: 3 },
+  rewards: [[`mission:${topic.id}`, 10], [`golem-topic:${term.id}:${topic.id}`, 5], [`golem:${term.id}`, 50], [`dragon:${finalBossSubject}:2026-12-05`, 100], ["review:2026-12-05", 2], [`fight:${date}`, 3]]
+    .map(([id, count]) => ({ id, count, moment })),
+  purchases: [{ id: "purchase-1", accessory: boughtItem, price: 20, moment }],
+  achievementMilestones: [`subject:${finalBossSubject}`, `term:${term.id}`, `face-boss:${term.id}`, `face-dragon:times3-${finalBossSubject}`, `face-dragon:bank-${finalBossSubject}`, `face-dragon:${finalBossSubject}`],
+  exams: [
+    fight("b1", { date, coverage: { topics: 2, covered: 1 }, reducedCoverage: true, insufficient: [{ topicId: topic.id, available: 1 }], chosenTopics: [otherTopic.id, topic.id], planned: 2, xpEarned: 1, repeatedCopper: 1, bonusGold: 50, starRules: 2, fallen: true, early: true, following: true }),
     // Before attempts had an id, hearts or rules.
-    (({ id, vidas, combate, insuficientes, rules: _, ...old }) => ({ ...old, fecha: date, tipo: "dragon" }))(fight("old"))],
-  simulacroActivo: fight("b2"), simulacrosMateria: { [finalBossSubject]: fight("b3", { tipo: "dragon" }) }, simulacrosAlternativos: [fight("b4"), fight("b5")], simulacrosAbandonados: ["b6", "b7"]
+    (({ id, lives, fight, insufficient, rules: _, ...old }) => ({ ...old, date, type: "dragon" }))(fight("old"))],
+  activeExam: fight("b2"), examsBySubject: { [finalBossSubject]: fight("b3", { type: "dragon" }) }, otherExams: [fight("b4"), fight("b5")], abandonedExams: ["b6", "b7"]
 };
 
 // The content and the two store items the game mentions.

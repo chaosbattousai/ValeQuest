@@ -127,7 +127,7 @@ test("categories can be renamed but not created or deleted", async () => {
 test("the player only reads; each permission opens its part; without an account there is nothing", async () => {
   const db = await open(), id = await call(db, "save_store_item", hat);
   const fit = () => call(db, "save_store_fits", { fits: [{ slot_id: "neck", x: 1 }] });
-  const picture = () => db.query("insert into storage.objects (id, bucket_id, name) values (gen_random_uuid(), 'valequest-tienda', 'items/a.png')");
+  const picture = () => db.query("insert into storage.objects (id, bucket_id, name) values (gen_random_uuid(), 'store-images', 'items/a.png')");
   const refusesStore = async () => {
     await assert.rejects(call(db, "save_store_item", hat), denied);
     await assert.rejects(call(db, "save_store_prices", { items: [{ id, revision: 1, price: 1 }] }), denied);

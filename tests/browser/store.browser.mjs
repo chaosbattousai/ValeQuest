@@ -1,5 +1,5 @@
 // The store in real Chrome against the real migrations: the family edits it in the panel and the player finds it in the game.
-// Build first: node scripts/compilar-juego.mjs --pages     Usage: node tests/browser/store.browser.mjs [screenshot folder]
+// Build first: node scripts/build.mjs --pages     Usage: node tests/browser/store.browser.mjs [screenshot folder]
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
 import { deflateSync, crc32 } from "node:zlib";
@@ -36,13 +36,13 @@ try {
   }
   const query = async (sql, values) => { await signOut(db); return (await db.query(sql, values)).rows; };
   const page = await enter("adult@example.invalid", "Prueba-fixtura1!");
-  await page.click("#pestana-juego");
-  await page.locator("#panel-tienda > summary").click();
+  await page.click("#tab-game");
+  await page.locator("#panel-store > summary").click();
   const area = page.locator(".store-editor"), form = area.locator('[data-store-form="item"]'), list = area.locator(".se-rows");
   const button = (name, within = area) => within.getByRole("button", { name, exact: true });
   const field = name => form.getByLabel(name, { exact: true }).filter({ visible: true });
   const choice = name => form.getByRole("combobox", { name, exact: true });
-  const status = page.locator(".panel-estado");
+  const status = page.locator(".panel-status");
   const saved = async (text = "Cambios guardados.") => { await status.filter({ hasText: text }).waitFor(); await status.evaluate(node => { node.textContent = ""; }); };
   const save = async text => { await button("Guardar", form).click(); await saved(text); };
   const shot = async name => { if (screenshots) await page.screenshot({ path: `${screenshots}/${name}.png`, fullPage: true }); };
@@ -92,17 +92,17 @@ try {
   assert.equal(await price("Gorra roja").inputValue(), "20");
 
   // How things fit.
-  await page.locator("#panel-editor-equipo > summary").click();
-  const editor = page.locator(".eq"), tell = page.locator(".eq-estado");
-  await editor.locator('[data-capa-accesorio]').first().waitFor({ state: "attached" });
+  await page.locator("#panel-editor-equipment > summary").click();
+  const editor = page.locator(".eq"), tell = page.locator(".eq-status");
+  await editor.locator('[data-layer-accessory]').first().waitFor({ state: "attached" });
   await editor.locator('input[type="number"][data-field="x"]').fill("12"); await editor.locator('input[type="number"][data-field="width"]').fill("120");
   assert.equal(await editor.locator('input[type="number"][data-field="height"]').inputValue(), "120", "the proportion is kept");
-  await editor.locator(".eq-lienzo").focus(); await page.keyboard.press("Shift+ArrowDown");
+  await editor.locator(".eq-canvas").focus(); await page.keyboard.press("Shift+ArrowDown");
   await button("Guardar (1)", editor).click(); await tell.getByText("Cambios guardados.").waitFor();
   const [{ owner: hat }] = await fits();
   assert.deepEqual(await fits(), [{ owner: hat, pet: "loki", pose: "idle", x: 12, y: 5, scale: null }]);
-  await editor.locator(".eq-lienzo").evaluate(node => node.scrollIntoView({ block: "center" }));
-  const box = await editor.locator(".eq-lienzo").boundingBox(), from = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  await editor.locator(".eq-canvas").evaluate(node => node.scrollIntoView({ block: "center" }));
+  const box = await editor.locator(".eq-canvas").boundingBox(), from = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
   await page.mouse.move(from.x, from.y); await page.mouse.down(); await page.mouse.move(from.x + 50, from.y, { steps: 4 }); await page.mouse.up();
   await editor.getByRole("combobox", { name: "Se aplica a", exact: true }).selectOption({ label: "Toda la categoría siempre" }); await editor.locator('input[type="number"][data-field="scale"]').fill("1.5");
   await editor.getByRole("radio", { name: "Haru" }).check(); await editor.getByRole("combobox", { name: "Se aplica a", exact: true }).selectOption({ label: "Este accesorio en esta pose" });
@@ -120,7 +120,7 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   for (const name of ["store-mobile", "store-mobile-form"]) {
     if (name.endsWith("form")) await button("Editar Gorra roja").click();
-    const wide = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth ? [] : [...document.querySelectorAll("#panel-tienda *, .eq *")].filter(node => node.getBoundingClientRect().right > innerWidth).map(node => `${node.tagName}.${node.className}`));
+    const wide = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth ? [] : [...document.querySelectorAll("#panel-store *, .eq *")].filter(node => node.getBoundingClientRect().right > innerWidth).map(node => `${node.tagName}.${node.className}`));
     assert.deepEqual(await wide(), [], `no sideways scroll on a phone: ${name}`);
     await shot(name);
   }
@@ -129,15 +129,15 @@ try {
   await query("insert into public.rewards (profile_id, position, kind, day, amount) values ($1, 0, 'review', '2026-12-01', 50)", [ids.profile]);
   passwords.set("player@example.invalid", "Prueba-fixtura2!");
   const game = await enter("player@example.invalid", "Prueba-fixtura2!");
-  await game.waitForFunction(() => document.querySelector("#juego") && !document.querySelector("#juego").inert);
-  await game.locator('.top-actions > [data-action="tienda"]').click();
+  await game.waitForFunction(() => document.querySelector("#game") && !document.querySelector("#game").inert);
+  await game.locator('.top-actions > [data-action="store"]').click();
   await game.getByRole("heading", { name: "Gorros" }).waitFor();
-  await game.locator('.tienda-exhibidor image[href^="blob:"]').first().waitFor({ state: "attached" });
+  await game.locator('.store-stand image[href^="blob:"]').first().waitFor({ state: "attached" });
   await game.getByRole("button", { name: "Comprar Gorra roja" }).click(); await game.getByRole("button", { name: "Confirmar compra" }).click();
   await game.getByText("está en tu mochila").waitFor();
   if (screenshots) await game.screenshot({ path: `${screenshots}/store-player.png` });
-  await game.getByRole("button", { name: "Ver mochila" }).click(); await game.locator('[data-action="alternar-accesorio-tienda"]').click();
-  await game.locator(`.equipo-prueba-retrato [data-capa-accesorio="${hat}"]`).first().waitFor({ state: "attached" });
+  await game.getByRole("button", { name: "Ver mochila" }).click(); await game.locator('[data-action="toggle-accessory-store"]').click();
+  await game.locator(`.equipment-test-portrait [data-layer-accessory="${hat}"]`).first().waitFor({ state: "attached" });
   await game.getByText("Medalla de Sociales").first().waitFor();
   for (let i = 0; i < 40 && !(await query("select 1 from public.purchases")).length; i++) await game.waitForTimeout(200);
   await page.setViewportSize({ width: 1366, height: 900 });

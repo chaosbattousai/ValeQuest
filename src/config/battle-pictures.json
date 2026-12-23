@@ -1,0 +1,26 @@
+{
+  "team": {
+    "vale": { "name": "Vale", "folder": "assets/vale", "prefix": "vale" },
+    "loki": { "name": "Loki", "folder": "assets/loki", "prefix": "loki" },
+    "haru": { "name": "Haru", "folder": "assets/haru", "prefix": "haru" }
+  },
+  "teamPoses": ["idle", "attack", "miss", "hurt", "defeat", "victory"],
+  "creatures": {
+    "golem": {
+      "folder": "assets/bosses/golem",
+      "poses": { "idle": "golem_idle", "hit": "golem_hit", "attack": "golem_attack", "weak": "golem_cracked", "defeated": "golem_defeated" },
+      "backdrop": "assets/bosses/scenes/golem.webp"
+    },
+    "dragon": {
+      "folder": "assets/bosses/dragon",
+      "poses": { "idle": "dragon_idle", "hit": "dragon_hit", "attack": "dragon_attack", "weak": "dragon_wounded", "defeated": "dragon_defeated" },
+      "backdrop": "assets/bosses/scenes/dragon.webp"
+    }
+  },
+  "group": {
+    "continue": "assets/team/team_continue.webp",
+    "retreat": "assets/team/team_retreat.webp",
+    "defeat": "assets/team/team_defeat.webp",
+    "victory": "assets/team/team_victory.webp"
+  }
+}

@@ -1,9 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { gameFrom, recordsOf } from "../../juego/game-records.mjs";
+import { readFileSync } from "node:fs";
+import { gameFrom, recordsOf } from "../../src/models/game-records.mjs";
 import { boughtItem, fullGame, loadWhatTheGameUses, mission } from "../saved_game.mjs";
 import { createTestDatabase, ids, seedAccounts, seedLegacyAccounts, signIn, signOut } from "./test_database.mjs";
 
+const legacy = JSON.parse(readFileSync(new URL("../legacy_game.json", import.meta.url), "utf8"));
 const denied = { code: "42501" }, invalid = { code: "22023" }, conflict = { code: "40001" }, unfunded = { code: "VQ001" };
 const call = async (db, name, ...args) => (await db.query(`select public.${name}(${args.map((_, i) => `$${i + 1}`).join(", ")}) as result`, args)).rows[0].result;
 const save = async (db, revision, game, profile = ids.profile) => Number(await call(db, "save_game", profile, revision, JSON.stringify(recordsOf(game))));
@@ -26,25 +28,25 @@ test("a game is saved in rows and read back the same, also when it is saved agai
 });
 
 test("each save leaves exactly what was sent: attempts change, move to the history and disappear", async () => {
-  const db = await open(), [topic, other] = Object.keys(fullGame.misiones);
-  const paused = Object.keys(fullGame.simulacrosMateria)[0];
+  const db = await open(), [topic, other] = Object.keys(fullGame.missions);
+  const paused = Object.keys(fullGame.examsBySubject)[0];
   const states = [
     fullGame,
-    { ...fullGame, misiones: { ...fullGame.misiones, [topic]: mission("m9") }, historial: { [topic]: [...fullGame.historial[topic], fullGame.misiones[topic]] } },
-    { ...fullGame, misiones: { [other]: fullGame.misiones[topic] && mission("m3") }, historial: { [topic]: [...fullGame.historial[topic]].reverse() } },
-    { ...fullGame, simulacroActivo: fullGame.simulacrosMateria[paused], simulacrosMateria: { [paused]: fullGame.simulacroActivo } },
-    { ...fullGame, simulacroActivo: null, simulacrosMateria: {}, simulacrosAlternativos: [], simulacros: [...fullGame.simulacros].reverse(), premios: [...fullGame.premios].reverse(), xpIds: [...fullGame.xpIds].reverse() },
-    { ...gameFrom(recordsOf({ version: 2, economia: 2 })) }, fullGame];
+    { ...fullGame, missions: { ...fullGame.missions, [topic]: mission("m9") }, history: { [topic]: [...fullGame.history[topic], fullGame.missions[topic]] } },
+    { ...fullGame, missions: { [other]: fullGame.missions[topic] && mission("m3") }, history: { [topic]: [...fullGame.history[topic]].reverse() } },
+    { ...fullGame, activeExam: fullGame.examsBySubject[paused], examsBySubject: { [paused]: fullGame.activeExam } },
+    { ...fullGame, activeExam: null, examsBySubject: {}, otherExams: [], exams: [...fullGame.exams].reverse(), rewards: [...fullGame.rewards].reverse(), xpIds: [...fullGame.xpIds].reverse() },
+    { ...gameFrom(recordsOf({ version: 2, economy: 2 })) }, fullGame];
   for (const [i, state] of states.entries()) { await save(db, i + 1, state); assert.deepEqual((await read(db)).game, state, `state ${i}`); }
   await db.close();
 });
 
 test("a save over another revision, without funds or with bad data changes nothing", async () => {
   const db = await open(); await save(db, 1, fullGame);
-  const empty = gameFrom(recordsOf({ version: 2, economia: 2 }));
+  const empty = gameFrom(recordsOf({ version: 2, economy: 2 }));
   await assert.rejects(save(db, 1, empty), conflict);
-  await assert.rejects(save(db, 2, { ...fullGame, premios: [], xpIds: [] }), unfunded);
-  await assert.rejects(save(db, 2, { ...fullGame, temaActivo: null, xpIds: ["unknown"] }), { code: "23503" });
+  await assert.rejects(save(db, 2, { ...fullGame, rewards: [], xpIds: [] }), unfunded);
+  await assert.rejects(save(db, 2, { ...fullGame, activeTopicId: null, xpIds: ["unknown"] }), { code: "23503" });
   for (const bad of ["[]", "{}", '{"schema":2}', '{"schema":1,"earned_questions":[]}']) await assert.rejects(call(db, "save_game", ids.profile, 2, bad), invalid);
   assert.deepEqual(await read(db), { profile_id: ids.profile, revision: 2, game: fullGame });
   await db.close();
@@ -63,8 +65,8 @@ test("only the player saves; linked adults read, strangers and anonymous do neit
   await signIn(db, ids.player);
   await assert.rejects(read(db, ids.otherProfile), denied);
   for (const table of ["saved_games", "mission_attempts", "answers", "purchases"]) assert.equal(await count(db, table).catch(error => { assert.equal(error.code, "42501"); return 0; }), 0, table);
-  await assert.rejects(db.query("select valequest_privado.write_game($1, '{}')", [ids.profile]), denied);
-  await assert.rejects(db.query("select valequest_privado.game_records($1)", [ids.profile]), denied);
+  await assert.rejects(db.query("select private.write_game($1, '{}')", [ids.profile]), denied);
+  await assert.rejects(db.query("select private.game_records($1)", [ids.profile]), denied);
   await db.exec("reset role; set role anon;");
   await assert.rejects(call(db, "read_game"), denied); await assert.rejects(call(db, "save_game", ids.profile, 2, "{}"), denied);
   await db.close();
@@ -73,7 +75,7 @@ test("only the player saves; linked adults read, strangers and anonymous do neit
 test("deleting the player deletes the whole game, and what was bought is kept in the store", async () => {
   const db = await open(); await save(db, 1, fullGame); await signOut(db);
   await assert.rejects(db.query("delete from public.store_items where id = $1", [boughtItem]), { code: "VQ003" });
-  await db.query("delete from public.valequest_perfiles where id = $1", [ids.profile]);
+  await db.query("delete from public.profiles where id = $1", [ids.profile]);
   for (const table of ["earned_questions", "mission_attempts", "mission_rounds", "boss_attempts", "attempt_questions", "answers", "answer_parts", "attempt_helps", "purchases"]) assert.equal(await count(db, table), 0, table);
   await db.close();
 });
@@ -84,13 +86,16 @@ test("the migration moves each saved game, keeps its revision and retires the ol
     if (name.includes("_roles_and_accounts")) await seedLegacyAccounts(before);
     if (!name.includes("_saved_games")) return;
     await loadWhatTheGameUses(before);
-    await before.query("update public.valequest_partidas set datos = $1 where perfil_id = $2", [JSON.stringify(fullGame), ids.profile]);
+    await before.query("update public.valequest_partidas set datos = $1 where perfil_id = $2", [JSON.stringify(legacy.old), ids.profile]);
   });
   await signIn(db, ids.player);
   const moved = await read(db);
-  assert.deepEqual(moved.game, fullGame);
+  assert.deepEqual(moved.game, legacy.current);
   assert.equal(await save(db, moved.revision, fullGame), moved.revision + 1, "a device goes on from the revision it had");
   await signOut(db);
-  assert.deepEqual((await db.query("select relname from pg_class where relname like 'valequest\\_%' and relkind in ('r', 'v')")).rows, [{ relname: "valequest_perfiles" }]);
+  assert.deepEqual((await db.query("select distinct help from public.attempt_helps order by help")).rows.map(({ help }) => help), ["concept", "hint-1"]);
+  const oldNames = await db.query(`select n.nspname || '.' || c.relname as name from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname || c.relname ~ 'valequest'
+    union all select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname in ('public', 'private') and p.proname || p.prosrc ~ 'valequest[_-]|perfil|jugadora'`);
+  assert.deepEqual(oldNames.rows, []);
   await db.close();
 });

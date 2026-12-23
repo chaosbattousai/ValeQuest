@@ -39,9 +39,16 @@ for (let i = 0; i < missing.length; i += 8) {
 }
 const copied = await picturesOf(newBucket);
 assert.deepEqual([...wanted].filter(([path, size]) => copied.get(path) !== size), [], "Faltan imágenes por copiar.");
-console.log(`${environment}: ${wanted.size} imágenes en ${newBucket} (${missing.length} copiadas ahora).`);
+console.log(`${environment}: ${copied.size} imágenes en ${newBucket} (${missing.length} copiadas ahora).`);
 if (process.argv.includes("--remove-old")) {
   await storage("POST", `bucket/${oldBucket}/empty`);
-  await storage("DELETE", `bucket/${oldBucket}`);
+  // The server empties it in the background: the bucket can be deleted a few seconds later.
+  for (let attempt = 1; ; attempt++) {
+    try { await storage("DELETE", `bucket/${oldBucket}`); break; }
+    catch (error) {
+      if (attempt === 10 || !/not empty/.test(error.message)) throw error;
+      await new Promise(done => setTimeout(done, 3000));
+    }
+  }
   console.log(`${environment}: ${oldBucket} eliminado.`);
 }

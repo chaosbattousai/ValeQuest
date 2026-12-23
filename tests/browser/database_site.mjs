@@ -1,5 +1,5 @@
 // The built site and a backend for Chrome tests: the real migrations in an in-memory database and the real edge function handler.
-// Build first: node scripts/compilar-juego.mjs --pages
+// Build first: node scripts/build.mjs --pages
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
 import { createTestDatabase, seedAccounts, signIn, signInAsServer, signOut } from "../database/test_database.mjs";

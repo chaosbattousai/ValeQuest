@@ -1,5 +1,5 @@
 // The "Contenido" tab in real Chrome against the real migrations, with the whole course loaded.
-// Build first: node scripts/compilar-juego.mjs --pages     Usage: node tests/browser/content.browser.mjs [screenshot folder]
+// Build first: node scripts/build.mjs --pages     Usage: node tests/browser/content.browser.mjs [screenshot folder]
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
 import { signOut } from "../database/test_database.mjs";

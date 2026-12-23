@@ -25,16 +25,16 @@ jobs:
       - name: Verificar el juego
         run: |
           npm ci
-          node --test scripts/probar-*.mjs "tests/**/*.test.mjs"
-          node scripts/validar-contenido.mjs
+          node --test "tests/**/*.test.mjs"
+          node scripts/check-content.mjs
       - name: Preparar sitio
         env:
           ENTORNO: ${{ vars.ENTORNO || 'prod' }}
-        run: node scripts/compilar-juego.mjs --pages --entorno=$ENTORNO
+        run: node scripts/build.mjs --pages --entorno=$ENTORNO
       - name: Comprobar contenido preparado
-        run: node scripts/verificar-pages.mjs
+        run: node scripts/check-site.mjs
       - name: Compilar el HTML autónomo
-        run: node scripts/compilar-juego.mjs
+        run: node scripts/build.mjs
       - uses: actions/configure-pages@v5
         if: github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@v4

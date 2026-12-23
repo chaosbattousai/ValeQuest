@@ -1,11 +1,11 @@
 // The rules of the game can be edited: what was already won stays won.
 import assert from "node:assert/strict";
 import test, { afterEach } from "node:test";
-import { galeriaDeLogros, medalAwards } from "../juego/achievements.mjs";
-import { currentRules, levelOf, neededFor, originalRules, reaches, rulesForAttempt, rulesFromRow, rulesOf, setRules, validAttemptRules } from "../juego/game-rules.mjs";
-import { resultadoJefe, vidasIniciales } from "../juego/jefes.mjs";
-import { crearMision, resultadoMision, restaurarMision } from "../juego/misiones.mjs";
-import { oroPorTema } from "../juego/premios.mjs";
+import { galeriaDeLogros, medalAwards } from "../src/models/achievements.mjs";
+import { currentRules, levelOf, neededFor, originalRules, reaches, rulesForAttempt, rulesFromRow, rulesOf, setRules, validAttemptRules } from "../src/models/game-rules.mjs";
+import { resultadoJefe, vidasIniciales } from "../src/models/boss-rules.mjs";
+import { crearMision, resultadoMision, restaurarMision } from "../src/models/missions.mjs";
+import { oroPorTema } from "../src/models/rewards.mjs";
 import { gameContent, readContent } from "../scripts/content.mjs";
 
 afterEach(() => setRules(originalRules));

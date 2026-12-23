@@ -1,5 +1,5 @@
 // Real Chrome, the built site, the real migrations in an in-memory database and the real edge function handler.
-// Build first: node scripts/compilar-juego.mjs --pages     Usage: node tests/browser/accounts.browser.mjs [screenshot folder]
+// Build first: node scripts/build.mjs --pages     Usage: node tests/browser/accounts.browser.mjs [screenshot folder]
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
 import { signOut } from "../database/test_database.mjs";

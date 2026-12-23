@@ -1,7 +1,7 @@
 // Writes the content of a project's database to content/, the copy the build embeds to play without connection.
 // Usage: SUPABASE_SECRET_KEY=<service_role JWT> node scripts/export-content.mjs --environment=dev|prod
 import { existsSync, writeFileSync } from "node:fs";
-import { isContent } from "../juego/content-model.mjs";
+import { isContent } from "../src/models/content-model.mjs";
 import { formatContent } from "./content.mjs";
 import { chosenProject, eachInGroups, runSql } from "./content-server.mjs";
 

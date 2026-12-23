@@ -1,16 +1,16 @@
 // Plays scenarios in real Chrome with a fixed clock and a fixed random sequence, so two runs of the same code are identical.
-// Build first: node scripts/compilar-juego.mjs --pages
+// Build first: node scripts/build.mjs --pages
 // Each test takes an optional file and writes there every screen and saved game: to compare a refactor, record before and after.
 import { chromium } from "playwright-core";
 import { createServer } from "node:http";
 import { readFileSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { firstTerm, readContent } from "../../scripts/content.mjs";
-import { buildContent } from "../../juego/content-model.mjs";
-import { gameFrom, recordsOf } from "../../juego/game-records.mjs";
-import { crearMision, registrarRevision } from "../../juego/misiones.mjs";
-import { evaluar, secuenciaDeOpciones } from "../../juego/ejercicios.mjs";
-import { seleccionarJefe, vidasIniciales } from "../../juego/jefes.mjs";
+import { buildContent } from "../../src/models/content-model.mjs";
+import { gameFrom, recordsOf } from "../../src/models/game-records.mjs";
+import { crearMision, registrarRevision } from "../../src/models/missions.mjs";
+import { evaluar, secuenciaDeOpciones } from "../../src/models/exercises.mjs";
+import { seleccionarJefe, vidasIniciales } from "../../src/models/boss-rules.mjs";
 
 const traceFile = process.argv[2];
 export const root = new URL("../../", import.meta.url);

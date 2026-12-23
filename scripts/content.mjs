@@ -1,7 +1,7 @@
 // The offline copy of the content (content/) for the build, the checks and the tests.
 // It is written by scripts/export-content.mjs from the database: do not edit it by hand.
 import { readFileSync } from "node:fs";
-import { buildContent, imageType } from "../juego/content-model.mjs";
+import { buildContent, imageType } from "../src/models/content-model.mjs";
 
 const folder = new URL("../content/", import.meta.url);
 export const readContent = () => JSON.parse(readFileSync(new URL("content.json", folder), "utf8"));

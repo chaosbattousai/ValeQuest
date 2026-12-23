@@ -1,9 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { accessFromCopy, can, canSeeAccounts, isPlayer, offlineCopy, readAccess } from "../juego/access.mjs";
-import { createAccountsData } from "../juego/accounts-data.mjs";
-import { accountForm, accountsList, accountsShell, roleForm } from "../juego/accounts-view.mjs";
-import { crearNube } from "../juego/nube.mjs";
+import { accessFromCopy, can, canSeeAccounts, isPlayer, offlineCopy, readAccess } from "../src/models/access.mjs";
+import { createAccountsData } from "../src/data/accounts-data.mjs";
+import { accountForm, accountsList, accountsShell, roleForm } from "../src/views/accounts-view.mjs";
+import { crearNube } from "../src/data/cloud.mjs";
 
 const row = { user_id: "u", name: "Ana", role: "administrator", permissions: ["manage_accounts", "view_progress"], profiles: [{ id: "p", name: "Vale" }] };
 

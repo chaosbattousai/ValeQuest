@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { recordsOf } from "../../juego/game-records.mjs";
+import { recordsOf } from "../../src/models/game-records.mjs";
 import { createTestDatabase, ids, seedAccounts, seedLegacyAccounts, signIn, signOut } from "./test_database.mjs";
 
 const gradeId = "a2000000-0000-0000-0000-000000000001";

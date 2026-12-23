@@ -2,8 +2,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { abandonAttempt, answerQuestion, attemptScore, battleStatus, canChallenge, closeAttempt, createDragonAttempt, createGolemAttempt, endWithVictory,
-  keepFighting, pauseAttempt, questionOf, resumeAttempt, resumeOther, startAttempt, subjectIdOf } from "../juego/boss-attempt.mjs";
-import { draftFromControl, moveCard } from "../juego/answer-draft.mjs";
+  keepFighting, pauseAttempt, questionOf, resumeAttempt, resumeOther, startAttempt, subjectIdOf } from "../src/models/boss-attempt.mjs";
+import { draftFromControl, moveCard } from "../src/controllers/answer-draft.mjs";
 
 const question = (topic, n) => ({ id: `${topic}-p${n}`, conceptoId: `${topic}-c${n}`, tipo: "opcion-multiple", dificultad: 1, enunciado: `Pregunta ${n}`,
   opciones: [{ id: "a", texto: "A" }, { id: "b", texto: "B" }], respuesta: "a" });

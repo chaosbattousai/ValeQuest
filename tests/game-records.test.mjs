@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { gameFrom, recordsOf } from "../juego/game-records.mjs";
+import { gameFrom, recordsOf } from "../src/models/game-records.mjs";
 import { fullGame } from "./saved_game.mjs";
 
 const sent = records => JSON.parse(JSON.stringify(records));

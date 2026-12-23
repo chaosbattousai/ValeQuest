@@ -1,10 +1,11 @@
 // How missions advance and what home and the map show, without screen or storage.
 import assert from "node:assert/strict";
 import test from "node:test";
-import { startedAdventures, subjectMap, termMap, topicsToReinforce, worldProgress } from "../juego/adventure-summary.mjs";
-import { pendingGrades, undonePurchases } from "../juego/cloud-session.mjs";
+import { startedAdventures, subjectMap, termMap, topicsToReinforce, worldProgress } from "../src/models/adventure-summary.mjs";
+import { pendingGrades } from "../src/models/game-merge.mjs";
+import { undonePurchases } from "../src/models/purchases.mjs";
 import { checkAnswer, currentExercise, moveMission, nextLabel, openMission, restoreSubjectSessions, reviewDue, startAnother, startReinforcement, startReview, startTraining,
-  swapAttempt, topicPassed, visibleStages, xpFromHistory } from "../juego/mission-flow.mjs";
+  swapAttempt, topicPassed, visibleStages, xpFromHistory } from "../src/models/mission-flow.mjs";
 
 const question = (topic, n) => ({ id: `${topic}-p${n}`, conceptoId: `${topic}-c${n % 3}`, tipo: "verdadero-falso", dificultad: 1, enunciado: `Pregunta ${n}`, respuesta: { valor: true } });
 const topic = id => ({ id, nombre: id, objetivos: [], preguntas: Array.from({ length: 30 }, (_, i) => question(id, i + 1)) });

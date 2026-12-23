@@ -1,4 +1,4 @@
-// Real Chrome against the built site and an in-memory backend. Build first: node scripts/compilar-juego.mjs --pages
+// Real Chrome against the built site and an in-memory backend. Build first: node scripts/build.mjs --pages
 // Usage: node tests/browser/adult_panel.browser.mjs [screenshot folder]
 import { chromium } from "playwright-core";
 import { createServer } from "node:http";

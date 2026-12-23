@@ -1,16 +1,16 @@
 // The store without a database or a screen: what it builds, how things fit, prices, medals and what the editors send.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { changesToSave, fitsFile, levelFor, readFitsFile, valueOf, withDraft, withValue } from "../juego/equipment-draft.mjs";
-import { equipoValido, outfitOf } from "../juego/compras.mjs";
-import { fitOf, guidePoints, levelKey } from "../juego/item-fit.mjs";
-import { itemThumbnail } from "../juego/medal-case-view.mjs";
-import { itemLayers, outfitLayers } from "../juego/pet-view.mjs";
-import { createStoreCatalogue } from "../juego/store-catalogue.mjs";
-import { storeRows } from "../juego/store-editor-view.mjs";
-import { MAX_PRICE, buildStore, inCopper, isStore, priceChanges, samePrice, validPrice } from "../juego/store-model.mjs";
-import { itemProblem, itemRow, newItem } from "../juego/store-records.mjs";
-import { fittingPreview, storeShelves } from "../juego/store-view.mjs";
+import { changesToSave, fitsFile, levelFor, readFitsFile, valueOf, withDraft, withValue } from "../src/models/equipment-draft.mjs";
+import { equipoValido, outfitOf } from "../src/models/purchases.mjs";
+import { fitOf, guidePoints, levelKey } from "../src/models/item-fit.mjs";
+import { itemThumbnail } from "../src/views/medal-case-view.mjs";
+import { itemLayers, outfitLayers } from "../src/views/pet-view.mjs";
+import { createStoreCatalogue } from "../src/controllers/store-catalogue.mjs";
+import { storeRows } from "../src/views/store-editor-view.mjs";
+import { MAX_PRICE, buildStore, inCopper, isStore, priceChanges, samePrice, validPrice } from "../src/models/store-model.mjs";
+import { itemProblem, itemRow, newItem } from "../src/models/store-records.mjs";
+import { fittingPreview, storeShelves } from "../src/views/store-view.mjs";
 
 const item = (id, slot_id, extra = {}) => ({ id, slot_id, name: `Artículo ${id}`, price: 50, for_sale: true, kind: "simple", icon: `${id}.png`, revision: 1, layers: [], ...extra });
 const rows = {

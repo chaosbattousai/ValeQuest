@@ -1,5 +1,5 @@
 // The store in real Chrome against the real migrations: the family edits it in the panel and the player finds it in the game.
-// Build first: node scripts/compilar-juego.mjs --pages     Usage: node tests/browser/store.browser.mjs [screenshot folder]
+// Build first: node scripts/build.mjs --pages     Usage: node tests/browser/store.browser.mjs [screenshot folder]
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
 import { deflateSync, crc32 } from "node:zlib";

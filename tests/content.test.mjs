@@ -1,12 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { askable, buildContent } from "../juego/content-model.mjs";
-import { loadContent } from "../juego/content-loader.mjs";
-import { answerParts, fieldValues, matches, missingField, newRecord, openRecord, records } from "../juego/content-records.mjs";
-import { choiceName, fieldLabel, labels, missingText } from "../juego/content-labels.mjs";
+import { askable, buildContent } from "../src/models/content-model.mjs";
+import { loadContent } from "../src/data/content-loader.mjs";
+import { answerParts, fieldValues, matches, missingField, newRecord, openRecord, records } from "../src/models/content-records.mjs";
+import { choiceName, fieldLabel, labels, missingText } from "../src/views/content-labels.mjs";
 import { gameContent, readContent } from "../scripts/content.mjs";
-import { seleccionarJefe } from "../juego/jefes.mjs";
-import { crearMision, restaurarMision } from "../juego/misiones.mjs";
+import { seleccionarJefe } from "../src/models/boss-rules.mjs";
+import { crearMision, restaurarMision } from "../src/models/missions.mjs";
 
 const image = `${"a".repeat(32)}.png`;
 const question = (id, extra = {}) => ({ id, topic_id: "t", concept_id: "c", source_id: "s", status: "active", type: "true_false", true_false_answer: true, difficulty: 1,

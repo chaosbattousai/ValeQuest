@@ -1,0 +1,2588 @@
+{
+ "old": {
+  "version": 2,
+  "economia": 2,
+  "temaActivo": "sociales-parcial1-marc1",
+  "misiones": {
+   "sociales-parcial1-marc1": {
+    "id": "m2",
+    "repaso": false,
+    "passPercent": 80,
+    "oroRepaso": 2,
+    "fases": {
+     "practica": [
+      "sociales-parcial1-marc1-01",
+      "sociales-parcial1-marc1-09",
+      "sociales-parcial1-marc1-19"
+     ],
+     "reto": [
+      "sociales-parcial1-marc1-17",
+      "sociales-parcial1-marc1-14"
+     ]
+    },
+    "indices": {
+     "practica": 2,
+     "reto": 1
+    },
+    "etapa": "refuerzo",
+    "pausada": true,
+    "preguntas": {
+     "sociales-parcial1-marc1-01": {
+      "orden": {
+       "opciones": [
+        "opcion-4",
+        "opcion-3",
+        "opcion-2",
+        "opcion-1"
+       ],
+       "elementos": []
+      },
+      "borrador": null,
+      "revision": {
+       "estado": "correcta",
+       "respuesta": "opcion-1"
+      },
+      "acertada": true,
+      "pistasVistas": 1,
+      "ayudas": [
+       "concepto",
+       "pista-1"
+      ],
+      "ayudaEn": 1796484600250,
+      "revisiones": [
+       {
+        "estado": "incorrecta",
+        "respuesta": "opcion-2",
+        "ayudas": [
+         "concepto"
+        ],
+        "momento": 1796484600250
+       },
+       {
+        "estado": "correcta",
+        "respuesta": "opcion-1",
+        "ayudas": [],
+        "momento": 1796484600250
+       }
+      ]
+     },
+     "sociales-parcial1-marc1-09": {
+      "orden": {
+       "opciones": [],
+       "elementos": []
+      },
+      "borrador": null,
+      "revision": {
+       "estado": "incorrecta",
+       "respuesta": false
+      },
+      "acertada": false,
+      "pistasVistas": 0,
+      "ayudas": [],
+      "ayudaEn": 0,
+      "revisiones": [
+       {
+        "estado": "incorrecta",
+        "respuesta": false,
+        "ayudas": [],
+        "momento": 1796484600250
+       }
+      ],
+      "editadoEn": 1796484600250
+     },
+     "sociales-parcial1-marc1-19": {
+      "orden": {
+       "opciones": [],
+       "elementos": [
+        "ficha-5",
+        "ficha-4",
+        "ficha-3",
+        "ficha-2",
+        "ficha-1"
+       ]
+      },
+      "borrador": [
+       "ficha-5",
+       "ficha-4",
+       "ficha-3",
+       "ficha-2",
+       "ficha-1"
+      ],
+      "revision": null,
+      "acertada": false,
+      "pistasVistas": 0,
+      "ayudas": [],
+      "ayudaEn": 0,
+      "revisiones": []
+     },
+     "sociales-parcial1-marc1-17": {
+      "orden": {
+       "opciones": [
+        "opcion-4",
+        "opcion-3",
+        "opcion-2",
+        "opcion-1"
+       ],
+       "elementos": [
+        "elemento-4",
+        "elemento-3",
+        "elemento-2",
+        "elemento-1"
+       ]
+      },
+      "borrador": {
+       "elemento-1": "",
+       "elemento-2": "opcion-1",
+       "elemento-3": "opcion-1",
+       "elemento-4": "opcion-1"
+      },
+      "revision": {
+       "estado": "incorrecta",
+       "respuesta": {
+        "elemento-1": "",
+        "elemento-2": "opcion-1",
+        "elemento-3": "opcion-1",
+        "elemento-4": "opcion-1"
+       },
+       "filas": {
+        "elemento-1": false,
+        "elemento-2": true,
+        "elemento-3": false,
+        "elemento-4": false
+       }
+      },
+      "acertada": false,
+      "pistasVistas": 0,
+      "ayudas": [],
+      "ayudaEn": 0,
+      "revisiones": [
+       {
+        "estado": "incorrecta",
+        "respuesta": {
+         "elemento-1": "",
+         "elemento-2": "opcion-1",
+         "elemento-3": "opcion-1",
+         "elemento-4": "opcion-1"
+        },
+        "ayudas": [],
+        "momento": 1796484600250,
+        "filas": {
+         "elemento-1": false,
+         "elemento-2": true,
+         "elemento-3": false,
+         "elemento-4": false
+        }
+       }
+      ]
+     },
+     "sociales-parcial1-marc1-14": {
+      "orden": {
+       "opciones": [],
+       "elementos": []
+      },
+      "borrador": "mar",
+      "revision": null,
+      "acertada": false,
+      "pistasVistas": 0,
+      "ayudas": [],
+      "ayudaEn": 0,
+      "revisiones": []
+     }
+    },
+    "refuerzo": {
+     "id": "r1",
+     "indice": 0,
+     "finalizado": false,
+     "ejercicios": [
+      {
+       "baseId": "sociales-parcial1-marc1-01",
+       "preguntaId": "sociales-parcial1-marc1-14",
+       "ficha": {
+        "orden": {
+         "opciones": [],
+         "elementos": []
+        },
+        "borrador": null,
+        "revision": {
+         "estado": "correcta",
+         "respuesta": "marzo"
+        },
+        "acertada": true,
+        "pistasVistas": 0,
+        "ayudas": [],
+        "ayudaEn": 0,
+        "revisiones": [
+         {
+          "estado": "correcta",
+          "respuesta": "marzo",
+          "ayudas": [],
+          "momento": 1796484600250
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "refuerzosAnteriores": [],
+    "ayudas": [
+     "concepto"
+    ]
+   },
+   "sociales-parcial1-marc2": {
+    "id": "m3",
+    "repaso": false,
+    "passPercent": 80,
+    "oroRepaso": 2,
+    "fases": {
+     "practica": [
+      "sociales-parcial1-marc1-01",
+      "sociales-parcial1-marc1-09",
+      "sociales-parcial1-marc1-19"
+     ],
+     "reto": [
+      "sociales-parcial1-marc1-17",
+      "sociales-parcial1-marc1-14"
+     ]
+    },
+    "indices": {
+     "practica": 2,
+     "reto": 1
+    },
+    "etapa": "leccion",
+    "pausada": false,
+    "preguntas": {
+     "sociales-parcial1-marc1-01": {
+      "orden": {
+       "opciones": [
+        "opcion-4",
+        "opcion-3",
+        "opcion-2",
+        "opcion-1"
+       ],
+       "elementos": []
+      },
+      "borrador": null,
+      "revision": {
+       "estado": "correcta",
+       "respuesta": "opcion-1"
+      },
+      "acertada": true,
+      "pistasVistas": 1,
+      "ayudas": [
+       "concepto",
+       "pista-1"
+      ],
+      "ayudaEn": 1796484600250,
+      "revisiones": [
+       {
+        "estado": "incorrecta",
+        "respuesta": "opcion-2",
+        "ayudas": [
+         "concepto"
+        ],
+        "momento": 1796484600250
+       },
+       {
+        "estado": "correcta",
+        "respuesta": "opcion-1",
+        "ayudas": [],
+        "momento": 1796484600250
+       }
+      ]
+     },
+     "sociales-parcial1-marc1-09": {
+      "orden": {
+       "opciones": [],
+       "elementos": []
+      },
+      "borrador": null,
+      "revision": {
+       "estado": "incorrecta",
+       "respuesta": false
+      },
+      "acertada": false,
+      "pistasVistas": 0,
+      "ayudas": [],
+      "ayudaEn": 0,
+      "revisiones": [
+       {
+        "estado": "incorrecta",
+        "respuesta": false,
+        "ayudas": [],
+        "momento": 1796484600250
+       }
+      ],
+      "editadoEn": 1796484600250
+     },
+     "sociales-parcial1-marc1-19": {
+      "orden": {
+       "opciones": [],
+       "elementos": [
+        "ficha-5",
+        "ficha-4",
+        "ficha-3",
+        "ficha-2",
+        "ficha-1"
+       ]
+      },
+      "borrador": [
+       "ficha-5",
+       "ficha-4",
+       "ficha-3",
+       "ficha-2",
+       "ficha-1"
+      ],
+      "revision": null,
+      "acertada": false,
+      "pistasVistas": 0,
+      "ayudas": [],
+      "ayudaEn": 0,
+      "revisiones": []
+     },
+     "sociales-parcial1-marc1-17": {
+      "orden": {
+       "opciones": [
+        "opcion-4",
+        "opcion-3",
+        "opcion-2",
+        "opcion-1"
+       ],
+       "elementos": [
+        "elemento-4",
+        "elemento-3",
+        "elemento-2",
+        "elemento-1"
+       ]
+      },
+      "borrador": {
+       "elemento-1": "",
+       "elemento-2": "opcion-1",
+       "elemento-3": "opcion-1",
+       "elemento-4": "opcion-1"
+      },
+      "revision": {
+       "estado": "incorrecta",
+       "respuesta": {
+        "elemento-1": "",
+        "elemento-2": "opcion-1",
+        "elemento-3": "opcion-1",
+        "elemento-4": "opcion-1"
+       },
+       "filas": {
+        "elemento-1": false,
+        "elemento-2": true,
+        "elemento-3": false,
+        "elemento-4": false
+       }
+      },
+      "acertada": false,
+      "pistasVistas": 0,
+      "ayudas": [],
+      "ayudaEn": 0,
+      "revisiones": [
+       {
+        "estado": "incorrecta",
+        "respuesta": {
+         "elemento-1": "",
+         "elemento-2": "opcion-1",
+         "elemento-3": "opcion-1",
+         "elemento-4": "opcion-1"
+        },
+        "ayudas": [],
+        "momento": 1796484600250,
+        "filas": {
+         "elemento-1": false,
+         "elemento-2": true,
+         "elemento-3": false,
+         "elemento-4": false
+        }
+       }
+      ]
+     },
+     "sociales-parcial1-marc1-14": {
+      "orden": {
+       "opciones": [],
+       "elementos": []
+      },
+      "borrador": "mar",
+      "revision": null,
+      "acertada": false,
+      "pistasVistas": 0,
+      "ayudas": [],
+      "ayudaEn": 0,
+      "revisiones": []
+     }
+    },
+    "refuerzo": null,
+    "refuerzosAnteriores": [],
+    "ayudas": [
+     "concepto"
+    ],
+    "entrenamientoLibre": true
+   }
+  },
+  "historial": {
+   "sociales-parcial1-marc1": [
+    {
+     "id": "m0",
+     "repaso": false,
+     "passPercent": 80,
+     "oroRepaso": 2,
+     "fases": {
+      "practica": [
+       "sociales-parcial1-marc1-01",
+       "sociales-parcial1-marc1-09",
+       "sociales-parcial1-marc1-19"
+      ],
+      "reto": [
+       "sociales-parcial1-marc1-17",
+       "sociales-parcial1-marc1-14"
+      ]
+     },
+     "indices": {
+      "practica": 2,
+      "reto": 1
+     },
+     "etapa": "resumen",
+     "pausada": true,
+     "preguntas": {
+      "sociales-parcial1-marc1-01": {
+       "orden": {
+        "opciones": [
+         "opcion-4",
+         "opcion-3",
+         "opcion-2",
+         "opcion-1"
+        ],
+        "elementos": []
+       },
+       "borrador": null,
+       "revision": {
+        "estado": "correcta",
+        "respuesta": "opcion-1"
+       },
+       "acertada": true,
+       "pistasVistas": 1,
+       "ayudas": [
+        "concepto",
+        "pista-1"
+       ],
+       "ayudaEn": 1796484600250,
+       "revisiones": [
+        {
+         "estado": "incorrecta",
+         "respuesta": "opcion-2",
+         "ayudas": [
+          "concepto"
+         ],
+         "momento": 1796484600250
+        },
+        {
+         "estado": "correcta",
+         "respuesta": "opcion-1",
+         "ayudas": [],
+         "momento": 1796484600250
+        }
+       ]
+      },
+      "sociales-parcial1-marc1-09": {
+       "orden": {
+        "opciones": [],
+        "elementos": []
+       },
+       "borrador": null,
+       "revision": {
+        "estado": "incorrecta",
+        "respuesta": false
+       },
+       "acertada": false,
+       "pistasVistas": 0,
+       "ayudas": [],
+       "ayudaEn": 0,
+       "revisiones": [
+        {
+         "estado": "incorrecta",
+         "respuesta": false,
+         "ayudas": [],
+         "momento": 1796484600250
+        }
+       ],
+       "editadoEn": 1796484600250
+      },
+      "sociales-parcial1-marc1-19": {
+       "orden": {
+        "opciones": [],
+        "elementos": [
+         "ficha-5",
+         "ficha-4",
+         "ficha-3",
+         "ficha-2",
+         "ficha-1"
+        ]
+       },
+       "borrador": [
+        "ficha-5",
+        "ficha-4",
+        "ficha-3",
+        "ficha-2",
+        "ficha-1"
+       ],
+       "revision": null,
+       "acertada": false,
+       "pistasVistas": 0,
+       "ayudas": [],
+       "ayudaEn": 0,
+       "revisiones": []
+      },
+      "sociales-parcial1-marc1-17": {
+       "orden": {
+        "opciones": [
+         "opcion-4",
+         "opcion-3",
+         "opcion-2",
+         "opcion-1"
+        ],
+        "elementos": [
+         "elemento-4",
+         "elemento-3",
+         "elemento-2",
+         "elemento-1"
+        ]
+       },
+       "borrador": {
+        "elemento-1": "",
+        "elemento-2": "opcion-1",
+        "elemento-3": "opcion-1",
+        "elemento-4": "opcion-1"
+       },
+       "revision": {
+        "estado": "incorrecta",
+        "respuesta": {
+         "elemento-1": "",
+         "elemento-2": "opcion-1",
+         "elemento-3": "opcion-1",
+         "elemento-4": "opcion-1"
+        },
+        "filas": {
+         "elemento-1": false,
+         "elemento-2": true,
+         "elemento-3": false,
+         "elemento-4": false
+        }
+       },
+       "acertada": false,
+       "pistasVistas": 0,
+       "ayudas": [],
+       "ayudaEn": 0,
+       "revisiones": [
+        {
+         "estado": "incorrecta",
+         "respuesta": {
+          "elemento-1": "",
+          "elemento-2": "opcion-1",
+          "elemento-3": "opcion-1",
+          "elemento-4": "opcion-1"
+         },
+         "ayudas": [],
+         "momento": 1796484600250,
+         "filas": {
+          "elemento-1": false,
+          "elemento-2": true,
+          "elemento-3": false,
+          "elemento-4": false
+         }
+        }
+       ]
+      },
+      "sociales-parcial1-marc1-14": {
+       "orden": {
+        "opciones": [],
+        "elementos": []
+       },
+       "borrador": "mar",
+       "revision": null,
+       "acertada": false,
+       "pistasVistas": 0,
+       "ayudas": [],
+       "ayudaEn": 0,
+       "revisiones": []
+      }
+     },
+     "refuerzo": null,
+     "refuerzosAnteriores": [
+      {
+       "id": "r2",
+       "indice": 0,
+       "finalizado": true,
+       "ejercicios": [
+        {
+         "baseId": "sociales-parcial1-marc1-01",
+         "preguntaId": "sociales-parcial1-marc1-14",
+         "ficha": {
+          "orden": {
+           "opciones": [],
+           "elementos": []
+          },
+          "borrador": null,
+          "revision": {
+           "estado": "correcta",
+           "respuesta": "marzo"
+          },
+          "acertada": true,
+          "pistasVistas": 0,
+          "ayudas": [],
+          "ayudaEn": 0,
+          "revisiones": [
+           {
+            "estado": "correcta",
+            "respuesta": "marzo",
+            "ayudas": [],
+            "momento": 1796484600250
+           }
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "indice": 0,
+       "finalizado": true,
+       "ejercicios": [
+        {
+         "baseId": "sociales-parcial1-marc1-01",
+         "preguntaId": "sociales-parcial1-marc1-14",
+         "ficha": {
+          "orden": {
+           "opciones": [],
+           "elementos": []
+          },
+          "borrador": null,
+          "revision": {
+           "estado": "correcta",
+           "respuesta": "marzo"
+          },
+          "acertada": true,
+          "pistasVistas": 0,
+          "ayudas": [],
+          "ayudaEn": 0,
+          "revisiones": [
+           {
+            "estado": "correcta",
+            "respuesta": "marzo",
+            "ayudas": [],
+            "momento": 1796484600250
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ],
+     "ayudas": [
+      "concepto"
+     ]
+    },
+    {
+     "id": "m1",
+     "repaso": false,
+     "passPercent": 80,
+     "oroRepaso": 2,
+     "fases": {
+      "practica": [
+       "sociales-parcial1-marc1-01",
+       "sociales-parcial1-marc1-09",
+       "sociales-parcial1-marc1-19"
+      ],
+      "reto": [
+       "sociales-parcial1-marc1-17",
+       "sociales-parcial1-marc1-14"
+      ]
+     },
+     "indices": {
+      "practica": 2,
+      "reto": 1
+     },
+     "etapa": "practica",
+     "pausada": true,
+     "preguntas": {
+      "sociales-parcial1-marc1-01": {
+       "orden": {
+        "opciones": [
+         "opcion-4",
+         "opcion-3",
+         "opcion-2",
+         "opcion-1"
+        ],
+        "elementos": []
+       },
+       "borrador": null,
+       "revision": {
+        "estado": "correcta",
+        "respuesta": "opcion-1"
+       },
+       "acertada": true,
+       "pistasVistas": 1,
+       "ayudas": [
+        "concepto",
+        "pista-1"
+       ],
+       "ayudaEn": 1796484600250,
+       "revisiones": [
+        {
+         "estado": "incorrecta",
+         "respuesta": "opcion-2",
+         "ayudas": [
+          "concepto"
+         ],
+         "momento": 1796484600250
+        },
+        {
+         "estado": "correcta",
+         "respuesta": "opcion-1",
+         "ayudas": [],
+         "momento": 1796484600250
+        }
+       ]
+      },
+      "sociales-parcial1-marc1-09": {
+       "orden": {
+        "opciones": [],
+        "elementos": []
+       },
+       "borrador": null,
+       "revision": {
+        "estado": "incorrecta",
+        "respuesta": false
+       },
+       "acertada": false,
+       "pistasVistas": 0,
+       "ayudas": [],
+       "ayudaEn": 0,
+       "revisiones": [
+        {
+         "estado": "incorrecta",
+         "respuesta": false,
+         "ayudas": [],
+         "momento": 1796484600250
+        }
+       ],
+       "editadoEn": 1796484600250
+      },
+      "sociales-parcial1-marc1-19": {
+       "orden": {
+        "opciones": [],
+        "elementos": [
+         "ficha-5",
+         "ficha-4",
+         "ficha-3",
+         "ficha-2",
+         "ficha-1"
+        ]
+       },
+       "borrador": [
+        "ficha-5",
+        "ficha-4",
+        "ficha-3",
+        "ficha-2",
+        "ficha-1"
+       ],
+       "revision": null,
+       "acertada": false,
+       "pistasVistas": 0,
+       "ayudas": [],
+       "ayudaEn": 0,
+       "revisiones": []
+      },
+      "sociales-parcial1-marc1-17": {
+       "orden": {
+        "opciones": [
+         "opcion-4",
+         "opcion-3",
+         "opcion-2",
+         "opcion-1"
+        ],
+        "elementos": [
+         "elemento-4",
+         "elemento-3",
+         "elemento-2",
+         "elemento-1"
+        ]
+       },
+       "borrador": {
+        "elemento-1": "",
+        "elemento-2": "opcion-1",
+        "elemento-3": "opcion-1",
+        "elemento-4": "opcion-1"
+       },
+       "revision": {
+        "estado": "incorrecta",
+        "respuesta": {
+         "elemento-1": "",
+         "elemento-2": "opcion-1",
+         "elemento-3": "opcion-1",
+         "elemento-4": "opcion-1"
+        },
+        "filas": {
+         "elemento-1": false,
+         "elemento-2": true,
+         "elemento-3": false,
+         "elemento-4": false
+        }
+       },
+       "acertada": false,
+       "pistasVistas": 0,
+       "ayudas": [],
+       "ayudaEn": 0,
+       "revisiones": [
+        {
+         "estado": "incorrecta",
+         "respuesta": {
+          "elemento-1": "",
+          "elemento-2": "opcion-1",
+          "elemento-3": "opcion-1",
+          "elemento-4": "opcion-1"
+         },
+         "ayudas": [],
+         "momento": 1796484600250,
+         "filas": {
+          "elemento-1": false,
+          "elemento-2": true,
+          "elemento-3": false,
+          "elemento-4": false
+         }
+        }
+       ]
+      },
+      "sociales-parcial1-marc1-14": {
+       "orden": {
+        "opciones": [],
+        "elementos": []
+       },
+       "borrador": "mar",
+       "revision": null,
+       "acertada": false,
+       "pistasVistas": 0,
+       "ayudas": [],
+       "ayudaEn": 0,
+       "revisiones": []
+      }
+     },
+     "refuerzo": null,
+     "refuerzosAnteriores": [],
+     "ayudas": [
+      "concepto"
+     ]
+    }
+   ]
+  },
+  "preferencias": {
+   "lokiMovil": false,
+   "lokiEscritorio": true,
+   "equipoTienda": {
+    "haru-cabeza": {
+     "id": "test-cap",
+     "momento": 1796484600250
+    },
+    "loki-cuello": {
+     "id": null,
+     "momento": 1796484600250
+    }
+   },
+   "medallasLucidas": [
+    "test-medal#sociales:2",
+    "test-medal#3",
+    "test-medal"
+   ],
+   "idiomas": {
+    "sociales-parcial1": true
+   },
+   "repasos": {
+    "sociales-revolucion-marcista": 1796484600250
+   },
+   "sesionesMateria": {
+    "sociales": {
+     "temaId": "sociales-parcial1-marc1",
+     "actualizado": 1796484600250
+    }
+   }
+  },
+  "xpIds": [
+   "sociales-parcial1-marc1-14",
+   "sociales-parcial1-marc1-01",
+   "sociales-parcial1-marc1-17"
+  ],
+  "estrellasTema": {
+   "sociales-parcial1-marc1": 3
+  },
+  "premios": [
+   {
+    "id": "mision:sociales-parcial1-marc1",
+    "cantidad": 10,
+    "momento": 1796484600250
+   },
+   {
+    "id": "golem-tema:sociales-parcial1:sociales-parcial1-marc1",
+    "cantidad": 5,
+    "momento": 1796484600250
+   },
+   {
+    "id": "golem:sociales-parcial1",
+    "cantidad": 50,
+    "momento": 1796484600250
+   },
+   {
+    "id": "dragon:sociales:2026-12-05",
+    "cantidad": 100,
+    "momento": 1796484600250
+   },
+   {
+    "id": "repaso:2026-12-05",
+    "cantidad": 2,
+    "momento": 1796484600250
+   },
+   {
+    "id": "combate:2026-12-05T15:40:00.125Z",
+    "cantidad": 3,
+    "momento": 1796484600250
+   }
+  ],
+  "compras": [
+   {
+    "id": "purchase-1",
+    "accesorio": "test-cap",
+    "precio": 20,
+    "momento": 1796484600250
+   }
+  ],
+  "hitosLogros": [
+   "mundo:sociales",
+   "parcial:sociales-parcial1",
+   "enfrentar-jefe:sociales-parcial1",
+   "enfrentar-dragon:veces3-sociales",
+   "enfrentar-dragon:banco-sociales",
+   "enfrentar-dragon:sociales"
+  ],
+  "simulacros": [
+   {
+    "id": "b1",
+    "tipo": "jefe",
+    "materiaId": "sociales",
+    "seleccion": [
+     "sociales-parcial1"
+    ],
+    "indice": 1,
+    "vidas": 3,
+    "combate": true,
+    "insuficientes": [
+     {
+      "temaId": "sociales-parcial1-marc1",
+      "disponibles": 1
+     }
+    ],
+    "rules": {
+     "winPercent": 80,
+     "twoStarPercent": 90,
+     "threeStarPercent": 100,
+     "topicPercent": 50,
+     "maxQuestions": 30,
+     "maxReinforcements": 5
+    },
+    "preguntas": [
+     {
+      "id": "sociales-parcial1-marc1-01",
+      "capituloId": "sociales-parcial1",
+      "temaId": "sociales-parcial1-marc1",
+      "opciones": [
+       "opcion-4",
+       "opcion-3",
+       "opcion-2",
+       "opcion-1"
+      ],
+      "elementos": [],
+      "borrador": null,
+      "respuesta": "opcion-1",
+      "correcta": true,
+      "fase": "Defensa",
+      "editadoEn": 1796484600250,
+      "fecha": "2026-12-05T15:40:00.125Z"
+     },
+     {
+      "id": "sociales-parcial1-marc1-09",
+      "capituloId": "sociales-parcial1",
+      "temaId": "sociales-parcial1-marc1",
+      "opciones": [],
+      "elementos": [],
+      "borrador": true,
+      "respuesta": null,
+      "correcta": null,
+      "refuerzo": true
+     }
+    ],
+    "fecha": "2026-12-05T15:40:00.125Z",
+    "cobertura": {
+     "temas": 2,
+     "cubiertos": 1
+    },
+    "coberturaReducida": true,
+    "temasElegidos": [
+     "sociales-parcial1-marc2",
+     "sociales-parcial1-marc1"
+    ],
+    "previstas": 2,
+    "xpGanada": 1,
+    "cobreRepetido": 1,
+    "oroBono": 50,
+    "reglasEstrellas": 2,
+    "caido": true,
+    "anticipado": true,
+    "siguiendo": true
+   },
+   {
+    "tipo": "dragon",
+    "materiaId": "sociales",
+    "seleccion": [
+     "sociales-parcial1"
+    ],
+    "indice": 1,
+    "preguntas": [
+     {
+      "id": "sociales-parcial1-marc1-01",
+      "capituloId": "sociales-parcial1",
+      "temaId": "sociales-parcial1-marc1",
+      "opciones": [
+       "opcion-4",
+       "opcion-3",
+       "opcion-2",
+       "opcion-1"
+      ],
+      "elementos": [],
+      "borrador": null,
+      "respuesta": "opcion-1",
+      "correcta": true,
+      "fase": "Defensa",
+      "editadoEn": 1796484600250,
+      "fecha": "2026-12-05T15:40:00.125Z"
+     },
+     {
+      "id": "sociales-parcial1-marc1-09",
+      "capituloId": "sociales-parcial1",
+      "temaId": "sociales-parcial1-marc1",
+      "opciones": [],
+      "elementos": [],
+      "borrador": true,
+      "respuesta": null,
+      "correcta": null,
+      "refuerzo": true
+     }
+    ],
+    "fecha": "2026-12-05T15:40:00.125Z"
+   }
+  ],
+  "simulacroActivo": {
+   "id": "b2",
+   "tipo": "jefe",
+   "materiaId": "sociales",
+   "seleccion": [
+    "sociales-parcial1"
+   ],
+   "indice": 1,
+   "vidas": 3,
+   "combate": true,
+   "insuficientes": [],
+   "rules": {
+    "winPercent": 80,
+    "twoStarPercent": 90,
+    "threeStarPercent": 100,
+    "topicPercent": 50,
+    "maxQuestions": 30,
+    "maxReinforcements": 5
+   },
+   "preguntas": [
+    {
+     "id": "sociales-parcial1-marc1-01",
+     "capituloId": "sociales-parcial1",
+     "temaId": "sociales-parcial1-marc1",
+     "opciones": [
+      "opcion-4",
+      "opcion-3",
+      "opcion-2",
+      "opcion-1"
+     ],
+     "elementos": [],
+     "borrador": null,
+     "respuesta": "opcion-1",
+     "correcta": true,
+     "fase": "Defensa",
+     "editadoEn": 1796484600250,
+     "fecha": "2026-12-05T15:40:00.125Z"
+    },
+    {
+     "id": "sociales-parcial1-marc1-09",
+     "capituloId": "sociales-parcial1",
+     "temaId": "sociales-parcial1-marc1",
+     "opciones": [],
+     "elementos": [],
+     "borrador": true,
+     "respuesta": null,
+     "correcta": null,
+     "refuerzo": true
+    }
+   ]
+  },
+  "simulacrosMateria": {
+   "sociales": {
+    "id": "b3",
+    "tipo": "dragon",
+    "materiaId": "sociales",
+    "seleccion": [
+     "sociales-parcial1"
+    ],
+    "indice": 1,
+    "vidas": 3,
+    "combate": true,
+    "insuficientes": [],
+    "rules": {
+     "winPercent": 80,
+     "twoStarPercent": 90,
+     "threeStarPercent": 100,
+     "topicPercent": 50,
+     "maxQuestions": 30,
+     "maxReinforcements": 5
+    },
+    "preguntas": [
+     {
+      "id": "sociales-parcial1-marc1-01",
+      "capituloId": "sociales-parcial1",
+      "temaId": "sociales-parcial1-marc1",
+      "opciones": [
+       "opcion-4",
+       "opcion-3",
+       "opcion-2",
+       "opcion-1"
+      ],
+      "elementos": [],
+      "borrador": null,
+      "respuesta": "opcion-1",
+      "correcta": true,
+      "fase": "Defensa",
+      "editadoEn": 1796484600250,
+      "fecha": "2026-12-05T15:40:00.125Z"
+     },
+     {
+      "id": "sociales-parcial1-marc1-09",
+      "capituloId": "sociales-parcial1",
+      "temaId": "sociales-parcial1-marc1",
+      "opciones": [],
+      "elementos": [],
+      "borrador": true,
+      "respuesta": null,
+      "correcta": null,
+      "refuerzo": true
+     }
+    ]
+   }
+  },
+  "simulacrosAlternativos": [
+   {
+    "id": "b4",
+    "tipo": "jefe",
+    "materiaId": "sociales",
+    "seleccion": [
+     "sociales-parcial1"
+    ],
+    "indice": 1,
+    "vidas": 3,
+    "combate": true,
+    "insuficientes": [],
+    "rules": {
+     "winPercent": 80,
+     "twoStarPercent": 90,
+     "threeStarPercent": 100,
+     "topicPercent": 50,
+     "maxQuestions": 30,
+     "maxReinforcements": 5
+    },
+    "preguntas": [
+     {
+      "id": "sociales-parcial1-marc1-01",
+      "capituloId": "sociales-parcial1",
+      "temaId": "sociales-parcial1-marc1",
+      "opciones": [
+       "opcion-4",
+       "opcion-3",
+       "opcion-2",
+       "opcion-1"
+      ],
+      "elementos": [],
+      "borrador": null,
+      "respuesta": "opcion-1",
+      "correcta": true,
+      "fase": "Defensa",
+      "editadoEn": 1796484600250,
+      "fecha": "2026-12-05T15:40:00.125Z"
+     },
+     {
+      "id": "sociales-parcial1-marc1-09",
+      "capituloId": "sociales-parcial1",
+      "temaId": "sociales-parcial1-marc1",
+      "opciones": [],
+      "elementos": [],
+      "borrador": true,
+      "respuesta": null,
+      "correcta": null,
+      "refuerzo": true
+     }
+    ]
+   },
+   {
+    "id": "b5",
+    "tipo": "jefe",
+    "materiaId": "sociales",
+    "seleccion": [
+     "sociales-parcial1"
+    ],
+    "indice": 1,
+    "vidas": 3,
+    "combate": true,
+    "insuficientes": [],
+    "rules": {
+     "winPercent": 80,
+     "twoStarPercent": 90,
+     "threeStarPercent": 100,
+     "topicPercent": 50,
+     "maxQuestions": 30,
+     "maxReinforcements": 5
+    },
+    "preguntas": [
+     {
+      "id": "sociales-parcial1-marc1-01",
+      "capituloId": "sociales-parcial1",
+      "temaId": "sociales-parcial1-marc1",
+      "opciones": [
+       "opcion-4",
+       "opcion-3",
+       "opcion-2",
+       "opcion-1"
+      ],
+      "elementos": [],
+      "borrador": null,
+      "respuesta": "opcion-1",
+      "correcta": true,
+      "fase": "Defensa",
+      "editadoEn": 1796484600250,
+      "fecha": "2026-12-05T15:40:00.125Z"
+     },
+     {
+      "id": "sociales-parcial1-marc1-09",
+      "capituloId": "sociales-parcial1",
+      "temaId": "sociales-parcial1-marc1",
+      "opciones": [],
+      "elementos": [],
+      "borrador": true,
+      "respuesta": null,
+      "correcta": null,
+      "refuerzo": true
+     }
+    ]
+   }
+  ],
+  "simulacrosAbandonados": [
+   "b6",
+   "b7"
+  ]
+ },
+ "current": {
+  "version": 2,
+  "economy": 2,
+  "activeTopicId": "sociales-parcial1-marc1",
+  "missions": {
+   "sociales-parcial1-marc1": {
+    "id": "m2",
+    "review": false,
+    "passPercent": 80,
+    "reviewGold": 2,
+    "phases": {
+     "practice": [
+      "sociales-parcial1-marc1-01",
+      "sociales-parcial1-marc1-09",
+      "sociales-parcial1-marc1-19"
+     ],
+     "challenge": [
+      "sociales-parcial1-marc1-17",
+      "sociales-parcial1-marc1-14"
+     ]
+    },
+    "indexes": {
+     "practice": 2,
+     "challenge": 1
+    },
+    "stage": "reinforcement",
+    "paused": true,
+    "questions": {
+     "sociales-parcial1-marc1-01": {
+      "order": {
+       "options": [
+        "opcion-4",
+        "opcion-3",
+        "opcion-2",
+        "opcion-1"
+       ],
+       "items": []
+      },
+      "draft": null,
+      "check": {
+       "status": "correct",
+       "answer": "opcion-1"
+      },
+      "solved": true,
+      "hintsSeen": 1,
+      "helps": [
+       "concept",
+       "hint-1"
+      ],
+      "helpedAt": 1796484600250,
+      "checks": [
+       {
+        "status": "incorrect",
+        "answer": "opcion-2",
+        "helps": [
+         "concept"
+        ],
+        "moment": 1796484600250
+       },
+       {
+        "status": "correct",
+        "answer": "opcion-1",
+        "helps": [],
+        "moment": 1796484600250
+       }
+      ]
+     },
+     "sociales-parcial1-marc1-09": {
+      "order": {
+       "options": [],
+       "items": []
+      },
+      "draft": null,
+      "check": {
+       "status": "incorrect",
+       "answer": false
+      },
+      "solved": false,
+      "hintsSeen": 0,
+      "helps": [],
+      "helpedAt": 0,
+      "checks": [
+       {
+        "status": "incorrect",
+        "answer": false,
+        "helps": [],
+        "moment": 1796484600250
+       }
+      ],
+      "editedAt": 1796484600250
+     },
+     "sociales-parcial1-marc1-19": {
+      "order": {
+       "options": [],
+       "items": [
+        "ficha-5",
+        "ficha-4",
+        "ficha-3",
+        "ficha-2",
+        "ficha-1"
+       ]
+      },
+      "draft": [
+       "ficha-5",
+       "ficha-4",
+       "ficha-3",
+       "ficha-2",
+       "ficha-1"
+      ],
+      "check": null,
+      "solved": false,
+      "hintsSeen": 0,
+      "helps": [],
+      "helpedAt": 0,
+      "checks": []
+     },
+     "sociales-parcial1-marc1-17": {
+      "order": {
+       "options": [
+        "opcion-4",
+        "opcion-3",
+        "opcion-2",
+        "opcion-1"
+       ],
+       "items": [
+        "elemento-4",
+        "elemento-3",
+        "elemento-2",
+        "elemento-1"
+       ]
+      },
+      "draft": {
+       "elemento-1": "",
+       "elemento-2": "opcion-1",
+       "elemento-3": "opcion-1",
+       "elemento-4": "opcion-1"
+      },
+      "check": {
+       "status": "incorrect",
+       "answer": {
+        "elemento-1": "",
+        "elemento-2": "opcion-1",
+        "elemento-3": "opcion-1",
+        "elemento-4": "opcion-1"
+       },
+       "rows": {
+        "elemento-1": false,
+        "elemento-2": true,
+        "elemento-3": false,
+        "elemento-4": false
+       }
+      },
+      "solved": false,
+      "hintsSeen": 0,
+      "helps": [],
+      "helpedAt": 0,
+      "checks": [
+       {
+        "status": "incorrect",
+        "answer": {
+         "elemento-1": "",
+         "elemento-2": "opcion-1",
+         "elemento-3": "opcion-1",
+         "elemento-4": "opcion-1"
+        },
+        "helps": [],
+        "moment": 1796484600250,
+        "rows": {
+         "elemento-1": false,
+         "elemento-2": true,
+         "elemento-3": false,
+         "elemento-4": false
+        }
+       }
+      ]
+     },
+     "sociales-parcial1-marc1-14": {
+      "order": {
+       "options": [],
+       "items": []
+      },
+      "draft": "mar",
+      "check": null,
+      "solved": false,
+      "hintsSeen": 0,
+      "helps": [],
+      "helpedAt": 0,
+      "checks": []
+     }
+    },
+    "reinforcement": {
+     "id": "r1",
+     "index": 0,
+     "finished": false,
+     "exercises": [
+      {
+       "baseId": "sociales-parcial1-marc1-01",
+       "questionId": "sociales-parcial1-marc1-14",
+       "card": {
+        "order": {
+         "options": [],
+         "items": []
+        },
+        "draft": null,
+        "check": {
+         "status": "correct",
+         "answer": "marzo"
+        },
+        "solved": true,
+        "hintsSeen": 0,
+        "helps": [],
+        "helpedAt": 0,
+        "checks": [
+         {
+          "status": "correct",
+          "answer": "marzo",
+          "helps": [],
+          "moment": 1796484600250
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "previousReinforcements": [],
+    "helps": [
+     "concept"
+    ]
+   },
+   "sociales-parcial1-marc2": {
+    "id": "m3",
+    "review": false,
+    "passPercent": 80,
+    "reviewGold": 2,
+    "phases": {
+     "practice": [
+      "sociales-parcial1-marc1-01",
+      "sociales-parcial1-marc1-09",
+      "sociales-parcial1-marc1-19"
+     ],
+     "challenge": [
+      "sociales-parcial1-marc1-17",
+      "sociales-parcial1-marc1-14"
+     ]
+    },
+    "indexes": {
+     "practice": 2,
+     "challenge": 1
+    },
+    "stage": "lesson",
+    "paused": false,
+    "questions": {
+     "sociales-parcial1-marc1-01": {
+      "order": {
+       "options": [
+        "opcion-4",
+        "opcion-3",
+        "opcion-2",
+        "opcion-1"
+       ],
+       "items": []
+      },
+      "draft": null,
+      "check": {
+       "status": "correct",
+       "answer": "opcion-1"
+      },
+      "solved": true,
+      "hintsSeen": 1,
+      "helps": [
+       "concept",
+       "hint-1"
+      ],
+      "helpedAt": 1796484600250,
+      "checks": [
+       {
+        "status": "incorrect",
+        "answer": "opcion-2",
+        "helps": [
+         "concept"
+        ],
+        "moment": 1796484600250
+       },
+       {
+        "status": "correct",
+        "answer": "opcion-1",
+        "helps": [],
+        "moment": 1796484600250
+       }
+      ]
+     },
+     "sociales-parcial1-marc1-09": {
+      "order": {
+       "options": [],
+       "items": []
+      },
+      "draft": null,
+      "check": {
+       "status": "incorrect",
+       "answer": false
+      },
+      "solved": false,
+      "hintsSeen": 0,
+      "helps": [],
+      "helpedAt": 0,
+      "checks": [
+       {
+        "status": "incorrect",
+        "answer": false,
+        "helps": [],
+        "moment": 1796484600250
+       }
+      ],
+      "editedAt": 1796484600250
+     },
+     "sociales-parcial1-marc1-19": {
+      "order": {
+       "options": [],
+       "items": [
+        "ficha-5",
+        "ficha-4",
+        "ficha-3",
+        "ficha-2",
+        "ficha-1"
+       ]
+      },
+      "draft": [
+       "ficha-5",
+       "ficha-4",
+       "ficha-3",
+       "ficha-2",
+       "ficha-1"
+      ],
+      "check": null,
+      "solved": false,
+      "hintsSeen": 0,
+      "helps": [],
+      "helpedAt": 0,
+      "checks": []
+     },
+     "sociales-parcial1-marc1-17": {
+      "order": {
+       "options": [
+        "opcion-4",
+        "opcion-3",
+        "opcion-2",
+        "opcion-1"
+       ],
+       "items": [
+        "elemento-4",
+        "elemento-3",
+        "elemento-2",
+        "elemento-1"
+       ]
+      },
+      "draft": {
+       "elemento-1": "",
+       "elemento-2": "opcion-1",
+       "elemento-3": "opcion-1",
+       "elemento-4": "opcion-1"
+      },
+      "check": {
+       "status": "incorrect",
+       "answer": {
+        "elemento-1": "",
+        "elemento-2": "opcion-1",
+        "elemento-3": "opcion-1",
+        "elemento-4": "opcion-1"
+       },
+       "rows": {
+        "elemento-1": false,
+        "elemento-2": true,
+        "elemento-3": false,
+        "elemento-4": false
+       }
+      },
+      "solved": false,
+      "hintsSeen": 0,
+      "helps": [],
+      "helpedAt": 0,
+      "checks": [
+       {
+        "status": "incorrect",
+        "answer": {
+         "elemento-1": "",
+         "elemento-2": "opcion-1",
+         "elemento-3": "opcion-1",
+         "elemento-4": "opcion-1"
+        },
+        "helps": [],
+        "moment": 1796484600250,
+        "rows": {
+         "elemento-1": false,
+         "elemento-2": true,
+         "elemento-3": false,
+         "elemento-4": false
+        }
+       }
+      ]
+     },
+     "sociales-parcial1-marc1-14": {
+      "order": {
+       "options": [],
+       "items": []
+      },
+      "draft": "mar",
+      "check": null,
+      "solved": false,
+      "hintsSeen": 0,
+      "helps": [],
+      "helpedAt": 0,
+      "checks": []
+     }
+    },
+    "reinforcement": null,
+    "previousReinforcements": [],
+    "helps": [
+     "concept"
+    ],
+    "freeTraining": true
+   }
+  },
+  "history": {
+   "sociales-parcial1-marc1": [
+    {
+     "id": "m0",
+     "review": false,
+     "passPercent": 80,
+     "reviewGold": 2,
+     "phases": {
+      "practice": [
+       "sociales-parcial1-marc1-01",
+       "sociales-parcial1-marc1-09",
+       "sociales-parcial1-marc1-19"
+      ],
+      "challenge": [
+       "sociales-parcial1-marc1-17",
+       "sociales-parcial1-marc1-14"
+      ]
+     },
+     "indexes": {
+      "practice": 2,
+      "challenge": 1
+     },
+     "stage": "summary",
+     "paused": true,
+     "questions": {
+      "sociales-parcial1-marc1-01": {
+       "order": {
+        "options": [
+         "opcion-4",
+         "opcion-3",
+         "opcion-2",
+         "opcion-1"
+        ],
+        "items": []
+       },
+       "draft": null,
+       "check": {
+        "status": "correct",
+        "answer": "opcion-1"
+       },
+       "solved": true,
+       "hintsSeen": 1,
+       "helps": [
+        "concept",
+        "hint-1"
+       ],
+       "helpedAt": 1796484600250,
+       "checks": [
+        {
+         "status": "incorrect",
+         "answer": "opcion-2",
+         "helps": [
+          "concept"
+         ],
+         "moment": 1796484600250
+        },
+        {
+         "status": "correct",
+         "answer": "opcion-1",
+         "helps": [],
+         "moment": 1796484600250
+        }
+       ]
+      },
+      "sociales-parcial1-marc1-09": {
+       "order": {
+        "options": [],
+        "items": []
+       },
+       "draft": null,
+       "check": {
+        "status": "incorrect",
+        "answer": false
+       },
+       "solved": false,
+       "hintsSeen": 0,
+       "helps": [],
+       "helpedAt": 0,
+       "checks": [
+        {
+         "status": "incorrect",
+         "answer": false,
+         "helps": [],
+         "moment": 1796484600250
+        }
+       ],
+       "editedAt": 1796484600250
+      },
+      "sociales-parcial1-marc1-19": {
+       "order": {
+        "options": [],
+        "items": [
+         "ficha-5",
+         "ficha-4",
+         "ficha-3",
+         "ficha-2",
+         "ficha-1"
+        ]
+       },
+       "draft": [
+        "ficha-5",
+        "ficha-4",
+        "ficha-3",
+        "ficha-2",
+        "ficha-1"
+       ],
+       "check": null,
+       "solved": false,
+       "hintsSeen": 0,
+       "helps": [],
+       "helpedAt": 0,
+       "checks": []
+      },
+      "sociales-parcial1-marc1-17": {
+       "order": {
+        "options": [
+         "opcion-4",
+         "opcion-3",
+         "opcion-2",
+         "opcion-1"
+        ],
+        "items": [
+         "elemento-4",
+         "elemento-3",
+         "elemento-2",
+         "elemento-1"
+        ]
+       },
+       "draft": {
+        "elemento-1": "",
+        "elemento-2": "opcion-1",
+        "elemento-3": "opcion-1",
+        "elemento-4": "opcion-1"
+       },
+       "check": {
+        "status": "incorrect",
+        "answer": {
+         "elemento-1": "",
+         "elemento-2": "opcion-1",
+         "elemento-3": "opcion-1",
+         "elemento-4": "opcion-1"
+        },
+        "rows": {
+         "elemento-1": false,
+         "elemento-2": true,
+         "elemento-3": false,
+         "elemento-4": false
+        }
+       },
+       "solved": false,
+       "hintsSeen": 0,
+       "helps": [],
+       "helpedAt": 0,
+       "checks": [
+        {
+         "status": "incorrect",
+         "answer": {
+          "elemento-1": "",
+          "elemento-2": "opcion-1",
+          "elemento-3": "opcion-1",
+          "elemento-4": "opcion-1"
+         },
+         "helps": [],
+         "moment": 1796484600250,
+         "rows": {
+          "elemento-1": false,
+          "elemento-2": true,
+          "elemento-3": false,
+          "elemento-4": false
+         }
+        }
+       ]
+      },
+      "sociales-parcial1-marc1-14": {
+       "order": {
+        "options": [],
+        "items": []
+       },
+       "draft": "mar",
+       "check": null,
+       "solved": false,
+       "hintsSeen": 0,
+       "helps": [],
+       "helpedAt": 0,
+       "checks": []
+      }
+     },
+     "reinforcement": null,
+     "previousReinforcements": [
+      {
+       "id": "r2",
+       "index": 0,
+       "finished": true,
+       "exercises": [
+        {
+         "baseId": "sociales-parcial1-marc1-01",
+         "questionId": "sociales-parcial1-marc1-14",
+         "card": {
+          "order": {
+           "options": [],
+           "items": []
+          },
+          "draft": null,
+          "check": {
+           "status": "correct",
+           "answer": "marzo"
+          },
+          "solved": true,
+          "hintsSeen": 0,
+          "helps": [],
+          "helpedAt": 0,
+          "checks": [
+           {
+            "status": "correct",
+            "answer": "marzo",
+            "helps": [],
+            "moment": 1796484600250
+           }
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "index": 0,
+       "finished": true,
+       "exercises": [
+        {
+         "baseId": "sociales-parcial1-marc1-01",
+         "questionId": "sociales-parcial1-marc1-14",
+         "card": {
+          "order": {
+           "options": [],
+           "items": []
+          },
+          "draft": null,
+          "check": {
+           "status": "correct",
+           "answer": "marzo"
+          },
+          "solved": true,
+          "hintsSeen": 0,
+          "helps": [],
+          "helpedAt": 0,
+          "checks": [
+           {
+            "status": "correct",
+            "answer": "marzo",
+            "helps": [],
+            "moment": 1796484600250
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ],
+     "helps": [
+      "concept"
+     ]
+    },
+    {
+     "id": "m1",
+     "review": false,
+     "passPercent": 80,
+     "reviewGold": 2,
+     "phases": {
+      "practice": [
+       "sociales-parcial1-marc1-01",
+       "sociales-parcial1-marc1-09",
+       "sociales-parcial1-marc1-19"
+      ],
+      "challenge": [
+       "sociales-parcial1-marc1-17",
+       "sociales-parcial1-marc1-14"
+      ]
+     },
+     "indexes": {
+      "practice": 2,
+      "challenge": 1
+     },
+     "stage": "practice",
+     "paused": true,
+     "questions": {
+      "sociales-parcial1-marc1-01": {
+       "order": {
+        "options": [
+         "opcion-4",
+         "opcion-3",
+         "opcion-2",
+         "opcion-1"
+        ],
+        "items": []
+       },
+       "draft": null,
+       "check": {
+        "status": "correct",
+        "answer": "opcion-1"
+       },
+       "solved": true,
+       "hintsSeen": 1,
+       "helps": [
+        "concept",
+        "hint-1"
+       ],
+       "helpedAt": 1796484600250,
+       "checks": [
+        {
+         "status": "incorrect",
+         "answer": "opcion-2",
+         "helps": [
+          "concept"
+         ],
+         "moment": 1796484600250
+        },
+        {
+         "status": "correct",
+         "answer": "opcion-1",
+         "helps": [],
+         "moment": 1796484600250
+        }
+       ]
+      },
+      "sociales-parcial1-marc1-09": {
+       "order": {
+        "options": [],
+        "items": []
+       },
+       "draft": null,
+       "check": {
+        "status": "incorrect",
+        "answer": false
+       },
+       "solved": false,
+       "hintsSeen": 0,
+       "helps": [],
+       "helpedAt": 0,
+       "checks": [
+        {
+         "status": "incorrect",
+         "answer": false,
+         "helps": [],
+         "moment": 1796484600250
+        }
+       ],
+       "editedAt": 1796484600250
+      },
+      "sociales-parcial1-marc1-19": {
+       "order": {
+        "options": [],
+        "items": [
+         "ficha-5",
+         "ficha-4",
+         "ficha-3",
+         "ficha-2",
+         "ficha-1"
+        ]
+       },
+       "draft": [
+        "ficha-5",
+        "ficha-4",
+        "ficha-3",
+        "ficha-2",
+        "ficha-1"
+       ],
+       "check": null,
+       "solved": false,
+       "hintsSeen": 0,
+       "helps": [],
+       "helpedAt": 0,
+       "checks": []
+      },
+      "sociales-parcial1-marc1-17": {
+       "order": {
+        "options": [
+         "opcion-4",
+         "opcion-3",
+         "opcion-2",
+         "opcion-1"
+        ],
+        "items": [
+         "elemento-4",
+         "elemento-3",
+         "elemento-2",
+         "elemento-1"
+        ]
+       },
+       "draft": {
+        "elemento-1": "",
+        "elemento-2": "opcion-1",
+        "elemento-3": "opcion-1",
+        "elemento-4": "opcion-1"
+       },
+       "check": {
+        "status": "incorrect",
+        "answer": {
+         "elemento-1": "",
+         "elemento-2": "opcion-1",
+         "elemento-3": "opcion-1",
+         "elemento-4": "opcion-1"
+        },
+        "rows": {
+         "elemento-1": false,
+         "elemento-2": true,
+         "elemento-3": false,
+         "elemento-4": false
+        }
+       },
+       "solved": false,
+       "hintsSeen": 0,
+       "helps": [],
+       "helpedAt": 0,
+       "checks": [
+        {
+         "status": "incorrect",
+         "answer": {
+          "elemento-1": "",
+          "elemento-2": "opcion-1",
+          "elemento-3": "opcion-1",
+          "elemento-4": "opcion-1"
+         },
+         "helps": [],
+         "moment": 1796484600250,
+         "rows": {
+          "elemento-1": false,
+          "elemento-2": true,
+          "elemento-3": false,
+          "elemento-4": false
+         }
+        }
+       ]
+      },
+      "sociales-parcial1-marc1-14": {
+       "order": {
+        "options": [],
+        "items": []
+       },
+       "draft": "mar",
+       "check": null,
+       "solved": false,
+       "hintsSeen": 0,
+       "helps": [],
+       "helpedAt": 0,
+       "checks": []
+      }
+     },
+     "reinforcement": null,
+     "previousReinforcements": [],
+     "helps": [
+      "concept"
+     ]
+    }
+   ]
+  },
+  "preferences": {
+   "lokiPhone": false,
+   "lokiDesktop": true,
+   "storeEquipment": {
+    "haru-head": {
+     "id": "test-cap",
+     "moment": 1796484600250
+    },
+    "loki-neck": {
+     "id": null,
+     "moment": 1796484600250
+    }
+   },
+   "displayedMedals": [
+    "test-medal#sociales:2",
+    "test-medal#3",
+    "test-medal"
+   ],
+   "languages": {
+    "sociales-parcial1": true
+   },
+   "reviews": {
+    "sociales-revolucion-marcista": 1796484600250
+   },
+   "subjectSessions": {
+    "sociales": {
+     "topicId": "sociales-parcial1-marc1",
+     "updated": 1796484600250
+    }
+   }
+  },
+  "xpIds": [
+   "sociales-parcial1-marc1-14",
+   "sociales-parcial1-marc1-01",
+   "sociales-parcial1-marc1-17"
+  ],
+  "topicStars": {
+   "sociales-parcial1-marc1": 3
+  },
+  "rewards": [
+   {
+    "id": "mission:sociales-parcial1-marc1",
+    "count": 10,
+    "moment": 1796484600250
+   },
+   {
+    "id": "golem-topic:sociales-parcial1:sociales-parcial1-marc1",
+    "count": 5,
+    "moment": 1796484600250
+   },
+   {
+    "id": "golem:sociales-parcial1",
+    "count": 50,
+    "moment": 1796484600250
+   },
+   {
+    "id": "dragon:sociales:2026-12-05",
+    "count": 100,
+    "moment": 1796484600250
+   },
+   {
+    "id": "review:2026-12-05",
+    "count": 2,
+    "moment": 1796484600250
+   },
+   {
+    "id": "fight:2026-12-05T15:40:00.125Z",
+    "count": 3,
+    "moment": 1796484600250
+   }
+  ],
+  "purchases": [
+   {
+    "id": "purchase-1",
+    "accessory": "test-cap",
+    "price": 20,
+    "moment": 1796484600250
+   }
+  ],
+  "achievementMilestones": [
+   "subject:sociales",
+   "term:sociales-parcial1",
+   "face-boss:sociales-parcial1",
+   "face-dragon:times3-sociales",
+   "face-dragon:bank-sociales",
+   "face-dragon:sociales"
+  ],
+  "exams": [
+   {
+    "id": "b1",
+    "type": "boss",
+    "subjectId": "sociales",
+    "selection": [
+     "sociales-parcial1"
+    ],
+    "index": 1,
+    "lives": 3,
+    "fight": true,
+    "insufficient": [
+     {
+      "topicId": "sociales-parcial1-marc1",
+      "available": 1
+     }
+    ],
+    "rules": {
+     "winPercent": 80,
+     "twoStarPercent": 90,
+     "threeStarPercent": 100,
+     "topicPercent": 50,
+     "maxQuestions": 30,
+     "maxReinforcements": 5
+    },
+    "questions": [
+     {
+      "id": "sociales-parcial1-marc1-01",
+      "termId": "sociales-parcial1",
+      "topicId": "sociales-parcial1-marc1",
+      "options": [
+       "opcion-4",
+       "opcion-3",
+       "opcion-2",
+       "opcion-1"
+      ],
+      "items": [],
+      "draft": null,
+      "answer": "opcion-1",
+      "correct": true,
+      "phase": "Defensa",
+      "editedAt": 1796484600250,
+      "date": "2026-12-05T15:40:00.125Z"
+     },
+     {
+      "id": "sociales-parcial1-marc1-09",
+      "termId": "sociales-parcial1",
+      "topicId": "sociales-parcial1-marc1",
+      "options": [],
+      "items": [],
+      "draft": true,
+      "answer": null,
+      "correct": null,
+      "reinforcement": true
+     }
+    ],
+    "date": "2026-12-05T15:40:00.125Z",
+    "coverage": {
+     "topics": 2,
+     "covered": 1
+    },
+    "reducedCoverage": true,
+    "chosenTopics": [
+     "sociales-parcial1-marc2",
+     "sociales-parcial1-marc1"
+    ],
+    "planned": 2,
+    "xpEarned": 1,
+    "repeatedCopper": 1,
+    "bonusGold": 50,
+    "starRules": 2,
+    "fallen": true,
+    "early": true,
+    "following": true
+   },
+   {
+    "type": "dragon",
+    "subjectId": "sociales",
+    "selection": [
+     "sociales-parcial1"
+    ],
+    "index": 1,
+    "questions": [
+     {
+      "id": "sociales-parcial1-marc1-01",
+      "termId": "sociales-parcial1",
+      "topicId": "sociales-parcial1-marc1",
+      "options": [
+       "opcion-4",
+       "opcion-3",
+       "opcion-2",
+       "opcion-1"
+      ],
+      "items": [],
+      "draft": null,
+      "answer": "opcion-1",
+      "correct": true,
+      "phase": "Defensa",
+      "editedAt": 1796484600250,
+      "date": "2026-12-05T15:40:00.125Z"
+     },
+     {
+      "id": "sociales-parcial1-marc1-09",
+      "termId": "sociales-parcial1",
+      "topicId": "sociales-parcial1-marc1",
+      "options": [],
+      "items": [],
+      "draft": true,
+      "answer": null,
+      "correct": null,
+      "reinforcement": true
+     }
+    ],
+    "date": "2026-12-05T15:40:00.125Z"
+   }
+  ],
+  "activeExam": {
+   "id": "b2",
+   "type": "boss",
+   "subjectId": "sociales",
+   "selection": [
+    "sociales-parcial1"
+   ],
+   "index": 1,
+   "lives": 3,
+   "fight": true,
+   "insufficient": [],
+   "rules": {
+    "winPercent": 80,
+    "twoStarPercent": 90,
+    "threeStarPercent": 100,
+    "topicPercent": 50,
+    "maxQuestions": 30,
+    "maxReinforcements": 5
+   },
+   "questions": [
+    {
+     "id": "sociales-parcial1-marc1-01",
+     "termId": "sociales-parcial1",
+     "topicId": "sociales-parcial1-marc1",
+     "options": [
+      "opcion-4",
+      "opcion-3",
+      "opcion-2",
+      "opcion-1"
+     ],
+     "items": [],
+     "draft": null,
+     "answer": "opcion-1",
+     "correct": true,
+     "phase": "Defensa",
+     "editedAt": 1796484600250,
+     "date": "2026-12-05T15:40:00.125Z"
+    },
+    {
+     "id": "sociales-parcial1-marc1-09",
+     "termId": "sociales-parcial1",
+     "topicId": "sociales-parcial1-marc1",
+     "options": [],
+     "items": [],
+     "draft": true,
+     "answer": null,
+     "correct": null,
+     "reinforcement": true
+    }
+   ]
+  },
+  "examsBySubject": {
+   "sociales": {
+    "id": "b3",
+    "type": "dragon",
+    "subjectId": "sociales",
+    "selection": [
+     "sociales-parcial1"
+    ],
+    "index": 1,
+    "lives": 3,
+    "fight": true,
+    "insufficient": [],
+    "rules": {
+     "winPercent": 80,
+     "twoStarPercent": 90,
+     "threeStarPercent": 100,
+     "topicPercent": 50,
+     "maxQuestions": 30,
+     "maxReinforcements": 5
+    },
+    "questions": [
+     {
+      "id": "sociales-parcial1-marc1-01",
+      "termId": "sociales-parcial1",
+      "topicId": "sociales-parcial1-marc1",
+      "options": [
+       "opcion-4",
+       "opcion-3",
+       "opcion-2",
+       "opcion-1"
+      ],
+      "items": [],
+      "draft": null,
+      "answer": "opcion-1",
+      "correct": true,
+      "phase": "Defensa",
+      "editedAt": 1796484600250,
+      "date": "2026-12-05T15:40:00.125Z"
+     },
+     {
+      "id": "sociales-parcial1-marc1-09",
+      "termId": "sociales-parcial1",
+      "topicId": "sociales-parcial1-marc1",
+      "options": [],
+      "items": [],
+      "draft": true,
+      "answer": null,
+      "correct": null,
+      "reinforcement": true
+     }
+    ]
+   }
+  },
+  "otherExams": [
+   {
+    "id": "b4",
+    "type": "boss",
+    "subjectId": "sociales",
+    "selection": [
+     "sociales-parcial1"
+    ],
+    "index": 1,
+    "lives": 3,
+    "fight": true,
+    "insufficient": [],
+    "rules": {
+     "winPercent": 80,
+     "twoStarPercent": 90,
+     "threeStarPercent": 100,
+     "topicPercent": 50,
+     "maxQuestions": 30,
+     "maxReinforcements": 5
+    },
+    "questions": [
+     {
+      "id": "sociales-parcial1-marc1-01",
+      "termId": "sociales-parcial1",
+      "topicId": "sociales-parcial1-marc1",
+      "options": [
+       "opcion-4",
+       "opcion-3",
+       "opcion-2",
+       "opcion-1"
+      ],
+      "items": [],
+      "draft": null,
+      "answer": "opcion-1",
+      "correct": true,
+      "phase": "Defensa",
+      "editedAt": 1796484600250,
+      "date": "2026-12-05T15:40:00.125Z"
+     },
+     {
+      "id": "sociales-parcial1-marc1-09",
+      "termId": "sociales-parcial1",
+      "topicId": "sociales-parcial1-marc1",
+      "options": [],
+      "items": [],
+      "draft": true,
+      "answer": null,
+      "correct": null,
+      "reinforcement": true
+     }
+    ]
+   },
+   {
+    "id": "b5",
+    "type": "boss",
+    "subjectId": "sociales",
+    "selection": [
+     "sociales-parcial1"
+    ],
+    "index": 1,
+    "lives": 3,
+    "fight": true,
+    "insufficient": [],
+    "rules": {
+     "winPercent": 80,
+     "twoStarPercent": 90,
+     "threeStarPercent": 100,
+     "topicPercent": 50,
+     "maxQuestions": 30,
+     "maxReinforcements": 5
+    },
+    "questions": [
+     {
+      "id": "sociales-parcial1-marc1-01",
+      "termId": "sociales-parcial1",
+      "topicId": "sociales-parcial1-marc1",
+      "options": [
+       "opcion-4",
+       "opcion-3",
+       "opcion-2",
+       "opcion-1"
+      ],
+      "items": [],
+      "draft": null,
+      "answer": "opcion-1",
+      "correct": true,
+      "phase": "Defensa",
+      "editedAt": 1796484600250,
+      "date": "2026-12-05T15:40:00.125Z"
+     },
+     {
+      "id": "sociales-parcial1-marc1-09",
+      "termId": "sociales-parcial1",
+      "topicId": "sociales-parcial1-marc1",
+      "options": [],
+      "items": [],
+      "draft": true,
+      "answer": null,
+      "correct": null,
+      "reinforcement": true
+     }
+    ]
+   }
+  ],
+  "abandonedExams": [
+   "b6",
+   "b7"
+  ]
+ }
+}
